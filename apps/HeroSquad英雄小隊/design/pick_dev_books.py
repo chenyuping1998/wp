@@ -99,7 +99,7 @@ SHAPES = {
         "naturalSfg": (1, lambda b: trig(b) == "SFG" and b["criteria"] == "freegame" and ev(b, "heroLevelUp")),
         "wincap": (1, lambda b: b["criteria"] == "wincap"),
     },
-    "buy_hero": {"buyHero": (2, lambda b: P(b) > 0)},
+    "hero_strike": {"buyHero": (2, lambda b: P(b) > 0)},
     "bonus": {
         "bonus": (1, lambda b: not ev(b, "freeSpinRetrigger") and ev(b, "heroLevelUp")),
         "bonusRetrigger": (2, lambda b: len(ev(b, "freeSpinRetrigger")) >= 1 and ev(b, "heroMove")),

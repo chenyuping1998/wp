@@ -81,9 +81,9 @@
 		max: String(Math.max(...rounds)),
 		// the feature names the buy control's line lists (featureRules FEATURE_NAMES)
 		car: FEATURE_NAMES.car,
-		duel: FEATURE_NAMES.duel,
 		fg: FEATURE_NAMES.fg,
 		sfg: FEATURE_NAMES.sfg,
+		ufg: FEATURE_NAMES.ufg,
 	};
 	const fill = (text: string) => text.replace(/\{(\w+)\}/g, (m, k) => fillIn[k] ?? m);
 	const controls = CONTROL_ORDER.map((key) => ({
@@ -151,7 +151,7 @@
 	const modeRows = (
 		[
 			[C.baseGame, 'base', C.everySpin],
-			[FEATURE_NAMES.car, 'buy_super', buyFor(config.betModes.buy_super.cost)],
+			[FEATURE_NAMES.car, 'super_move', buyFor(config.betModes.super_move.cost)],
 			[FEATURE_NAMES.fg, 'bonus', buyFor(config.betModes.bonus.cost)],
 			[FEATURE_NAMES.sfg, 'super_bonus', buyFor(config.betModes.super_bonus.cost)],
 			[FEATURE_NAMES.ufg, 'ultra_bonus', buyFor(config.betModes.ultra_bonus.cost)],

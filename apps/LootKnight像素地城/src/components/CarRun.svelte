@@ -3,9 +3,10 @@
 	import { getContextApp } from 'pixi-svelte';
 	import { stateBet } from 'state-shared';
 
+	import { castCue } from '../game/stateGame.svelte';
 	import { getContext } from '../game/context';
 	import { drawKnightCut, drawKnightGuard, drawKnightImpact } from '../game/knightFx';
-	import { SYMBOL_SIZE, SYMBOL_WIDTH, BOARD_SIZES, BOARD_DIMENSIONS, reelCenterX, rowCenterY } from '../game/constants';
+	import { BOARD_ART_DOT, SYMBOL_SIZE, SYMBOL_WIDTH, BOARD_SIZES, BOARD_DIMENSIONS, reelCenterX, rowCenterY } from '../game/constants';
 	import type { Position } from '../game/types';
 	import { CAR_STAGE, CAR_SHEET, CAR_KEYS, CAR_FPS, CAR_BIG, bigCarOn, carBeats, carLaunchStepAt, carDriveDrawingAt } from '../game/carTimeline';
 	import {
@@ -13,15 +14,13 @@
 		cellRect,
 		clamp01,
 		punch,
-		plateNumberStyle,
+		makeMultiplierPlate,
 		multiplierGrade,
-		drawKerbFrame,
-		fitPlate,
+		onDot,
 		wildWordOffset,
-		PLATE_MAX_CELL,
-		PLATE_SINGLE_Y,
 		WILD_WORD,
 	} from '../game/featureStage';
+	import { drawRunningLight } from '../game/runningLight';
 	import { makePennant, playPennant, updatePennant, pennantTextures } from '../game/wildPennant';
 	import { CAST_ART_FACTOR, CAST_BIG_FPS, castIdle, castBigDrawingAt, castCheer } from '../game/castBigTimeline';
 
@@ -32,8 +31,8 @@
 	 *   take   once the reel's car has finished its landing bounce, CarRun draws the same drawing
 	 *          (car_launch_00 = the reel icon, same size, same shadow and edge as SymbolArt draws it)
 	 *          in the same place and hides the reel's copy (stateGame.carCells): no seam
-	 *   omen   a red-and-white kerb frame crawls round the landing cell, sparks off its corners, pulsing
-	 *          (CAR_STAGE.omen: 3 a second), on through the launch
+	 *   omen   red lights run round the landing cell in a frame that swells and thins (CAR_STAGE.omen:
+	 *          3 a second), on through the launch
 	 *   launch the hand-drawn sheet 'hhCarLaunch' steps through CAR_SHEET.sequence, each drawing on its
 	 *          own ground-line anchor at one scale; no code squash or shake. Without the sheet the
 	 *          rest drawing stays up (the car never disappears)
@@ -45,9 +44,8 @@
 	 *          started; each cell gets a fading puff when the edge passes its
 	 *          middle, and becomes road on the board (onCell, W) once it is wholly uncovered
 	 *   exit   on under the board's bottom edge: the car, the road and the smoke are masked to the board
-	 *   plate  the multiplier plate (hud/multiplier_plate_0/1/2 by grade) slams onto the middle of the road
-	 *          strip, the number typeset on its plain face in racing red with an ink edge (size and shake by grade),
-	 *          holds, then ondone: the handler moves on to the lines
+	 *   plate  the multiplier's plate (featureStage.makeMultiplierPlate) slams onto the road strip, over the knight's
+	 *          head, holds, then ondone: the handler moves on to the lines
 	 *
 	 * 12-02 (CAR_BIG, carTimeline.ts): as the launch starts the whole reel becomes a road stage and the car grows
 	 * to CAR_BIG.scale, breaking out over the neighbouring reels, ending in a slam (freeze + board kick); the plate
@@ -171,14 +169,6 @@
 	const wasPaying: boolean[] = props.cells.map(() => false);
 
 	const omen = new PIXI.Graphics();
-	// sparks off the kerb frame's corners while it pulses (fx/spark_0..5, normal blend)
-	const SPARK_KEYS = [0, 1, 2, 3, 4, 5].map((i) => `hhSpark${i}`);
-	const sparks = [0, 1, 2, 3].map(() => {
-		const sp = new PIXI.Sprite(tex(SPARK_KEYS[0]));
-		sp.anchor.set(0.5, 1);
-		sp.visible = false;
-		return sp;
-	});
 
 	const boardMask = new PIXI.Graphics().rect(0, 0, BOARD_SIZES.width, BOARD_SIZES.height).fill(0xffffff);
 	const driving = new PIXI.Container();
@@ -234,40 +224,22 @@
 		s.alpha = Math.min(1, alpha);
 	};
 	// the reveal mask lives in the same container as the road so it is in board units
-	driving.addChild(stage, reveal, road, omen, ...sparks, carShadow, carEdge, car, dashBlade, smoke, dashStone);
+	driving.addChild(stage, reveal, road, omen, carShadow, carEdge, car, dashBlade, smoke, dashStone);
 
-	// the plate: hud/multiplier_plate_0/1/2 (grade 0 / 1 / 2 and up; 200x shares the top plate and goes
-	// bigger and harder), the number typeset on its plain face
-	const plate = new PIXI.Container();
 	const grade = multiplierGrade(props.multiplier);
-	const plateBack = new PIXI.Sprite(tex(`hhMultPlate${Math.min(2, grade)}`));
-	plateBack.anchor.set(0.5);
-	const multText = new PIXI.Text({
-		text: `×${props.multiplier}`,
-		style: plateNumberStyle(props.multiplier, CAR_STAGE.plate.fontSize[grade]),
-	});
-	multText.anchor.set(0.5);
-	plate.addChild(plateBack, multText);
-	plate.visible = false;
-	// the plate sits on the middle of the road strip
+	const { plate, height: plateHeight } = makeMultiplierPlate(props.multiplier, [0, 1, 2].map((i) => tex(`hhMultPlate${i}`)));
 	const firstCell = cellRect(props.cells[0]?.reel ?? props.reel, props.cells[0]?.row ?? props.row);
 	const lastCell = cellRect(props.cells[n - 1]?.reel ?? props.reel, props.cells[n - 1]?.row ?? props.row);
-	plate.x = cx;
-	// the middle of the strip; on an odd count that is a cell's centre: the plate takes that cell's lower
-	// third and the cell's WILD goes up (brief 1123D §4: both read)
-	plate.y = (firstCell.y + lastCell.y + lastCell.height) / 2 + SYMBOL_SIZE * (n % 2 === 1 ? PLATE_SINGLE_Y : CAR_STAGE.plate.evenOffset);
-	{
-		// the plate art at the grade's height, never wider than PLATE_MAX_CELL of a cell (1123D: the 50x
-		// and 200x banners used to reach over the neighbouring reels); the number fits the plain face
-		const size = fitPlate(plateBack, multText, SYMBOL_SIZE * CAR_STAGE.plate.artHeight[grade], SYMBOL_WIDTH * PLATE_MAX_CELL);
-		multText.y = 0;
-		plate.x = Math.min(Math.max(cx, size.width / 2 + 4), BOARD_SIZES.width - size.width / 2 - 4);
-		tiles.forEach((tile) => {
-			const word = tile.getChildByLabel('wild-word');
-			if (!word) return;
-			word.y = wildWordOffset(plate.y - tile.y, SYMBOL_SIZE, size.height);
-		});
-	}
+	// in the middle of the strip above the knight, who stands on its last cell (heroFeetY below: his plume is a little
+	// over that cell's top); on a strip of one cell he stands behind it and looks over it
+	plate.position.set(
+		cx,
+		onDot(n > 1 ? (firstCell.y + lastCell.y - SYMBOL_SIZE * 0.13) / 2 : lastCell.y + lastCell.height - plateHeight / 2 - 4),
+	);
+	tiles.forEach((tile) => {
+		const word = tile.getChildByLabel('wild-word');
+		if (word) word.y = wildWordOffset(plate.y - tile.y, SYMBOL_SIZE, plateHeight);
+	});
 
 	function mulberry(seed: number) {
 		let a = seed >>> 0;
@@ -400,31 +372,16 @@
 				soundOmen = true;
 				context.eventEmitter.broadcast({ type: 'soundCue', name: 'wild_charge', volume: 0.8 });
 				context.eventEmitter.broadcast({ type: 'carBeat', beat: 'omen', reel: props.reel });
+				// the figure beside the board sends it off, the thrust on the first stride
+				castCue('dash', { at: performance.now() + (B.go - t) * 1000 });
+				context.eventEmitter.broadcast({ type: 'soundVoice', cue: 'dash', at: performance.now() + (B.go - t) * 1000 });
 			}
 			const r = cellRect(props.reel, props.row);
 			const a = clamp01((t - omenAt) / 0.15) * clamp01((B.go - t) / CAR_STAGE.omen.fadeOut);
 			const beat = 0.5 + 0.5 * Math.sin((t - omenAt) * Math.PI * 2 * CAR_STAGE.omen.hz);
-			drawKerbFrame(omen, { x: r.x + 2, y: r.y + 2, width: r.width - 4, height: r.height - 4 }, t - omenAt, a, 1 + 0.35 * beat);
-			// a spark leaps off each corner on every pulse
-			const corners = [
-				[r.x, r.y, -0.7],
-				[r.x + r.width, r.y, 0.7],
-				[r.x + r.width, r.y + r.height, 2.4],
-				[r.x, r.y + r.height, -2.4],
-			];
-			const pulse = (t - omenAt) * CAR_STAGE.omen.hz;
-			const life = pulse - Math.floor(pulse);
-			sparks.forEach((sp, i) => {
-				const [sx, sy, rot] = corners[i];
-				sp.texture = tex(SPARK_KEYS[(Math.floor(pulse) + i) % SPARK_KEYS.length]);
-				sp.visible = a > 0.01 && life < 0.6;
-				sp.position.set(sx, sy);
-				sp.rotation = rot;
-				sp.scale.set(0.42 * (0.7 + 0.5 * life));
-				sp.alpha = a * (1 - life / 0.6);
-			});
-		} else {
-			sparks.forEach((sp) => (sp.visible = false));
+			const inset = 2 * BOARD_ART_DOT;
+			const around = { x: r.x + inset, y: r.y + inset, width: r.width - 2 * inset, height: r.height - 2 * inset };
+			drawRunningLight(omen, around, t - omenAt, a, { heat: 'red', thick: beat > 0.5 ? 4 : 2, lap: 0.9 });
 		}
 
 		// the car: rest -> launch steps -> drive loop -> gone under the board

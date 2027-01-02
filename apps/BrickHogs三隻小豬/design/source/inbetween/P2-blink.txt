@@ -1,0 +1,3 @@
+IMAGE EDIT, keep the image size. Three copies of the same resting pixel-art figure side by side. Change ONLY the two visible eyes: the left copy stays exactly as it is, the middle copy has both eyes half shut, the right copy has both eyes fully shut (one dark line each); glasses stay as they are. Every other pixel stays exactly the same. Every art pixel is a 8x8 block of image pixels; same colours only. No text, no effects. The background stays flat pure magenta #ff00ff.
+
+Character: a tall slim bookish adult pig with a soft blue beret, round glasses, a leaf-green jumper, one pencil tucked behind his ear and brown boots.

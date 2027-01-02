@@ -1,0 +1,8 @@
+IMAGE EDIT of the attached input sheet, keep the image size.
+
+The sheet is a grid of 2 rows x 6 columns on a flat background, read left to right, top row first. Every cell shows the same finished pixel-art drawing, the resting frame of a short looping idle, with empty room around it. Each art pixel is exactly 6x6 image pixels: keep that grid and the palette.
+Redraw each cell as one frame of the idle, like neighbouring frames of a hand-drawn pixel animation: the drawing MOVES as described, by whole art pixels. Same design in every cell: same parts, same size, same outline, same colours. Parts a cell does not mention stay exactly as in the input, pixel for pixel.
+Cell 1: unchanged, the resting image. Cell 2: the joystick 1 art pixel left. Cell 3: the joystick 2 pixels left. Cell 4: the joystick in the middle. Cell 5: the joystick 1 pixel right. Cell 6: the joystick 2 pixels right. Cell 7: the joystick in the middle. Cell 8: the antenna tip 1 pixel left. Cell 9: the antenna tip 2 pixels left. Cell 10: the antenna straight. Cell 11: the antenna tip 1 pixel right. Cell 12: unchanged, the resting image.
+No new parts, no sparkles, stars, glow, rays, motion lines or trails, no text, borders or shadows. Nothing leaves its cell. The background stays flat pure green #00ff00.
+
+Object: the teal remote control with the ball joystick and the antenna.

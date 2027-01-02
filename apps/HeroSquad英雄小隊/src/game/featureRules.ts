@@ -26,7 +26,7 @@ import config from './config';
 export const FEATURE_NAMES = {
 	/** the game, title case */
 	game: 'Hero Squad',
-	/** the HERO symbol's feature and the one-spin buy (events heroReel / heroLevelUp, symbol HERO, buy_hero) */
+	/** the HERO symbol's feature and the one-spin buy (events heroReel / heroLevelUp, symbol HERO, hero_strike) */
 	car: 'HERO STRIKE',
 	/** the red car and the blue car side by side (event duelReel, symbol VS, buy_vs) */
 	duel: 'BOSS BATTLE',
@@ -58,7 +58,7 @@ export const HERO_RULES = {
 	maxLevel: 3,
 	/** SUPER free games: every new hero starts at this level (SFG_START_LEVEL) */
 	sfgStartLevel: 2,
-	/** buy_hero: this many heroes, each covering at least `buyMinCells` cells */
+	/** hero_strike: this many heroes, each covering at least `buyMinCells` cells */
 	buyHeroes: 2,
 	buyMinCells: 3,
 	/** every multiplier a hero can carry; a level-up climbs one rung (LADDER). x1 shows no plate. */

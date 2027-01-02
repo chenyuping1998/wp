@@ -1,0 +1,418 @@
+{
+  "voice_pick_sable": {
+    "file": "voice_pick_sable.ogg",
+    "source": "voice_pick_sable_en-US.wav",
+    "sourceType": "Kokoro 82M v1.0 synthetic English dialogue",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "script": "Come a little closer.",
+    "voiceMix": {
+      "af_nicole": 0.83,
+      "af_heart": 0.17
+    },
+    "sourceSha256": "f82614a82e4088601dc8df9422ff6e9a28e003a7573f7efcf07261ee6be72016",
+    "sha256": "f1b160add3b64c573ece3658ab390d29a568b38ce83440ed07266be3b936c445"
+  },
+  "voice_cast_sable": {
+    "file": "voice_cast_sable.ogg",
+    "source": "voice_cast_sable_en-US.wav",
+    "sourceType": "Kokoro 82M v1.0 synthetic English dialogue",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "script": "Closer, darling.",
+    "voiceMix": {
+      "af_nicole": 0.83,
+      "af_heart": 0.17
+    },
+    "sourceSha256": "7f3e81505dc83445cce5af50e3d6ae452bdf245d027a89ffa42d1b1a667465f6",
+    "sha256": "d0aed1be689eec79a10195d75481603a110a9cc613fea3a9ce59779b7c2d57e9"
+  },
+  "voice_moon_sable": {
+    "file": "voice_moon_sable.ogg",
+    "source": "voice_moon_sable_en-US.wav",
+    "sourceType": "Kokoro 82M v1.0 synthetic English dialogue",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "script": "Look up, darling.",
+    "voiceMix": {
+      "af_nicole": 0.83,
+      "af_heart": 0.17
+    },
+    "sourceSha256": "85a3b89a4c3ce47b1e6340071dc96168b3724c65c4ff5535af01c70faa522f34",
+    "sha256": "390e4395503e275ba21f10ca4f410e35b8ef0b9ec0dbbb809b9340d1e50533a2"
+  },
+  "voice_fg_sable": {
+    "file": "voice_fg_sable.ogg",
+    "source": "voice_fg_sable_en-US.wav",
+    "sourceType": "Kokoro 82M v1.0 synthetic English dialogue",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "script": "Vines, awaken!",
+    "voiceMix": {
+      "af_nicole": 0.531,
+      "af_heart": 0.469
+    },
+    "sourceSha256": "6716aab96d97f8c13fbee6f95a423a05324b4c12ce4de4377a70e26915dd38e8",
+    "sha256": "cc3515826ee1477ef0eec6e800fa9758a1df1028b76172d00456fc20b3c682e8"
+  },
+  "voice_pick_ruby": {
+    "file": "voice_pick_ruby.ogg",
+    "source": "voice_pick_ruby_en-US.wav",
+    "sourceType": "Kokoro 82M v1.0 synthetic English dialogue",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "script": "You've caught my eye.",
+    "voiceMix": {
+      "af_bella": 0.73,
+      "af_sarah": 0.27
+    },
+    "sourceSha256": "d70e7a1271103003694c61ad7704cac4e744c31fffe07f37903bc50ad1bf0566",
+    "sha256": "c362aee674b20fe87705382f86637c6c705bda4a5630197c8906125a06b8dcae"
+  },
+  "voice_cast_ruby": {
+    "file": "voice_cast_ruby.ogg",
+    "source": "voice_cast_ruby_en-US.wav",
+    "sourceType": "Kokoro 82M v1.0 synthetic English dialogue",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "script": "Just a drop.",
+    "voiceMix": {
+      "af_bella": 0.73,
+      "af_sarah": 0.27
+    },
+    "sourceSha256": "8061ef4d978ed6e48069ccf553b07bf3ce7feb42f37c406a78902a551d03764e",
+    "sha256": "f3cc5c71885b0433bbb489a3d1304d7c875ba26d27e6341564a69ed7b27e8a64"
+  },
+  "voice_moon_ruby": {
+    "file": "voice_moon_ruby.ogg",
+    "source": "voice_moon_ruby_en-US.wav",
+    "sourceType": "Kokoro 82M v1.0 synthetic English dialogue",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "script": "Watch the moon.",
+    "voiceMix": {
+      "af_bella": 0.73,
+      "af_sarah": 0.27
+    },
+    "sourceSha256": "5b77f1250b2b38dd5281c5fc91e9c0b2d61719eecf6bb8550d24f13b7a62d860",
+    "sha256": "49fe2c62dee7f8ec7de55a9e44bcd356b335fc0855fe9fefa331ff7c10635b87"
+  },
+  "voice_fg_ruby": {
+    "file": "voice_fg_ruby.ogg",
+    "source": "voice_fg_ruby_en-US.wav",
+    "sourceType": "Kokoro 82M v1.0 synthetic English dialogue",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "script": "Rise, my elixir!",
+    "voiceMix": {
+      "af_bella": 0.467,
+      "af_sarah": 0.533
+    },
+    "sourceSha256": "0df4d23f73b18665076116738825be306eab856c8d699cb8e29c3b20dcb6646f",
+    "sha256": "7fdb94af1fd5ee785b5e64f2e2bc0b97dd84edf6749e7b4d6c680a09f9feafda"
+  },
+  "voice_idle1_sable": {
+    "file": "voice_idle1_sable.ogg",
+    "source": "voice_idle1_sable_en-US.wav",
+    "sourceType": "Kokoro 82M v1.0 synthetic English dialogue",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "script": "Don't be shy, darling.",
+    "voiceMix": {
+      "af_nicole": 0.83,
+      "af_heart": 0.17
+    },
+    "sourceSha256": "06bc87fe53d7bd5925886b6a8580a4f697e4ee24842ef1b51e3ace542b714b3c",
+    "sha256": "a6a690073393c0191f3fa0cdd2c029caf80a5001892981add76766fdfb355142"
+  },
+  "voice_idle2_sable": {
+    "file": "voice_idle2_sable.ogg",
+    "source": "voice_idle2_sable_en-US.wav",
+    "sourceType": "Kokoro 82M v1.0 synthetic English dialogue",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "script": "Stay a little longer.",
+    "voiceMix": {
+      "af_nicole": 0.83,
+      "af_heart": 0.17
+    },
+    "sourceSha256": "cc9fd0954fdc7fd5c329e480ba89f083217a1faf43592f7c51d9cfea94703393",
+    "sha256": "14a968d16923112764452cc592611453205d65293e61e3e3ff54016a062e9dd3"
+  },
+  "voice_idle3_sable": {
+    "file": "voice_idle3_sable.ogg",
+    "source": "voice_idle3_sable_en-US.wav",
+    "sourceType": "Kokoro 82M v1.0 synthetic English dialogue",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "script": "The flowers missed you.",
+    "voiceMix": {
+      "af_nicole": 0.83,
+      "af_heart": 0.17
+    },
+    "sourceSha256": "930c64a03278f0dd34d48269317ceba7a565210422122dcbfdf6a6f2137af447",
+    "sha256": "95c4bcc9db1a4601b57ed1d55b417cd60828413eec4b352e5d721441ec480d3e"
+  },
+  "voice_spin1_sable": {
+    "file": "voice_spin1_sable.ogg",
+    "source": "voice_spin1_sable_en-US.wav",
+    "sourceType": "Kokoro 82M v1.0 synthetic English dialogue",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "script": "Eyes on me.",
+    "voiceMix": {
+      "af_nicole": 0.83,
+      "af_heart": 0.17
+    },
+    "sourceSha256": "3b22ce2b67520382e36ad16f14a5457ca689450e62340df96412660a17ffdb32",
+    "sha256": "cfcf83a1554f76366b1e37b05d6621f474e9a1ea1dab7c88d547ff3e87cbe93c"
+  },
+  "voice_spin2_sable": {
+    "file": "voice_spin2_sable.ogg",
+    "source": "voice_spin2_sable_en-US.wav",
+    "sourceType": "Kokoro 82M v1.0 synthetic English dialogue",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "script": "Closer now.",
+    "voiceMix": {
+      "af_nicole": 0.83,
+      "af_heart": 0.17
+    },
+    "sourceSha256": "c8418011ec08ee4c105b95dee6a3819b8944a4cae6157bf813bad686b6eae209",
+    "sha256": "180790fc846d822108da6f1b2062f2c10212218711f512415c6aa4b3445228dc"
+  },
+  "voice_spin3_sable": {
+    "file": "voice_spin3_sable.ogg",
+    "source": "voice_spin3_sable_en-US.wav",
+    "sourceType": "Kokoro 82M v1.0 synthetic English dialogue",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "script": "Let me tease you.",
+    "voiceMix": {
+      "af_nicole": 0.83,
+      "af_heart": 0.17
+    },
+    "sourceSha256": "870ef7c62cda8085519153430e4ed28dd47f0b3f19c6f76fdd4f288fd4643783",
+    "sha256": "96ec86bf2814eadf98661d20420794fabc004823dd2c110bbfe4d6bc7ca67f01"
+  },
+  "voice_inside1_sable": {
+    "file": "voice_inside1_sable.ogg",
+    "source": "voice_inside1_sable_en-US.wav",
+    "sourceType": "Kokoro 82M v1.0 synthetic English dialogue",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "script": "Feel them grow.",
+    "voiceMix": {
+      "af_nicole": 0.83,
+      "af_heart": 0.17
+    },
+    "sourceSha256": "5f0f30f3c520031cf168b52919db3f2b5f3ce85ee71a199e57c331ab0d5d8a65",
+    "sha256": "924cfe5463c66181558e5d5a8ed335708eab929957117343da084ac88ad0bc62"
+  },
+  "voice_inside2_sable": {
+    "file": "voice_inside2_sable.ogg",
+    "source": "voice_inside2_sable_en-US.wav",
+    "sourceType": "Kokoro 82M v1.0 synthetic English dialogue",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "script": "The vines like you.",
+    "voiceMix": {
+      "af_nicole": 0.83,
+      "af_heart": 0.17
+    },
+    "sourceSha256": "273d0c75f083e367f56dbb72cd173b61307527dc7b8e7c90c2671dad1197755e",
+    "sha256": "4eae7f50745d005dad8e6862b37a34b59b8e272545b38b7434387fc7e3484de3"
+  },
+  "voice_inside3_sable": {
+    "file": "voice_inside3_sable.ogg",
+    "source": "voice_inside3_sable_en-US.wav",
+    "sourceType": "Kokoro 82M v1.0 synthetic English dialogue",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "script": "Let me draw you in.",
+    "voiceMix": {
+      "af_nicole": 0.83,
+      "af_heart": 0.17
+    },
+    "sourceSha256": "2faa12a4f678ded2e46aac07ffe36916110680ae36d124ad5ea04578b7f95fba",
+    "sha256": "a0e765f7516f086ad7019a2e07bdc017e9bc8ff3bff8342f9c7d35f93036e519"
+  },
+  "voice_inside4_sable": {
+    "file": "voice_inside4_sable.ogg",
+    "source": "voice_inside4_sable_en-US.wav",
+    "sourceType": "Kokoro 82M v1.0 synthetic English dialogue",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "script": "Such a lovely tangle.",
+    "voiceMix": {
+      "af_nicole": 0.83,
+      "af_heart": 0.17
+    },
+    "sourceSha256": "ff0ca0c199bcefd636765eee862311133e453076731424f07a1d8e990af23a2f",
+    "sha256": "e989d78190befc146d8e7926d9d3b7fe6db7a37d1fdea259ba3598531ca6ff43"
+  },
+  "voice_idle1_ruby": {
+    "file": "voice_idle1_ruby.ogg",
+    "source": "voice_idle1_ruby_en-US.wav",
+    "sourceType": "Kokoro 82M v1.0 synthetic English dialogue",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "script": "I was hoping you'd stay.",
+    "voiceMix": {
+      "af_bella": 0.73,
+      "af_sarah": 0.27
+    },
+    "sourceSha256": "616d71b7b10b1cd31a8dacf44e549d9eca25b1ab76f6a46788d59930c93b3294",
+    "sha256": "055c5071bb1749ff14732c20698abe52b8345fefe86ac9f8d695552b92af5062"
+  },
+  "voice_idle2_ruby": {
+    "file": "voice_idle2_ruby.ogg",
+    "source": "voice_idle2_ruby_en-US.wav",
+    "sourceType": "Kokoro 82M v1.0 synthetic English dialogue",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "script": "You look curious, my dear.",
+    "voiceMix": {
+      "af_bella": 0.73,
+      "af_sarah": 0.27
+    },
+    "sourceSha256": "73da8eb016838ad64e9ce73d3e1d584cf64f7a5152aab62d8e60e85ae5c58e6d",
+    "sha256": "2782c72c6e2f7fb174b4509337ad908f3263cb5a7146a7455dea06e60249bf16"
+  },
+  "voice_idle3_ruby": {
+    "file": "voice_idle3_ruby.ogg",
+    "source": "voice_idle3_ruby_en-US.wav",
+    "sourceType": "Kokoro 82M v1.0 synthetic English dialogue",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "script": "Come tempt me.",
+    "voiceMix": {
+      "af_bella": 0.73,
+      "af_sarah": 0.27
+    },
+    "sourceSha256": "4977ff1b866843993a81cc12f5b980a2f80cb031b33d5305bd3f3d9f1ffec081",
+    "sha256": "f2ad821bcd25c6e0ba844ec10f7c7850909ac512c41da222c43e095e5921b186"
+  },
+  "voice_spin1_ruby": {
+    "file": "voice_spin1_ruby.ogg",
+    "source": "voice_spin1_ruby_en-US.wav",
+    "sourceType": "Kokoro 82M v1.0 synthetic English dialogue",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "script": "Watch my hands.",
+    "voiceMix": {
+      "af_bella": 0.73,
+      "af_sarah": 0.27
+    },
+    "sourceSha256": "6f81c3e537de4c49ef6f4af165d5fca3b9fde1d2d80b41f601fa590cfc532d00",
+    "sha256": "a57771eb11ba3171d57634eed69e52d7725eacebbe9ca5e1ebcc43fe70bcdcf5"
+  },
+  "voice_spin2_ruby": {
+    "file": "voice_spin2_ruby.ogg",
+    "source": "voice_spin2_ruby_en-US.wav",
+    "sourceType": "Kokoro 82M v1.0 synthetic English dialogue",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "script": "Curious for more?",
+    "voiceMix": {
+      "af_bella": 0.73,
+      "af_sarah": 0.27
+    },
+    "sourceSha256": "52fb1924a5178692fb8c88607e50635298ba987d73fa66b63418e2a88fc17fc0",
+    "sha256": "c8990fbca8e1bad481b78320d48a230cd348b09b0daef97310399f55b5b4e713"
+  },
+  "voice_spin3_ruby": {
+    "file": "voice_spin3_ruby.ogg",
+    "source": "voice_spin3_ruby_en-US.wav",
+    "sourceType": "Kokoro 82M v1.0 synthetic English dialogue",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "script": "Let's stir things up.",
+    "voiceMix": {
+      "af_bella": 0.73,
+      "af_sarah": 0.27
+    },
+    "sourceSha256": "c62a10ce587db843f197c69de3434befcb19f4fd58ecb366c7aca5b11349eba9",
+    "sha256": "b5f7f6ff1c979d3e30e80be2d4215bd6e76e361002468b0794fd9b81344dd6bb"
+  },
+  "voice_inside1_ruby": {
+    "file": "voice_inside1_ruby.ogg",
+    "source": "voice_inside1_ruby_en-US.wav",
+    "sourceType": "Kokoro 82M v1.0 synthetic English dialogue",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "script": "Sweet on the tongue.",
+    "voiceMix": {
+      "af_bella": 0.73,
+      "af_sarah": 0.27
+    },
+    "sourceSha256": "60670984800f8c716f1682f7a8408865d21dc60f6d970cff92b413a6f70b8ee1",
+    "sha256": "f1cdc3b0155ecf1583e029c98408b1266c0e547c8dd2930844db81d1c6f30e72"
+  },
+  "voice_inside2_ruby": {
+    "file": "voice_inside2_ruby.ogg",
+    "source": "voice_inside2_ruby_en-US.wav",
+    "sourceType": "Kokoro 82M v1.0 synthetic English dialogue",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "script": "A little more, my dear.",
+    "voiceMix": {
+      "af_bella": 0.73,
+      "af_sarah": 0.27
+    },
+    "sourceSha256": "df46b46c438cc7b9a7d0d72d25e9fea14e33c084b888843bd30a825f93ee8b87",
+    "sha256": "07ad34bf1cdea0a5ac85c0049aeb4489bbddb8b5b3ebbb9b983729b809554579"
+  },
+  "voice_inside3_ruby": {
+    "file": "voice_inside3_ruby.ogg",
+    "source": "voice_inside3_ruby_en-US.wav",
+    "sourceType": "Kokoro 82M v1.0 synthetic English dialogue",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "script": "Let that linger.",
+    "voiceMix": {
+      "af_bella": 0.73,
+      "af_sarah": 0.27
+    },
+    "sourceSha256": "1c40b86ca9052af9b5fdebe931617eae6250cbb1d22d387bcef5fa8e36fa62b6",
+    "sha256": "7c332e76f657a213e4b1175d3b952d703987cb4b507d6200e0664420646b13df"
+  },
+  "voice_inside4_ruby": {
+    "file": "voice_inside4_ruby.ogg",
+    "source": "voice_inside4_ruby_en-US.wav",
+    "sourceType": "Kokoro 82M v1.0 synthetic English dialogue",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "script": "Are you under my spell?",
+    "voiceMix": {
+      "af_bella": 0.73,
+      "af_sarah": 0.27
+    },
+    "sourceSha256": "f500f4d1afc12ca732bbc41aa22988ad5b963c7f4d6c137127363a79a4df4a7c",
+    "sha256": "3a4a419751c37b6fe8cfe1653a24016925d83a5f077573850949ee932da196cf"
+  },
+  "voice_opening_sable": {
+    "file": "voice_opening_sable.ogg",
+    "source": "voice_opening_sable_en-US.wav",
+    "sourceType": "Kokoro 82M v1.0 synthetic English dialogue",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "script": "The moon looks lovely on you.",
+    "voiceMix": {
+      "af_nicole": 0.83,
+      "af_heart": 0.17
+    },
+    "sourceSha256": "c8dda22ae470eb3564a2dd194b50c67094647186cc134a8659a6d1ec28d74b80",
+    "sha256": "fd220004fb4ee036dc5344c9c323f90f882567c4d6cabf24af718a201b479eb3"
+  },
+  "voice_fgexit_sable": {
+    "file": "voice_fgexit_sable.ogg",
+    "source": "voice_fgexit_sable_en-US.wav",
+    "sourceType": "Kokoro 82M v1.0 synthetic English dialogue",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "script": "Vines, return!",
+    "voiceMix": {
+      "af_nicole": 0.531,
+      "af_heart": 0.469
+    },
+    "sourceSha256": "382fe733d7aa4434fab7639f4b753678563394222400d174d48e9841204887b8",
+    "sha256": "21c65c28853f56606b5b1e20c305483c4722cd5c30eef0e73584771d7c0e48ac"
+  },
+  "voice_opening_ruby": {
+    "file": "voice_opening_ruby.ogg",
+    "source": "voice_opening_ruby_en-US.wav",
+    "sourceType": "Kokoro 82M v1.0 synthetic English dialogue",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "script": "Step into the moonlight.",
+    "voiceMix": {
+      "af_bella": 0.73,
+      "af_sarah": 0.27
+    },
+    "sourceSha256": "67d80f545be78372c35c8b3e92d3a275b9f82a6a6c0e84ac7531fa820c79b9e8",
+    "sha256": "fa593508fb76cfb5970f69df3ac6ee8dc31cc8215964fa5e4f8462f6a64dc49b"
+  },
+  "voice_fgexit_ruby": {
+    "file": "voice_fgexit_ruby.ogg",
+    "source": "voice_fgexit_ruby_en-US.wav",
+    "sourceType": "Kokoro 82M v1.0 synthetic English dialogue",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "script": "Mist, disperse!",
+    "voiceMix": {
+      "af_bella": 0.467,
+      "af_sarah": 0.533
+    },
+    "sourceSha256": "1db08e30f375d1fbd6c3e7e16e35c3d5aa0c79c6053ff5a39cafb910dcf85de1",
+    "sha256": "af996e0cb52d0fbe397d6608e7440b4dbada5b403a72878bf710f1ca780cb772"
+  }
+}

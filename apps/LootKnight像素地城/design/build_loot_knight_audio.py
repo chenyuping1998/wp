@@ -1,15 +1,29 @@
-"""Render Loot Knight's chip melodies and CC0 percussion to the game's cue files."""
+"""Render Loot Knight's chip melodies and CC0 percussion to the game's cue files.
 
+    PYTHONPATH=E:/stake/tools/pyshim python design/build_loot_knight_audio.py              every cue and loop
+    PYTHONPATH=E:/stake/tools/pyshim python design/build_loot_knight_audio.py --only spin,bgm_base
+
+12-25: the music and every cue that has to sit on the beat live in loot_knight_rhythm.py (one key, one tempo, raised
+together in the free games); this file keeps the foley and the melodies that are not tied to the grid.
+"""
+
+import argparse
 import hashlib
+import io
 import json
 import re
 import subprocess
+import tempfile
+import time
 import wave
+from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
 from pathlib import Path
 
 import imageio_ffmpeg
 import numpy as np
+
+import loot_knight_rhythm as rhythm
 
 
 APP = Path(__file__).resolve().parents[1]
@@ -17,6 +31,8 @@ LIBRARY = APP.parents[1] / 'library/sounds'
 OUT = APP / 'static/assets/audio/loot_knight'
 RATE = 44100
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
+# short-lived encodes: D:, not the system drive
+TEMP = next((folder for folder in ('D:/AI-work/temp', 'D:/stake-tmp') if Path(folder).is_dir()), None)
 SAMPLES = {
     'stone': 'Darbuka_2_hit_vl2_rr1.wav',
     'step': 'HDrumS_Hit_v3_rr1_Sum.wav',
@@ -102,6 +118,10 @@ FOLEY = {
     'sword_draw': ([(R+'drawKnife1.ogg', 0, .9, 1, .5), (R+'drawKnife3.ogg', .04, .5, 3, .45)], [(81, .2, .07)], .55),
     'sword_cut': ([(R+'knifeSlice.ogg', 0, .8, 0, .3), (I+'impactMetal_heavy_001.ogg', .03, .9, 2, .4)], [(86, .03, .1)], .45),
     'duel_fall': ([(I+'impactSoft_heavy_004.ogg', 0, .8, 0, .45), (I+'impactPlate_heavy_002.ogg', .05, .7, 0, .45), (I+'impactMetal_light_004.ogg', .05, .8, 0, .4), (I+'impactPlate_light_003.ogg', .07, .6, 2, .35)], [(75, 0, .1), (70, .16, .1), (62, .3, .1)], .6),
+    # a coin that touches down on its way along a win line: a fourth up, dominant to tonic
+    'coin_hop': ([(I+'impactMetal_light_000.ogg', 0, .5, 9, .12), (I+'impactMetal_light_002.ogg', .03, .35, 14, .1)], [(93, 0, .10), (98, .034, .17)], .17),
+    # the gate that shuts over the screen before and after the free games
+    'gate_shut': ([(I+'impactWood_heavy_003.ogg', 0, 1, -7, .5), (I+'impactPlank_medium_003.ogg', .004, .8, -5, .5), (I+'impactMetal_heavy_003.ogg', .01, .8, -4, .6), (R+'doorClose_3.ogg', .02, .6, -3, .5), (R+'metalLatch.ogg', .16, .55, -2, .35), (I+'impactMetal_light_002.ogg', .2, .4, -3, .3)], [(50, 0, .2), (38, 0, .3)], .8),
     'door_slide': ([(R+'creak2.ogg', 0, .7, 0, .4), (R+'doorOpen_1.ogg', 0, .7, 2, .4)], [], .4),
 }
 
@@ -164,11 +184,13 @@ MOTIFS = {
     'win_tier_mega': ([62, 69, 74, 77, 81, 74, 79, 82, 86, 81, 86, 89], 5.0, 'metal'),
     'win_tier_max': ([62, 65, 69, 74, 77, 81, 86, 84, 81, 77, 81, 86, 89, 93], 6.0, 'metal'),
     'cast_pump': ([62, 74, 81], .55, 'metal'), 'cast_nod': ([65], .20, 'wood'),
-    'cast_land': ([53], .30, 'stone'), 'poster_tear': ([74, 81, 86, 81], .86, 'metal'),
+    'cast_land': ([53], .30, 'stone'),
 }
 
 
 def cue(name):
+    if name in rhythm.CUES:
+        return rhythm.CUES[name]()
     if name in FOLEY:
         return foley(name)
     if name.startswith('scatter_'):
@@ -205,63 +227,60 @@ def cue(name):
     return result, {instrument}
 
 
-def music(bpm, key, mode):
-    beat = 60 / bpm
-    bars = 32 if bpm <= 128 else 36
-    length = round(bars * 4 * beat * RATE)
-    mix = np.zeros(length)
-    chords = ((0, 3, 7), (-2, 2, 5), (-4, 0, 3), (-5, -1, 2))
-    if mode == 2:
-        chords = ((0, 3, 7), (1, 5, 8), (-2, 2, 5), (-5, 0, 3))
-    melodies = ((7, 10, 12, 7, 5, 3, 2, 0), (3, 7, 10, 15, 12, 10, 7, 5), (0, 1, 7, 8, 7, 3, 1, 0))
-    for bar in range(bars):
-        start = bar * 4 * beat
-        chord = chords[(bar if bar < bars//2 else bar + 2) % len(chords)]
-        for step in range(8):
-            at = start + step * beat / 2
-            root = chord[0]
-            if step % 2 == 0 or mode == 2:
-                put(mix, note(key - 24 + (chord[2] if step % 4 == 2 else root), beat * .48, shape='triangle'), at, .29)
-            put(mix, note(key - 12 + chord[(step + bar) % 3], beat * .36), at, .08 if mode == 0 else .12)
-            if step in (0, 3, 4, 6) or bar % 4 == 3:
-                degree = melodies[mode][(step + (bar // 4) * 2) % 8]
-                pitch = key + (degree if (bar < bars//2 or mode == 2) else degree + (7 if step % 2 else 0))
-                put(mix, note(pitch, beat * (.76 if step % 2 == 0 else .41)), at, .17)
-            if step in (0, 4):
-                put(mix, sample('kick', .23, mode - 2), at, .18)
-            if step in (2, 6):
-                put(mix, sample('step', .19, mode), at, .17)
-            if step % 2 == 1 and mode:
-                put(mix, sample('metal', .105, -3), at, .035)
-    # Keep the loop boundary quiet in both the PCM and the encoded stream.
-    edge = round(.012 * RATE)
-    mix[:edge] *= np.linspace(0, 1, edge)
-    mix[-edge:] *= np.linspace(1, 0, edge)
-    return mix
+def keep(path, data):
+    """write a file that something may be reading right now (a virus scan, a dev server): try again for a few seconds"""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    for attempt in range(20):
+        try:
+            return path.write_bytes(data)
+        except OSError:
+            if attempt == 19:
+                raise
+            time.sleep(.25)
 
 
 def encode(path, audio, peak):
     factor = peak / max(.01, np.max(np.abs(audio)))
     pcm = np.rint(np.clip(audio * factor, -1, 1) * 32767).astype('<i2').tobytes()
-    path.parent.mkdir(parents=True, exist_ok=True)
     if path.suffix == '.wav':
-        with wave.open(str(path), 'wb') as stream:
+        out = io.BytesIO()
+        with wave.open(out, 'wb') as stream:
             stream.setparams((1, 2, RATE, 0, 'NONE', 'not compressed'))
             stream.writeframes(pcm)
-    else:
-        subprocess.run([FFMPEG, '-y', '-v', 'error', '-f', 's16le', '-ar', str(RATE), '-ac', '1', '-i', '-', '-c:a', 'aac', '-b:a', '76k', '-movflags', '+faststart', str(path)], input=pcm, check=True)
+        return keep(path, out.getvalue())
+    with tempfile.TemporaryDirectory(dir=TEMP) as folder:
+        made = Path(folder)/path.name
+        subprocess.run([FFMPEG, '-y', '-v', 'error', '-f', 's16le', '-ar', str(RATE), '-ac', '1', '-i', '-', '-c:a', 'aac', '-b:a', '88k', '-movflags', '+faststart', str(made)], input=pcm, check=True)
+        keep(path, made.read_bytes())
+
+
+def build_track(track):
+    """one music loop, rendered and encoded (a worker process of its own: three of them take 25 s in a row)"""
+    import build_loot_knight_audio as here
+    rhythm.lib = here
+    audio = rhythm.music(track)
+    encode(OUT/f'{track}.m4a', np.concatenate([audio, audio[:round(rhythm.TAIL * RATE)]]), .80)
+    return {'bpm': rhythm.bpm_of(track), 'start': 0, 'end': len(audio) / RATE, 'beats': rhythm.BARS[track] * 4, 'semitones': rhythm.SEMIS[track]}
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--only', default='', help='comma separated cue / loop names; the rest keep their files')
+    only = {name for name in parser.parse_args().only.split(',') if name}
     sounds = APP/'src/components/Sound.svelte'
     contents = sounds.read_text(encoding='utf-8')
     pattern = r'(?:hairpin_heat|loot_knight)/sfx/([a-z0-9_]+)\.(?:wav|m4a)'
     names = sorted(set(re.findall(pattern, contents)))
     catalog = json.loads((LIBRARY/'cc0-raw/catalog.json').read_text(encoding='utf-8'))
     samples = {Path(item['path']).name: item for pack in catalog for item in pack['files']}
-    credits = []
+    sources = APP/'design/source/loot_knight_audio'
+    sources.mkdir(parents=True, exist_ok=True)
+    licenses = sources/'LICENSES.json'
+    credits = json.loads(licenses.read_text(encoding='utf-8')) if only and licenses.exists() else []
 
     def document(relative, kinds):
+        stem = relative.rsplit('.', 1)[0]
+        credits[:] = [entry for entry in credits if entry['output_filename'].rsplit('.', 1)[0] != stem]
         for kind in sorted(kinds):
             if kind.startswith('kenney:'):
                 rel = kind[7:]
@@ -275,25 +294,32 @@ def main():
 
     cue_paths = {}
     for name in names:
-        audio, sources = cue(name)
-        suffix = 'm4a' if len(audio) > 1.5 * RATE else 'wav'
+        if only and name not in only:
+            continue
+        audio, used = cue(name)
+        suffix = 'm4a' if len(audio) > 1.5 * RATE and name not in rhythm.WAV else 'wav'
         relative = f'sfx/{name}.{suffix}'
-        encode(OUT/relative, audio, .76 if name not in ('coin_shimmer', 'reel_tension') else .49)
+        for old in OUT.glob(f'sfx/{name}.*'):
+            if old.name != Path(relative).name:
+                old.unlink()
+        encode(OUT/relative, audio, rhythm.PEAKS.get(name, .76))
         cue_paths[name] = 'loot_knight/'+relative
-        document(relative, sources)
-    for mode, (name, bpm, key) in enumerate((('bgm_base', 112, 62), ('bgm_feature', 128, 69), ('bgm_slash', 140, 62))):
-        audio = music(bpm, key, mode)
-        encode(OUT/f'{name}.m4a', audio, .72)
-        (OUT/f'{name}.json').write_text(json.dumps({'bpm': bpm, 'start': 0, 'end': len(audio)/RATE})+'\n', encoding='utf-8')
-        document(f'{name}.m4a', {'kick', 'step', 'metal'} if mode else {'kick', 'step'})
-    sources = APP/'design/source/loot_knight_audio'
-    sources.mkdir(parents=True, exist_ok=True)
-    (sources/'LICENSES.json').write_text(json.dumps(credits, indent=2)+'\n', encoding='utf-8')
-    sounds.write_text(re.sub(pattern, lambda match: cue_paths[match[1]], contents).replace("'hairpin_heat/bgm_", "'loot_knight/bgm_"), encoding='utf-8')
+        document(relative, used)
+    tracks = [track for track in rhythm.SEMIS if not only or track in only]
+    with ProcessPoolExecutor(max(1, len(tracks))) as pool:
+        for track, facts in zip(tracks, pool.map(build_track, tracks)):
+            keep(OUT/f'{track}.json', (json.dumps(facts)+'\n').encode())
+            document(f'{track}.m4a', {'kick', 'step', 'metal', 'stone'})
+    keep(licenses, (json.dumps(credits, indent=2)+'\n').encode('utf-8'))
+    routed = re.sub(pattern, lambda match: cue_paths.get(match[1], match[0]), contents)
+    if routed != contents:
+        keep(sounds, routed.encode('utf-8'))
     size = sum(path.stat().st_size for path in OUT.rglob('*') if path.is_file())
     assert size <= 6_000_000, size
-    print(f'{len(names)} original cues, 3 music loops, {size/1e6:.2f} MB')
+    print(f'{len(cue_paths)} cues written, {size/1e6:.2f} MB')
 
 
 if __name__ == '__main__':
+    import sys
+    rhythm.lib = sys.modules['__main__']
     main()

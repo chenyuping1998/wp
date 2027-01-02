@@ -1,4 +1,6 @@
 <script lang="ts" module>
+	import type { WinPhrase } from '../game/winPhrase';
+
 	export type EmitterEventWinLines =
 		| {
 				type: 'winLinesShow';
@@ -6,6 +8,10 @@
 				replay?: boolean;
 				/** a capped board: lines carry no amounts and this one total is said instead */
 				total?: number;
+				/** when everything happens (game/winPhrase.ts); a replay makes its own, without a stroke */
+				phrase?: WinPhrase;
+				/** the total flies to the WIN field at the end (not when the board number is about to count it) */
+				bank?: boolean;
 		  }
 		| { type: 'winLinesHide' }
 		| { type: 'winLinesClear' };
@@ -25,167 +31,201 @@
 </script>
 
 <script lang="ts">
-	import { featuredSymbolWin } from '../game/symbolFrameAct';
-	import { UI_COLORS } from '../game/palette';
-	import { Graphics, Container, Sprite, BaseSprite, getContextApp, getContextParent } from 'pixi-svelte';
-	import type { Graphics as PixiGraphics, Texture } from 'pixi.js';
-	import { turboPick } from '../game/timeScale';
-	import { waitForTimeout } from 'utils-shared/wait';
+	/**
+	 * The win lines (12-25, 使用者：「得分的線演繹要再精緻一點…來做出符合這款的演繹」): the knight cuts the treasure open.
+	 *
+	 * On the music's grid (game/winPhrase.ts): he strikes, the crescent leaves his blade, swings round the left end of the
+	 * board (game/lineFlight.ts) and takes the cells one by one. It cuts the board from symbol to symbol, white-hot, then a
+	 * fine inlay of gold, and knocks coins and stones out of every symbol; they leap along the line and come down on the
+	 * amount's plate as it is stamped (game/lineLoot.ts). A light runs down the line and the total leaves for the WIN
+	 * field, coins after it. In the free games the blade is the boss's staff, violet. The drawings: fx/line/line_cut
+	 * (design/build_line_cut.py), one for every frame and heading; CelLayer puts them up, no component per piece.
+	 *
+	 * What several lines share is drawn once, every line is drawn (Stake on Deadwood Express, 2026-10-04: "When multiple
+	 * paylines cross each other, only one winning payline is visually displayed"), and the plates lie on the seam under the
+	 * symbols: an amount a line for one or two lines, from three on one a symbol.
+	 */
+	import type { Container as PixiContainer } from 'pixi.js';
+	import { Container, getContextApp, getContextParent } from 'pixi-svelte';
+	import { bookEventAmountToCurrencyString } from 'utils-shared/amount';
 
 	import BoardContainer from './BoardContainer.svelte';
-	import WinLineRunner from './WinLineRunner.svelte';
+	import CelSheet from './CelSheet.svelte';
 	import ParentRef from './ParentRef.svelte';
-	import type { Container as PixiContainer } from 'pixi.js';
-	import GoldText from './GoldText.svelte';
-	import { bookEventAmountToCurrencyString } from 'utils-shared/amount';
+	import PixelText from './PixelText.svelte';
 	import { getContext } from '../game/context';
 	import { SYMBOL_SIZE, SYMBOL_WIDTH, REEL_PADDING, BOARD_ART_DOT, BOARD_DIMENSIONS } from '../game/constants';
-	import { REF_TIMING } from '../game/refTiming';
+	import { GOLD_LIGHT } from '../game/palette';
+	import { dotsWide } from '../game/pixelText';
+	import { isTurbo } from '../game/timeScale';
+	import { musicClock, until } from '../game/musicClock';
+	import { lineGroups, planWinPhrase } from '../game/winPhrase';
+	import { burstsWith, comeIn, crescentAt, throwFrom, WAKE_MS, type Burst, type CrescentCel, type Flight, type Point } from '../game/lineFlight';
+	import { cappedTag, cutCel, cutsOf, drainMs, heapOf, lootAt, lootCel, lootOf, tagsOf, TAG, type Cut, type PaidLine, type Piece, type Tag } from '../game/lineLoot';
+	import { castStage } from '../game/castStage';
+	import { boardThud } from '../game/boardThud.svelte';
+	import type { CelLayer } from '../game/celLayer';
 
 	const context = getContext();
 	const app = getContextApp();
 	const parent = getContextParent().parent;
+	const DOT = BOARD_ART_DOT;
 
-	// One warm family, not a rainbow. Lines still have to be told apart when four
-	// of them light at once, so this varies VALUE and TEMPERATURE — pale gold,
-	// cream, bronze, copper, wine, smoke — rather than hue. The 35-entry set this
-	// replaces ran cyan, mint, magenta, violet and lime across a board whose whole
-	// palette is gold on near-black; a three-line win drew a rainbow over it, which
-	// is the "too colourful, looks messy" note in the first place.
-	//
-	// Only 14 are ever used (config.paylines), but the list is longer so the
-	// modulo below never wraps onto an adjacent index.
-	// Review 2026-11-18 ("Low quality assets"): the pale grey hairlines read as
-	// unfinished on the indigo board. Lines are now the game's own palette, bright
-	// enough to hold over the cards: old gold, rice paper, bamboo, steel, amber.
-	const LINE_COLORS = [
-		0xf2c45a, UI_COLORS.paper, 0x9fd18a, 0xb7d0e0, 0xf0a65a,
-		0xe9d38a, 0xd9e6c4, 0xf6d9a0, 0xc8dceb, 0xffd27a,
-		0xe7c27d, 0xbfe0a8, 0xf4b86a, 0xe0e8ee, 0xf2c45a,
-		UI_COLORS.paper, 0x9fd18a, 0xb7d0e0,
-	];
+	/** a line with its crescent's flight: `hits`, the moments it is on each cell, come from the phrase */
+	type ActiveLine = Flight &
+		PaidLine & {
+			lineIndex: number;
+			/** the longest line of its group carries the group's sound: four lines must not stack four */
+			leads: boolean;
+			multiplier?: number;
+		};
 
-	type Point = { x: number; y: number };
-	type ActiveLine = {
-		lineIndex: number;
-		color: number;
-		points: Point[];
-		positions: { reel: number; row: number }[];
-		travelMs: number;
-		done: boolean;
-		/** which symbol group this line belongs to (shown together, 0.3 s apart) */
-		group: number;
-		/** what this line paid, and where to say so */
-		win?: number;
-		winWithoutMult?: number;
-		multiplier?: number;
-		plate?: Point;
-		/** performance.now() when the runner finished: the value plate pops from here */
-		doneAt?: number;
-	};
-
-	// The value plate. Sized against the 118px cell: wide enough for a five-digit
-	// currency string at 26px, short enough to leave the symbol underneath
-	// readable, since the point is to label that symbol rather than cover it.
-	const PLATE = { w: 128, h: 56, r: 10 };
-	const TOTAL_PLATE = { w: 340, h: 76, r: 14 };
-
-	let lines = $state<ActiveLine[]>([]);
 	let show = $state(false);
-	// groups started so far: every line of a started group is on screen
-	let groupsShown = $state(0);
-	let scorePhase = $state<'base' | 'mult' | 'total'>('base');
-	// a capped board's one total (book units), said at the board's centre
-	let capTotal = $state<number | undefined>(undefined);
-	const visibleLines = $derived(lines.filter((line) => line.group < groupsShown));
-	// debug bookkeeping for __HM_LINES__ (see stateGame.debugWinLineCount)
-	$effect(() => {
-		context.stateGame.debugWinLineCount = show ? lines.length : 0;
-	});
-	let timing = $state({ entry: 36, travel: 450, settle: 75 });
-	let bank = $state<{ from: Point; to: Point; at: number; ms: number; amount: number }>();
-	// tick forces the trail Graphics to redraw while the runners move
-	let tick = $state(0);
+	let lines: ActiveLine[] = [];
+	let cuts: Cut[] = [];
+	let loot: Piece[] = [];
+	let bursts: Burst[] = [];
+	let tags = $state.raw<Tag[]>([]);
+	/** the capped board's one plate is twice the size */
+	let size = $state(1);
+	/** the lines of the showing before this one, on their way out */
+	let going: { cuts: Cut[]; at: number } | undefined;
+	/** when this showing's own lines begin to go (the idle replay's do, at its end) */
+	let drain = $state<number>();
+	/** whose blade it is: K the knight's, B the boss's */
+	let tone = 'K';
+	let bank = $state.raw<{ from: Point; to: Point; at: number; ms: number; amount: number }>();
+	/** when the total set out: the heaps on the plates go down to a coin as theirs follow it */
+	let gone = Infinity;
+	/** the presentation's clock: one frame of the display each */
+	let clock = $state(0);
 	let tickRaf = 0;
-	let finishVolley: (() => void) | undefined;
-	// crossing progress per line, 0..1, mirrors each grenade's travel
-	let crossed = $state<Record<number, number>>({});
 
-	// 12-19 (使用者：火把效果不好，「改成類似英雄小隊那樣的劍氣，然後得分時連線搭配角色揮劍」): Hero Squad's knight
-	// strike runs each line — the sword crescent (fx/line/proj_knight) flies along it, three afterimages tinted to
-	// the line behind it, and each winning cell bursts with the knight's hit (fx/line/hit_knight, half size) and a
-	// cut (line_hit_sword). The volley launches on the board knight's sword swing (PixelFigure cast_swing).
-	const ART = BOARD_ART_DOT;
-	const SLASH_SIZE = 0.95;
-	const GHOSTS = 3;
-	const GHOST_STEP = 34;
-	const HIT_FPS = 24;
-	const fxSheet = (key: string): Texture[] => {
-		const list = ((app.stateApp.loadedAssets ?? {}) as Record<string, unknown>)[key];
-		return Array.isArray(list) ? (list as Texture[]) : [];
-	};
-	const slashFrames = $derived(fxSheet('lkLineSlash'));
-	const hitFrames = $derived(fxSheet('lkLineHit'));
-	/** the crescent opens once and holds its widest drawing (Hero Squad frameAt, knight) */
-	const slashAt = (ms: number) => (slashFrames.length ? slashFrames[Math.min(slashFrames.length - 1, Math.min(2, Math.floor((Math.max(0, ms) / 1000) * 15)))] : null);
-	let sparks = $state<{ x: number; y: number; at: number }[]>([]);
-	/** the lines' own container (BoardContainer's), to bring the knight's hand into board coordinates */
+	/** the drawings under the figures of the plates, and the loot over them */
+	let under: CelLayer | undefined;
+	let over: CelLayer | undefined;
+	/** the lines' own container (BoardContainer's), to bring the figure's hand into board coordinates */
 	let linesNode: PixiContainer | undefined;
-	/** 12-19 the crescent's flight from the knight's sword hand to each first-group line's first cell */
-	let lead = $state<{ from: Point; at: number; ms: number } | undefined>(undefined);
-	let reachedCells: Record<number, number> = {};
-	/** 12-19 when each line's runner started (its progress is linear in time, WinLineRunner) */
-	let runStart: Record<number, number> = {};
-	/**
-	 * Where a line's crescent is at `time` — one continuous flight: out of the knight's hand to the line's first cell
-	 * (first group, `lead`), then along the line at the same speed. Afterimages and heading read the same function a
-	 * few ms back, so they never jump (the 12-19 note: 「劍氣也不順暢」).
-	 */
-	const flightAt = (line: ActiveLine, time: number): Point | null => {
-		const first = line.points[0];
-		const fromHand = lead && line.group === 0 ? lead : undefined;
-		if (fromHand && time < fromHand.at) return null;
-		if (fromHand && time < fromHand.at + fromHand.ms) {
-			const u = (time - fromHand.at) / fromHand.ms;
-			return { x: fromHand.from.x + (first.x - fromHand.from.x) * u, y: fromHand.from.y + (first.y - fromHand.from.y) * u };
+
+	// ── the amounts ───────────────────────────────────────────────────────────
+
+	/** a very long amount is drawn smaller, not over its neighbours */
+	const WIDEST = 66 * DOT;
+	const money = (amount: number) => bookEventAmountToCurrencyString(amount);
+	const textWidth = (amount: number) => Math.min(WIDEST, dotsWide(money(amount)) * DOT);
+
+	/** the plate is stamped: it falls on its moment, squashes, and rests; at the end it folds away */
+	const TAG_IN = 75;
+	const TAG_OUT = 110;
+	const plateAt = (tag: Tag, now: number) => {
+		if (drain !== undefined && now >= drain) return { x: 1, y: Math.max(0, 1 - (now - drain) / TAG_OUT), alpha: 1 };
+		const age = now - tag.stamp;
+		if (age < 0) {
+			const p = Math.max(0, 1 + age / TAG_IN);
+			return { x: 1.7 - 0.7 * p * p, y: 1.7 - 0.7 * p * p, alpha: p };
 		}
-		const start = runStart[line.lineIndex];
-		if (start === undefined) return fromHand ? first : null;
-		if (time < start) return fromHand ? first : null;
-		return pathAt(line.points, Math.min(1, (time - start) / line.travelMs)).at(-1)!;
+		const k = age > 420 ? 0 : Math.exp(-age / 85) * Math.cos(age / 36);
+		return { x: 1 + 0.17 * k, y: 1 - 0.22 * k, alpha: 1 };
 	};
-	const flightAge = (line: ActiveLine, time: number) => {
-		const fromHand = lead && line.group === 0 ? lead : undefined;
-		return time - (fromHand ? fromHand.at : (runStart[line.lineIndex] ?? time));
+	const shown = (tag: Tag, now: number) => now >= tag.stamp - TAG_IN && !(drain !== undefined && now >= drain + TAG_OUT);
+
+	const bankTotal = (from: Point, amount: number, at: number, ms: number) => {
+		const target = app.stateApp.pixiApplication?.stage.getChildByLabel('lk-win-target', true);
+		if (!target) return;
+		const hud = parent.toLocal(target.getGlobalPosition());
+		const b = context.stateGameDerived.boardLayout();
+		bank = {
+			from,
+			to: { x: (hud.x - b.x) / b.scale + b.pivot.x, y: (hud.y - b.y) / b.scale + b.pivot.y },
+			at, ms, amount,
+		};
+		gone = at;
 	};
-	const lineLength = (points: Point[]) => points.slice(1).reduce((sum, p, i) => sum + Math.hypot(p.x - points[i].x, p.y - points[i].y), 0);
-	const reachCells = (line: ActiveLine, reached: number, leadLine: boolean) => {
-		const from = (reachedCells[line.lineIndex] ?? -1) + 1;
-		if (reached < from) return;
-		reachedCells[line.lineIndex] = reached;
-		const now = performance.now();
-		for (let i = from; i <= reached; i++) {
-			const p = line.points[i];
-			if (!p) continue;
-			sparks.push({ x: p.x, y: p.y, at: now });
-			// one cut per cell from the lead line of the group only (four lines must not stack four)
-			if (leadLine) context.eventEmitter.broadcast({ type: 'soundCue', name: 'line_hit_sword', volume: 0.55, delay: 0, rate: 1 + 0.04 * i });
-		}
+	/** picked up and thrown: slow off the board, fast into the WIN field */
+	const bankAt = ({ to, at, ms }: NonNullable<typeof bank>, start: Point, now: number) => {
+		const u = (now - at) / ms;
+		if (u < 0 || u >= 1) return null;
+		const p = u * u * (1.6 - 0.6 * u);
+		return { u, p, x: start.x + (to.x - start.x) * p, y: start.y + (to.y - start.y) * p - Math.sin(Math.PI * p) * 46 };
 	};
 
+	// ── one frame ─────────────────────────────────────────────────────────────
+
+	const paint = (now: number) => {
+		if (!under || !over) return;
+		under.start();
+		over.start();
+		const cut = (item: Cut, out?: number) => {
+			const cel = cutCel(item, now, tone, out);
+			if (cel) under!.put(`lkCut${cel}`, item.x, item.y);
+		};
+		for (const item of going?.cuts ?? []) cut(item, going!.at);
+		for (const item of cuts) cut(item, drain);
+		for (const burst of bursts) {
+			const k = Math.floor((now - burst.at) / 33);
+			if (k >= 0 && k < 9) under.put(`lkCut${tone}S${Math.floor(burst.x / SYMBOL_WIDTH) % 2}${k}`, burst.x, burst.y);
+		}
+		// lines that run together show one crescent; the wakes lie under all of them, and are short when many fly abreast
+		const flying = [0, 1, 2, 3].map((wake) => {
+			const each = new Map<string, CrescentCel>();
+			for (const line of lines) {
+				const at = crescentAt(line, now - wake * WAKE_MS, wake);
+				if (at) each.set(`${at.cel} ${at.flipX} ${at.flipY} ${Math.round(at.x)} ${Math.round(at.y)}`, at);
+			}
+			return each;
+		});
+		for (let wake = flying[0].size > 3 ? 1 : 3; wake >= 0; wake--) {
+			for (const at of flying[wake].values()) under.put(`lkCut${tone}${at.cel}`, at.x, at.y, at);
+		}
+		for (const tag of tags) {
+			if (!shown(tag, now)) continue;
+			const pose = plateAt(tag, now);
+			const at = { scaleX: pose.x * size, scaleY: pose.y * size, alpha: pose.alpha, loose: true };
+			const y = tag.y - (DOT / 2) * at.scaleY;
+			const left = tag.x - tag.half * at.scaleX;
+			// (the middle first, a dot too long under either end: no hairline where they meet)
+			under.put(`lkCutT${tag.metal}m`, left + (TAG.left - 1) * DOT * at.scaleX, y, { ...at, scaleX: (((2 * tag.half) / DOT - TAG.left - TAG.right + 2) / 4) * at.scaleX });
+			under.put(`lkCutT${tag.metal}l`, left, y, at);
+			under.put(`lkCutT${tag.metal}r`, left + (2 * tag.half - TAG.right * DOT) * at.scaleX, y, at);
+			const heap = Math.min(heapOf(tag, loot, now), Math.max(1, 3 - Math.floor((now - gone) / 60)));
+			if (heap && pose.y > 0.6) over.put(`lkCutP${tag.metal}${heap}`, tag.heap.x, tag.heap.y + 6.5 * DOT * size, { scaleX: size, scaleY: size });
+		}
+		for (const piece of loot) {
+			const at = lootAt(piece, now);
+			if (at) over.put(`lkCut${lootCel(piece, now)}`, at.x, at.y);
+		}
+		if (bank) {
+			// a few coins go along with the total
+			for (const [n, tag] of tags.entries()) {
+				for (let k = tags.length > 2 ? 2 : 4; k > 0; k--) {
+					const at = bankAt(bank, tag.heap, now - k * 42 - n * 20);
+					if (at) over.put(`lkCut${tag.metal}${(Math.floor(now / 40) + k * 3) % 8}`, at.x, at.y + (k % 2 ? 9 : -7));
+				}
+			}
+		}
+		under.finish();
+		over.finish();
+	};
+	const wipe = () => {
+		for (const layer of [under, over]) {
+			layer?.start();
+			layer?.finish();
+		}
+	};
 
 	// Symbol centre X: same formula as getSymbolX in utils.ts
 	const symbolCenterX = (reel: number) => SYMBOL_WIDTH * (reel + REEL_PADDING);
 	// Payline rows (0..4) map to padded array indices (1..5)
 	const symbolCenterY = (row: number) => (row - 0.5) * SYMBOL_SIZE;
 
-	// ── symbols light up in the grenade's wake ────────────────────────────────
+	// ── the symbols wake as they are hit ──────────────────────────────────────
 	// A position may sit on several winning lines; animating the same one twice
 	// re-assigns symbolState='win' without retriggering the effect and the game
 	// would hang waiting for a completion that never fires. Dedupe per volley.
 	let animatedKeys = new Set<string>();
-	let featuredWins: Promise<unknown>[] = [];
-	let showPaidFx = false;
+	/** the cells' wins under way: the next event waits until the last symbol is back on its card */
+	let playing: Promise<unknown>[] = [];
+	let paid = false;
 	const posKey = (p: { reel: number; row: number }) => `${p.reel},${p.row}`;
 
 	// Bumped by every show, hide and clear. winLinesShow awaits the whole volley
@@ -193,7 +233,7 @@
 	// still fires after the volley has been cancelled — and since the idle replay
 	// can be interrupted mid-volley by the player spinning, it would scatter win
 	// animations across a board that is already spinning again.
-	let showGeneration = $state(0);
+	let showGeneration = 0;
 
 	const animatePositions = (positions: { reel: number; row: number }[]) => {
 		const fresh = positions.filter((position) => {
@@ -204,430 +244,231 @@
 		});
 		if (fresh.length === 0) return;
 		context.stateGame.winningCells = [...context.stateGame.winningCells, ...fresh];
-		if (showPaidFx) context.stateGame.paidLineFxCells = [...context.stateGame.paidLineFxCells, ...fresh];
-		const event = { type: 'boardWithAnimateSymbols' as const, symbolPositions: fresh, preserveFocus: true };
-		const hasFeature = fresh.some(({ reel, row }) =>
-			featuredSymbolWin(context.stateGame.board[reel]?.reelState.symbols[row]?.rawSymbol.name ?? ''),
-		);
-		if (hasFeature) featuredWins.push(context.eventEmitter.broadcastAsync(event));
-		else context.eventEmitter.broadcast(event);
+		if (paid) context.stateGame.paidLineFxCells = [...context.stateGame.paidLineFxCells, ...fresh];
+		playing.push(context.eventEmitter.broadcastAsync({ type: 'boardWithAnimateSymbols', symbolPositions: fresh, preserveFocus: true }));
 	};
 
-	const bankTotal = (from: Point, amount: number, ms: number) => {
-		const target = app.stateApp.pixiApplication?.stage.getChildByLabel('lk-win-target', true);
-		if (!target) return;
-		const hud = parent.toLocal(target.getGlobalPosition());
-		const b = context.stateGameDerived.boardLayout();
-		bank = {
-			from,
-			to: { x: (hud.x - b.x) / b.scale + b.pivot.x, y: (hud.y - b.y) / b.scale + b.pivot.y },
-			at: performance.now(), ms, amount,
+	/** the sounds are handed to the audio clock this long before their moment, to start on it exactly */
+	const AHEAD_MS = 34;
+	/** cells of each line already hit / already heard, amounts already dropped, coins already heard */
+	let hitCells: number[] = [];
+	let heardCells: number[] = [];
+	let stamped = new Set<number>();
+	let rung = new Set<number>();
+	let clinks: { at: number; step: number; volume: number }[] = [];
+	/** everything whose moment has come by `now` (every display frame, and after each wait of the show below) */
+	const drive = (now: number) => {
+		lines.forEach((line, n) => {
+			if (line.leads) {
+				while (heardCells[n] < line.hits.length && now >= line.hits[heardCells[n]] - AHEAD_MS) {
+					const i = heardCells[n]++;
+					// each cell a step up the music's scale, a later group two steps higher; the idle replay stays quiet
+					context.eventEmitter.broadcast({ type: 'soundCue', name: 'line_hit', volume: paid ? 0.62 : 0.16, rate: musicClock.step(Math.min(9, i + line.group * 2)), fit: true, at: line.hits[i], dip: paid ? 0.12 : undefined });
+				}
+				if (paid && !rung.has(line.group) && now >= line.stamp - AHEAD_MS) {
+					rung.add(line.group);
+					context.eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_winlevel_small', at: line.stamp });
+				}
+			}
+			const from = hitCells[n];
+			while (hitCells[n] < line.hits.length && now >= line.hits[hitCells[n]]) hitCells[n]++;
+			if (hitCells[n] > from) {
+				bursts = burstsWith(bursts, line.points.slice(from, hitCells[n]).map((point, i) => ({ ...point, at: line.hits[from + i] })), now);
+				animatePositions(line.positions.slice(0, hitCells[n]));
+			}
+			if (now >= line.stamp && !stamped.has(line.group)) {
+				stamped.add(line.group);
+				if (paid) boardThud.hit('stamp');
+			}
+		});
+		while (clinks.length && now >= clinks[0].at - AHEAD_MS) {
+			const { at, step, volume } = clinks.shift()!;
+			context.eventEmitter.broadcast({ type: 'soundCue', name: 'coin_hop', volume, rate: musicClock.step(step), fit: true, at });
+		}
+	};
+	/** the coins as they are heard: a tick where they touch down on the way, a run up the scale as they land on the plate */
+	const clinksOf = (pieces: readonly Piece[]) => {
+		const heard: typeof clinks = [];
+		const add = (at: number, step: number, volume: number) => {
+			if (!heard.some((other) => Math.abs(other.at - at) < 48)) heard.push({ at, step, volume });
 		};
+		for (const piece of pieces) if (piece.at.length > 2) add(piece.at[1], 2, 0.3);
+		const landings = pieces.map((piece) => piece.at[piece.at.length - 1]).sort((a, b) => a - b);
+		landings.forEach((at, i) => add(at, Math.min(8, 3 + i), 0.42));
+		return heard.sort((a, b) => a.at - b.at);
 	};
 
 	const startTicker = () => {
 		cancelAnimationFrame(tickRaf);
-		const step = () => {
-			tick++;
-			if (show) tickRaf = requestAnimationFrame(step);
+		const step = (now: number) => {
+			if (!show) return;
+			clock = now;
+			drive(now);
+			paint(now);
+			tickRaf = requestAnimationFrame(step);
 		};
 		tickRaf = requestAnimationFrame(step);
 	};
+	const clear = () => {
+		paid = false;
+		context.stateGame.paidLineFxCells = [];
+		showGeneration += 1;
+		if (show) context.stateGame.winningCells = [];
+		bank = undefined;
+		show = false;
+		going = undefined;
+		drain = undefined;
+		lines = [];
+		cuts = [];
+		loot = [];
+		tags = [];
+		bursts = [];
+		clinks = [];
+		// (see stateGame.debugWinLineCount)
+		context.stateGame.debugWinLineCount = 0;
+		cancelAnimationFrame(tickRaf);
+		wipe();
+	};
 
 	context.eventEmitter.subscribeOnMount({
-		winLinesShow: async ({ wins, total, replay }) => {
+		winLinesShow: async ({ wins, total, replay, phrase, bank: banks = true }) => {
 			const generation = ++showGeneration;
-			showPaidFx = !replay;
+			paid = !replay;
 			context.stateGame.paidLineFxCells = [];
-			finishVolley?.();
-			finishVolley = undefined;
-			capTotal = total;
-			bank = undefined;
 			context.stateGame.winningCells = [];
 			animatedKeys = new Set();
-			featuredWins = [];
-			crossed = {};
-			sparks = [];
-			reachedCells = {};
-			runStart = {};
-			lead = undefined;
-			// SPEC §2.1: all lines of one symbol grow together, left to right; a
-			// second symbol's lines 0.3 s later. Turbo values from REF_TIMING.
-			const growMs = turboPick(REF_TIMING.lines.grow) * 1000;
-			timing = { entry: turboPick({ normal: 36, turbo: 24 }), travel: growMs, settle: turboPick({ normal: 75, turbo: 38 }) };
-			groupsShown = 0;
-			scorePhase = 'base';
-			const symbolOrder = [...new Set(wins.map((win) => win.symbol))];
+			playing = [];
+			bursts = [];
+			stamped = new Set();
+			rung = new Set();
+			bank = undefined;
+			gone = Infinity;
 
-			const built: ActiveLine[] = [];
-			for (const win of wins) {
-				const positions = win.positions.filter((p) => p.row >= 1 && p.row <= BOARD_DIMENSIONS.y)
-					.sort((a, b) => a.reel - b.reel);
-				const last = positions.at(-1);
-				if (!last) continue;
-				built.push({
+			// all lines of one symbol run together, left to right; a second symbol's follow a beat later
+			const { order, cells } = lineGroups(wins);
+			const drawn = wins
+				.map((win) => ({ win, positions: [...win.positions].sort((a, b) => a.reel - b.reel) }))
+				.filter(({ positions }) => positions.length > 1);
+			if (drawn.length === 0) return;
+			const plan = phrase && phrase.groups.length === order.length ? phrase : planWinPhrase({ cells, turbo: isTurbo() });
+			const built = drawn.map(({ win, positions }): ActiveLine => {
+				const group = order.indexOf(win.symbol);
+				const { hits, stamp } = plan.groups[group];
+				const line: ActiveLine = {
 					lineIndex: win.lineIndex,
-					color: LINE_COLORS[win.lineIndex % LINE_COLORS.length],
+					symbol: win.symbol,
 					points: positions.map((p) => ({ x: symbolCenterX(p.reel), y: symbolCenterY(p.row) })),
 					positions,
+					group,
+					// (a line shorter than its group's longest keeps the group's step)
+					hits: hits.slice(0, positions.length),
+					stamp,
+					leads: drawn.findIndex((item) => item.win.symbol === win.symbol && item.positions.length === cells[group]) === drawn.findIndex((item) => item.win === win),
 					win: win.win,
-					winWithoutMult: win.winWithoutMult ?? win.win,
 					multiplier: win.multiplier,
-					plate: { x: symbolCenterX(last.reel), y: symbolCenterY(last.row) - SYMBOL_SIZE * 0.3 },
-					travelMs: timing.travel,
-					done: false,
-					group: Math.max(0, symbolOrder.indexOf(win.symbol)),
-				});
-			}
+				};
+				return { ...line, way: comeIn(line) };
+			});
 
-			if (built.length === 0) return;
-
-			// Lines that end on the same cell would put their value plates exactly
-			// on top of one another, so three paying lines read as one. Stake
-			// review of Deadwood Express, 2026-10-04: "When multiple paylines cross
-			// each other, only one winning payline is visually displayed, even
-			// though multiple payline wins are included in the final payout."
-			// Plates sharing a cell are fanned out into a column, clamped inside
-			// the board, so every line's own value is on screen and they visibly
-			// add up to the total. Ported from Deadwood's WinLines (2026-10-14).
-			const groups = new Map<string, ActiveLine[]>();
-			for (const line of built) {
-				if (!line.plate || !line.win) continue;
-				const key = `${line.plate.x},${line.plate.y}`;
-				groups.set(key, [...(groups.get(key) ?? []), line]);
-			}
-			const pitch = PLATE.h + 8;
-			const minY = PLATE.h / 2 + 2;
-			const maxY = SYMBOL_SIZE * BOARD_DIMENSIONS.y - PLATE.h / 2 - 2;
-			for (const group of groups.values()) {
-				if (group.length < 2) continue;
-				const span = pitch * (group.length - 1);
-				const origin = group[0].plate!;
-				const first = Math.min(Math.max(origin.y - span / 2, minY), Math.max(minY, maxY - span));
-				group.forEach((line, i) => {
-					line.plate = { x: origin.x, y: first + pitch * i };
-				});
-			}
-
+			tone = (castStage.current?.who ?? (context.stateGame.gameType === 'freegame' ? 'rival' : 'driver')) === 'rival' ? 'B' : 'K';
+			// the lines still up from the showing before drain away while the blade is on its way
+			going = show && cuts.length ? { cuts, at: Math.min(performance.now(), drain ?? Infinity) } : undefined;
+			drain = undefined;
+			size = total === undefined ? 1 : 2;
+			tags = total === undefined ? tagsOf(built, textWidth) : [cappedTag(total, plan.end, textWidth)];
+			cuts = cutsOf(built);
+			loot = lootOf(built, tags, { beat: plan.beat, quiet: replay });
+			clinks = paid ? clinksOf(loot) : [];
+			hitCells = built.map(() => 0);
+			heardCells = built.map(() => 0);
 			lines = built;
+			clock = performance.now();
 			show = true;
-			const volleyFinished = new Promise<void>((resolve) => (finishVolley = resolve));
+			context.stateGame.debugWinLineCount = lines.length;
 			context.eventEmitter.broadcast({ type: 'boardShow' });
 			startTicker();
 
-			// Groups start 0.3 s apart; each line says its amount once it has
-			// crossed (multiplied lines: raw amount, then xN, then the total).
-			const nextMs = turboPick(REF_TIMING.lines.nextSymbol) * 1000;
-			const holdMs = turboPick(REF_TIMING.lines.hold) * 1000;
-			// 12-19 launch on the knight's swing (cued with the lines; ~0.75 s in at the slower cast rate), at most 1.2 s
-			if (context.stateGame.lineSwingPending && !replay) {
-				const asked = performance.now();
-				const since = context.stateGame.knightSwingAt;
-				while (context.stateGame.knightSwingAt === since && performance.now() - asked < 1200) {
-					await waitForTimeout(16);
-					if (generation !== showGeneration) return;
-				}
-				const hand = context.stateGame.knightSwingAt !== since ? context.stateGame.knightSwingFrom : null;
-				if (hand && linesNode) {
-					// the crescent leaves the sword and crosses to the board; the lines start where it lands
-					// at the lines' own speed, so the crescent does not slow down or jump where it reaches the board
+			if (plan.cut !== undefined) {
+				// the figure's stroke: the first symbol's crescents leave the blade on it
+				await until(plan.cut);
+				if (generation !== showGeneration) return;
+				const hand = castStage.current?.hand();
+				const now = performance.now();
+				if (hand && linesNode && now < plan.groups[0].hits[0] - 60) {
 					const from = linesNode.toLocal(hand);
-					const firsts = built.filter((line) => line.group === 0);
-					const speed = Math.max(...firsts.map((line) => lineLength(line.points) / Math.max(1, line.travelMs)), 0.4);
-					const far = Math.max(...firsts.map((line) => Math.hypot(line.points[0].x - from.x, line.points[0].y - from.y)), 0);
-					const ms = Math.min(320, Math.max(140, far / speed));
-					lead = { from, at: performance.now(), ms };
-					timing = { ...timing, entry: 0 };
-					context.eventEmitter.broadcast({ type: 'soundCue', name: 'sword_draw', volume: 0.35, delay: 0, rate: 1.2 });
-					await waitForTimeout(ms);
-					if (generation !== showGeneration) return;
+					lines = lines.map((line) => (line.group === 0 ? { ...line, way: throwFrom(from, line, Math.min(now, Math.max(plan.cut!, now - 20)), SYMBOL_SIZE) } : line));
+					context.eventEmitter.broadcast({ type: 'soundCue', name: 'sword_draw', volume: 0.35, rate: 1.2 });
 				}
 			}
-			context.stateGame.lineSwingPending = false;
-			for (let g = 0; g < symbolOrder.length; g++) {
-				if (generation !== showGeneration) return;
-				groupsShown = g + 1;
-				if (g < symbolOrder.length - 1) await waitForTimeout(nextMs);
-			}
-			await Promise.race([
-				volleyFinished,
-				waitForTimeout(timing.entry + growMs + timing.settle + 500),
-			]);
+			await until(plan.end);
 			if (generation !== showGeneration) return;
-			finishVolley = undefined;
-			// A hidden or stalled renderer can miss the runner's final frame.
-			// Complete the visible payout before starting the hold in that case.
+			// a hidden tab draws no frames: whatever it missed has happened by now
+			drive(performance.now());
 			animatePositions(wins.flatMap((win) => win.positions));
-			for (const line of lines) {
-				if (line.done) continue;
-				line.done = true;
-				line.doneAt = performance.now();
-				crossed[line.lineIndex] = 1;
-			}
-			// A multiplied line keeps its amount on its plate through this beat:
-			// the multiplier is said once, on the expanded reel's own tag plate
-			// (self-check 2026-11-14: a second dark "×2" tag under it read as a
-			// duplicate).
-			const multiplied = built.some((line) => (line.multiplier ?? 1) > 1);
-			if (multiplied) {
-				scorePhase = 'mult';
-				await waitForTimeout(holdMs * 0.4);
-				if (generation !== showGeneration) return;
-			}
-			scorePhase = 'total';
-			const holdBeforeBank = holdMs * 0.44;
-			await waitForTimeout(holdBeforeBank);
+			// the amounts stand for half a beat (a beat when a multiplier has to be read too), then the total goes to the
+			// WIN field and lands there a beat later; the idle replay lets them stand a beat longer
+			const leave = plan.end + plan.beat * (built.some((line) => (line.multiplier ?? 1) > 1) ? 1 : 0.5) + (replay ? plan.beat : 0);
+			const land = leave + plan.beat;
+			await until(leave);
 			if (generation !== showGeneration) return;
-			const lineSum = total ?? built.reduce((sum, line) => sum + (line.win ?? 0), 0);
-			if (!replay && lineSum > 0) {
-				const from = total === undefined ? built.at(-1)?.plate : { x: SYMBOL_WIDTH * BOARD_DIMENSIONS.x / 2, y: SYMBOL_SIZE * BOARD_DIMENSIONS.y / 2 };
-				if (from) bankTotal(from, lineSum, holdMs - holdBeforeBank);
+			const sum = total ?? built.reduce((acc, line) => acc + (line.win ?? 0), 0);
+			if (paid && banks && sum > 0) {
+				bankTotal(tags[tags.length - 1], sum, leave, land - leave);
+				await until(land - AHEAD_MS);
+				if (generation !== showGeneration) return;
+				context.eventEmitter.broadcast({ type: 'soundCue', name: 'count_tick', volume: 0.55, rate: musicClock.step(5), fit: true, at: land });
 			}
-			await waitForTimeout(holdMs - holdBeforeBank);
-			// The next round or win banner can replace the board as soon as this returns.
-			if (generation === showGeneration && !replay) await Promise.all(featuredWins);
+			await until(land);
+			// (the next round or a win banner can take the board as soon as this returns)
+			if (generation === showGeneration) await Promise.all(playing);
 
 			// cancelled while the volley ran — do not touch the board
 			if (generation !== showGeneration) return;
 
+			if (replay) {
+				drain = performance.now();
+				await until(drain + drainMs(Math.max(...cells) - 1));
+				if (generation !== showGeneration) return;
+			}
 			bank = undefined;
 			context.stateGame.winningCells = [];
 			context.stateGame.paidLineFxCells = [];
 		},
-		winLinesHide: () => {
-			showPaidFx = false;
-			context.stateGame.paidLineFxCells = [];
-			showGeneration += 1;
-			finishVolley?.();
-			finishVolley = undefined;
-			if (show) context.stateGame.winningCells = [];
-			bank = undefined;
-			show = false;
-			capTotal = undefined;
-			lines = [];
-			crossed = {};
-			sparks = [];
-			reachedCells = {};
-			runStart = {};
-			lead = undefined;
-			cancelAnimationFrame(tickRaf);
-		},
-		winLinesClear: () => {
-			showPaidFx = false;
-			context.stateGame.paidLineFxCells = [];
-			showGeneration += 1;
-			finishVolley?.();
-			finishVolley = undefined;
-			if (show) context.stateGame.winningCells = [];
-			bank = undefined;
-			show = false;
-			lines = [];
-			crossed = {};
-			sparks = [];
-			reachedCells = {};
-			runStart = {};
-			lead = undefined;
-			cancelAnimationFrame(tickRaf);
-		},
+		winLinesHide: clear,
+		winLinesClear: clear,
 	});
-
-	// walk the polyline up to `p` of total length and return the drawn portion
-	const pathAt = (points: Point[], p: number) => {
-		if (p >= 1) return points;
-		const lengths = points.slice(1).map((pt, i) => Math.hypot(pt.x - points[i].x, pt.y - points[i].y));
-		const total = lengths.reduce((sum, l) => sum + l, 0);
-		let want = total * Math.max(0, p);
-		const out = [points[0]];
-		for (let i = 0; i < lengths.length; i++) {
-			if (want >= lengths[i]) {
-				out.push(points[i + 1]);
-				want -= lengths[i];
-				continue;
-			}
-			const f = lengths[i] === 0 ? 0 : want / lengths[i];
-			out.push({
-				x: points[i].x + (points[i + 1].x - points[i].x) * f,
-				y: points[i].y + (points[i + 1].y - points[i].y) * f,
-			});
-			break;
-		}
-		return out;
-	};
-
-	const drawTrails = (g: PixiGraphics) => {
-		tick; // redraw every frame while the volley runs
-		g.clear();
-		const grid = BOARD_ART_DOT;
-		const snap = (value: number) => Math.round(value / grid) * grid;
-		// many lines at once draw thinner so the board stays readable (Hero Squad: 0.72 from six lines)
-		const thin = lines.length >= 6 ? 0.72 : 1;
-		for (const cell of context.stateGame.winningCells) {
-			const cx = snap(symbolCenterX(cell.reel));
-			const cy = snap(symbolCenterY(cell.row));
-			for (const dx of [-1, 1]) for (const dy of [-1, 1]) {
-				const x = cx + (dx < 0 ? -29 : 28) * grid;
-				const y = cy + (dy < 0 ? -18 : 17) * grid;
-				g.rect(x + (dx > 0 ? -5 * grid : 0), y, 6 * grid, grid);
-				g.rect(x, y + (dy > 0 ? -3 * grid : 0), grid, 4 * grid);
-			}
-		}
-		g.fill({ color: UI_COLORS.gold, alpha: 0.60 });
-		for (const line of [...visibleLines].sort((a, b) => Number(b.done) - Number(a.done))) {
-			const p = crossed[line.lineIndex];
-			if (p === undefined) continue;
-			const drawn = pathAt(line.points, p);
-			const stroke = (w: number, color: number, alpha: number) => {
-				let previousY = snap(drawn[0].y);
-				g.moveTo(snap(drawn[0].x), previousY);
-				for (let i = 1; i < drawn.length; i++) {
-					const start = drawn[i - 1];
-					const end = drawn[i];
-					const steps = Math.max(1, Math.ceil(Math.abs(end.y - start.y) / (grid * 2)));
-					for (let part = 1; part <= steps; part++) {
-						const progress = part / steps;
-						const x = snap(start.x + (end.x - start.x) * progress);
-						const y = snap(start.y + (end.y - start.y) * progress);
-						g.lineTo(x, previousY).lineTo(x, y);
-						previousY = y;
-					}
-				}
-				g.stroke({ width: w * grid * thin, color, alpha, join: 'bevel' });
-			};
-			// 12-19 (「線的材質參照英雄小隊」): Hero Squad's stroke — a heavy ink outline, the full-strength colour, a pale
-			// core down the middle — kept after the line has crossed (it used to fade to 54% and lose its core)
-			if (p > 0 && drawn.length > 1) {
-				stroke(4, UI_COLORS.ink, 0.92);
-				stroke(2, line.color, 1);
-				stroke(1, UI_COLORS.paper, 0.7);
-			}
-		}
-	};
 </script>
 
-{#if show && lines.length > 0}
-	<BoardContainer>
-		<Container zIndex={10}>
-			<ParentRef onref={(node) => (linesNode = node)} />
-			<Graphics label="lk-win-lines" draw={drawTrails} />
-			{#each visibleLines as line (`${showGeneration}:${line.lineIndex}`)}
-				<WinLineRunner
-					points={line.points}
-					entryMs={timing.entry}
-					travelMs={line.travelMs}
-					settleMs={timing.settle}
-					ontravel={(progress, reached) => {
-						if (line.done) return;
-						if (runStart[line.lineIndex] === undefined) runStart[line.lineIndex] = performance.now() - progress * line.travelMs;
-						crossed[line.lineIndex] = progress;
-						reachCells(line, reached, visibleLines.find((item) => item.group === line.group) === line);
-						animatePositions(line.positions.slice(0, reached + 1));
-					}}
-					oncomplete={() => {
-						reachCells(line, line.points.length - 1, false);
-						line.done = true;
-						line.doneAt = performance.now();
-						crossed[line.lineIndex] = 1;
-						if (lines.every((item) => item.done)) finishVolley?.();
-					}}
-				/>
+<BoardContainer>
+	<ParentRef onref={(node) => (linesNode = node)} />
+	<CelSheet onlayer={(layer) => (under = layer)} />
+	<!-- (the containers keep what comes later in its place between the two sheets) -->
+	<Container label="lk-win-amounts">
+		{#if show}
+			{#each tags as tag (`${tag.group} ${tag.x} ${tag.y} ${tag.stamp}`)}
+				{#if shown(tag, clock)}
+					{@const pose = plateAt(tag, clock)}
+					<Container x={tag.x} y={tag.y} scale={{ x: pose.x * size, y: pose.y * size }} alpha={pose.alpha}>
+						<PixelText text={money(tag.amount)} dot={DOT} x={-tag.half + TAG.text * DOT} anchor={0} maxWidth={WIDEST} />
+					</Container>
+				{/if}
 			{/each}
-			{#if tick >= 0}
-				{@const now = tick >= 0 ? performance.now() : 0}
-				{#each sparks as spark, i (i)}
-					{@const f = Math.floor(((now - spark.at) / 1000) * HIT_FPS)}
-					{#if f >= 0 && f < hitFrames.length}
-						<BaseSprite
-							texture={hitFrames[f]}
-							x={spark.x}
-							y={spark.y + SYMBOL_WIDTH * 0.12}
-							anchor={hitFrames[f].defaultAnchor ?? { x: 0.5, y: 0.5 }}
-							width={hitFrames[f].orig.width * ART * 0.5}
-							height={hitFrames[f].orig.height * ART * 0.5}
-							roundPixels
-						/>
-					{/if}
-				{/each}
-				{#each lines.filter((line) => !line.done && (line.group < groupsShown || (lead && line.group === 0))) as line (`s${showGeneration}:${line.lineIndex}`)}
-					{@const head = flightAt(line, now)}
-					{#if head}
-						{@const back = flightAt(line, now - 24) ?? head}
-						{@const rot = Math.hypot(head.x - back.x, head.y - back.y) > 0.5 ? Math.atan2(head.y - back.y, head.x - back.x) : Math.atan2((line.points[1] ?? head).y - head.y, (line.points[1] ?? head).x - head.x + 0.001)}
-						{#each [3, 2, 1, 0] as g (g)}
-							{@const at = now - g * GHOST_STEP}
-							{@const p = g ? flightAt(line, at) : head}
-							{@const tex = p ? slashAt(flightAge(line, at)) : null}
-							{#if p && tex}
-								<BaseSprite
-									texture={tex}
-									x={p.x}
-									y={p.y}
-									rotation={rot}
-									anchor={tex.defaultAnchor ?? { x: 0.5, y: 0.5 }}
-									width={tex.orig.width * ART * SLASH_SIZE * (1 - g * 0.08)}
-									height={tex.orig.height * ART * SLASH_SIZE * (1 - g * 0.08)}
-									tint={g ? line.color : 0xffffff}
-									alpha={g ? [0.55, 0.35, 0.2][g - 1] : 1}
-								/>
-							{/if}
-						{/each}
-					{/if}
-				{/each}
-			{/if}
-			<!--
-				What the line actually paid, said on the board.
-
-				Only after the runner has crossed (`done`), so the number arrives as
-				the payoff of the crossing rather than sitting there through it. The
-				plate is drawn over the last winning cell, tinted with the line's own
-				colour so a board with four lines on it can still be read line by
-				line. The amount already includes any expanded reel's multiplier,
-				which is shown once, on that reel's own tag plate. A capped board
-				shows no per-line amounts, only the one total below.
-			-->
-			{#each visibleLines.filter((line) => line.win && line.plate && line.done) as line (`v${line.lineIndex}`)}
-				{@const age = tick >= 0 ? (performance.now() - (line.doneAt ?? 0)) / 1000 : 0}
-				{@const pop = age < 0.28 ? 1 + 0.45 * Math.sin((age / 0.28) * Math.PI) * (1 - age / 0.28) : 1}
-				<!-- the painted hanging tag (hud/tag_plate.png), popped in, ink figures -->
-				<Container x={line.plate!.x} y={line.plate!.y} zIndex={20} scale={Math.min(1, age / 0.08) * pop}>
-					<Sprite key="bbTagPlate" anchor={0.5} width={PLATE.w} height={PLATE.h} />
-					<GoldText
-						variant="ink"
-						text={bookEventAmountToCurrencyString(line.win!)}
-						fontSize={24}
-						maxWidth={PLATE.w - 34}
-						y={1}
-					/>
-				</Container>
-			{/each}
-			<!-- a capped board (H16): no per-line amounts, one total = the capped win -->
-			{#if capTotal !== undefined && scorePhase === 'total'}
-				<Container x={(SYMBOL_WIDTH * BOARD_DIMENSIONS.x) / 2 + SYMBOL_WIDTH * (REEL_PADDING - 0.5)} y={(SYMBOL_SIZE * BOARD_DIMENSIONS.y) / 2} zIndex={30}>
-					<Graphics
-						draw={(g) => {
-							g.clear();
-							g.roundRect(-TOTAL_PLATE.w / 2, -TOTAL_PLATE.h / 2, TOTAL_PLATE.w, TOTAL_PLATE.h, TOTAL_PLATE.r);
-							g.fill({ color: 0x140a24, alpha: 0.9 });
-							g.roundRect(-TOTAL_PLATE.w / 2, -TOTAL_PLATE.h / 2, TOTAL_PLATE.w, TOTAL_PLATE.h, TOTAL_PLATE.r);
-							g.stroke({ width: 3, color: 0xefc978, alpha: 0.95 });
-						}}
-					/>
-					<GoldText text={bookEventAmountToCurrencyString(capTotal)} fontSize={52} maxWidth={TOTAL_PLATE.w - 28} y={0} />
-				</Container>
-			{/if}
-			{#if bank}
-				{@const p = tick >= 0 ? Math.min(1, (performance.now() - bank.at) / bank.ms) : 0}
-				{@const grid = BOARD_ART_DOT}
+		{/if}
+	</Container>
+	<CelSheet onlayer={(layer) => (over = layer)} />
+	<Container label="lk-win-bank">
+		{#if show && bank}
+			{@const at = bankAt(bank, bank.from, clock)}
+			{#if at}
 				<Container
-					label="lk-win-bank"
-					x={Math.round((bank.from.x + (bank.to.x - bank.from.x) * p) / grid) * grid}
-					y={Math.round((bank.from.y + (bank.to.y - bank.from.y) * p - Math.sin(Math.PI * p) * 32) / grid) * grid}
-					zIndex={40}
-					alpha={Math.min(1, (1 - p) * 5)}
+					x={Math.round(at.x / DOT) * DOT}
+					y={Math.round(at.y / DOT) * DOT}
+					scale={1 + 0.35 * Math.sin(Math.PI * Math.min(1, at.u * 1.6)) - 0.25 * at.p}
+					alpha={Math.min(1, (1 - at.p) * 6)}
 				>
-					<GoldText text={bookEventAmountToCurrencyString(bank.amount)} fontSize={30} maxWidth={150} y={0} />
+					<PixelText text={money(bank.amount)} dot={DOT} maxWidth={WIDEST} fill={GOLD_LIGHT} edge />
 				</Container>
 			{/if}
-
-		</Container>
-	</BoardContainer>
-{/if}
+		{/if}
+	</Container>
+</BoardContainer>

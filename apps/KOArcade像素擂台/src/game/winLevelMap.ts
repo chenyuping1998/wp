@@ -68,7 +68,8 @@ export type WinLevelAlias = WinLevelData['alias'];
 
 import config from './config';
 
-/** The max-win cap in bet multiples (config.betModes[*].max_win, the same for every mode). */
+/** The max-win cap in bet multiples (the highest config.betModes[*].max_win; the one-spin super modes cap lower and
+ * end on the book's own wincap event). */
 export const MAX_WIN_MULTIPLE = config.betModes.base.max_win;
 
 /** A MEGA win that reaches the cap is MAX WIN (the math only emits 1-4). */

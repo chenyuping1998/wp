@@ -1,9 +1,8 @@
 /**
  * What the two CHARACTERS do when nothing is happening.
  *
- * `idleBreathe.ts` already gives every symbol on a settled board a ~1% breath.
- * That is ambient, deliberately identical across the board, and it is the right
- * thing for a letter or a boombox. It is not what makes a person look alive.
+ * (The board's symbols have their own idles: symbolIdleMotion.ts.) A breath alone
+ * is not what makes a person look alive.
  *
  * The method here is lifted from Hacksaw's *Miami Mayhem* (1824/1.23.2), whose
  * five background characters sway continuously without ever reading as a loop.

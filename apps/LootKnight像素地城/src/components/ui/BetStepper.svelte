@@ -4,20 +4,14 @@
 	import { numberToCurrencyString } from 'utils-shared/amount';
 	import type { EmitterEventModal } from 'components-ui-html/src/types';
 	import { getSocialTerms } from '../../game/socialTerms';
+	import { page } from '../../game/pageDot.svelte';
+	import DisplayWord from './DisplayWord.svelte';
+	import KitArt from './KitArt.svelte';
 
-	/**
-	 * The − amount + stepper, this game's own.
-	 *
-	 * Replaces components-ui-html's BetMenuAmountToggle in the Bet menu and the
-	 * Buy Bonus menu. That one draws its signs as TEXT — a "-" and a "+" at 2rem in
-	 * whatever face the <button> falls back to — and a glyph is centred by its
-	 * line box, not by its ink. The box was exactly centred (measured: 0px) and
-	 * the "+" still sat visibly low, because a plus sign's ink hangs under the
-	 * middle of the em box in most sans faces. Review read it as misaligned.
-	 *
-	 * So the signs here are not type. They are two bars drawn with CSS about the
-	 * button's own centre, which cannot be off-centre whatever font loads.
-	 */
+	/** The − amount + stepper of the buy menu, in the kit's plates. */
+	/** `dot`: the page's own, where it is not the menus' common one */
+	const props: { dot?: number } = $props();
+	const dot = $derived(props.dot ?? page.dot);
 	const { eventEmitter } = getContextEventEmitter<EmitterEventModal>();
 
 	// screen-reader names: "bet" is restricted in social play (→ "amount")
@@ -46,10 +40,10 @@
 		disabled={downDisabled}
 		onclick={() => step(-1)}
 	>
-		<i class="bar"></i>
+		<KitArt name="ic_minus" />
 	</button>
 
-	<span class="amount">{numberToCurrencyString(stateBet.betAmount)}</span>
+	<span class="amount"><DisplayWord text={numberToCurrencyString(stateBet.betAmount)} {dot} maxWidth={dot * 90} /></span>
 
 	<button
 		class="sign"
@@ -58,85 +52,42 @@
 		disabled={upDisabled}
 		onclick={() => step(1)}
 	>
-		<i class="bar"></i>
-		<i class="bar vertical"></i>
+		<KitArt name="ic_plus" />
 	</button>
 </div>
 
 <style lang="scss">
-	/* Loot Knight 12-05: pixel stepper. The stake is the number the player must not miss
-	   (feedback: 押注數字要明顯), so it is big, gold, in the pixel face on a sunken ink well;
-	   the buttons are stepped stone plates (--btn-stone from the buy menu, a flat fallback elsewhere). */
-	.bet-stepper {
+	@function dots($n) {
+		@return calc(var(--d) * #{$n});
+	}
+	/* the stake is the number the player must not miss: big, on a well of its own */
+	.bet-stepper { display: flex; align-items: center; justify-content: center; gap: dots(3); }
+	.amount {
+		box-sizing: border-box;
+		min-width: dots(104);
+		height: dots(26);
+		border: dots(8) solid transparent;
+		border-image: var(--pl-well);
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		gap: 0.6rem;
 	}
-
-	.amount {
-		// Wide enough for "$1,000.00" so the two buttons do not jump sideways.
-		min-width: 9.5rem;
-		padding: 0.45rem 0.9rem;
-		text-align: center;
-		font-family: var(--hm-number-font, sans-serif);
-		font-weight: 700;
-		font-size: 1.75rem;
-		line-height: 1;
-		font-variant-numeric: tabular-nums;
-		color: var(--capo-gold-light);
-		text-shadow: 3px 3px 0 var(--capo-ink-deep);
-		background: var(--capo-ink-deep);
-		box-shadow:
-			inset 3px 3px 0 #000,
-			inset -3px -3px 0 var(--lk-stone);
-	}
-
 	.sign {
-		position: relative;
-		flex: none;
-		width: 3rem;
-		height: 3rem;
-		padding: 0;
 		box-sizing: border-box;
-		border: 12px solid var(--lk-stone);
-		border-image: var(--btn-stone, none) 32 fill / 12px stretch;
+		width: dots(24);
+		height: dots(24);
+		padding: 0;
+		border: solid transparent;
+		border-width: dots(9) dots(10);
+		border-image: var(--pl-stone);
 		background: none;
-		image-rendering: pixelated;
 		cursor: pointer;
-
-		&:hover:not(:disabled) {
-			border-image-source: var(--btn-stone-lit, none);
-		}
-
-		&:active:not(:disabled) {
-			transform: translateY(2px);
-		}
-
-		&:disabled {
-			cursor: not-allowed;
-			opacity: 0.35;
-		}
-
-		&:focus-visible {
-			outline: 3px solid var(--capo-gold-light);
-			outline-offset: 2px;
-		}
-	}
-
-	// Both bars are positioned from the button's centre with a translate, so
-	// they are centred by geometry, never by font metrics. Square ends: pixel art.
-	.bar {
-		position: absolute;
-		left: 50%;
-		top: 50%;
-		width: 15px;
-		height: 3px;
-		background: var(--capo-gold-light);
-		transform: translate(-50%, -50%);
-
-		&.vertical {
-			transform: translate(-50%, -50%) rotate(90deg);
-		}
+		display: grid;
+		place-items: center;
+		image-rendering: pixelated;
+		&:hover:not(:disabled) { border-image: var(--pl-stone-lit); }
+		&:active:not(:disabled) { border-image: var(--pl-stone-down); }
+		&:disabled { cursor: not-allowed; opacity: 0.4; }
+		&:focus-visible { outline: var(--d) solid var(--capo-gold-light); }
 	}
 </style>

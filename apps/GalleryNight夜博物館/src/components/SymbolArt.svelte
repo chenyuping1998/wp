@@ -2,6 +2,7 @@
 	import { Sprite } from 'pixi-svelte';
 	import ArtBriefSymbol from './ArtBriefSymbol.svelte';
  import {warmSymbolRig} from '../game/warmSymbolRig';
+ import {loadSymbolSpine} from '../game/symbolSpine';
 
 	import { SYMBOL_SIZE } from '../game/constants';
 	import { getSymbolInfo } from '../game/utils';
@@ -141,7 +142,11 @@
 	// amount, which is what makes a rotation happen about the handle's mounting
 	// point rather than about the middle of the cell.
 
- $effect(()=>{const id=artId;if(id)void warmSymbolRig(id).catch(()=>{});});
+ // 12-25: the skeleton with the pictures, so a card's first landing after a load is already acted
+ $effect(()=>{const id=artId;if(id)void warmSymbolRig(id).then(()=>loadSymbolSpine(id)).catch(()=>{});});
+ // 12-25: the sunburst turns as it lands and wins, and its skeleton turns its own shadow and edge with it: the flat
+ // copies below stayed where they were and showed their points between the moving ones
+ const ownShade=$derived(artId==='s'&&layersReady&&(mode==='win'||mode==='land'));
 </script>
 
 <!--
@@ -175,7 +180,7 @@
 	Not drawn for the flash/bloom copies (`overlay`) — those are additive passes
 	of the same art, and a black shadow added to a white flash is a grey smear.
 -->
-{#if !overlay && props.squareSize === undefined}
+{#if !overlay && props.squareSize === undefined && !ownShade}
 	<Sprite
 		anchor={0.5}
 		key={props.symbolInfo.assetKey}

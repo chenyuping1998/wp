@@ -41,7 +41,7 @@ OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, "dist", "hairpinh
 # Enough spins that the pool does not repeat itself in a sitting, small enough
 # that the file stays loadable. The base game gets ten times as many because it
 # is where a player actually spends the session.
-POOL_SIZE = {"base": 2500, "buy_hero": 250, "bonus": 250, "super_bonus": 250}
+POOL_SIZE = {"base": 2500, "hero_strike": 250, "bonus": 250, "super_bonus": 250}
 SEED = 20260822
 
 

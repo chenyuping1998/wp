@@ -1,0 +1,15 @@
+{
+ "ink0": "#2b1a1e", "ink1": "#3b2a3a",
+ "paper0": "#c9a97c", "paper1": "#ecd3a5", "paper2": "#fbeecd", "white": "#fffdf4",
+ "straw0": "#a8701a", "straw1": "#dfa42e", "straw2": "#f8cf52",
+ "wood0": "#5c3524", "wood1": "#925a33", "wood2": "#c58a50",
+ "brick0": "#7a2a28", "brick1": "#b5443a", "brick2": "#e0705a", "mortar": "#e9c6a8",
+ "grass0": "#2c5a3c", "grass1": "#4b8b46", "grass2": "#8cc257",
+ "sky0": "#4f9bcf", "sky1": "#94d0ee", "sky2": "#d3f0f7",
+ "pig0": "#c0647a", "pig1": "#ef9aa3", "pig2": "#fbc6c6",
+ "wolf0": "#1f2348", "wolf1": "#343b73", "wolf2": "#5762a6", "wolf3": "#8d97d0",
+ "moon0": "#e8c66a", "moon1": "#fff0b8",
+ "iron0": "#474a5a", "iron1": "#7d8296", "iron2": "#b9bfce",
+ "blue0": "#2c5f93", "blue1": "#4b91cc",
+ "night0": "#171b3a", "night1": "#2a3164", "night2": "#4a5596"
+}

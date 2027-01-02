@@ -1,0 +1,8 @@
+IMAGE EDIT of the attached input sheet, keep the image size.
+
+The sheet is a grid of 3 rows x 4 columns on a flat background, read left to right, top row first. Every cell shows the same finished pixel-art drawing, the resting frame of a short looping idle, with empty room around it. Each art pixel is exactly 8x8 image pixels: keep that grid and the palette.
+Redraw each cell as one frame of the idle, like neighbouring frames of a hand-drawn pixel animation: the drawing MOVES as described, by whole art pixels. Same design in every cell: same parts, same size, same outline, same colours. Parts a cell does not mention stay exactly as in the input, pixel for pixel.
+Cell 1: unchanged. Cell 2: the ladle 1 pixel to the left. Cell 3: the ladle 2 pixels to the left, one bubble rising. Cell 4: a bigger bubble. Cell 5: the bubble pops into a flat ring, the ladle 2 pixels left. Cell 6: the lid lifts 1 pixel. Cell 7: the lid lifts 2 pixels, the ladle back to the middle. Cell 8: the ladle 1 pixel to the right. Cell 9: the lid down 1 pixel, the ladle 2 pixels right. Cell 10: a second bubble on the other side. Cell 11: that bubble pops. Cell 12: almost unchanged, the ladle 1 pixel right.
+No new parts, no sparkles, stars, glow, rays, motion lines or trails, no text, borders or shadows. Nothing leaves its cell. The background stays flat pure green #00ff00.
+
+Object: a fat round iron cauldron on three stubby legs, full of orange soup, with two ring handles, an open round lid leaning at the back and a long wooden ladle.

@@ -1,0 +1,11 @@
+IMAGE EDIT of the attached input sheet, keep the image size.
+
+The sheet is a grid of 4 rows x 4 columns of equal cells, read left to right, top row first: neighbouring frames of one pixel-art animation. Cells 1, 3, 5, 7, 9, 11, 13, 15 are finished key frames: do not change a single pixel of them. Draw ONLY the empty cells, one new drawing in each, in the same place in the cell as its neighbours. Cells after 15 stay empty background.
+
+Cell 2: halfway from cell 1 to cell 3. Cell 4: halfway from cell 3 to cell 5. Cell 6: halfway from cell 5 to cell 7. Cell 8: halfway from cell 7 to cell 9. Cell 10: halfway from cell 9 to cell 11. Cell 12: halfway from cell 11 to cell 13. Cell 14: halfway from cell 13 to cell 15.
+
+The key frames show: Cell 1: at rest. Cell 3: dips 4 pixels, jaw down. Cell 5: thrown up, turned 90 degrees. Cell 7: turned 180 degrees, at its highest. Cell 9: turned 270 degrees, falling. Cell 11: lands on its end, jaw up, squashed 3 pixels. Cell 13: tips back toward its place, 8 degrees past. Cell 15: at rest.
+
+Object: the open-ended steel wrench.
+
+Same design, same scale, same pixel grid as the keys (every art pixel is a 8x8 block of image pixels), the same colours only, the same dark outline. An in-between sits between its two neighbouring keys, never beyond either of them. Every part and prop that is in both keys is also in the in-between, exactly once. No motion lines, no blur, no glow, no sparkles, no effects, no text. The background stays flat pure green #00ff00.

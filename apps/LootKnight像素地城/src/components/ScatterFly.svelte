@@ -12,14 +12,18 @@
 	import { hudLayout } from '../game/hudLayout';
 	import { featureScaled } from '../game/timeScale';
 	import { REF_TIMING } from '../game/refTiming';
-	import { reelCenterX, rowCenterY, SYMBOL_HEIGHT } from '../game/constants';
+	import { musicClock } from '../game/musicClock';
+	import { restDrawing } from '../game/symbolFrameAct';
+	import { reelCenterX, rowCenterY, SYMBOL_HEIGHT, SYMBOL_INFO_MAP } from '../game/constants';
 
 	/**
-	 * A bounty scatter lifting off its cell and flying (SPEC §2.6): to the
-	 * screen centre on a free-game entry, to the spin counter on a retrigger.
+	 * A scatter lifting off its cell and flying (SPEC §2.6): to the screen centre on a free-game entry, to the spin
+	 * counter on a retrigger. While there is music it arrives on an eighth of it.
 	 */
 	const context = getContext();
 
+	/** the drawing the cell shows, at the size it has there */
+	const scatter = restDrawing('S');
 	type Flight = { id: number; x: number; y: number; scale: number; alpha: number };
 	let flights = $state<Flight[]>([]);
 	let nextId = 0;
@@ -34,10 +38,10 @@
 				const counter = hudLayout(context).counter;
 				const tx = to === 'centre' ? main.width / 2 : counter.x + counter.width / 2;
 				const ty = to === 'centre' ? main.height / 2 : counter.y + counter.height / 2;
-				const size = SYMBOL_HEIGHT * 1.16 * b.scale;
+				const size = SYMBOL_HEIGHT * SYMBOL_INFO_MAP.S.static.sizeRatios.width * scatter.canvas * b.scale;
 				const id = nextId++;
-				const ms = featureScaled((to === 'centre' ? REF_TIMING.enter.fly : REF_TIMING.retriggerFly) * 1000);
 				const start = performance.now();
+				const ms = musicClock.next(featureScaled((to === 'centre' ? REF_TIMING.enter.fly : REF_TIMING.retriggerFly) * 1000), 2) - start;
 				flights = [...flights, { id, x: sx, y: sy, scale: size, alpha: 1 }];
 				const step = (now: number) => {
 					const p = Math.min(1, (now - start) / ms);
@@ -62,6 +66,6 @@
 
 <MainContainer>
 	{#each flights as flight (flight.id)}
-		<Sprite key="bbS" anchor={0.5} x={flight.x} y={flight.y} width={flight.scale} height={flight.scale} alpha={flight.alpha} />
+		<Sprite key={scatter.key} anchor={0.5} x={flight.x} y={flight.y} width={flight.scale} height={flight.scale} alpha={flight.alpha} />
 	{/each}
 </MainContainer>

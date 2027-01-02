@@ -5,7 +5,8 @@
 	 * that cell (WildTransfer).
 	 */
 	export type EmitterEventCastStream =
-		| { type: 'wildTransferCast'; centre: { reel: number; row: number } }
+		/** `flight`: seconds from the prop to the board, so that it arrives on the beat (bookEventHandlerMap) */
+		| { type: 'wildTransferCast'; centre: { reel: number; row: number }; flight?: number }
 		/** 11-29 (Gallery / Fjord): the hub at the board's centre reaches out to one converting card */
 		| { type: 'wildTransferLink'; reel: number; row: number; size: number }
 		/** the reveal is over: the hub fades */
@@ -39,7 +40,7 @@
 	 * own transform.
 	 */
 	import { onDestroy } from 'svelte';
-	import { Container, Graphics, Point, Sprite, Texture } from 'pixi.js';
+	import { Assets, Container, Graphics, Point, Rectangle, Sprite, Texture } from 'pixi.js';
 	import { getContextApp, getContextParent } from 'pixi-svelte';
 	import { waitForTimeout } from 'utils-shared/wait';
 
@@ -47,7 +48,15 @@
 	import { BOARD_DIMENSIONS, SYMBOL_SIZE } from '../game/constants';
 	import { featureScaled } from '../game/timeScale';
 	import { waveBoard } from '../game/boardWave.svelte';
+	import { castLamp } from '../game/castLamp';
+	import { LightBeam, loadBeam } from '../game/lightBeam';
 	import symbolManifest from '../game/artBriefSymbols.json';
+
+	type Props = {
+		/** the light has landed on the board (board space): the light it throws there is WildTransfer's */
+		onstrike?: (at: { x: number; y: number }) => void;
+	};
+	const { onstrike }: Props = $props();
 
 	const THEME = (symbolManifest as { theme?: string }).theme ?? 'spray';
 	const context = getContext();
@@ -66,6 +75,16 @@
 		root.destroy({ children: true });
 		hubRoot.destroy({ children: true });
 	});
+
+	// 12-25 (user: strengthen the conversion with the effects library): the lamp's beam and the light its glass throws
+	// (game/lightBeam.ts, design/build_unveil_fx.py)
+	let folds: Texture[] = [];
+	if (THEME === 'gallery') {
+		void loadBeam();
+		void Assets.load<Texture>(`${import.meta.env.BASE_URL}assets/sprites/wildAlchemyFx/gn_caustic.webp`).then((atlas) => {
+			folds = [0, 1].map((i) => new Texture({ source: atlas.source, frame: new Rectangle(i * 256, 0, 256, 256) }));
+		});
+	}
 
 	const S = SYMBOL_SIZE;
 	/** seconds from the prop to the cell (lightning is quick, a beam takes a moment to find its mark) */
@@ -240,15 +259,13 @@
 	};
 
 	// ── gallery: the lamp's beam ──────────────────────────────────────────────
-	const gallery = (from: Pt, to: Pt, flightMs: number, afterMs: number): Run => {
-		const K = 9;
-		const cone = Array.from({ length: K }, (_, i) => {
-			const s = sprite('fxGlow', true);
-			s.tint = i % 2 ? 0xffd890 : 0xffe8b8;
-			return s;
-		});
-		const core = sprite('fxGlow', true);
-		core.tint = 0xfff6dc;
+	const gallery = (lamp: () => Pt, to: Pt, flightMs: number, afterMs: number): Run => {
+		// a haze round it, the cone itself, and a brighter one inside it whose light runs faster
+		const haze = sprite('fxGlow', true);
+		haze.tint = 0xffc060;
+		const cone = new LightBeam(0xffe0a0);
+		const core = new LightBeam(0xfff4d6);
+		root.addChild(cone.mesh, core.mesh);
 		const motes = Array.from({ length: 16 }, () => {
 			const s = sprite('fxGlow', true);
 			s.tint = 0xfff0c8;
@@ -258,19 +275,28 @@
 		pool.tint = 0xffe0a0;
 		const poolCore = sprite('fxGlow', true);
 		poolCore.tint = 0xfffaf0;
-		const dx = to.x - from.x;
-		const dy = to.y - from.y;
-		const len0 = Math.hypot(dx, dy);
-		const ang0 = Math.atan2(dy, dx);
+		const aimed = (p: Pt) => ({ len: Math.hypot(to.x - p.x, to.y - p.y), ang: Math.atan2(to.y - p.y, to.x - p.x) });
+		const ang0 = aimed(lamp()).ang;
 		// aimed high first: of the two ways round, the one pointing further up
 		const SWING = 0.6;
 		const sweep = Math.sin(ang0 + SWING) < Math.sin(ang0 - SWING) ? 1 : -1;
+		// 12-25: it comes down faster and faster over the cards and runs into the spot on the beat, rocks once past it and
+		// is still. It used to be there a quarter of a second early and wait for the strike.
+		const swing = (ms: number) => {
+			const u = ms / flightMs;
+			if (u < 1) return SWING * (1 - u ** 2.4);
+			const t = (ms - flightMs) / 1000;
+			return -0.1 * Math.sin(t * 26) * Math.exp(-t * 11);
+		};
 		return {
 			step: (ms, dt, now) => {
+				// 12-25: from where the lamp is NOW: the arm swings on while the beam finds the board, and carries it
+				const from = lamp();
+				const { len: len0, ang: aim } = aimed(from);
 				const u = clamp01(ms / flightMs);
 				const b = clamp01((ms - flightMs) / afterMs);
 				const ext = easeOut(clamp01(u / 0.4));
-				const ang = ang0 + sweep * SWING * (1 - easeOutBack(u));
+				const ang = aim + sweep * swing(ms);
 				const len = len0 * ext;
 				const cx = Math.cos(ang);
 				const cy = Math.sin(ang);
@@ -278,17 +304,15 @@
 				const shut = 1 - 0.65 * easeIn(b);
 				const fade = (1 - b) ** 1.4;
 				const halfAt = (f: number) => (S * 0.12 + S * 0.62 * f) * shut;
-				cone.forEach((s, i) => {
-					const f = (i + 0.5) / K;
-					s.position.set(from.x + cx * len * f, from.y + cy * len * f);
-					s.rotation = ang;
-					stretch(s, (len / K) * 2.6, halfAt(f) * 2);
-					s.alpha = 0.26 * (0.55 + 0.45 * f) * fade;
-				});
-				core.position.set(from.x + (cx * len) / 2, from.y + (cy * len) / 2);
-				core.rotation = ang;
-				stretch(core, len * 1.05, S * 0.2 * shut);
-				core.alpha = 0.55 * fade;
+				// it reaches a little past the spot it lights, so that the round end lies on it
+				const end = { x: from.x + cx * (len + S * 0.42 * ext), y: from.y + cy * (len + S * 0.42 * ext) };
+				const run = (ms / 1000) * 1.5;
+				haze.position.set(from.x + (cx * len) / 2, from.y + (cy * len) / 2);
+				haze.rotation = ang;
+				stretch(haze, len * 1.35, S * 2.1 * shut);
+				haze.alpha = 0.3 * fade;
+				cone.draw(from, end, S * 0.05, S * 0.74 * shut, run, 0.8 * fade, S * 3.4);
+				core.draw(from, end, S * 0.03, S * 0.4 * shut, run * 1.7 + 0.4, 0.85 * fade, S * 2.6);
 				// dust drifting slowly down the beam, swaying across it
 				for (const m of motes) {
 					m.a += m.sp * dt;
@@ -300,14 +324,15 @@
 					sized(m.s, S * m.k * (1.2 + 0.8 * f));
 					m.s.alpha = 0.55 * fade * smooth(clamp01((0.98 - f) / 0.15)) * (0.75 + 0.25 * Math.sin(now / 450 + m.ph));
 				}
-				// the pool: gathers as the beam settles, holds, closes with the shutter
-				const gather = smooth(clamp01((u - 0.75) / 0.25));
-				pool.position.set(to.x, to.y);
-				sized(pool, S * (2.4 - 0.5 * b) * (0.6 + 0.4 * gather));
+				// the pool of light it carries over the cards, and leaves on the spot; it closes with the shutter
+				const gather = smooth(ext) * (0.55 + 0.45 * u);
+				const tip = { x: from.x + cx * len, y: from.y + cy * len };
+				pool.position.set(tip.x, tip.y);
+				sized(pool, S * (2.2 - 0.5 * b) * (0.6 + 0.4 * gather));
 				pool.alpha = 0.6 * gather * (1 - b);
-				poolCore.position.set(to.x, to.y);
-				sized(poolCore, S * 1.2 * (0.7 + 0.3 * gather));
-				poolCore.alpha = (0.75 * gather + 0.25 * (u >= 1 ? 1 - clamp01(b * 3) : 0)) * (1 - b);
+				poolCore.position.set(tip.x, tip.y);
+				sized(poolCore, S * 1.05 * (0.7 + 0.3 * gather));
+				poolCore.alpha = 0.7 * gather * (1 - clamp01(b * 2));
 			},
 		};
 	};
@@ -439,7 +464,7 @@
 	//            pool of light on the card, then fades
 	//   fjord    a rune storm-ball: a cold flickering core with short arcs crawling round it; to each card a
 	//            jagged bolt leaps (re-jagging every 45 ms, two flickers) and flashes on the card
-	type Link = { to: Pt; at: number; seed: number; pool: Sprite };
+	type Link = { to: Pt; at: number; seed: number; pool: Sprite; beam?: LightBeam };
 	type Mote = { a: number; r: number; sp: number; z: number };
 	let hubRaf = 0;
 	let hub: null | {
@@ -449,6 +474,10 @@
 		g: Graphics;
 		halo: Sprite;
 		core: Sprite;
+		/** gallery: the folds of light the lamp's glass keeps throwing round the spot */
+		thrown: Sprite[];
+		/** gallery: the gilt ring the lamp projects on the wall, turning slowly behind all of it */
+		rosette?: Sprite;
 		links: Link[];
 		motes: Mote[];
 		jag: { t: number; arcs: Pt[][]; bolts: Map<number, Pt[]> };
@@ -511,6 +540,15 @@
 			g,
 			halo,
 			core,
+			thrown: folds.map((texture, k) => {
+				const s = new Sprite(texture);
+				s.anchor.set(0.5);
+				s.blendMode = 'add';
+				s.tint = k ? 0xffd890 : 0xffc870;
+				hubRoot.addChildAt(s, 0);
+				return s;
+			}),
+			rosette: THEME === 'gallery' ? hubSprite('efkCircle', true) : undefined,
 			links: [],
 			motes: Array.from({ length: THEME === 'fjord' ? 0 : 12 }, () => ({
 				a: rnd(0, Math.PI * 2),
@@ -520,8 +558,13 @@
 			})),
 			jag: { t: -1, arcs: [], bolts: new Map() },
 		};
+		if (hub.rosette) {
+			hub.rosette.tint = 0xffd890;
+			hubRoot.setChildIndex(hub.rosette, 0);
+		}
 		// the board answers the arrival: the frames swing on their hooks / the planks stomp
 		waveBoard(THEME === 'fjord' ? 0.7 : 0.5);
+		onstrike?.(c);
 		const step = (now: number) => {
 			const h = hub;
 			if (!h) return;
@@ -603,11 +646,25 @@
 				h.halo.alpha = (0.32 + 0.1 * breath) * fade;
 				h.core.position.set(h.c.x, h.c.y - S * 0.03 * Math.sin(t * 1.3));
 				sized(h.core, S * (0.8 + 0.08 * breath) * grow);
-				h.core.alpha = 0.85 * fade;
+				// bright as it lands; while the cards are opened one after another it steps back behind them
+				h.core.alpha = (0.85 - 0.35 * smooth(clamp01((t - 0.9) / 0.8))) * fade;
+				if (h.rosette) {
+					h.rosette.position.set(h.c.x, h.c.y);
+					h.rosette.rotation = -0.24 * t;
+					sized(h.rosette, S * 3.1 * (0.55 + 0.45 * easeOut(clamp01(t / 0.55))));
+					h.rosette.alpha = (0.42 - 0.2 * smooth(clamp01((t - 0.6) / 0.9))) * smooth(clamp01(t / 0.2)) * fade;
+				}
+				h.thrown.forEach((s, k) => {
+					s.position.set(h.c.x, h.c.y);
+					s.rotation = (k ? -0.42 : 0.3) * t + k * 2.1;
+					sized(s, S * (k ? 2.2 : 2.9) * (0.96 + 0.05 * Math.sin(t * (k ? 1.7 : 1.1) + k)) * grow);
+					s.alpha = (k ? 0.4 : 0.34) * smooth(clamp01((t - 0.25) / 0.6)) * (0.8 + 0.2 * Math.sin(t * 2.4 + k * 2)) * fade;
+				});
 				for (const l of h.links) {
 					const lt = (now - l.at) / 1000;
 					if (lt < 0 || lt >= LINK_S) {
 						l.pool.visible = false;
+						if (l.beam) l.beam.mesh.visible = false;
 						continue;
 					}
 					const reach = easeOut(clamp01(lt / 0.22));
@@ -619,13 +676,8 @@
 					const ny = (ex - h.c.x) / len;
 					const w0 = S * 0.06;
 					const w1 = S * (0.08 + 0.3 * reach);
-					// the beam: soft outer cone, a brighter inner cone, a fine bright spine
-					for (const [k, a] of [[1, 0.16], [0.45, 0.22]] as const) {
-						h.g
-							.poly([h.c.x + nx * w0 * k, h.c.y + ny * w0 * k, ex + nx * w1 * k, ey + ny * w1 * k, ex - nx * w1 * k, ey - ny * w1 * k, h.c.x - nx * w0 * k, h.c.y - ny * w0 * k])
-							.fill({ color: 0xffe2a8, alpha: a * life * fade });
-					}
-					h.g.moveTo(h.c.x, h.c.y).lineTo(ex, ey).stroke({ width: 1.4, color: 0xfff6e0, alpha: 0.65 * life * fade });
+					// 12-25: the same light as the lamp's own beam, only smaller
+					l.beam?.draw(h.c, { x: ex, y: ey }, w0, w1 * 1.15, lt * 1.8 + l.seed * 0.37, 0.95 * life * fade, S * 2.4);
 					// dust caught in the beam
 					for (let i = 0; i < 5; i++) {
 						const u = ((lt * 0.35 + i / 5 + l.seed * 0.13) % 1) * reach;
@@ -660,7 +712,10 @@
 		// drop links that are long over, so the list stays short
 		h.links = h.links.filter((l) => {
 			const keep = (now - l.at) / 1000 < LINK_S + 0.1;
-			if (!keep) l.pool.destroy();
+			if (!keep) {
+				l.pool.destroy();
+				l.beam?.destroy();
+			}
 			return keep;
 		});
 		const pool = hubSprite('fxGlow', true);
@@ -669,12 +724,14 @@
 		const cr = reel + (size - 1) / 2;
 		const cw = row + (size - 1) / 2;
 		linkSeed += 1;
-		h.links.push({ to: { x: (cr + 0.5) * S, y: (cw + 0.5) * S }, at: now, seed: linkSeed, pool });
+		const beam = THEME === 'gallery' ? new LightBeam(0xffe6b4) : undefined;
+		if (beam) hubRoot.addChildAt(beam.mesh, 0);
+		h.links.push({ to: { x: (cr + 0.5) * S, y: (cw + 0.5) * S }, at: now, seed: linkSeed, pool, beam });
 	};
 
 	const LAUNCH_TINT = THEME === 'fjord' ? 0xd8f6ff : THEME === 'gallery' ? 0xfff2cc : 0xfff6d8;
 
-	const fly = (centre: { reel: number; row: number }) =>
+	const fly = (centre: { reel: number; row: number }, seconds = FLIGHT) =>
 		new Promise<void>((resolve) => {
 			cancelAnimationFrame(raf);
 			root.removeChildren().forEach((c) => c.destroy());
@@ -688,13 +745,22 @@
 			const ctrl = { x: (from.x + to.x) / 2, y: Math.min(from.y, to.y) - Math.max(1.6 * S, dist * 0.35) };
 			const at = (u: number) => ({ x: quad(from.x, ctrl.x, to.x, u), y: quad(from.y, ctrl.y, to.y, u) });
 
-			const flightMs = featureScaled(FLIGHT * 1000);
+			const flightMs = featureScaled(seconds * 1000);
 			const afterMs = featureScaled(AFTER * 1000);
-			const run = THEME === 'gallery' ? gallery(from, to, flightMs, afterMs) : THEME === 'fjord' ? fjord(from, to, flightMs, afterMs) : spray(from, to, at, flightMs, afterMs);
+			/** the lamp now, in board space; without a figure on screen, where it was released */
+			const lamp = (): Pt => {
+				if (!fresh || performance.now() - castLamp.at > 100) return from;
+				const p = root.toLocal(new Point(castLamp.x, castLamp.y));
+				return { x: p.x, y: p.y };
+			};
+			const run = THEME === 'gallery' ? gallery(lamp, to, flightMs, afterMs) : THEME === 'fjord' ? fjord(from, to, flightMs, afterMs) : spray(from, to, at, flightMs, afterMs);
 			// the release flash at the prop, over everything
 			const launch = sprite('fxGlow', true);
 			// 11-28: its own sound as it leaves the prop (Lumina: the can's spray hiss / the rune lightning's crack)
 			if (THEME !== 'gallery') context.eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_theme_cast' });
+			// 12-25: the strike is a beat of the music (bookEventHandlerMap wildTransfer): booked on the audio clock now,
+			// not played on whichever frame sees the light arrive
+			context.eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_cast_impact', delay: flightMs / 1000 });
 			launch.tint = LAUNCH_TINT;
 
 			const start = performance.now();
@@ -705,14 +771,14 @@
 				const dt = Math.min(0.05, (now - last) / 1000);
 				last = now;
 				const l = clamp01(ms / featureScaled(220));
-				launch.position.set(from.x, from.y);
+				const source = THEME === 'gallery' ? lamp() : from;
+				launch.position.set(source.x, source.y);
 				sized(launch, S * (0.9 + 0.8 * l));
 				launch.alpha = 0.85 * (1 - l);
 				run.step(ms, dt, now);
 				if (ms >= flightMs && !landed) {
 					landed = true;
 					if (THEME !== 'spray') startHub(to);
-					context.eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_cast_impact' });
 					resolve();
 				}
 				if (ms < flightMs + afterMs) raf = requestAnimationFrame(step);
@@ -729,7 +795,7 @@
 		});
 
 	context.eventEmitter.subscribeOnMount({
-		wildTransferCast: ({ centre }) => fly(centre),
+		wildTransferCast: ({ centre, flight }) => fly(centre, flight),
 		wildTransferLink: ({ reel, row, size }) => linkTo(reel, row, size),
 		wildTransferHubEnd: () => endHub(),
 		wildTransferClear: () => {

@@ -1,4 +1,4 @@
-import { reelLandOptions, spraySpinOptions, spraySpinTier } from 'utils-slots';
+import { spraySpinTier } from 'utils-slots';
 import _ from 'lodash';
 import type { Tween } from 'svelte/motion';
 
@@ -13,10 +13,14 @@ import type { GameType, RawSymbol, SymbolState } from './types';
 import { stateLayoutDerived } from './stateLayout';
 import { winLevelMap } from './winLevelMap';
 import { eventEmitter } from './eventEmitter';
+import { createReelBeat } from './reelBeat';
+import { boardThud } from './boardThud.svelte';
+import { rowDown } from './rowDown';
 import {
 	FRAME_INK_W,
 	FRAME_INK_H,
 	SYMBOL_SIZE,
+	BOARD_ART_DOT,
 	BOARD_SIZES,
 	INITIAL_BOARD,
 	BOARD_DIMENSIONS,
@@ -26,7 +30,32 @@ import {
 	SCATTER_LAND_SOUND_MAP,
 } from './constants';
 
-const onSymbolLand = ({ rawSymbol, symbolIndex }: { rawSymbol: RawSymbol; symbolIndex?: number }) => {
+// ── the reels' rhythm (12-25, reelBeat.ts) ────────────────────────────────
+const LAST_REEL = BOARD_DIMENSIONS.x - 1;
+const reelBeat = createReelBeat(SYMBOL_SIZE, BOARD_DIMENSIONS.x);
+const spinLevel = () => spraySpinTier(stateBet.isTurbo, stateBet.turboLevel);
+/** which strips are already running when their result comes in (the pre-spin at the press) */
+const running = new Set<number>();
+
+/** A reel down more than this before its beat was stopped by the player: the row drops together, nothing waits. */
+const SLAM_MS = 70;
+/** performance.now() of the beat a reel is landing on right now, for the sounds of its landing; undefined on a slam */
+const landingAt = (reelIndex: number) => {
+	const at = reelBeat.stop(reelIndex)?.at;
+	return at !== undefined && performance.now() >= at - SLAM_MS ? at : undefined;
+};
+
+/** the row lets go: at the press, or for a free spin when its result is already known */
+const reelsStart = () => {
+	const free = stateGame.gameType === 'freegame';
+	eventEmitter.broadcast({ type: 'soundCue', name: 'spin', volume: free ? 0.55 : 0.85, fit: true });
+	eventEmitter.broadcast({ type: 'soundReelBed', level: 1 });
+	// 12-25: the figure turns to the reels as they let go (it used to be told when the result came back). A SLASH SPIN
+	// has its own opening
+	if (!stateGame.slashSpin) castCue('watch');
+};
+
+const onSymbolLand = ({ rawSymbol, symbolIndex, at }: { rawSymbol: RawSymbol; symbolIndex?: number; at?: number }) => {
 	// The padding rows (index 0 and 6) land with the board but are not on it.
 	if (symbolIndex !== undefined && (symbolIndex < 1 || symbolIndex > BOARD_DIMENSIONS.y)) return;
 	if (rawSymbol.name === 'S') {
@@ -34,50 +63,60 @@ const onSymbolLand = ({ rawSymbol, symbolIndex }: { rawSymbol: RawSymbol; symbol
 		eventEmitter.broadcast({
 			type: 'soundOnce',
 			name: SCATTER_LAND_SOUND_MAP[scatterLandIndex()],
+			at,
 		});
 	}
 };
 
 const board = _.range(BOARD_DIMENSIONS.x).map((reelIndex) => {
-	const last = reelIndex === BOARD_DIMENSIONS.x - 1;
+	const last = reelIndex === LAST_REEL;
 	const reel = createReelForSpinning({
 		reelIndex,
 		symbolHeight: SYMBOL_SIZE,
 		initialSymbols: INITIAL_BOARD[reelIndex],
 		initialSymbolState: INITIAL_SYMBOL_STATE,
-		heavyLanding: () => last,
 		onReelStopping: () => {
-			// One click for every reel, a raised one only for a reel that was
-			// teased (two scatters down, or every reel of a SLASH SPIN).
-			const teasing = (stateGame.anticipation[reelIndex] ?? 0) > 0;
-			eventEmitter.broadcast({
-				type: 'soundOnce',
-				name: teasing ? 'sfx_reel_stop_tease' : 'sfx_reel_stop',
-				forcePlay: !stateBet.isTurbo,
-			});
+			// Every reel has its own stop, a step up the scale each, the slab last; a teased reel (two scatters down,
+			// or every reel of a SLASH SPIN) drops like a gate. `at` puts the sound on the beat this touchdown was
+			// aimed at; a slammed row has none and sounds at once.
+			const tease = (stateGame.anticipation[reelIndex] ?? 0) > 0;
+			const at = landingAt(reelIndex);
+			const slam = at === undefined;
+			eventEmitter.broadcast({ type: 'soundReelStop', reel: reelIndex, last, tease, at, slam });
+			const next = slam ? undefined : reelBeat.stop(reelIndex + 1);
+			// fewer reels running, a thinner bed; a tease brings its own (Anticipations.svelte) and a riser to its beat
+			eventEmitter.broadcast({ type: 'soundReelBed', level: last || slam ? 0 : next?.teased ? 0.3 : (LAST_REEL - reelIndex) / LAST_REEL });
+			if (next?.teased) eventEmitter.broadcast({ type: 'soundTeaseRise', at: next.at });
+			if (last || tease) boardThud.hit();
 			// the reel's flame frame goes out as it stops (Anticipations.svelte)
 			stateGame.teaseFrames[reelIndex] = false;
+			if (last) rowDown.fire();
 		},
-		onSymbolLand: ({ rawSymbol, symbolIndex }) => onSymbolLand({ rawSymbol, symbolIndex }),
+		onSymbolLand: ({ rawSymbol, symbolIndex }) => onSymbolLand({ rawSymbol, symbolIndex, at: landingAt(reelIndex) }),
 	});
 
-	// Turbo is read from the bet state, not from the reel's spin type: a teased
-	// reel spins as 'anticipated' even in turbo, and turbo gives it no extra
-	// time (SPEC §2.5), so the turbo options zero the tease padding too.
-	const baseSpinOptions = () => (stateBet.isTurbo ? SPIN_OPTIONS_FAST : SPIN_OPTIONS_DEFAULT);
-
-	reel.reelState.spinOptions = () => {
-		const options = baseSpinOptions();
-		const { spinType } = reel.reelState;
-		const tier = spraySpinTier(spinType === 'fast', stateBet.turboLevel);
-		const landingTier = spraySpinTier(stateBet.isTurbo, stateBet.turboLevel);
-		// Anticipation keeps its authored pace. Feature reels that deliberately
-		// run at normal speed in Turbo keep their own cadence and land quickly.
-		if (spinType === 'anticipated' || (stateGame.gameType === 'freegame' && stateBet.isTurbo && spinType === 'normal')) {
-			return { ...options, reelLandOvershoot: reelLandOptions(landingTier) };
+	const { preSpin, prepareToSpin } = reel;
+	reel.preSpin = (options) => {
+		if (reelIndex === 0) {
+			reelBeat.clear();
+			reelsStart();
 		}
-		return { ...options, ...spraySpinOptions(SYMBOL_SIZE, tier) };
+		running.add(reelIndex);
+		return preSpin(options);
 	};
+	// The engine hands out the results reel by reel, 0 to 4, in one go: each reel's landing is planned from the one
+	// before it. The plan has to exist before prepareToSpin sizes the strip from it.
+	reel.prepareToSpin = (options) => {
+		const fromRest = !running.delete(reelIndex);
+		reelBeat.plan({ reel: reelIndex, level: spinLevel(), teased: options.spinType === 'anticipated', fromRest });
+		if (reelIndex === 0 && fromRest) reelsStart();
+		return prepareToSpin(options);
+	};
+	// Read from the bet state, not from the reel's spin type: a teased reel spins as 'anticipated' even in turbo.
+	reel.reelState.spinOptions = () => ({
+		...(stateBet.isTurbo ? SPIN_OPTIONS_FAST : SPIN_OPTIONS_DEFAULT),
+		...reelBeat.options(reelIndex, spinLevel()),
+	});
 
 	return reel;
 });
@@ -167,29 +206,39 @@ export const stateGame = $state({
 	// True for as long as the win banner (BIG / SUPER / MEGA / EPIC / MAX WIN)
 	// is on screen: nothing behind it may be dimmed.
 	winCelebrationShow: false,
-	/** What the side character is asked to do, as a cue (CastSpine.svelte maps cues to clips). */
-	castReaction: { kind: 'idle' as CastCue, seq: 0 },
-	/** 12-19 the win lines wait for the knight's swing (PixelFigure cast_swing) to launch the sword crescent */
-	lineSwingPending: false,
-	/** performance.now() of the board knight's last sword swing */
-	knightSwingAt: 0,
-	/** 12-19 where the board knight's sword hand was at that swing, in global (stage) coordinates */
-	knightSwingFrom: null as { x: number; y: number } | null,
+	/** What the side character is asked to do, as a cue (Cast.svelte turns cues into acts, castActs.ts). */
+	castReaction: { kind: 'idle', seq: 0 } as CastReaction,
 	/** true while the MG <-> FG transition covers the scene (Transition.svelte): an `enter` waits for it to clear */
 	sceneCovered: false,
 });
 
 /**
- * Side-character cues (design/FRONTEND_BRIEF_1114D.md §3, Hairpin Heat 1125G):
- *   enter     the board first appears, or the character changes (FG entry / exit)
- *   watch     a scatter tease, or a car / duel / finish-line reel, starts (held until watchEnd)
- *   watchEnd  that tease / reel presentation is over
- *   winSmall  an ordinary line win (< 10x) is drawn, once per board
- *   winBig    a line win under 10x on a board a car drove or a duel was raced on (instead of
- *             winSmall, as the lines are drawn); any board of 10x and more (setWin: the board number /
- *             first big-win level starts, race board or not); a free-game total of 10x and more
+ * Side-character cues (Cast.svelte says which act each one is, castActs.ts):
+ *   enter      the board first appears, or the character changes (FG entry / exit)
+ *   watch      the reels let go; a tease or a car / duel / finish-line reel starts (held until something else)
+ *   watchEnd   the board brings nothing, or those reels are over and nothing is won
+ *   teaseLost  a scatter tease came to nothing
+ *   winSmall   a line win: the stroke that throws the crescents (winPhrase.ts)
+ *   winBig     3x to 10x: right after the stroke, landing on the last amount; after a car or a duel instead of the
+ *              stroke; 10x to 25x: landing on the board's number; the free games' trigger
+ *   dash       a dash sets off, its key on the first stride
+ *   duel       a duel reel opens: on guard until it is decided
+ *   duelWon    … and the knight has it (the boss beside the board takes it his own way) / duelLost: the boss has it
+ *   nothing    the third board in a row without a win
  */
-export type CastCue = 'idle' | 'enter' | 'watch' | 'watchEnd' | 'teaseLost' | 'winSmall' | 'winBig';
+export type CastCue =
+	| 'idle' | 'enter' | 'watch' | 'watchEnd' | 'teaseLost' | 'winSmall' | 'winBig' | 'dash' | 'duel' | 'duelWon' | 'duelLost' | 'nothing';
+/**
+ * 12-25: a reaction can have an appointment: `at` is the performance.now() its key drawing belongs on (the cut, the
+ * landing), `then` the act that follows with its own. The wind-ups are laid out backwards from there (castActs.ts).
+ */
+export type CastReaction = { kind: CastCue; seq: number; at?: number; quick?: boolean; then?: { kind: CastCue; at: number }; /** counts the big reactions: each is another one than the last */ turn?: number };
+let bigTurn = 0;
+/** ask the side character for something */
+export const castCue = (kind: CastCue, options: Omit<CastReaction, 'kind' | 'seq'> = {}) => {
+	if (kind === 'winBig' || options.then?.kind === 'winBig') bigTurn += 1;
+	stateGame.castReaction = { kind, seq: stateGame.castReaction.seq + 1, quick: stateBet.isTurbo, turn: bigTurn, ...options };
+};
 
 // The reel housing fills 94% of the box height (BOARD_SIZES is 590 tall and
 // BoardFrame draws it at FRAME_SCALE 1.28 → 755 of 800), so a strip along the
@@ -368,9 +417,12 @@ const boardLayout = () => {
 	const shrink = usesBar ? BOARD_SHRINK : 1;
 	// centred in the area above the strip, not in the whole box
 	const fit = stateLayoutDerived.layoutType() === 'portrait' ? portraitFit(centre, shrink) : landscapeFit(centre, shrink);
-	const artPixel = 3.5 * fit.scale * layout.scale;
-	const whole = Math.floor(artPixel);
-	const scale = whole > 0 && whole / artPixel >= 0.8 ? whole / (3.5 * layout.scale) : fit.scale;
+	// an art dot is a whole number of the screen's own pixels wherever that costs the board less than a fifth of its size
+	// (12-26: counted in screen pixels, not css ones, and a hair over the fit is taken: 2.98 becomes 3)
+	const ratio = typeof window === 'undefined' ? 1 : window.devicePixelRatio || 1;
+	const artPixel = BOARD_ART_DOT * fit.scale * layout.scale * ratio;
+	const whole = Math.floor(artPixel * 1.012);
+	const scale = whole > 0 && whole / artPixel >= 0.8 ? whole / (BOARD_ART_DOT * layout.scale * ratio) : fit.scale;
 	return {
 		x: layout.width * (stateLayoutDerived.layoutType() === 'portrait' ? 0.5 : 0.46),
 		y: fit.y,
@@ -453,6 +505,7 @@ if (typeof window !== 'undefined' && /[?&]hmdebug=1(&|$)/.test(window.location.s
 			// motion blur's vertical stretch, which is still decaying at that
 			// moment and pulls the aspect ratio the other way.
 			symbolState: reel.reelState.symbols[1]?.symbolState,
+			states: reel.reelState.symbols.map((symbol) => symbol.symbolState),
 			// What this reel is showing. Added while checking that a teasing reel
 			// scrolls the ordinary strip: the question "is there a scatter on the
 			// reels that already stopped" cannot be answered from a screenshot of a
@@ -502,7 +555,7 @@ if (typeof window !== 'undefined' && /[?&]hmdebug=1(&|$)/.test(window.location.s
 	// luck in the stub, so each reaction could not be looked at deliberately.
 	//     __HM_CAST__('enter' | 'watch' | 'watchEnd' | 'winSmall' | 'winBig')
 	(window as unknown as { __HM_CAST__: (kind: string) => void }).__HM_CAST__ = (kind) => {
-		stateGame.castReaction = { kind: kind as CastCue, seq: stateGame.castReaction.seq + 1 };
+		castCue(kind as CastCue);
 	};
 
 	// Win lines are Graphics, not sprites, so nothing outside the game can see

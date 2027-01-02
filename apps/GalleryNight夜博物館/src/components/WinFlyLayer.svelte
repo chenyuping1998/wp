@@ -3,8 +3,9 @@
 	 * The line values in flight to the WIN meter (game/winFly.svelte.ts). Drawn
 	 * above the bar. Each value leaves its plate at the plate's size, rises a
 	 * little, then falls into the meter accelerating (it is being pulled in) and
-	 * shrinks to the meter's size; it lands on the off-beat between two line notes
-	 * (WinLines times the flight), and the meter takes the amount as it arrives.
+	 * shrinks to the meter's size; it lands on the off-beat between two line notes,
+	 * the last one on the beat (WinLines times the flight and its sound), and the
+	 * meter takes the amount as it arrives.
 	 */
 	import { Container as PixiContainer } from 'pixi.js';
 	import { Container, getContextParent } from 'pixi-svelte';
@@ -12,9 +13,6 @@
 	import { bookEventAmountToCurrencyString } from 'utils-shared/amount';
 	import GoldText from './GoldText.svelte';
 	import { flyProbes, landWinFly, winFly } from '../game/winFly.svelte';
-	import { getContext } from '../game/context';
-
-	const context = getContext();
 
 	// this layer's own origin, to turn the probes' global points into local ones
 	const parent = getContextParent();
@@ -28,7 +26,6 @@
 		for (const f of [...winFly.flights]) {
 			if (t - f.start < f.dur * 1000) continue;
 			landWinFly(f.id);
-			if (f.final) context.eventEmitter.broadcast({ type: 'soundPayline', phase: 'collect' });
 		}
 		raf = winFly.flights.length ? requestAnimationFrame(tick) : 0;
 	};

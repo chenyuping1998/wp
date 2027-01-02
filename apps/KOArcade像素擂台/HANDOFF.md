@@ -370,3 +370,17 @@
 
 - `ModalBuyBonus.svelte`：內容包在 `.fit`，超出視窗不到 20% 時整體 `zoom` 縮到剛好一頁（不出捲軸）；差更多（pop-out S）才捲動、顯示提示。
 - `ui/frame_panel.png`（規則、賠率表、錯誤、設定、重播、讀取說明卡、押注選單、Buy Bonus 共用）：保留木框，中間改成 bar 的 INK 深藍純色、木框內側一點 INK_DEEP 接縫；產生器 `design/cels/build_hero_ui.py calm_panel_centre()` 已同步。舊圖備份 `D:\AI-work\temp\hs-sync\frame_panel.before.png`。未上機。
+
+## 12-21 模式名稱去掉限制詞（英雄小隊被退後同步改）
+
+- `buy_super` 改名 `super_move`（同畫面上的 SUPER MOVE）：math-sdk 程式與 library 檔名／索引、前端 config／betModeMeta／規則／重播、SPEC。books 與 lookup 雜湊不變，沒有重跑模擬。數學包與前端 build 要一起上傳。備份 `D:\AI-work\temp\ko-mode-rename`。
+- `check_social_words.mjs` 加規則 7（模式名＋前後端一致），反向測過會擋；build:upload 通過；本機 mock 社交模式各面板與重播頁無限制詞；未上機。
+- 當時列的兩項（最高倍數寫錯、分頁標題）已在同日修好，見下節。
+
+## 12-21 三個單轉模式加必殺技倍率、頂倍改真值
+
+- `super_every`／`double_super`／`super_move` 的必殺技可帶倍率 x2 8%、x3 3%、x5 1.2%、x10 0.3%、x25 0.05%、x50 0.015%、x100 0.01%，乘整轉總獎金；帶倍率必中。主遊戲與免費遊戲沒有。頂倍 1,000×／2,500×／5,000×（原本實際只有 29×／75×／110×），其他模式維持 10,000×。只重跑這三個模式（`run.py supers`），其餘五個雜湊不變；RTP 96.03–96.04%，盤面全部來自正式轉輪條。
+- 前端：`superMove` 事件多 `multiplier`；倍率牌（koMult*，FightWord.svelte）最後一拳後砸在盤面中央，再縮小掛在盤框上緣，下一轉清掉。規則、Buy 卡、確認框 16 語已改，確認框讀各模式自己的 max_win。
+- `src/app.html` 標題改 KO Arcade。
+- 本機 mock 看過：x25 重播、x100 觸頂 MAX WIN $1,000、桌機與直式牌位、規則表與社交模式；check_math_bundle 八模式全過；build:upload 通過；未上機。數學包與前端要一起上傳。備份 `D:\AI-work\temp\ko-1000x`。
+- 規則頁「購買獎勵」那段已改（16 語）：四項為 SUPER MOVE、SURVIVAL、SUPER SURVIVAL、ULTRA SURVIVAL，按鈕圖案寫拳擊手套（rulesCommon.ts，新佔位字 {ufg}）。

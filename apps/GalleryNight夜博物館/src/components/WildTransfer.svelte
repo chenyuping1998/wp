@@ -19,7 +19,7 @@
 </script>
 
 <script lang="ts">
-	import { onDestroy } from 'svelte';
+	import { onDestroy, onMount } from 'svelte';
 	import { Container, Rectangle, Sprite } from 'pixi-svelte';
 	import { waitForTimeout } from 'utils-shared/wait';
 
@@ -28,9 +28,10 @@
 	import CardFlip, { loadFlip } from './CardFlip.svelte';
 	import FxSheet, { loadSheet } from './FxSheet.svelte';
 	import SymbolArt from './SymbolArt.svelte';
+	import UnveilLight from './UnveilLight.svelte';
 	import { getSymbolInfo } from '../game/utils';
 	import { conversionRhythm } from '../game/conversionRhythm';
-	import { musicClock } from '../game/musicClock';
+	import { moment, musicClock } from '../game/musicClock';
 	import { flyProbes } from '../game/winFly.svelte';
 	import symbolManifest from '../game/artBriefSymbols.json';
 	import type { RawSymbol } from '../game/types';
@@ -42,6 +43,7 @@
 	import { kickFrom, kickLand, kickPull, kickSkip, kickClear, flashScene } from '../game/boardKick.svelte';
 	import { waveBoard } from '../game/boardWave.svelte';
 	import { pulseCell } from '../game/symbolPulse.svelte';
+	import type { LightBox } from '../game/unveilLight';
 	import type { SoundEffectName } from '../game/sound';
 
 	const context = getContext();
@@ -72,6 +74,8 @@
 		sealHold: 0.6,
 		ringHold: 0.9,
 	};
+	/** a person holds: the curtains part this long before the beat, and the seal is stamped on it (s into the fail) */
+	const STAMP_S = 0.16;
 
 	type Phase = 'cover' | 'charge' | 'success' | 'fail' | 'done';
 	type Cell = {
@@ -108,6 +112,8 @@
 		cancelAnimationFrame(raf);
 		raf = requestAnimationFrame(tick);
 	};
+	// 12-25: the curtains are fetched on entering the game, not at the first conversion: on a slow line that one played without
+	onMount(() => void loadSheet('drape_open', 16, 256).catch(() => {}));
 	onDestroy(() => {
 		cancelAnimationFrame(raf);
 		cancelAnimationFrame(tintRaf);
@@ -120,7 +126,7 @@
 	};
 
 	const pause = (seconds: number) => waitForTimeout(featureScaled(seconds * 1000));
-	const sound = (name: SoundEffectName, delay = 0) => context.eventEmitter.broadcast({ type: 'soundOnce', name, delay });
+	const sound = (name: SoundEffectName, delay = 0, gain = 1) => context.eventEmitter.broadcast({ type: 'soundOnce', name, delay, gain });
 
 	const animateTint = (to: number, seconds: number) =>
 		new Promise<void>((resolve) => {
@@ -150,8 +156,20 @@
 		row: c.row + (c.size - 1) / 2,
 	});
 
+	/**
+	 * 12-25 (user: strengthen the conversion with the effects library): the lamp's light caught behind the velvet, breaking
+	 * out as gold (game/unveilLight.ts). It took over from the magic circle and the glow on every card and from the smoke
+	 * round a landing; it is told each moment here, on the times the reveal runs on.
+	 */
+	let unveil = $state<ReturnType<typeof UnveilLight>>();
+	const boxOf = (c: { reel: number; row: number; size: number }): LightBox | null => {
+		const v = visibleRows(c.row, c.size);
+		if (v.height <= 0) return null;
+		return { x: (c.reel + c.size / 2) * SYMBOL_SIZE, y: (v.top + v.height / 2) * SYMBOL_SIZE, w: c.size * SYMBOL_SIZE, h: v.height * SYMBOL_SIZE };
+	};
+
 	let revealOrder: number[] = [];
-	/** this reveal's gathering time (three quarters of a beat, conversionRhythm): the charge glow builds over it */
+	/** this reveal's gathering time (three quarters of a beat, conversionRhythm): the velvet swells over it */
 	let chargeS: number = REVEAL.charge;
 
 	// ── drawing helpers (all in seconds since a phase began) ─────────────────
@@ -166,24 +184,6 @@
 		if (cell.phase === 'cover' || cell.phase === 'charge') return coverP(cell);
 		if (cell.phase === 'success') return 1 - clamp01(s / 0.22);
 		if (cell.phase === 'fail') return 1 - clamp01(s / 0.3);
-		return 0;
-	};
-	/** mist patch scale: pops in, breathes while covered, swells on the charge, blows out on the result */
-	const mistScaleOf = (cell: Cell) => {
-		const s = since(cell);
-		const breathe = 1 + 0.03 * Math.sin(now / 260 + cell.spin * 6);
-		if (cell.phase === 'cover') return (0.55 + 0.45 * easeOut(coverP(cell))) * breathe;
-		// gathers smoothly (no jitter: a shaking cell read as the card jumping, 2026-11-25)
-		if (cell.phase === 'charge') return breathe * (1 + 0.1 * easeOut(clamp01(s / chargeS)));
-		if (cell.phase === 'success') return 1.14 + 0.5 * easeOut(clamp01(s / 0.22));
-		if (cell.phase === 'fail') return 1.0 + 0.15 * clamp01(s / 0.3);
-		return 1;
-	};
-	/** additive glow building through the charge, the white flash on success */
-	const glowOf = (cell: Cell) => {
-		const s = since(cell);
-		if (cell.phase === 'charge') return 0.85 * clamp01(s / chargeS) ** 1.5;
-		if (cell.phase === 'success') return 1 - clamp01(s / 0.35);
 		return 0;
 	};
 	const ringOf = (cell: Cell) => {
@@ -212,30 +212,37 @@
 	/**
 	 * 11-23 (second pass): a success no longer pops a WILD out of nowhere. The
 	 * person card TURNS OVER in 3-D and comes up WILD (CardFlip, Blender renders
-	 * of this game's own two cards, FLIP_S), then the WILD gives a small pop and
+	 * of this game's own two cards, flipS), then the WILD gives a small pop and
 	 * plays its win act. The under-fog stays opaque through the turn so the
 	 * already-swapped card beneath never shows edge-on; it drops the instant the
 	 * turn lands face-on, where the overlay is identical to that card.
 	 */
-	// 0.4 → 0.7 s with the colour change (it has to be read: the gold spreads out from the chest)
-	const FLIP_S = 0.7;
+	// 0.4 → 0.7 s with the colour change (it has to be read: the gold spreads out from the chest). 12-25: a beat of the
+	// base tune, a beat and a quarter of the free games' (wildTransferReveal), so the card comes down on the music.
+	let flipS = $state(0.7);
 	const cardOf = (cell: Cell) => {
 		if (!cell.shownAt) return null;
 		const s = (now - cell.shownAt) / 1000;
 		if (cell.success) {
-			const after = s - FLIP_S;
+			const after = s - flipS;
 			if (after * 1000 > CARD_MS) return null;
-			if (after < 0) return { flip: s / FLIP_S, scale: 1, dx: 0, t: 0, win: true, show: false };
+			if (after < 0) return { flip: s / flipS, scale: 1, dx: 0, t: 0, win: true, show: false };
 			return { flip: null, scale: seg(after, [[0, 1], [0.1, 1.12], [0.24, 0.97], [0.36, 1.02], [0.5, 1]]), dx: 0, t: after * 1000, win: true, show: true };
 		}
 		if (s * 1000 > CARD_MS) return null;
-		const shake = s < 0.4 ? 3 * Math.sin(s * 60) * (1 - s / 0.4) : 0;
-		return { flip: null, scale: seg(s, [[0, 1], [0.08, 1], [0.14, 0.9], [0.24, 1.03], [0.36, 1]]), dx: shake, t: s * 1000, win: false, show: true };
+		// 12-25: it flinches from the stamp, not before it
+		const hit = s - STAMP_S;
+		const shake = hit > 0 && hit < 0.32 ? 3 * Math.sin(hit * 60) * (1 - hit / 0.32) : 0;
+		return { flip: null, scale: seg(hit, [[0, 1], [0.05, 0.9], [0.15, 1.03], [0.27, 1]]), dx: shake, t: s * 1000, win: false, show: true };
 	};
 	/** the opaque backing under the fog: covered cells, a success until its turn lands, a failure as the fog lifts */
 	const underOf = (cell: Cell) => {
-		if (cell.phase === 'cover' || cell.phase === 'charge') return Math.min(1, coverP(cell) * 1.4);
-		if (cell.success && cell.shownAt) return (now - cell.shownAt) / 1000 < FLIP_S ? 1 : 0;
+		if (cell.phase === 'cover' || cell.phase === 'charge') {
+			// 12-25: only once the curtains have all but met (drapeOf, 0.42 s). It used to be solid after 0.2 s, so the person
+			// was gone and the velvet closed over a black hole; now it is drawn shut over them.
+			return cell.coveredAt > 0 ? clamp01(((now - cell.coveredAt) / 1000 - 0.3) / 0.12) : 0;
+		}
+		if (cell.success && cell.shownAt) return (now - cell.shownAt) / 1000 < flipS ? 1 : 0;
 		return Math.min(1, fogOf(cell) * 1.4);
 	};
 
@@ -274,48 +281,15 @@
 		return null;
 	};
 
-	/**
-	 * Round 37 (11-27, Effekseer's CC0 magic circles): while a card gathers, a magic circle opens over it —
-	 * eased in from 0.75 of its size, turning slowly — and on the outcome it answers: a gold flares it out
-	 * past the card and away, a hold lets it shrink and die. Gilt glyph ring in Gallery Night, the rune star
-	 * in Fjord Saga. Additive, soft (the texture's own glow); no hard edge.
-	 */
-	const circleOf = (cell: Cell) => {
-		const s = since(cell);
-		const turn = 1 * (now / 1000) * 0.55 + cell.spin * 6.28;
-		if (cell.phase === 'charge') {
-			const k = easeOut(clamp01(s / chargeS));
-			return { alpha: 0.8 * k, scale: 0.75 + 0.25 * k, rot: turn };
-		}
-		if (cell.phase === 'success' && s < 0.4) {
-			const u = s / 0.4;
-			return { alpha: 0.95 * (1 - u) ** 1.4, scale: 1 + 0.5 * easeOut(u), rot: turn + 1 * 0.9 * u };
-		}
-		if (cell.phase === 'fail' && s < 0.32) {
-			const u = s / 0.32;
-			return { alpha: 0.6 * (1 - u), scale: 1 - 0.22 * u, rot: turn };
-		}
-		return null;
-	};
-
-	/** the landing's six puffs: angle round the card and size (fixed, so a replay looks the same) */
-	const LAND_PUFFS = [0.3, 1.35, 2.4, 3.4, 4.4, 5.4].map((a, i) => ({
-		a,
-		k: 0.62 + 0.14 * ((i * 5) % 3),
-		// start offset (s), pace, curl round the card (rad over its life), spin (rad over its life)
-		d: ((i * 7) % 4) * 0.035,
-		sp: 0.85 + ((i * 3) % 4) * 0.1,
-		curl: (i % 2 ? 1 : -1) * 0.35,
-		spin: (i % 2 ? -1 : 1) * (0.6 + 0.2 * (i % 3)),
-	}));
-
 	const sealOf = (cell: Cell) => {
 		if (cell.success || (cell.phase !== 'fail' && cell.phase !== 'done')) return null;
 		const s = cell.phase === 'fail' ? since(cell) : since(cell) + REVEAL.fail;
-		// the seal slams down as the fog lifts
-		const land = clamp01((s - 0.08) / 0.12);
-		const out = clamp01((s - 0.2 - REVEAL.sealHold) / 0.3);
-		return { scale: 1.8 - 0.8 * easeOut(land), alpha: (s < 0.08 ? 0 : 1) * (1 - out) };
+		// 12-25: a stamp gathers speed on the way down (it used to brake), meets the card at STAMP_S, which is the beat,
+		// presses in and comes back
+		const fall = clamp01((s - STAMP_S + 0.1) / 0.1);
+		const out = clamp01((s - STAMP_S - REVEAL.sealHold) / 0.3);
+		const press = seg(s - STAMP_S, [[0, 1], [0.04, 0.93], [0.13, 1.02], [0.22, 1]]);
+		return { scale: (1.8 - 0.8 * fall * fall) * press, alpha: clamp01((s - STAMP_S + 0.1) / 0.03) * (1 - out) };
 	};
 
 	context.eventEmitter.subscribeOnMount({
@@ -325,8 +299,6 @@
 			// one fog patch per block (a 2x2 person converts as one unit)
 			const random = context.stateGame.spinRandom;
 			kickSkip(positions);
-			void loadSheet('toon_smoke', 16, 256);
-			void loadSheet('drape_open', 16, 256);
 			cells = positions.map((p, i) => ({
 				key: `${p.reel}:${p.row}:${p.size}`,
 				reel: p.reel,
@@ -397,19 +369,25 @@
 			);
 			context.eventEmitter.broadcast({ type: 'soundMusicDuck' });
 			chargeS = rhythm.charge;
-			// the first cell gathers on the music's half-beat grid (not in turbo), so every outcome after it
-			// lands on the sixteenth grid of the track
-			if (featureScaled(1000) === 1000) {
-				const toGrid = musicClock.untilNext(0.5);
-				if (toGrid > 0) await waitForTimeout(toGrid * 1000);
-			}
 			const cap = REVEAL.spreadCap[mode] / Math.max(1, n - 1);
 			const step = n <= 1 ? 0 : rhythm.step <= cap ? rhythm.step : rhythm.step / 2 <= cap ? rhythm.step / 2 : cap;
+			// 12-25 (user: tighter on the beat): the OUTCOMES are the accents, so they are what lands on the beat. The
+			// first card used to start gathering on the grid, which put every gold and every seal a quarter beat off
+			// it. Now it starts early enough that the outcomes fall on the half beats, and the last one is held until
+			// a whole beat (1.25 or 1.75 beats of gathering instead of a flat 1.6×).
+			// Every card's times are counted from this one start: waits chained on waits ran up to 30 ms behind the music
+			// by the last card.
+			const startAt = musicClock.nextAt(n > 1 ? 0.5 : 1, rhythm.charge) - rhythm.charge * 1000;
+			await moment(startAt);
+			if (mine !== generation) return;
+			const LAST_HOLD = rhythm.beat * 1.25;
+			const lastHold = n > 1 ? LAST_HOLD + (musicClock.untilNextAfter((n - 1) * step + LAST_HOLD, 1) || 0) : rhythm.charge;
+			flipS = rhythm.beat * (mode === 'freegame' ? 1.25 : 1);
 			let successes = 0;
 
 			await Promise.all(
 				revealOrder.map(async (index, k) => {
-					await pause(k * step);
+					await moment(startAt + k * step * 1000);
 					const cell = shown[index];
 					if (mine !== generation || !cell) return;
 					setPhase(cell, 'charge');
@@ -419,56 +397,64 @@
 					sound('sfx_theme_link');
 					// round 51: the last card of a reveal is held longer — the suspense of the final draw
 					const last = k === n - 1;
-					const hold = n > 1 && last ? rhythm.charge * 1.6 : rhythm.charge;
+					const hold = last ? lastHold : rhythm.charge;
+					/** the outcome's beat (performance.now) */
+					const hitAt = startAt + (k * step + hold) * 1000;
 					context.stateGame.castCell = {
-						gesture: k % 3, at: cell.at, duration: featureScaled((last ? hold : step) * 1000),
+						gesture: k % 3, at: cell.at, duration: (last ? hold : step) * 1000,
+						hit: hitAt, last,
 					};
 					// the neighbours lean in toward the gathering card and let go at the outcome (boardKick)
 					kickPull(cell.reel, cell.row, cell.size, hold);
+					const box = boxOf(cell);
+					// the same light behind every curtain, whatever is under it
+					if (box) unveil?.light.gather(cell.key, box, cell.at, hitAt);
 					// the figure turns to the cell that is gathering (castSpine43 lookAt)
 					{
 						const c = centreOf(cell);
 						context.stateGame.castFocus = flyProbes.board?.((c.reel + 0.5) * SYMBOL_SIZE, (c.row + 0.5) * SYMBOL_SIZE).p ?? null;
 					}
 					sound('sfx_convert_charge');
-					await pause(hold);
+					const left = await moment(cell.success ? hitAt : hitAt - STAMP_S * 1000);
 					if (mine !== generation) return;
 					cell.shownAt = performance.now();
-					context.stateGame.castResult = { success: cell.success, at: cell.shownAt };
 					if (cell.success) {
+						context.stateGame.castResult = { success: true, at: cell.shownAt };
 						setPhase(cell, 'success');
 						successes += 1;
 						const nth = successes;
+						if (box) unveil?.light.gold(cell.key, box, flipS, Math.min(5, nth));
 						// a rising chime per WILD in this reveal
 						// the gold run now, the rising ladder chime half a beat later, as the gold covers the card
-						sound('sfx_convert_gold');
+						sound('sfx_convert_gold', left);
 						// the curtains swept open on the same downbeat as the gold run
-						sound('sfx_drape_open');
-						// the turn lands face-on FLIP_S after the outcome (real time, as cardOf reads it):
+						sound('sfx_drape_open', left);
+						const rung = Math.min(5, successes);
+						// (at half strength: it falls on the next card's outcome, and that one has to be heard)
+						sound(`sfx_scatter_stop_${rung}` as SoundEffectName, left + rhythm.chime, 0.55);
+						// the turn lands face-on flipS after the outcome (real time, as cardOf reads it):
 						// the neighbours are shoved away from the new WILD and spring back (boardKick)
-						void waitForTimeout(FLIP_S * 1000).then(() => {
+						void moment(hitAt + flipS * 1000).then((toLand) => {
 							if (mine !== generation) return;
 							// round 51: each further WILD of the same reveal lands harder (up to the fifth)
 							const climb = 1 + 0.15 * Math.min(4, nth - 1);
 							kickFrom(cell.reel, cell.row, cell.size, climb);
+							if (box) unveil?.light.land(box, Math.min(5, nth));
 							// the weight of it: a low thump under the chime as the board is shoved
-							sound('sfx_wild_land');
+							sound('sfx_wild_land', toLand);
 							// and the housing takes it too (round 47)
 							context.eventEmitter.broadcast({ type: 'boardFrameImpact', strength: (cell.size > 1 ? 0.32 : 0.22) * climb });
-						});
-						const rung = Math.min(5, successes);
-						void pause(rhythm.chime).then(() => {
-							if (mine === generation) sound(`sfx_scatter_stop_${rung}` as SoundEffectName);
 						});
 						await pause(REVEAL.success);
 					} else {
 						setPhase(cell, 'fail');
-						// a hold: the curtains part slowly, low, and the seal stamps into the gap
-						sound('sfx_drape_part');
-						// the seal lands 80 ms into the fail (sealOf)
-						void pause(0.08).then(() => {
+						unveil?.light.hold(cell.key);
+						// a hold: the curtains part slowly, low, just before the beat, and the seal is stamped into the gap on it
+						sound('sfx_drape_part', left);
+						sound('sfx_convert_seal', left + STAMP_S);
+						void moment(hitAt).then(() => {
 							if (mine !== generation) return;
-							sound('sfx_convert_seal');
+							context.stateGame.castResult = { success: false, at: performance.now() };
 							// the stamp has weight: a light shove of the cells around it (round 32)
 							kickLand(cell.reel, cell.row, cell.size, 0.35);
 							context.eventEmitter.broadcast({ type: 'boardFrameImpact', strength: 0.1 });
@@ -482,16 +468,18 @@
 			// round 51: a big haul gets its payoff — once the last gold has landed, every new WILD pops together,
 			// the room lights (and its backdrop plays) and the board takes one heavy hit
 			if (successes >= 3 && mine === generation) {
-				await waitForTimeout(Math.max(0, FLIP_S - REVEAL.success) * 1000 + 120);
+				// 12-25: on the next half beat once it is down, all of them at once, with the hall's own hit under it
+				const toPayoff = await moment(musicClock.nextAt(0.5, Math.max(0, flipS - REVEAL.success) + 0.1));
 				if (mine === generation) {
 					for (const c of shown)
 						if (c.success)
 							for (let i = 0; i < c.size; i++)
 								for (let j = 0; j < c.size; j++)
 									if (c.row + j >= 0 && c.row + j < BOARD_DIMENSIONS.y) pulseCell(c.reel + i, c.row + j);
+					unveil?.light.payoff(shown.filter((c) => c.success).map(boxOf).filter((b) => b !== null));
 					flashScene(1);
 					waveBoard(0.8);
-					sound('sfx_wild_land');
+					sound('sfx_tier_hit', toPayoff);
 					context.eventEmitter.broadcast({ type: 'boardFrameImpact', strength: 0.5 });
 				}
 			}
@@ -517,6 +505,7 @@
 			cancelAnimationFrame(raf);
 			cancelAnimationFrame(tintRaf);
 			cells = [];
+			unveil?.light.clear();
 			revealOrder = [];
 			if (context.stateGame.castCell) context.stateGame.castFocus = null;
 			context.stateGame.castCell = null;
@@ -534,7 +523,13 @@
 
 <BoardContainer>
 	<!-- the swarm from the cast's prop: outside the board mask, it starts over the figure -->
-	<CastStream />
+	<CastStream
+		onstrike={({ x, y }) => {
+			unveil?.light.strike(x, y);
+			// the cards are shoved away from the spot, all round it (size 0: a point between cells, none of them stays put)
+			kickFrom(x / SYMBOL_SIZE, y / SYMBOL_SIZE, 0, 1.1);
+		}}
+	/>
 	<Container>
 		<BoardMask />
 		{#each cells as cell (cell.key)}
@@ -543,7 +538,6 @@
 				{@const w = cell.size * SYMBOL_SIZE}
 				{@const h = v.height * SYMBOL_SIZE}
 				{@const fog = fogOf(cell)}
-				{@const glow = glowOf(cell)}
 				{@const ring = ringOf(cell)}
 				{@const seal = sealOf(cell)}
 				{@const card = cardOf(cell)}
@@ -600,44 +594,6 @@
 							<FxSheet stem="drape_open" frames={16} px={256} t={drape.open} size={w * 1.2} x={drape.sway * w} y={blockY} alpha={drape.alpha} scaleX={1 + drape.swell} />
 						{/if}
 					</Container>
-					<!-- round 30: the WILD lands with a soft ring of museum dust breathing out from its edge (Blender,
-					     render_cover_reveal.py puff, white render tinted), with the board's shove (boardKick) -->
-					<Container>
-						{#if cell.success && cell.shownAt > 0}
-							{@const ls = (now - cell.shownAt) / 1000 - FLIP_S}
-							<!-- round 42: six stylized toon puffs (cel-shaded, eroding) in a ring round the card, pushed out
-							     from its edge — the metaball dust ring read oddly (user) -->
-							{#if ls >= 0 && ls < 1}
-								<!-- 11-27 (user: the smoke needs enough motion): each puff on its own — a little late or early,
-								     faster or slower, curling round the card as it flies out, turning, growing as it rises -->
-								{#each LAND_PUFFS as pf, i (i)}
-									{@const lt = (ls - pf.d) / (0.78 * pf.sp)}
-									{#if lt > 0 && lt < 1}
-										{@const rr = Math.max(w, h) * (0.42 + 0.5 * easeOut(lt))}
-										{@const aa = pf.a + pf.curl * lt}
-										<FxSheet stem="toon_smoke" frames={16} px={256} t={lt} size={Math.max(w, h) * pf.k * (0.8 + 0.45 * lt)} x={Math.cos(aa) * rr} y={blockY + Math.sin(aa) * rr - h * 0.16 * lt} rotation={pf.spin * lt} tint={0xffe2aa} />
-									{/if}
-								{/each}
-							{/if}
-						{/if}
-					</Container>
-					<Container>
-						{@const circle = circleOf(cell)}
-						{#if circle && circle.alpha > 0}
-							<Sprite key="efkCircle" anchor={0.5} y={blockY} rotation={circle.rot} width={Math.max(w, h) * 1.35 * circle.scale} height={Math.max(w, h) * 1.35 * circle.scale} tint={0xffe2a0} blendMode="add" alpha={circle.alpha} />
-						{/if}
-					</Container>
-					{#if glow > 0}
-						<Sprite
-							key="fxGlow"
-							anchor={0.5}
-							tint={cell.phase === 'success' ? 0xffffff : 0xfff0b0}
-							blendMode="add"
-							width={Math.max(w, h) * (cell.phase === 'success' ? 2.2 : 1.6)}
-							height={Math.max(w, h) * (cell.phase === 'success' ? 2.2 : 1.6)}
-							alpha={glow}
-						/>
-					{/if}
 					{#if ring && ring.alpha > 0}
 						<Sprite
 							key="fxSuccessRing"
@@ -661,4 +617,6 @@
 			{/if}
 		{/each}
 	</Container>
+	<!-- over the cells and outside the mask: its shafts and its leaf leave the board -->
+	<UnveilLight bind:this={unveil} />
 </BoardContainer>

@@ -8,6 +8,7 @@
 // The clock runs only while a landing is live.
 import symbolManifest from './artBriefSymbols.json';
 import { BOARD_DIMENSIONS, SYMBOL_SIZE } from './constants';
+import { isTurbo } from './timeScale';
 import type { WavePose } from './boardWave.svelte';
 
 const THEME = (symbolManifest as { theme?: string }).theme ?? 'spray';
@@ -36,6 +37,22 @@ export const landReel = (reel: number) => {
 	reelLand.now = t;
 	reelLand.latest = t;
 	if (!raf) raf = requestAnimationFrame(tick);
+};
+
+// 12-25 (user: stronger symbol motion): a card does not only drop onto its hook, what is painted on it lands too —
+// each symbol its own small act (clip `land` of its skeleton, design/qa_symbols/build_gallery_symbols.mjs), starting
+// with the card's own drop and running down the column with it. Turbo plays it half as fast again.
+/** ms of the clip; must stay the builder's CLIPS.land */
+export const CARD_LAND_MS = 600;
+export const landRate = () => (isTurbo() ? 1.5 : 1);
+/** ms the card in `row` starts after its reel */
+export const landLag = (row: number) => Math.max(0, row) * STAGGER_S * 1000;
+/** how far a merged block's one big card is into its act; -1 when it is not landing */
+export const blockLandAct = (reel: number): number => {
+	const at = reelLand.at[reel];
+	if (at === undefined) return -1;
+	const t = (reelLand.now - at) * landRate();
+	return t >= 0 && t < CARD_LAND_MS ? t : -1;
 };
 
 const smooth = (u: number) => u * u * (3 - 2 * u);

@@ -1,0 +1,79 @@
+{
+ "word/hero_squad": [
+  160,
+  61
+ ],
+ "word/wild": [
+  93,
+  26
+ ],
+ "word/hero_strike": [
+  138,
+  21
+ ],
+ "word/dash_strike": [
+  158,
+  21
+ ],
+ "word/fireball": [
+  139,
+  21
+ ],
+ "word/arrow_rain": [
+  172,
+  25
+ ],
+ "word/deep_dungeon": [
+  168,
+  28
+ ],
+ "word/boss_lair": [
+  141,
+  30
+ ],
+ "word/free_spins": [
+  146,
+  28
+ ],
+ "word/big_win": [
+  126,
+  18
+ ],
+ "word/super_win": [
+  138,
+  25
+ ],
+ "word/mega_win": [
+  151,
+  23
+ ],
+ "word/max_win": [
+  142,
+  34
+ ],
+ "panel/scroll": [
+  128,
+  104
+ ],
+ "panel/notice_board": [
+  124,
+  121
+ ],
+ "panel/quest_scroll": [
+  92,
+  115
+ ],
+ "panel/chest_heroes": [
+  127,
+  116
+ ],
+ "panel/win_plate": [
+  151,
+  108
+ ],
+ "panel/total_card": [
+  128,
+  148,
+  104
+ ]
+}

@@ -9,6 +9,8 @@
 	import { onDestroy } from 'svelte';
 	import { TITLE_FONT, TITLE_FONT_WEIGHT, DISPLAY_FONT, DISPLAY_FONT_WEIGHT } from '../game/fonts';
 	import { featureTimeScale } from '../game/timeScale';
+	import { musicClock } from '../game/musicClock';
+	import { flashScene } from '../game/boardKick.svelte';
 	import { CanvasSizeRectangle } from 'components-layout';
 	import { FadeContainer } from 'components-pixi';
 	import { waitForResolve } from 'utils-shared/wait';
@@ -98,6 +100,11 @@
 	let animT = $state(-1);
 	let burstShown = $state(false);
 	let raf = 0;
+	/**
+	 * 12-25 (user: tighter on the beat): when the number starts to fall. It hit 0.72 s into the free games' tune, between
+	 * two of its beats; it waits for the next one now (the third of the first bar), after the fanfare's last note.
+	 */
+	let leadS = $state(LEAD_S);
 
 	// Time is accumulated frame-by-frame against timeScale() rather than divided
 	// out of a fixed start stamp, so toggling turbo mid-animation changes the rate
@@ -107,15 +114,28 @@
 		cancelAnimationFrame(raf);
 		animT = 0;
 		burstShown = false;
+		leadS = LEAD_S;
+		let aimed = false;
+		let falling = false;
 		let impactFired = false;
 		let last = performance.now();
 		const tick = (now: number) => {
 			animT += ((now - last) / 1000) * featureTimeScale();
 			last = now;
-			if (!impactFired && animT >= LEAD_S + SLAM_S) {
+			// the tune starts as the card comes up: aim as soon as it is running
+			if (!aimed && animT < leadS && musicClock.running()) {
+				aimed = true;
+				const left = LEAD_S - animT + SLAM_S;
+				leadS = animT + left + musicClock.untilNextAfter(left, 1) - SLAM_S;
+			}
+			if (!falling && animT >= leadS) {
+				falling = true;
+				context.eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_tier_hit', delay: Math.max(0, leadS + SLAM_S - animT) });
+			}
+			if (!impactFired && animT >= leadS + SLAM_S) {
 				impactFired = true;
 				burstShown = true;
-				context.eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_multiplier_landing' });
+				flashScene(0.9);
 			}
 			raf = requestAnimationFrame(tick);
 		};
@@ -134,13 +154,13 @@
 		// freeSpinIntroUpdate never shows a 3x number.
 		if (animT < 0) return { scale: 1, rotation: 0, glow: 0.45, alpha: 1 };
 		// lead: sign still dropping, number withheld entirely
-		if (animT < LEAD_S) return { scale: 3, rotation: 0, glow: 0, alpha: 0 };
-		if (animT < LEAD_S + SLAM_S) {
+		if (animT < leadS) return { scale: 3, rotation: 0, glow: 0, alpha: 0 };
+		if (animT < leadS + SLAM_S) {
 			// accelerating drop from 3x: the fall, not an ease-in-out settle
-			const p = (animT - LEAD_S) / SLAM_S;
+			const p = (animT - leadS) / SLAM_S;
 			return { scale: 3 - 2 * p * p, rotation: 0, glow: 0.18, alpha: 1 };
 		}
-		const t = animT - LEAD_S - SLAM_S;
+		const t = animT - leadS - SLAM_S;
 		const settle = t < SETTLE_S ? 1 - 0.14 * Math.sin((t / SETTLE_S) * Math.PI) : 1;
 		return {
 			scale: settle * (1 + 0.03 * Math.sin(t * 2.1)),

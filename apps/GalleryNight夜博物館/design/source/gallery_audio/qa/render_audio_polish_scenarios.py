@@ -17,7 +17,7 @@ def envelope(events,t):
   prev=e
  out[t>=prev['t']]=prev['v'];return out
 def db(a):return float(20*np.log10(max(float(a),1e-12)))
-selected=[(sys.argv[2],str(Path(sys.argv[1]).resolve()))] if len(sys.argv)>2 else [('fjord','FjordSaga維京長屋'),('gallery','GalleryNight夜博物館'),('spray','SprayMonkey塗鴉猴')]
+selected=[(sys.argv[2],str(Path(sys.argv[1]).resolve()))] if len(sys.argv)>2 else [('gallery','GalleryNight夜博物館'),('spray','SprayMonkey塗鴉猴')]
 for key,app in selected:
  root=Path(app) if Path(app).is_absolute() else R/'wp/apps'/app;src=root/f'design/source/{key}_audio';audio=root/'static/assets/audio/wild_alchemy';schedules=json.loads((src/'MIX_SCENARIOS.json').read_text());loops=json.loads((audio/'loop_windows.json').read_text());report={};samples={p.stem:decode(p) for p in (audio/'sfx').glob('*.wav')};bgm=decode(audio/'bgm_base.m4a')[:loops['bgm_base']['frames']]
  for name,plan in schedules.items():

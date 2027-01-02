@@ -1,0 +1,14 @@
+h2.png
+size:949,369
+filter:Linear,Linear
+pma:false
+plate
+bounds:2,2,328,365
+bulb
+bounds:332,2,172,350
+glow
+bounds:506,2,256,256
+puff
+bounds:764,2,128,128
+cap
+bounds:894,2,53,75

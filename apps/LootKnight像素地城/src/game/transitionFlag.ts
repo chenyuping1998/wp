@@ -20,7 +20,7 @@
  */
 
 /** the placeholder's three parts, ms at normal speed (TransitionAnimation divides by featureTimeScale) */
-export const TRANSITION_MS = { in: 400, hold: 400, out: 400 } as const;
+export const TRANSITION_MS = { in: 400, hold: 400, out: 620 } as const;
 
 export type FlagTiming = { inMs: number; holdMs: number; outMs: number };
 

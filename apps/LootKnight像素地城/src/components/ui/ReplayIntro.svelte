@@ -6,6 +6,8 @@
 
 	import { BOUNTY_BLADE_BET_MODE_META, FEATURE_BUYS } from '../../game/betModeMeta';
 	import { gameText } from '../../game/i18nText';
+	import { page } from '../../game/pageDot.svelte';
+	import '../../game/pixelFrames';
 
 	// Replay start card.
 	//
@@ -37,7 +39,6 @@
 	const pick = (key: Parameters<typeof gameText>[0], socialText: string) => (social ? socialText : gameText(key));
 
 	const L = {
-		badge: pick('replayBadge', 'REPLAY'),
 		title: pick('replayTitle', 'Play Replay'),
 		mode: pick('replayMode', 'Mode'),
 		baseBet: pick('replayBaseBet', 'Base Play'),
@@ -107,9 +108,8 @@
 </script>
 
 <!-- above the paytable/info layer: the round must not start behind an open panel -->
-<div class="replay-backdrop" style:z-index={zIndex.info + 10}>
+<div class="replay-backdrop {page.shape}" style:z-index={zIndex.info + 10} style:--d={`${page.dot}px`}>
 	<div class="replay-card" dir={rtl}>
-		<span class="replay-badge">{L.badge}</span>
 		<h2>{L.title}</h2>
 
 		<dl class="replay-rows">
@@ -149,18 +149,7 @@
 			</div>
 		</dl>
 
-		<!--
-			The play mark is drawn, not typed. It was a literal ▶ (U+25B6 BLACK
-			RIGHT-POINTING TRIANGLE), which most platforms hand to the colour emoji
-			font — so on the magenta button it arrived as a black-and-white system
-			glyph at whatever size and baseline that font chose, ignoring the button's
-			colour entirely. Same class of defect as the volatility bolts on the
-			opening card, same fix.
-		-->
 		<button class="replay-start" onclick={props.onstart}>
-			<svg class="replay-start-mark" viewBox="0 0 12 14" aria-hidden="true">
-				<path d="M1 1v12l10-6z" />
-			</svg>
 			{L.start}
 		</button>
 
@@ -169,243 +158,70 @@
 </div>
 
 <style lang="scss">
-	/* Capo Nostra palette: near-black card, gold trim, and the tier titles in
-	   Cinzel — the same treatment as the Buy Bonus card and the panel headings.
-	   What was here was Hot Miami's: indigo card, hot-magenta cost side, cyan win
-	   side. Replay is a screen the operator opens from a round history, so it is
-	   as player-facing as the paytable and cannot be the one panel still in the
-	   old game's colours. Cost stays the muted gold and the win the bright cream,
-	   so the two halves still separate without a second hue. */
-	.replay-backdrop {
-		position: fixed;
-		inset: 0;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		padding: 1rem;
-		background: rgba(var(--capo-ink-deep-rgb), 0.86);
-		overflow-y: auto;
+	@function dots($n) {
+		@return calc(var(--d) * #{$n});
 	}
-
+	.replay-backdrop { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(var(--capo-ink-deep-rgb), 0.8); }
 	.replay-card {
-		width: min(24rem, 100%);
-		max-height: 100%;
-		overflow-y: auto;
 		box-sizing: border-box;
-		padding: 0.5rem 0.7rem;
-		/* stepped slate plate (game/pixelFrames.ts) */
-		border: 24px solid transparent;
-		border-image: var(--lk-frame-panel) 32 fill / 24px stretch;
+		width: min(100vw, dots(236));
+		max-height: 100vh;
+		overflow-y: auto;
+		border: dots(24) solid transparent;
+		border-image: var(--pl-panel);
 		image-rendering: pixelated;
 		color: var(--capo-bone);
-		font-family: var(--gb-body-font, sans-serif);
+		font: 400 max(12px, dots(5.334)) / 1.3 var(--gb-body-font);
 		text-align: center;
+		padding-bottom: dots(4);
 	}
-
-	.replay-badge {
-		display: inline-block;
-		padding: 0.2rem 0.7rem;
-		background: var(--capo-gold);
-		box-shadow: 3px 3px 0 var(--capo-ink-deep);
-		color: var(--capo-ink-deep);
-		font-family: var(--hm-title-font, sans-serif);
-		font-weight: 800;
-		font-size: 0.7rem;
-		letter-spacing: 0.08em;
-	}
-
 	h2 {
-		margin: 0.55rem 0 1rem;
-		font-family: var(--hm-title-font, serif);
-		font-weight: 700;
-		font-size: 1.5rem;
-		letter-spacing: 0.08em;
-		color: var(--capo-gold-light);
-		text-shadow: 3px 3px 0 var(--capo-ink-deep);
+		height: dots(24);
+		margin: 0 0 dots(6);
+		border: solid transparent;
+		border-width: 0 dots(26);
+		border-image: var(--pl-ribbon);
+		font: 700 dots(8) / #{dots(19)} var(--hm-title-font);
+		text-transform: uppercase;
+		white-space: nowrap;
+		text-shadow: var(--d) var(--d) 0 #681d36;
 	}
-
-	.replay-rows {
-		margin: 0;
-		padding: 0.85rem;
-		background: var(--capo-ink-deep);
-		box-shadow:
-			inset 3px 3px 0 #000,
-			inset -3px -3px 0 var(--lk-stone);
-		text-align: left;
-	}
-
-	.row {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 1rem;
-		padding: 0.32rem 0;
-		font-size: 0.85rem;
-	}
-
-	/* a blank line between the cost group and the win group, so the two read as
-	   separate halves rather than one long list */
-	.row.spacer {
-		margin-top: 0.7rem;
-	}
-
-	.row.highlight {
-		margin-top: 0.15rem;
-		padding: 0.45rem 0.55rem;
-		background: var(--lk-slate);
-	}
-
-	dt {
-		opacity: 0.75;
-	}
-
-	dd {
-		margin: 0;
-		font-weight: 700;
-	}
-
-	.accent {
-		color: var(--capo-gold);
-	}
-	.win {
-		color: var(--capo-gold-light);
-	}
-	.big {
-		font-size: 1.05rem;
-	}
-
+	.replay-rows { margin: 0; border: dots(8) solid transparent; border-image: var(--pl-well); }
+	.row { display: flex; align-items: center; justify-content: space-between; gap: dots(6); padding: dots(2) dots(3); text-align: start; }
+	/* the stake's half and the win's */
+	.spacer { margin-top: dots(3); border-top: var(--d) solid var(--lk-stone); padding-top: dots(4); }
+	.highlight { font-weight: 700; }
+	dt { color: var(--capo-parchment); }
+	dd { margin: 0; font-weight: 700; color: var(--capo-gold); white-space: nowrap; }
+	.win { color: var(--capo-gold-light); }
+	.big { font: 700 dots(6.667) / 1.2 var(--hm-number-font); }
 	.replay-start {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		gap: 0.5rem;
 		width: 100%;
-		margin-top: 1rem;
-		padding: 0.2rem 1rem;
-		border: 12px solid transparent;
-		border-image: var(--lk-btn-gold) 32 fill / 12px stretch;
-		border-radius: 0;
-		image-rendering: pixelated;
+		margin-top: dots(6);
+		box-sizing: border-box;
+		min-height: dots(28);
+		padding: 0 dots(8);
+		border: solid transparent;
+		border-width: dots(9) dots(10);
+		border-image: var(--pl-gold);
 		background: none;
-		box-shadow: none;
+		image-rendering: pixelated;
+		font: 700 dots(6.667) / 1.2 var(--hm-title-font);
 		color: var(--capo-ink-deep);
-		font-family: var(--hm-title-font, serif);
-		font-size: 1.05rem;
-		font-weight: 700;
 		cursor: pointer;
-		transition:
-			filter 0.2s ease,
-			transform 0.1s ease;
+		&:hover { border-image: var(--pl-gold-lit); }
+		&:active { border-image: var(--pl-gold-down); }
+		&:focus-visible { outline: var(--d) solid var(--capo-bone); }
 	}
-
-	/* Sized off the label rather than in rem, so the mark tracks the button text
-	   at any root size. `currentColor` is the point of drawing it: it takes the
-	   button's own ink, which the emoji glyph could not. */
-	.replay-start-mark {
-		height: 0.85em;
-		width: auto;
-		fill: currentColor;
-		flex: none;
-	}
-
-	.replay-start:hover {
-		border-image-source: var(--lk-btn-gold-lit);
-	}
-	.replay-start:active {
-		transform: translateY(2px);
-	}
-
-	.replay-foot {
-		margin: 0.7rem 0 0;
-		font-size: 0.7rem;
-		opacity: 0.6;
-	}
-
-	/* Short landscape windows (pop-out L 800x450, pop-out S 400x225): the card
-	   must fit with Start Replay on screen, no scrolling (self-check 2026-11-14
-	   [243]: the button was at y 306-345 of a 225 px window). The rows go into
-	   two columns, the cost half left and the win half right, and everything
-	   tightens. */
-	@media (max-height: 34rem) and (min-aspect-ratio: 4/3) {
-		.replay-backdrop {
-			padding: 0.5rem;
-		}
-		.replay-card {
-			width: min(36rem, 100%);
-			padding: 0.8rem 1rem;
-		}
-		h2 {
-			margin: 0.3rem 0 0.55rem;
-			font-size: 1.2rem;
-		}
-		.replay-rows {
-			display: grid;
-			grid-template-columns: 1fr 1fr;
-			grid-template-rows: repeat(4, auto);
-			grid-auto-flow: column;
-			column-gap: 1.2rem;
-			padding: 0.55rem 0.7rem;
-			align-content: start;
-		}
-		.row,
-		.row.spacer {
-			margin-top: 0;
-			padding: 0.22rem 0;
-			font-size: 0.8rem;
-		}
-		.row.highlight {
-			margin-top: 0.1rem;
-			padding: 0.3rem 0.45rem;
-		}
-		.replay-start {
-			margin-top: 0.6rem;
-			padding: 0.55rem 1rem;
-		}
-		.replay-foot {
-			margin-top: 0.4rem;
-		}
-	}
-
-	@media (max-height: 17rem) and (min-aspect-ratio: 4/3) {
-		.replay-backdrop {
-			padding: 0.25rem;
-		}
-		.replay-card {
-			padding: 0.4rem 0.7rem 0.45rem;
-			border-radius: 10px;
-		}
-		.replay-badge {
-			font-size: 0.6rem;
-			padding: 0.1rem 0.5rem;
-		}
-		h2 {
-			margin: 0.15rem 0 0.3rem;
-			font-size: 0.95rem;
-		}
-		.replay-rows {
-			padding: 0.3rem 0.5rem;
-			column-gap: 0.8rem;
-		}
-		.row,
-		.row.spacer {
-			padding: 0.1rem 0;
-			font-size: 0.66rem;
-			gap: 0.5rem;
-		}
-		.row.highlight {
-			padding: 0.15rem 0.35rem;
-		}
-		.big {
-			font-size: 0.78rem;
-		}
-		.replay-start {
-			margin-top: 0.35rem;
-			padding: 0.35rem 0.8rem;
-			font-size: 0.85rem;
-		}
-		.replay-foot {
-			margin-top: 0.2rem;
-			font-size: 0.58rem;
-		}
+	.replay-foot { margin: dots(5) 0 0; font-size: max(10px, dots(4)); color: var(--capo-parchment); }
+	/* a short window: the two halves side by side, so that the plate that starts it is on the screen (self-check 11-14 [243]) */
+	.small {
+		.replay-card { width: min(100vw, dots(326)); padding: 0; border-width: dots(8) dots(16); border-image-width: dots(24); }
+		h2 { margin-bottom: dots(2); }
+		.replay-rows { display: grid; grid: auto-flow / 1fr 1fr; grid-template-rows: repeat(4, auto); grid-auto-flow: column; column-gap: dots(6); padding: 0; margin: 0 dots(4); }
+		.row { padding: var(--d) 0; }
+		.spacer { margin: 0; border: 0; }
+		.replay-start { width: dots(180); margin-top: dots(3); }
+		.replay-foot { margin-top: dots(2); }
 	}
 </style>

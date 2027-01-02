@@ -113,7 +113,7 @@ export type BookHero = {
 export type SuperHit = { kind: 'column' | 'row'; index: number; cells: Position[] };
 
 /** The super move, after the reveal: every cell of every hit is W for this spin's lines. */
-type BookEventSuperMove = { index: number; type: 'superMove'; hits: SuperHit[] };
+type BookEventSuperMove = { index: number; type: 'superMove'; hits: SuperHit[]; /** one-spin super modes only (12-21): multiplies the whole spin, 1 = none */ multiplier?: number };
 
 /** Free games, after the spin's setTotalWin: one punch per winning line (2 when its run holds a W). */
 type BookEventDamage = {

@@ -2,9 +2,9 @@ import { onMount } from 'svelte';
 import * as PIXI from 'pixi.js';
 import { getContextApp, getContextParent } from 'pixi-svelte';
 
-import { DISPLAY_FONT, DISPLAY_FONT_WEIGHT } from './fonts';
-import { SYMBOL_WIDTH, SYMBOL_HEIGHT, BOARD_SIZES, reelCenterX, rowCenterY } from './constants';
-import { UI_COLORS } from './palette';
+import { BOARD_ART_DOT, SYMBOL_WIDTH, SYMBOL_HEIGHT, BOARD_SIZES, reelCenterX, rowCenterY } from './constants';
+import { BONE, GOLD_LIGHT, UI_COLORS } from './palette';
+import { dotsWide, pixelPlate, pixelText } from './pixelText';
 
 /**
  * Shared plumbing for the expanded-reel presentations (CarRun, DuelReel,
@@ -85,131 +85,30 @@ export const growRect = (reel: number, row: number, p: number) => {
 
 /**
  * Multiplier grades (SPEC §0: >= 10, >= 50, 200 graded by colour, shake and
- * sound). Vermilion is reserved for the payoff beats; the top grade turns gold.
+ * sound).
  */
 export const multiplierGrade = (multiplier: number) => (multiplier >= 200 ? 3 : multiplier >= 50 ? 2 : multiplier >= 10 ? 1 : 0);
 
-/** the multiplier lettering everywhere (1123C): one style, plateNumberStyle below */
-export const multiplierStyle = (multiplier: number, fontSize: number) => plateNumberStyle(multiplier, fontSize);
-
-export const multiplierText = (multiplier: number, fontSize: number) => {
-	const text = new PIXI.Text({ text: `×${multiplier}`, style: multiplierStyle(multiplier, fontSize) });
-	text.anchor.set(0.5);
-	return text;
-};
-
 /**
- * Multiplier colour by range (12-05, 「倍率不同區間大小可以給不同顏色」, five tiers like Saucer's badges and Swing's
- * records), all on the master palette and dark enough to read on the plates' cream face; the ink edge stays:
- *   ×2–4 steel blue · ×5–9 moss green · ×10–49 vermilion · ×50–199 royal purple (gold halo) · ×200+ gold (red halo)
+ * A multiplier's plate (hud/multiplier_plate_0/1/2: green, blue from 10x, red and gold from 50x), the same on every road
+ * and in every duel. The figures are twice the board's dot and the plate is cut to their length: ×5 to ×200 all fit one
+ * cell. (12-25: they were set in the grade's own dark colour, made for a cream plate, at half this size.)
  */
-export const MULTIPLIER_TIERS = [
-	{ from: 200, fill: 0xe6a64b, halo: 0xd34242 },
-	{ from: 50, fill: 0x7e4488, halo: 0xe6a64b },
-	{ from: 10, fill: 0xd34242, halo: undefined },
-	{ from: 5, fill: 0x507471, halo: undefined },
-	{ from: 0, fill: 0x405988, halo: undefined },
-] as const;
-export const multiplierTier = (multiplier: number) => MULTIPLIER_TIERS.find((t) => multiplier >= t.from) ?? MULTIPLIER_TIERS[4];
-
-/**
- * The number on a multiplier plate (hud/multiplier_plate_*): the tier's colour with an ink edge on the plate's
- * cream face. Grades also grow the type; the top two tiers add a halo.
- */
-export const plateNumberStyle = (multiplier: number, fontSize: number) => {
-	const grade = multiplierGrade(multiplier);
-	const tier = multiplierTier(multiplier);
-	return new PIXI.TextStyle({
-		fontFamily: DISPLAY_FONT,
-		fontWeight: DISPLAY_FONT_WEIGHT,
-		fontSize: fontSize * (1 + grade * 0.08),
-		fill: tier.fill,
-		stroke: { color: UI_COLORS.ink, width: Math.max(4, fontSize / 9), join: 'round' },
-		dropShadow: tier.halo !== undefined ? { color: tier.halo, alpha: 0.65, blur: 8, distance: 0, angle: 0 } : undefined,
-		align: 'center',
-	});
+const PLATE = { dot: 2, pad: 7, height: 28 } as const;
+export const makeMultiplierPlate = (multiplier: number, plates: readonly PIXI.Texture[]) => {
+	const grade = Math.min(2, multiplierGrade(multiplier));
+	const text = `×${multiplier}`;
+	const across = Math.ceil((dotsWide(text) * PLATE.dot) / 2 + PLATE.pad) * 2;
+	const figures = pixelText(text, BOARD_ART_DOT, PLATE.dot, grade === 2 ? GOLD_LIGHT : BONE);
+	// (a dot up: the shadow hangs two below)
+	figures.y -= BOARD_ART_DOT;
+	const plate = new PIXI.Container();
+	plate.addChild(pixelPlate(plates[grade], across, PLATE.height, BOARD_ART_DOT), figures);
+	plate.visible = false;
+	return { plate, width: across * BOARD_ART_DOT, height: PLATE.height * BOARD_ART_DOT };
 };
-
-/**
- * A racing kerb round a rect (Hairpin Heat's warning frame: the car's omen in racing red + cream; the
- * scatter tease, the score preview and the SLASH line in old gold + cream via flameFrame.ts, 1123D).
- * Blocks alternate `colour` and cream along the edge with an ink line either side; the blocks crawl round the frame with `t`. `strength` thickens it. Normal blend
- * (it is paint, not light).
- */
-export const drawKerbFrame = (
-	g: PIXI.Graphics,
-	rect: { x: number; y: number; width: number; height: number },
-	t: number,
-	alpha: number,
-	strength = 1,
-	/** the kerb's coloured blocks: racing red only for the car's own omen; every other warning frame
-	 *  (scatter tease, score preview, the extra-spin line) is old gold + cream (brief 1123D §4) */
-	colour: number = UI_COLORS.vermilion,
-) => {
-	g.clear();
-	if (alpha <= 0.01) return;
-	const w = 7 * strength;
-	const block = 18 * Math.max(0.8, strength);
-	const crawl = (t * 40) % (block * 2);
-	// ink bed under the blocks
-	g.rect(rect.x - w / 2 - 2, rect.y - w / 2 - 2, rect.width + w + 4, rect.height + w + 4).stroke({ width: w + 4, color: UI_COLORS.ink, alpha });
-	// walk the perimeter (clockwise from the top-left) in blocks
-	const W = rect.width;
-	const H = rect.height;
-	const P = 2 * (W + H);
-	const at = (d: number): [number, number] => {
-		d = ((d % P) + P) % P;
-		if (d < W) return [rect.x + d, rect.y];
-		if (d < W + H) return [rect.x + W, rect.y + (d - W)];
-		if (d < 2 * W + H) return [rect.x + W - (d - W - H), rect.y + H];
-		return [rect.x, rect.y + H - (d - 2 * W - H)];
-	};
-	const corners = [W, W + H, 2 * W + H, P];
-	let i = 0;
-	for (let d = -crawl; d < P; d += block, i++) {
-		const d0 = Math.max(0, d);
-		let d1 = Math.min(P, d + block);
-		if (d1 <= d0) continue;
-		const blockColour = i % 2 === 0 ? colour : UI_COLORS.paper;
-		// split a block at a corner so it turns with the frame
-		let from = d0;
-		for (const c of corners) {
-			if (c > from && c < d1) {
-				const [ax, ay] = at(from);
-				const [bx, by] = at(c);
-				g.moveTo(ax, ay).lineTo(bx, by).stroke({ width: w, color: blockColour, alpha, cap: 'square' });
-				from = c;
-			}
-		}
-		const [ax, ay] = at(from);
-		const [bx, by] = at(d1 - 0.001);
-		g.moveTo(ax, ay).lineTo(bx, by).stroke({ width: w, color: blockColour, alpha, cap: 'butt' });
-		d1 = 0;
-	}
-};
-
-/**
- * A multiplier plate (hud/multiplier_plate_0/1/2) sized for a reel (brief 1123D §4): `height` board units
- * tall at the art's aspect, but never wider than PLATE_MAX_CELL of the cell width (the 50x / 200x plates
- * are longer banners); the number is fitted to the plain face between the laurels and shrinks with it.
- * Used by CarRun, DuelReel and SlashReel so every road wears the same plate.
- */
-export const PLATE_MAX_CELL = 0.96;
-/** the plain face between the laurels, as a share of the plate */
-export const PLATE_FACE = { w: 0.62, h: 0.72 };
-export const fitPlate = (back: PIXI.Sprite, num: PIXI.Text, height: number, maxWidth: number) => {
-	const tw = Math.max(1, back.texture.width);
-	const th = Math.max(1, back.texture.height);
-	const h = Math.min(height, (maxWidth * th) / tw);
-	back.height = h;
-	back.scale.x = back.scale.y;
-	const w = back.width;
-	// the display face's caps measure ~0.43 of its text box (stroke, line gap, padding)
-	num.scale.set(1);
-	const fit = Math.min(2, (w * PLATE_FACE.w) / Math.max(1, num.width), (h * PLATE_FACE.h) / Math.max(1, num.height * 0.43));
-	num.scale.set(fit);
-	return { width: w, height: h };
-};
+/** onto the board's dots, so that a plate's pixels lie on the symbols' */
+export const onDot = (at: number) => Math.round(at / BOARD_ART_DOT) * BOARD_ART_DOT;
 
 /**
  * WILD lettering and plate on one road strip (brief 1123D §4): where the plate shares a cell with the

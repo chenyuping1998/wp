@@ -11,16 +11,14 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { Tween } from 'svelte/motion';
-	import { Graphics, Rectangle, Sprite } from 'pixi-svelte';
+	import { Graphics, Sprite } from 'pixi-svelte';
 	import type { Graphics as PixiGraphics } from 'pixi.js';
-	import { stateBet } from 'state-shared';
 
 	import { getContext } from '../game/context';
-	import { UI_COLORS } from '../game/palette';
-	import { BOARD_ART_DOT, BOARD_FRAME_ART, BOARD_SIZES, SYMBOL_WIDTH, BOARD_DIMENSIONS } from '../game/constants';
-	import { createFlameFrame } from '../game/flameFrame';
-	import { boardLook, WIN_SCRIM, winScrimOn, DARK_PANEL_TINT, DARK_BACKING } from '../game/boardLook';
-	import { getContextApp, getContextParent } from 'pixi-svelte';
+	import { INK_DEEP } from '../game/palette';
+	import { BOARD_ART_DOT, BOARD_FRAME_ART, BOARD_SIZES } from '../game/constants';
+	import { drawRunningLight } from '../game/runningLight';
+	import { WIN_SCRIM } from '../game/boardLook';
 
 	const context = getContext();
 
@@ -30,9 +28,6 @@
 		width: BOARD_FRAME_ART.width * BOARD_ART_DOT,
 		height: BOARD_FRAME_ART.height * BOARD_ART_DOT,
 	};
-	/** board backing under the cream board panel (hud/board_panel.jpg): cream, with faint sand reel seams */
-	const BACKING = boardLook === 'b' ? DARK_BACKING : UI_COLORS.paper;
-	const SEPARATOR = UI_COLORS.sand;
 
 	const housing = $derived.by(() => {
 		const layout = context.stateGameDerived.boardLayout();
@@ -50,39 +45,37 @@
 		};
 	});
 
-	// 12-02 board-look trial a/b: follows the same thing that dims the cells (Board.svelte winningCells)
+	// follows the same thing that dims the cells (Board.svelte winningCells)
 	const winScrim = new Tween(0, { duration: WIN_SCRIM.fade * 1000 });
 	$effect(() => {
-		if (!winScrimOn) return;
 		winScrim.target = context.stateGame.winningCells.length > 0 ? 1 : 0;
 	});
 
 	const drawBacking = (g: PixiGraphics) => {
-		g.clear();
 		const w = housing.win;
-		g.rect(w.x - 4, w.y - 4, w.width + 8, w.height + 8).fill(BACKING);
-		for (let i = 1; i < BOARD_DIMENSIONS.x; i++) {
-			const x = w.x + i * SYMBOL_WIDTH * housing.k;
-			// the cards carry their own frames now: the separators stay as a faint seam
-			g.rect(x - 1, w.y + 6, 2, w.height - 12).fill({ color: SEPARATOR, alpha: 0.35 });
-		}
+		g.clear().rect(w.x - 4, w.y - 4, w.width + 8, w.height + 8).fill(INK_DEEP);
 	};
 
-	// mode ambience: in the free games the housing breathes in old gold; the
-	// base game stays clean.
-	const ambienceColor = $derived(context.stateGame.gameType === 'freegame' ? UI_COLORS.gold : null);
+	// ── the frame of the room the game is in ──────────────────────────────────
+	const FRAMES = {
+		base: { frame: 'bbBoardFrame', seams: undefined, light: [] },
+		// molten rock behind the stones, the witch-light of the lair behind its own: they breathe in the palette's steps
+		FG: { frame: 'lkFrameFg', seams: 'lkSeamsFg', light: [0x9c263d, 0xd34242, 0xed713e, 0xe6a64b, 0xffce73, 0xe6a64b, 0xed713e, 0xd34242] },
+		SFG: { frame: 'lkFrameSfg', seams: 'lkSeamsSfg', light: [0x562b60, 0x7e4488, 0xa469a4, 0xe7d8bc, 0xa469a4, 0x7e4488] },
+	} as const;
+	const room = $derived(FRAMES[context.stateGame.gameType === 'freegame' ? (context.stateGame.bonusType ?? 'FG') : 'base']);
+	/** the drawing: it reaches past the housing */
+	const art = $derived.by(() => {
+		const past = BOARD_FRAME_ART.margin * BOARD_ART_DOT * housing.k;
+		return { x: housing.x - past, y: housing.y - past, width: housing.width + 2 * past, height: housing.height + 2 * past };
+	});
 
-	let pulse = $state(0);
+	/** eighths of a second: the light in the joints */
+	let step = $state(0);
 	onMount(() => {
-		// frame clock (was a 33 ms interval — the glow breathed at 30 steps a second)
-		let pulseRaf = 0;
-		const pulseTick = (now: number) => {
-			pulse = 0.5 + 0.5 * Math.sin(now / 620);
-			pulseRaf = requestAnimationFrame(pulseTick);
-		};
-		pulseRaf = requestAnimationFrame(pulseTick);
+		const beat = setInterval(() => (step += 1), 125);
 		return () => {
-			cancelAnimationFrame(pulseRaf);
+			clearInterval(beat);
 			cancelAnimationFrame(impactRaf);
 			cancelAnimationFrame(glowRaf);
 		};
@@ -132,70 +125,25 @@
 		impactRaf = requestAnimationFrame(step);
 	};
 
-	const drawAmbience = (g: PixiGraphics) => {
-		g.clear();
-		// The feature glow can be lit while gameType is still 'basegame' — the
-		// trigger fires boardFrameGlowShow before the free game starts — so fall
-		// back to the feature magenta rather than bailing out on a null colour.
-		const colour = ambienceColor ?? UI_COLORS.gold;
-		if (ambienceColor === null && featureGlow <= 0) return;
-		const { x, y, width: w, height: h } = housing;
-		// `featureGlow` adds a second, much brighter set of the same three strokes
-		// on top of the idle ambience, and widens them, so the housing visibly
-		// lights up on the trigger instead of only changing hue.
-		const lift = featureGlow;
-		const layers: [number, number][] = [
-			[34 + 22 * lift, (0.05 + 0.06 * pulse) * (1 + 2.2 * lift)],
-			[20 + 14 * lift, (0.09 + 0.09 * pulse) * (1 + 2.4 * lift)],
-			[10 + 8 * lift, (0.14 + 0.12 * pulse) * (1 + 2.6 * lift)],
-		];
-		// Pixi 8: the path has to be stroked explicitly. Under v7's `lineStyle`
-		// these three layers drew nothing, which is why the reel housing read as a
-		// flat panel with a hairline edge — its ambient glow was never rendered.
-		for (const [width, alpha] of layers) {
-			g.roundRect(x, y, w, h, 40);
-			g.stroke({ width, color: colour, alpha });
-		}
-	};
-
-	// Feature glow — drawn, not a Spine.
-	//
-	// This used to play `reelhouse_glow_start/idle/exit` out of
-	// assets/spines/reelhouse, whose skeleton shipped with
-	// `"images": "D:/Cristina/TWIST GAMES/reel_frame"` baked into it. Twist Gaming
-	// is a real studio publishing on Stake; carrying their working path inside our
-	// submission is an originality problem before it is an aesthetic one, and
-	// Stake's guidelines make asset IP grounds for rejection outright.
-	//
-	// The replacement is the ambience pass that was already here, driven harder:
-	// same three concentric strokes, same palette, ramped up on show and down on
-	// hide. It is one number rather than three animation states, so there is no
-	// completion callback to miss and no way for the glow to get stuck on — which
-	// the Spine version could, since `reelhouse_glow_exit` only cleared the track
-	// if its `complete` listener ever fired.
-	const GLOW_IN_MS = 520;
-	const GLOW_OUT_MS = 420;
-	let featureGlow = $state(0);
+	// ── the free games won: for two seconds the gold of the frame flares and lights run round it ──
+	const TRIGGER_S = 2;
+	let trigger = $state(-1);
 	let glowRaf = 0;
-
-	const rampGlow = (to: number, ms: number) => {
+	const runTrigger = () => {
 		cancelAnimationFrame(glowRaf);
-		const from = featureGlow;
 		const start = performance.now();
-		const step = (now: number) => {
-			const p = Math.min(1, (now - start) / ms);
-			// easeOutCubic on the way in, linear out — arriving should feel like a
-			// light coming on, leaving should just get out of the way
-			const e = to > from ? 1 - (1 - p) ** 3 : p;
-			featureGlow = from + (to - from) * e;
-			if (p < 1) glowRaf = requestAnimationFrame(step);
+		const tick = (now: number) => {
+			const t = (now - start) / 1000;
+			trigger = t < TRIGGER_S ? Math.max(0, t) : -1;
+			if (t < TRIGGER_S) glowRaf = requestAnimationFrame(tick);
 		};
-		glowRaf = requestAnimationFrame(step);
+		glowRaf = requestAnimationFrame(tick);
 	};
+	const flare = $derived(trigger < 0 ? 0 : Math.min(1, trigger / 0.12, (TRIGGER_S - trigger) / 0.4) * (Math.floor(trigger * 8) % 2 ? 0.4 : 1));
 
 	context.eventEmitter.subscribeOnMount({
-		boardFrameGlowShow: () => rampGlow(1, GLOW_IN_MS),
-		boardFrameGlowHide: () => rampGlow(0, GLOW_OUT_MS),
+		boardFrameGlowShow: runTrigger,
+		boardFrameGlowHide: () => (trigger = -1),
 		boardFrameImpact: ({ strength }) => runImpact(strength ?? 1),
 		scorePreview: ({ grade, seconds }) =>
 			new Promise<void>((resolve) => {
@@ -220,56 +168,26 @@
 	let burn = $state(0);
 	let burnT = $state(0);
 	let burnGrade = $state<1 | 2>(1);
-	// the score preview burns the frame with rows of the fx/flame loop
-	const app = getContextApp();
-	const flames = createFlameFrame((app.stateApp.loadedAssets ?? {}) as Record<string, unknown>);
-	flames.view.zIndex = 40;
-	getContextParent().addToParent(flames.view);
-	$effect(() => {
-		flames.draw(housing, burnT, burn, burnGrade === 2 ? 2.2 : 1.5);
-	});
+	// the score preview: lights run round the frame, thicker and twice as fast for the second grade
 	const drawBurn = (g: PixiGraphics) => {
-		if (burn <= 0) {
-			g.clear();
-			return;
-		}
-		g.clear();
-		if (burnGrade === 2) {
-			// the second grade burns white-gold on top
-			g.roundRect(housing.x - 4, housing.y - 4, housing.width + 8, housing.height + 8, 14);
-			g.stroke({ width: 10, color: 0xfff0b0, alpha: 0.7 * burn * (0.8 + 0.2 * Math.sin(burnT * 31)) });
-		}
+		const dot = BOARD_ART_DOT * housing.k;
+		if (burn <= 0.01 && trigger >= 0) drawRunningLight(g, housing, trigger, Math.min(1, trigger / 0.12, (TRIGGER_S - trigger) / 0.4), { dot, thick: 4, lap: 0.91 });
+		else drawRunningLight(g, housing, burnT, burn, { dot, ...(burnGrade === 2 ? { thick: 4, lap: 0.91 } : {}) });
 	};
 </script>
 
-<Graphics zIndex={-2} draw={drawAmbience} />
-
-
 <Graphics draw={drawBacking} />
-<!-- review 2026-11-18: the painted indigo seigaiha cloth (art r7) instead of the flat fill -->
-<Sprite key="bbBoardPanel" x={housing.win.x} y={housing.win.y} width={housing.win.width} height={housing.win.height} tint={boardLook === 'b' ? DARK_PANEL_TINT : 0xffffff} />
-{#if winScrimOn && winScrim.current > 0.005}
-	<!-- 12-02 board-look trial a/b: the seams go dark with the dimmed cells while a win is shown -->
-	<Graphics
-		alpha={winScrim.current}
-		draw={(g) => {
-			const w = housing.win;
-			g.clear().rect(w.x - 4, w.y - 4, w.width + 8, w.height + 8).fill({ color: WIN_SCRIM.color, alpha: WIN_SCRIM.alpha });
-		}}
-	/>
-{/if}
-<Sprite key="bbBoardFrame" x={housing.x} y={housing.y} width={housing.width} height={housing.height} zIndex={30} roundPixels />
-{#if impact.flash > 0}
-	<Rectangle
-		x={housing.x}
-		y={housing.y}
-		width={housing.width}
-		height={housing.height}
-		borderRadius={14}
-		backgroundAlpha={0}
-		borderColor={0xfff0c0}
-		borderWidth={8}
-		alpha={impact.flash}
-	/>
-{/if}
+<!-- the seams go dark with the dimmed cells while a win is shown -->
+<Graphics
+	alpha={winScrim.current}
+	visible={winScrim.current > 0.005}
+	draw={(g) => {
+		const w = housing.win;
+		g.clear().rect(w.x - 4, w.y - 4, w.width + 8, w.height + 8).fill({ color: WIN_SCRIM.color, alpha: WIN_SCRIM.alpha });
+	}}
+/>
+<Sprite key={room.frame} {...art} zIndex={30} />
+<Sprite key={room.seams ?? 'lkSeamsFg'} {...art} zIndex={30} visible={!!room.seams} tint={room.light[step % Math.max(1, room.light.length)] ?? 0xffffff} />
+<!-- a blow, or the free games won -->
+<Sprite key="lkFrameGilt" {...art} zIndex={31} alpha={Math.max(Math.min(1, impact.flash * 2), flare)} />
 <Graphics zIndex={40} draw={drawBurn} />

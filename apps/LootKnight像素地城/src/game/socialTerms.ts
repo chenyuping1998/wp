@@ -46,17 +46,6 @@ export const getSocialTerms = () => {
 		// replacement for "buy bonus" is "get bonus" rather than the mechanical
 		// "play bonus", so the heading follows that.
 		featureMenuTitle: pick('BUY A FEATURE', 'GET A FEATURE'),
-		featureMenuLede: pick(
-			// The RTP sentence was removed rather than restated. It used to say every
-			// feature plays at the base game's rate, which stopped being true when
-			// the modes were spread across a range (94.58-94.78% as of the
-			// 2026-09-03 retarget) — and an RTP claim on the buy screen is a
-			// compliance surface, not flavour text. The exact per-mode figures are
-			// in the rules panel's mode table, which reads them from the maths
-			// config and therefore cannot drift.
-			'Go straight to a feature, for the multiple of your bet shown on its card.',
-			'Go straight to a feature, for the multiple of your amount shown on its card.',
-		),
 		insufficientForMode: pick('Balance too low for this feature.', 'Balance too low for this feature.'),
 
 		// "pay" is restricted in social play just as "bet" is

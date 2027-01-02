@@ -34,16 +34,13 @@ function checkAtlas(name) {
 	return entries.length;
 }
 
+// (the rival's drawings left the build on 2027-01-01: only ?lap=car / ?duel=cars in the dev build drew them)
 const launch = checkAtlas('car_launch');
 const drive = checkAtlas('car_drive');
-const rivalLaunch = checkAtlas('rival_launch');
-const rivalDrive = checkAtlas('rival_drive');
-const { sequence, rivalSequence, moveStep, smokeStep, driveTicks } = CAR_SHEET;
+const { sequence, moveStep, smokeStep, driveTicks } = CAR_SHEET;
 
 assert(sequence.length > 0 && sequence[0] === 0, 'Launch must start at its rest drawing');
 assert(sequence.every((drawing) => validIndex(drawing, launch)), 'Launch sequence references a missing drawing');
-assert(rivalSequence.length === sequence.length && rivalSequence[0] === 0, 'Rival launch sequence must match the steps');
-assert(rivalSequence.every((drawing) => validIndex(drawing, rivalLaunch)), 'Rival launch sequence references a missing drawing');
 assert(validIndex(moveStep, sequence.length) && validIndex(smokeStep, sequence.length),
 	'Move or smoke step is outside the launch sequence');
 assert(positiveInt(CAR_FPS) && positiveInt(driveTicks), 'Invalid drive loop timing');
@@ -63,10 +60,10 @@ function checkLaunch(holds, speed) {
 const normal = checkLaunch(launchHolds(false), 'Normal');
 const turbo = checkLaunch(launchHolds(true), 'Turbo');
 assert(turbo < normal, 'Turbo launch must be shorter than normal');
-for (const count of [drive, rivalDrive]) {
+for (const count of [drive]) {
 	for (let i = 0; i <= count; i++) {
 		assert.equal(carDriveDrawingAt((i + 0.5) * driveTicks / CAR_FPS, count), i % count,
 			'Drive drawing order or wrap');
 	}
 }
-console.log(`check_car_timeline OK — knight ${launch} launch / ${drive} drive, boss ${rivalLaunch} launch / ${rivalDrive} drive, ${normal} normal / ${turbo} turbo ticks`);
+console.log(`check_car_timeline OK — knight ${launch} launch / ${drive} drive, ${normal} normal / ${turbo} turbo ticks`);

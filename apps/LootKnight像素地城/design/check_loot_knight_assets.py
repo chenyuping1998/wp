@@ -15,6 +15,8 @@ SOUND = STATIC / 'audio'
 palette = json.loads((APP / 'design/palette_master.json').read_text(encoding='utf-8'))
 colors = {tuple(bytes.fromhex(color[1:])) for color in palette['colors']}
 assert len(colors) == 32 and palette['artPixelsPerCell'] == [64, 42]
+# the cut stones have tones of their own (design/gem3d.py RAMPS)
+gems = colors | {tuple(bytes.fromhex(color[1:])) for color in palette['gems']}
 
 registries = ''.join((APP/'src/game'/file).read_text(encoding='utf-8') for file in ('assets.ts', 'assetsBounty.ts'))
 refs = set(re.findall(r'sprites/lootKnight/([a-zA-Z0-9_/.-]+\.(?:png|webp|json))', registries))
@@ -40,21 +42,14 @@ for ref in sorted(refs):
     with Image.open(path) as image:
         rgba = image.convert('RGBA')
         entries = rgba.getcolors(maxcolors=64)
-        if ref == 'hud/board_frame_v2.png':
-            assert rgba.size == (350, 238), ref
-            shadow = (*bytes.fromhex('151321'), 128)
-            for y in range(rgba.height):
-                for x in range(rgba.width):
-                    pixel = rgba.getpixel((x, y))
-                    if 15 <= x < 335 and 14 <= y < 224:
-                        if x < 17 or y < 16:
-                            assert pixel == shadow, (ref, x, y)
-                        else:
-                            assert pixel[3] == 0, (ref, x, y)
-                    else:
-                        assert pixel[3] == 0 or (pixel[3] == 255 and pixel[:3] in colors), (ref, x, y)
-            continue
-        assert entries is not None and all(pixel[3] == 0 or (pixel[3] == 255 and pixel[:3] in colors) for _, pixel in entries), ref
+        if re.match(r'hud/board_(frame|seams|gilt)', ref):
+            # the frame round the reels (constants.ts BOARD_FRAME_ART + margin): it hangs over the board by a dot or two at most
+            assert rgba.size == (378, 266), ref
+            assert rgba.crop((29 + 6, 28 + 12, 29 + 320 - 6, 28 + 210 - 12)).getbbox() is None, ref
+            assert all(p[3] in (0, 255) or p == (0x15, 0x13, 0x21, 128) for _, p in entries), ref
+            entries = [e for e in entries if e[1][3] != 128]  # the shade it throws on the cells
+        allowed = gems if re.fullmatch(r'symbols/L\d\.png', ref) else colors
+        assert entries is not None and all(pixel[3] == 0 or (pixel[3] == 255 and pixel[:3] in allowed) for _, pixel in entries), ref
 
 sound = (APP/'src/components/Sound.svelte').read_text(encoding='utf-8')
 tracks = {SOUND/path for path in re.findall(r"'(loot_knight/[^']+\.(?:m4a|wav))'", sound)}

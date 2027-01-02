@@ -8,36 +8,34 @@
 <script lang="ts">
 	import { MainContainer } from 'components-layout';
 	import { FadeContainer } from 'components-pixi';
-	import { Container, Sprite } from 'pixi-svelte';
+	import { Container } from 'pixi-svelte';
 
 	import { getContext } from '../game/context';
-	import { DISPLAY_FONT, DISPLAY_FONT_WEIGHT, TITLE_FONT, TITLE_FONT_WEIGHT } from '../game/fonts';
 	import { canvasLine, gameText } from '../game/i18nText';
 	import { hudLayout } from '../game/hudLayout';
-	import { UI_COLORS } from '../game/palette';
+	import { GOLD, GOLD_LIGHT } from '../game/palette';
+	import { dotsWide, evenDot } from '../game/pixelText';
 	import { stateGame } from '../game/stateGame.svelte';
 	import { FEATURE_NAMES } from '../game/featureRules';
-	import GoldText from './GoldText.svelte';
+	import Plate from './Plate.svelte';
+	import PixelText from './PixelText.svelte';
+	import DisplayText from './DisplayText.svelte';
+	import { displayWide } from '../game/displayText';
 
-	// FREE SPINS n / N, top left (hudLayout), in ink on the paper of the tag
-	// hud/fs_counter.png (595x183; paper = 14-96 % of its width, the ring on
-	// the left). A retrigger lands as "+N" popping off the number (+2 / +4 from
-	// scatters, +3 per EXTRA LAP).
+	// The feature's name over n / N, top left (hudLayout), on a card plate cut to them. A retrigger lands as "+N"
+	// popping off the number (+2 / +4 from scatters, +3 per CHEST SPIN).
 	const context = getContext();
 	const hud = $derived(hudLayout(context));
 	const box = $derived(hud.counter);
-	// pop-out S (hudLayout compact): no room for the feature name on a ~72 px tag,
-	// so the count alone fills the paper (self-check 2026-11-17 [195]: name 5 px,
-	// count 9 px). The feature is still named by the meter / the intro card.
+	// pop-out S (hudLayout compact): no room for the feature's name on a ~72 px plate, so the count alone fills it
+	// (self-check 2026-11-17 [195]). The feature is still named by the meter / the intro card.
 	const compact = $derived(hud.compact);
-	// a tag under 200 canvas px (beside the bar at 800x450) sets the name a size
-	// up and untracked across the paper: at 0.23 it was a 7.6 px capital there
-	const narrow = $derived.by(() => tag.w * context.stateLayoutDerived.mainLayout().scale < 200);
-	/** the tag fitted into the box, and the centre of its paper */
-	const tag = $derived.by(() => {
-		const w = Math.min(box.width, (box.height * 595) / 183);
-		const h = (w * 183) / 595;
-		return { x: (box.width - w) / 2, y: (box.height - h) / 2, w, h, cx: (box.width - w) / 2 + w * 0.55, pw: w * 0.78 };
+	/** the plate and its lines, in dots; `dot` is as large as the box allows. The count is in the display face. */
+	const plate = $derived.by(() => {
+		const main = context.stateLayoutDerived.mainLayout().scale;
+		const width = Math.ceil(Math.max(compact ? 0 : dotsWide(title), displayWide(countText(total)))) + (compact ? 14 : 20);
+		const height = compact ? 26 : 46;
+		return { width, height, dot: evenDot(Math.min(box.width / width, box.height / height) * main) / main, rows: compact ? [0, 0] : [-12, 7] };
 	});
 
 	let show = $state(false);
@@ -57,6 +55,7 @@
 		bumpRaf = requestAnimationFrame(frame);
 	};
 
+	const countText = (n: number) => (compact ? `${n}/${total}` : `${n} / ${total}`);
 	const title = $derived(
 		stateGame.bonusType === 'SFG' ? FEATURE_NAMES.sfg : stateGame.bonusType === 'FG' ? FEATURE_NAMES.fg : canvasLine(gameText('freeSpins')),
 	);
@@ -80,41 +79,31 @@
 </script>
 
 <MainContainer>
-	<FadeContainer {show} x={box.x} y={box.y}>
-		<Sprite key="bbFsCounter" x={tag.x} y={tag.y} width={tag.w} height={tag.h} />
-		<GoldText
-			x={tag.cx}
-			y={tag.y + tag.h * 0.32}
-			alpha={compact ? 0 : 1}
-			text={title}
-			fontSize={tag.h * (narrow ? 0.27 : 0.23)}
-			maxWidth={tag.pw * (narrow ? 0.99 : 0.94)}
-			letterSpacing={narrow ? 0 : 1}
-			variant="ink"
-			fontFamily={TITLE_FONT}
-			fontWeight={TITLE_FONT_WEIGHT}
+	<FadeContainer {show} x={box.x + box.width / 2} y={box.y + box.height / 2}>
+		{@const { width, height, dot, rows } = plate}
+		<Plate
+			name="pl_card"
+			x={(-width * dot) / 2}
+			y={(-height * dot) / 2}
+			width={width * dot}
+			height={height * dot}
+			{dot}
 		/>
-		<Container x={tag.cx} y={tag.y + tag.h * (compact ? 0.5 : 0.62)} scale={1 + 0.2 * pop}>
-			<GoldText
-				text={compact ? `${Math.min(Math.max(current, 0), total)}/${total}` : `${Math.min(Math.max(current, 0), total)} / ${total}`}
-				fontSize={tag.h * (compact ? 0.66 : 0.34)}
-				maxWidth={tag.pw * (compact ? 0.96 : 0.9)}
-				variant="ink"
-				fontFamily={DISPLAY_FONT}
-				fontWeight={DISPLAY_FONT_WEIGHT}
-			/>
+		<PixelText y={(rows[0] - 1) * dot} alpha={compact ? 0 : 1} text={title} {dot} fill={GOLD} />
+		<Container y={(rows[1] - 1) * dot} scale={1 + 0.2 * pop}>
+			<DisplayText text={countText(Math.min(Math.max(current, 0), total))} {dot} size={1} />
 		</Container>
 		{#if bump > 0 && bump < 1}
-			<GoldText
-				x={box.width * 0.86}
-				y={box.height * 0.5 - bump * box.height * 0.6}
+			<!-- over the plate's right rim, clear of the name -->
+			<PixelText
+				x={(width / 2 + 5) * dot}
+				y={(rows[1] - 2 - 22 * bump) * dot}
 				alpha={1 - Math.max(0, bump - 0.6) / 0.4}
 				text={`+${added}`}
-				fontSize={box.height * 0.34}
-				fill={UI_COLORS.indigo}
-				stroke={UI_COLORS.paper}
-				fontFamily={DISPLAY_FONT}
-				fontWeight={DISPLAY_FONT_WEIGHT}
+				{dot}
+				size={3}
+				fill={GOLD_LIGHT}
+				edge
 			/>
 		{/if}
 	</FadeContainer>

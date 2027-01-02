@@ -1,88 +1,100 @@
-// Gate: every symbol has its OWN visible idle animation on a settled board.
+// Gate: every symbol has its own idle act, and the cells of a settled board take turns at it.
 //
-// Review 2026-10-27 (5.3): "could benefit from individual symbol animations, as
-// it currently feels too static." The 1% breath was the only idle motion.
-// Checks, against the sampled output of game/symbolIdleMotion.ts:
-//   coverage    every symbol in SYMBOL list has a spec
-//   visible     each act moves ≥ 4% scale, ≥ 3° rotation, ≥ 3% offset or flickers
-//   distinct    no two symbols trace the same act (normalised curve distance)
-//   in its cell scale ≤ 1.12, offset ≤ 0.10 cell
-//   wrap-safe   every loop/cycle divides IDLE_WRAP_MS
-//   spread      at most 30% of the board's cells are mid-act at any instant (6 of a 5×4 board's 20;
-//               Hairpin Heat 2026-11-25: the board size is read from config.ts, it is 5×5 here)
-// Usage: node design/check_symbol_idle.mjs [--report]
+//   node design/check_symbol_idle.mjs [--report]
+//
+// Review 2026-10-27 (5.3): "could benefit from individual symbol animations, as it currently feels too static."
+// Checks src/game/symbolIdleMotion.ts, symbolFrameAct.ts (`idle`) and idlePhase.ts:
+//   coverage    every board symbol has an act: its own drawings, all in the atlas, or (W, CAR) a motion that can be seen
+//   distinct    no two symbols share a drawing; the two motions differ
+//   rest        an act begins and ends on the resting pose; most of a cycle is rest
+//   wrap-safe   every cycle divides the shared idle clock's 520 s
+//   turns       neighbours (diagonals too) are out of step, the phases cover the circle, and at most 30 % of the board
+//               is at it at any moment, whatever is on it
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath, pathToFileURL } from 'url'; // file URL: a bare E:\ path is not a valid ESM specifier on Windows
+
 const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const { IDLE_SPECS, symbolIdleFrame } = await import(pathToFileURL(path.join(appRoot, 'src/game/symbolIdleMotion.ts')).href);
-const { IDLE_WRAP_MS } = await import(pathToFileURL(path.join(appRoot, 'src/game/idleSway.ts')).href);
-const { idlePhase } = await import(pathToFileURL(path.join(appRoot, 'src/game/idleBreathe.ts')).href);
+const load = (file) => import(pathToFileURL(path.join(appRoot, 'src/game', file)).href);
+const read = (file) => fs.readFileSync(path.join(appRoot, file), 'utf8');
+const { IDLE_SPECS, symbolIdleFrame } = await load('symbolIdleMotion.ts');
+const { ACTS, frameActMs } = await load('symbolFrameAct.ts');
+const { IDLE_WRAP_MS } = await load('idleSway.ts');
+const { idlePhase, VISIBLE_ROWS, VISIBLE_REELS } = await load('idlePhase.ts');
+const { numReels, numRows } = (await load('config.ts')).default;
 const REPORT = process.argv.includes('--report');
-const SYMBOLS = ['H1', 'H2', 'H3', 'H4', 'H5', 'L1', 'L2', 'L3', 'L4', 'W', 'CAR', 'VS', 'KILL', 'S']; // Hairpin Heat: FIRE -> CAR (1123A)
+
 const problems = [];
-const curves = {};
-const runtime = (await import('node:fs')).readFileSync(path.join(appRoot, 'src/components/SymbolSprite.svelte'), 'utf8');
-if (!runtime.includes('symbolIdleFrame(') || !runtime.includes('!props.dim') || !runtime.includes('!props.focus')) problems.push('idle acts must be wired and gated on dim/tease');
-const { FRAME_ACTS, frameActMs } = await import(pathToFileURL(path.join(appRoot, 'src/game/symbolFrameAct.ts')).href);
-const assetsSrc = (await import('node:fs')).readFileSync(path.join(appRoot, 'src/game/assetsBounty.ts'), 'utf8');
-const symFrames = JSON.parse((await import('node:fs')).readFileSync(path.join(appRoot, 'static/assets/sprites/lootKnight/symbolFrames/sym_frames.json'), 'utf8')).frames;
-for (const s of SYMBOLS) {
-	const spec = IDLE_SPECS[s];
-	if (!spec) { problems.push(`${s}: no idle spec`); continue; }
-	if (spec.frames) {
-		// a frame act must really have its drawings: six of them, each a loaded sprite, and fit inside the act
-		const fa = FRAME_ACTS[s];
-		if (!fa || fa.keys.length < 6 || fa.keys.length !== fa.holds.length) problems.push(`${s}: frames act without six drawings`);
-		else {
-			// 12-12: the drawings are frames of one atlas (symbolFrames/sym_frames.json, pack_symbol_frames.py)
-			for (const k of [...fa.keys, ...(fa.base ? [fa.base] : [])]) if (!assetsSrc.includes(`\t${k}: {`) && !(k in symFrames)) problems.push(`${s}: frame ${k} is in neither assetsBounty.ts nor sym_frames.json`);
-			if (frameActMs(s) > spec.actMs + 1) problems.push(`${s}: frame act ${frameActMs(s).toFixed(0)}ms is longer than its ${spec.actMs}ms idle act`);
+const atlas = (name) => JSON.parse(read(`static/assets/sprites/lootKnight/symbolFrames/${name}.json`)).frames;
+const stops = atlas('stop_frames');
+const frames = { ...atlas('sym_frames'), ...stops };
+const infoMap = read('src/game/constants.ts').match(/SYMBOL_INFO_MAP\s*=\s*\{([\s\S]*?)\n\}/)[1];
+const symbols = [...infoMap.matchAll(/^\s*([A-Z][A-Z0-9]*)\s*:/gm)].map((m) => m[1]);
+
+// ── each its own act ─────────────────────────────────────────────────────────────────────────────────────────────
+const sprite = read('src/components/SymbolSprite.svelte');
+for (const part of ['symbolIdleFrame(', '!props.dim', 'blur <= 0.01']) if (!sprite.includes(part)) problems.push(`SymbolSprite.svelte: no \`${part}\` (the idle must be drawn, and not on a dimmed or moving cell)`);
+const seen = new Map();
+const traces = {};
+for (const name of symbols) {
+	const spec = IDLE_SPECS[name];
+	if (!spec) { problems.push(`${name}: no idle act`); continue; }
+	if (IDLE_WRAP_MS % spec.cycleMs) problems.push(`${name}: its cycle of ${spec.cycleMs} ms does not divide the idle clock's ${IDLE_WRAP_MS} ms`);
+	if (spec.actMs > spec.cycleMs * 0.5) problems.push(`${name}: ${spec.actMs} ms of every ${spec.cycleMs} ms is no rest`);
+	const act = ACTS.idle[name];
+	if (act) {
+		if (new Set(act.keys).size < 10) problems.push(`${name}: ${new Set(act.keys).size} idle drawings, 10 are asked for`);
+		if (Math.abs(frameActMs(name, 'idle') - spec.actMs) > 1) problems.push(`${name}: the drawings take ${frameActMs(name, 'idle').toFixed(0)} ms, the act ${spec.actMs}`);
+		for (const key of act.keys) {
+			const f = frames[key];
+			if (!f) { problems.push(`${name}: ${key} is in neither atlas`); continue; }
+			const place = (key in stops ? 'stop' : 'sym') + JSON.stringify(f.frame);
+			if (seen.has(place)) problems.push(`${key} is the same drawing as ${seen.get(place)}`);
+			seen.set(place, key);
 		}
+	} else {
+		let [offset, turn, scale] = [0, 0, 0];
+		traces[name] = [];
+		for (let t = 0; t <= spec.actMs; t += 10) {
+			const f = spec.frame(t);
+			offset = Math.max(offset, Math.hypot(f.dx, f.dy));
+			turn = Math.max(turn, Math.abs(f.rotation));
+			scale = Math.max(scale, Math.abs(f.scaleX - 1), Math.abs(f.scaleY - 1));
+			traces[name].push([f.dx, f.dy, f.rotation, f.scaleX - 1, f.scaleY - 1]);
+		}
+		if (offset < 0.03 && turn < 0.052 && scale < 0.05) problems.push(`${name}: too small to see (${offset.toFixed(3)} cells, ${turn.toFixed(3)} rad, ${(scale * 100).toFixed(0)} %)`);
+		if (offset > 0.1 || scale > 0.12) problems.push(`${name}: leaves its cell (${offset.toFixed(3)} cells, ${(scale * 100).toFixed(0)} %)`);
+		for (const row of [traces[name][0], Object.values(spec.frame(spec.actMs)).map((v, i) => (i > 2 ? v - 1 : v))]) if (row.some((v) => Math.abs(v) > 0.004)) problems.push(`${name}: does not start and end at rest`);
 	}
-	for (const k of ['loopMs', 'cycleMs']) if (IDLE_WRAP_MS % spec[k]) problems.push(`${s}: ${k} ${spec[k]} does not divide IDLE_WRAP_MS ${IDLE_WRAP_MS}`);
-	if (spec.actMs >= spec.cycleMs * 0.5) problems.push(`${s}: act ${spec.actMs}ms is over half its ${spec.cycleMs}ms cycle`);
-	let sc = 0, rot = 0, off = 0, flick = 0, maxS = 1, maxOff = 0;
-	const curve = [];
-	for (let i = 0; i <= 60; i++) {
-		const f = { scaleX: 1, scaleY: 1, rotation: 0, dx: 0, dy: 0, alpha: 1, ...spec.frame(i / 60, 0) };
-		sc = Math.max(sc, Math.abs(f.scaleX - 1), Math.abs(f.scaleY - 1));
-		rot = Math.max(rot, Math.abs(f.rotation));
-		off = Math.max(off, Math.hypot(f.dx, f.dy));
-		flick = Math.max(flick, 1 - f.alpha);
-		maxS = Math.max(maxS, f.scaleX, f.scaleY);
-		curve.push([f.scaleX - 1, f.scaleY - 1, f.rotation, f.dx, f.dy, 1 - f.alpha]);
-	}
-	maxOff = off;
-	const visible = spec.overlay || spec.frames || sc >= 0.04 || rot >= (3 * Math.PI) / 180 || off >= 0.03 || flick >= 0.3;
-	if (!visible) problems.push(`${s}: act not visible (scale ${sc.toFixed(3)}, rot ${((rot * 180) / Math.PI).toFixed(1)}°, off ${off.toFixed(3)})`);
-	if (maxS > 1.12) problems.push(`${s}: scale ${maxS.toFixed(3)} leaves its cell`);
-	if (maxOff > 0.1) problems.push(`${s}: offset ${maxOff.toFixed(3)} leaves its cell`);
-	curves[s] = curve;
-	if (REPORT) console.log(`${s.padEnd(3)} act ${spec.actMs}/${spec.cycleMs}ms  scale ${sc.toFixed(3)} rot ${((rot * 180) / Math.PI).toFixed(1)}° off ${off.toFixed(3)} flick ${flick.toFixed(2)}`);
+	if (REPORT) console.log(`  ${name.padEnd(4)} ${spec.actMs.toFixed(0).padStart(5)} of ${spec.cycleMs} ms  ${act ? `${act.keys.length} drawings` : 'a motion'}`);
 }
-const names = Object.keys(curves);
-for (let a = 0; a < names.length; a++)
-	for (let b = a + 1; b < names.length; b++) {
-		const A = curves[names[a]], B = curves[names[b]];
-		let d = 0, n = 0;
-		for (let i = 0; i < A.length; i++) for (let k = 0; k < 6; k++) { d += Math.abs(A[i][k] - B[i][k]); n++; }
-		const mag = A.flat().reduce((x, y) => x + Math.abs(y), 0) / n + B.flat().reduce((x, y) => x + Math.abs(y), 0) / n;
-		// two hand-drawn frame acts differ in their drawings, not in the small pop this table adds
-		if (IDLE_SPECS[names[a]].frames && IDLE_SPECS[names[b]].frames) continue;
-		if (d / n < 0.35 * mag) problems.push(`${names[a]} and ${names[b]}: idle acts too alike`);
-	}
-// spread: board of the worst case — every cell the symbol with the shortest cycle
-const BOARD = (await import(pathToFileURL(path.join(appRoot, 'src/game/config.ts')).href)).default;
-const BOARD_REELS = BOARD.numReels, BOARD_ROWS = Math.max(...BOARD.numRows), CELLS = BOARD_REELS * BOARD_ROWS;
-const MAX_ACTING = Math.floor(CELLS * 0.3);
-let worst = 0;
-for (const s of SYMBOLS) for (let t = 0; t < 20000; t += 40) {
-	let n = 0;
-	// visible rows are 1..BOARD_ROWS (0 and BOARD_ROWS + 1 are the hidden padding rows)
-	for (let r = 0; r < BOARD_REELS; r++) for (let row = 1; row <= BOARD_ROWS; row++) if (symbolIdleFrame(s, t, idlePhase(r, row)).actU >= 0) n++;
-	worst = Math.max(worst, n);
+const flat = Object.entries(traces).map(([name, rows]) => [name, rows.flat()]);
+for (const [i, [a, A]] of flat.entries()) for (const [b, B] of flat.slice(i + 1)) {
+	const size = A.reduce((s, v) => s + Math.abs(v), 0) + B.reduce((s, v) => s + Math.abs(v), 0);
+	if (A.reduce((s, v, k) => s + Math.abs(v - (B[k] ?? 0)), 0) < 0.35 * size) problems.push(`${a} and ${b} idle too much alike`);
 }
-if (worst > MAX_ACTING) problems.push(`up to ${worst}/${CELLS} cells act at once (limit ${MAX_ACTING}) — reads as a block pulse`);
-if (REPORT) console.log(`max simultaneous acts on a single-symbol board: ${worst}/${CELLS}`);
-if (problems.length) { console.error('check_symbol_idle FAIL\n  ' + problems.join('\n  ')); process.exit(1); }
-console.log(`check_symbol_idle OK — ${SYMBOLS.length} symbols, each its own idle act`);
+
+// ── taking turns ─────────────────────────────────────────────────────────────────────────────────────────────────
+const rows = Math.max(...numRows);
+if (VISIBLE_REELS !== numReels || VISIBLE_ROWS !== rows) problems.push(`idlePhase.ts is a ${VISIBLE_REELS} x ${VISIBLE_ROWS} table, the board is ${numReels} x ${rows}`);
+const cells = Array.from({ length: numReels }, (_, reel) => Array.from({ length: rows }, (_, row) => ({ reel, row, phase: idlePhase(reel, row + 1) }))).flat();
+const TURN = Math.PI * 2;
+for (const [i, a] of cells.entries()) for (const b of cells.slice(i + 1)) {
+	if (Math.abs(a.reel - b.reel) > 1 || Math.abs(a.row - b.row) > 1) continue;
+	const raw = Math.abs(a.phase - b.phase) % TURN;
+	const gap = Math.min(raw, TURN - raw);
+	if (gap < 1.2) problems.push(`cells ${a.reel},${a.row} and ${b.reel},${b.row} are neighbours only ${gap.toFixed(2)} rad apart`);
+}
+const sorted = cells.map((c) => c.phase).sort((a, b) => a - b);
+const widest = Math.max(TURN - sorted.at(-1) + sorted[0], ...sorted.slice(1).map((v, i) => v - sorted[i]));
+if (widest > Math.PI / 2) problems.push(`the phases leave ${widest.toFixed(2)} rad of the circle empty: the cells act in groups`);
+// (the worst board: one symbol in every cell)
+let most = 0;
+for (const name of symbols) for (let t = 0; t < 16000; t += 40) most = Math.max(most, cells.filter((c) => symbolIdleFrame(name, t, c.phase).actT >= 0).length);
+if (most > cells.length * 0.3) problems.push(`up to ${most} of ${cells.length} cells act at once`);
+
+if (problems.length) {
+	console.error(`check_symbol_idle FAIL\n  ${problems.join('\n  ')}`);
+	process.exit(1);
+}
+console.log(`check_symbol_idle OK: ${symbols.length} symbols, each its own idle; neighbours out of step, at most ${most} of ${cells.length} cells at it`);

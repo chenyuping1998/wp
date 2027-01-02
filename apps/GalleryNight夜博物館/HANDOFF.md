@@ -1,5 +1,24 @@
 # GalleryNight夜博物館 — handoff
 
+## 2026-12-25 獎圖、人物、百搭轉換、轉輪節奏、音效（從這裡接）
+
+原話：「博物館 幫我加強獎圖動態、人物動態(更流暢自然)、音效節奏的效果(更對上節拍有力吸引人)。轉輪的節奏也加強」「人物在觸發百搭轉換的動作太生硬，關節要做好一點」「wild轉換的動畫效果可以用動畫庫的資源來加強」。
+
+- **轉輪節奏**：`src/game/stopPlan.ts`（停輪時間表）＋`reelRhythm.ts`。最後一輪與合併大格一定停在拍上，中間各輪走「噠噠咚」，平均不比舊版慢（`design/check_reel_rhythm.mjs` 模擬四萬盤把關，已進 build 鏈）。大獎牌收掉後等 0.24 秒才轉下一局（原本牌還在淡出就開轉）。
+- **對拍工具**：`musicClock.ts` 的 `moment(at)`、`nextAt(beats, lead)`。事件算「結果落在哪一拍」再往回推起手；整串都從同一個起點算絕對時間，不要用等待接等待（最後會晚 30 ms）。
+- **人物**：`cast-motion-v10.json`（`design/qa_cast/*_v10.*` 產生，v9 保留當回退）。重跑後要過 `node design/qa_cast/audit_cast43.mjs static/assets/castSpine43/<人物>/cast-motion-v10.json`（**要給檔名，不給會空白通過**）。
+- **獎圖**：骨架改由 `design/qa_symbols/build_gallery_symbols.mjs` 產生（分件 `cut_gallery_parts.py`＋`gallery_cuts.json`），檢查用 `audit_symbol_meshes.py`。舊的 `build_symbol_spine.mjs` 不要再跑，會蓋掉新骨架。
+- **百搭轉換特效**：提燈光束掃下來擊中盤面中央，光從布幕縫隙透出，揭開變成金箔。`src/game/unveilLight.ts`、`lightBeam.ts`、`components/UnveilLight.svelte`、`CastStream.svelte`。貼圖由 `design/build_unveil_fx.py` 從 Effekseer 的 CC0 圖烘出（來源在 `design/CREDITS_EFFEKSEER.md`），80 KB。原本每張卡的魔法陣改成盤面中央一個，落地煙團改金箔。
+- **音效**：`design/build_beat_audio.py` 產生 22 支打在拍上的音（重音都在檔頭）。**改音效一律跑這支，不要重跑 `build_engine_v3.py`**。音量在 `Sound.svelte`，音樂讓位在 `SampledVoicePool.ts`。
+- **連線**：一次超過 8 條線時，從第 5 條起一拍走兩條。
+- **重播與斷線續玩（原本就有的錯，這次修掉）**：重播時播放清單最前面多一個 snapshot 事件，handler 卻用事件自己的 `index` 找前後事件，差了一格。結果重播裡的轉換換上前一轉的盤面（主遊戲則完全沒換），連線畫在沒變金的人物上。現在一律用 `src/game/bookPlace.ts` 的 `neighbour`／`lastBefore`，照清單位置找。`design/check_replay_events.mjs` 把關（205 種重播／續玩起點），已進 build 鏈。另外重播主遊戲時不再提早出現免費遊戲的燈籠和倍率天梯。
+- **角色名稱**：玩家看得到的「煉金術士」全部改成館長（16 種語言，英文 Curator、日文館長、韓文用 큐레이터，因為 관장 另有灌腸的意思）。同一批舊主題文字也改了：Scatter 不再叫塔，照 `theme.json` 叫月夜博物館；買入鈕說明的燒瓶改成博物館鑰匙。`rulesText.ts` 的舊圖案名稱表沒有在用，已刪除，圖案名稱只看 `theme.json`。
+- **布幕**：底板改成兩片布快合上才變實。原本 0.2 秒就全黑，人先消失、布才關上。布幕貼圖改成進遊戲就載入。
+- **量過**：轉換、免費遊戲第一轉、大獎、結算，重拍離音樂格點 0–5 ms（人物拿到音階那格 14 ms）。離線混音最高 −1.2 dBFS、0 爆音。大獎升級鼓比前一刻高 9–10 dB（原本 1–5）。
+- **沒做**：沒有上機，沒有人耳試聽。
+- 相關但沒動：`ScatterBurst.svelte` 的爆光原本高一列，這款已修。維京（FjordSaga）與塗鴉猴的 `rowCenterY` 還是舊公式，書也沒有墊列，應該一樣偏高一列。
+- 同樣沒動：這兩款的 `bookEventHandlerMap.ts` 也用 `index` 找前後事件，重播轉換會有同一個錯（看程式碼判斷，沒有實測）。維京的 `createBonusSnapshot` 還會讓天梯在主遊戲重播時出現，塗鴉猴已經修過這一項。
+
 ## 2026-12-11 場景動作與表情
 
 - 左右肖像、館內胸像和免費遊戲兩座雕像加入局部表情網格。眉眼先變，嘴角晚一拍。肖像的閉眼圖層沿用同一張變形網格。

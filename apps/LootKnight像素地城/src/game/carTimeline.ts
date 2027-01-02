@@ -159,29 +159,15 @@ export const CAR_STAGE = {
 	burnout: { dx: [-48, 0, 48] as const, y: 0.78, rise: 40, scale0: 0.35, scaleGrow: 0.75, stagger: 0.08, base: 0.9, extra: 0.3 },
 	/** the puff left at a cell as the road's edge passes its middle */
 	cellPuff: { dx: 18, y: 0.2, rise: 30, scale0: 0.5, scaleGrow: 0.5 },
-	/** the omen: a red-and-white kerb frame (featureStage.drawKerbFrame) + corner sparks, 3 pulses a second */
-	omen: { color: 0xd8352a, width: 7, hz: 3, fadeOut: 0.1 },
+	/** the omen: red lights round the landing cell (game/runningLight.ts), 3 pulses a second */
+	omen: { hz: 3, fadeOut: 0.1 },
 	/** (legacy, 1123C) WILD wordmark size / offset: since 1123D featureStage.WILD_WORD and wildWordOffset
 	 *  decide it for every road (car, duel, finish line) */
 	wildText: { size: 0.26, width: 0.6, y: -0.22 },
 	/** a road tile not on a paying line steps back by tint, never by alpha (no see-through cell) */
 	tileDimTint: 0x8c867c,
-	/** plate (1123C: hud/multiplier_plate_0/1/2, a long thin banner, ~3.9:1): `artHeight` per grade is the
-	 *  plate's height in cell heights (its width follows the art: 0.42 -> 240 board units on the x1-x9 plate,
-	 *  a little over a cell's 224; 0.46 on the 50x plate -> 293, over the neighbouring reels' edges; 200x
-	 *  reuses plate 2 and goes taller), `face` = the plain face between the laurels as a share of the plate (number box, vertical
-	 *  offset), `width` / `height` (legacy), centre offset from the strip's middle when that middle is a cell
-	 *  centre (odd count, cell heights), font size per grade (0 < 10, 1 >= 10, 2 >= 50, 3 = 200) and the
-	 *  board shake per grade */
+	/** the board's shake as the multiplier's plate lands (featureStage.makeMultiplierPlate), per grade (0 < 10, 1 >= 10, 2 >= 50, 3 = 200) */
 	plate: {
-		width: 0.78,
-		artHeight: [0.42, 0.44, 0.46, 0.5] as const,
-		face: { w: 0.62, h: 0.72, dy: 0 },
-		height: [0.38, 0.44, 0.52, 0.6] as const,
-		/** legacy (1123C); 1123D uses featureStage.PLATE_SINGLE_Y for an odd count */
-		oddOffset: 0.2,
-		evenOffset: -0.17,
-		fontSize: [44, 52, 60, 70] as const,
 		shake: [0, 0.3, 0.6, 1] as const,
 	},
 } as const;

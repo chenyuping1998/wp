@@ -33,16 +33,16 @@ export const WIDE = {
 	BUY: { x: 0, y: Y(882), w: 174, h: 172, r: 22 },
 	PANEL: { x: 200, y: Y(898), w: 1414, h: 142, r: 16 },
 	MID: Y(969),
-	// Hairpin Heat (1123C): the plate's round caps are 146 px of 263 (~79 units here) with a bolt ~43
-	// units in; the menu glyph moved 16 right so it clears the bolt
-	MENU_X: 310,
-	BAL_X: 368,
-	BETBOX: { x: 964, y: Y(914), w: 164, h: 110, r: 8 },
-	CHEV_X: 1182,
-	SPIN: { x: 1344, y: Y(969), r: 96 },
-	AUTO: { x: 1492, y: Y(926) },
-	TURBO: { x: 1492, y: Y(1008) },
-	SMALL_R: 34,
+	// Loot Knight (12-26): the ledge ends in a carved block at either side (34 dots); the menu sign stands in the left one,
+	// autoplay over turbo on the right one, everything else on the field between them
+	MENU_X: 259,
+	BAL_X: 338,
+	BETBOX: { x: 1000, y: Y(914), w: 180, h: 110, r: 8 },
+	CHEV_X: 1234,
+	SPIN: { x: 1396, y: Y(969), r: 96 },
+	AUTO: { x: 1554, y: Y(926) },
+	TURBO: { x: 1554, y: Y(1008) },
+	SMALL_R: 39,
 	AUTOPANEL: { x: 1070, y: Y(594) },
 	MENU_X0: 200,
 };
@@ -51,8 +51,8 @@ export const PORTRAIT = {
 	BUY: { x: 30, y: -386, w: 156, h: 154, r: 20 },
 	PANEL: { x: 0, y: -156, w: 1040, h: 132, r: 16 },
 	MID: -90,
-	MENU_X: 98, // clear of the plate's left cap and its bolt (~40 units in at this height; 1123C)
-	BAL_X: 154,
+	MENU_X: 60,
+	BAL_X: 138,
 	BETBOX: { x: 636, y: -146, w: 164, h: 110, r: 8 },
 	CHEV_X: 860,
 	SPIN: { x: 520, y: -309, r: 122 },

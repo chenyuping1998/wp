@@ -1,0 +1,1919 @@
+[
+  {
+    "source_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "sha256": "eb32d258cb72a304a3571fb0849f4b89c212cf21f434aad304bfb7eacfe9cb49",
+    "reference": "cc0-raw/oga-75-cc0-breaking-falling-hit-sfx/bfh1_glass_hit_01.ogg",
+    "output_filename": "bloom/btn.ogg",
+    "source_id": "glass"
+  },
+  {
+    "source_url": "https://kenney.nl/assets/impact-sounds",
+    "author": "Kenney",
+    "license": "CC0-1.0",
+    "sha256": "4b76bf3ccc8e60d19188f3165b778a7817786faa6887c55d9049bcbeef3b425f",
+    "reference": "kenney/impact-sounds/Audio/impactWood_light_001.ogg",
+    "output_filename": "bloom/btn.ogg",
+    "source_id": "wood"
+  },
+  {
+    "source_url": "https://kenney.nl/assets/casino-audio",
+    "author": "Kenney",
+    "license": "CC0-1.0",
+    "sha256": "8ca8b2d450741c04ed7b4ba51ed3f73c2400c8b3dbe83b974be4fe4774a76712",
+    "reference": "kenney/casino-audio/Audio/chip-lay-2.ogg",
+    "output_filename": "bloom/ui_chip.ogg",
+    "source_id": "chip"
+  },
+  {
+    "source_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "sha256": "451e56c4c581305c985ad58ca1e6b15cd7562a5ff1b2a49d66a732fec0ca9a0b",
+    "reference": "cc0-raw/oga-75-cc0-breaking-falling-hit-sfx/bfh1_glass_hit_02.ogg",
+    "output_filename": "bloom/ui_chip.ogg",
+    "source_id": "glass2"
+  },
+  {
+    "source_url": "https://github.com/luminabench/lumina-sfx",
+    "author": "Lumina SFX (bottle-cork-pull)",
+    "license": "LuminaOGAL-1.0",
+    "sha256": "610f2bcfb3cbf87c9d1cc4e4a67d40748fd8e728cfa77b7d480c3320368f3ead",
+    "reference": "lumina-sfx/recipes/bottle-cork-pull.ts",
+    "output_filename": "bloom/ui_buy.ogg",
+    "source_id": "cork"
+  },
+  {
+    "source_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "sha256": "eb32d258cb72a304a3571fb0849f4b89c212cf21f434aad304bfb7eacfe9cb49",
+    "reference": "cc0-raw/oga-75-cc0-breaking-falling-hit-sfx/bfh1_glass_hit_01.ogg",
+    "output_filename": "bloom/ui_buy.ogg",
+    "source_id": "glass"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/Clavisynth/Clavisynth_C4_vl2.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "ebd6b4553dbaae56e4baa62e2e1284d8bb7c8de258a036c96427e31ac227709f",
+    "reference": "cc0-raw/VCSL/Clavisynth_C4_vl2.wav",
+    "output_filename": "bloom/ui_buy.ogg",
+    "source_id": "keys"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Concert%20Harp/KSHarp_D4_mf1.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7",
+    "reference": "cc0-raw/VCSL/KSHarp_D4_mf1.wav",
+    "output_filename": "bloom/spin.ogg",
+    "source_id": "harp"
+  },
+  {
+    "source_url": "https://github.com/luminabench/lumina-sfx",
+    "author": "Lumina SFX (silk-swipe-right)",
+    "license": "LuminaOGAL-1.0",
+    "sha256": "41a3270eb73025ad866de368ef1b6c035136bc4b22d06f7a87129bcad1ea6f23",
+    "reference": "lumina-sfx/recipes/silk-swipe-right.ts",
+    "output_filename": "bloom/spin.ogg",
+    "source_id": "silk"
+  },
+  {
+    "source_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "sha256": "eb32d258cb72a304a3571fb0849f4b89c212cf21f434aad304bfb7eacfe9cb49",
+    "reference": "cc0-raw/oga-75-cc0-breaking-falling-hit-sfx/bfh1_glass_hit_01.ogg",
+    "output_filename": "bloom/reel_stop_1.ogg",
+    "source_id": "glass"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_C4_med_01.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "3e88c006eef05e8f7891f8f6027042006199a4ec3b53a0ad7308f9782a52d4df",
+    "reference": "cc0-raw/VCSL/Marimba_hit_Outrigger_C4_med_01.wav",
+    "output_filename": "bloom/reel_stop_1.ogg",
+    "source_id": "marimba"
+  },
+  {
+    "source_url": "https://kenney.nl/assets/impact-sounds",
+    "author": "Kenney",
+    "license": "CC0-1.0",
+    "sha256": "4b76bf3ccc8e60d19188f3165b778a7817786faa6887c55d9049bcbeef3b425f",
+    "reference": "kenney/impact-sounds/Audio/impactWood_light_001.ogg",
+    "output_filename": "bloom/reel_stop_1.ogg",
+    "source_id": "wood"
+  },
+  {
+    "source_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "sha256": "eb32d258cb72a304a3571fb0849f4b89c212cf21f434aad304bfb7eacfe9cb49",
+    "reference": "cc0-raw/oga-75-cc0-breaking-falling-hit-sfx/bfh1_glass_hit_01.ogg",
+    "output_filename": "bloom/reel_stop_2.ogg",
+    "source_id": "glass"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_C4_med_01.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "3e88c006eef05e8f7891f8f6027042006199a4ec3b53a0ad7308f9782a52d4df",
+    "reference": "cc0-raw/VCSL/Marimba_hit_Outrigger_C4_med_01.wav",
+    "output_filename": "bloom/reel_stop_2.ogg",
+    "source_id": "marimba"
+  },
+  {
+    "source_url": "https://kenney.nl/assets/impact-sounds",
+    "author": "Kenney",
+    "license": "CC0-1.0",
+    "sha256": "4b76bf3ccc8e60d19188f3165b778a7817786faa6887c55d9049bcbeef3b425f",
+    "reference": "kenney/impact-sounds/Audio/impactWood_light_001.ogg",
+    "output_filename": "bloom/reel_stop_2.ogg",
+    "source_id": "wood"
+  },
+  {
+    "source_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "sha256": "eb32d258cb72a304a3571fb0849f4b89c212cf21f434aad304bfb7eacfe9cb49",
+    "reference": "cc0-raw/oga-75-cc0-breaking-falling-hit-sfx/bfh1_glass_hit_01.ogg",
+    "output_filename": "bloom/reel_stop_3.ogg",
+    "source_id": "glass"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_C4_med_01.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "3e88c006eef05e8f7891f8f6027042006199a4ec3b53a0ad7308f9782a52d4df",
+    "reference": "cc0-raw/VCSL/Marimba_hit_Outrigger_C4_med_01.wav",
+    "output_filename": "bloom/reel_stop_3.ogg",
+    "source_id": "marimba"
+  },
+  {
+    "source_url": "https://kenney.nl/assets/impact-sounds",
+    "author": "Kenney",
+    "license": "CC0-1.0",
+    "sha256": "4b76bf3ccc8e60d19188f3165b778a7817786faa6887c55d9049bcbeef3b425f",
+    "reference": "kenney/impact-sounds/Audio/impactWood_light_001.ogg",
+    "output_filename": "bloom/reel_stop_3.ogg",
+    "source_id": "wood"
+  },
+  {
+    "source_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "sha256": "eb32d258cb72a304a3571fb0849f4b89c212cf21f434aad304bfb7eacfe9cb49",
+    "reference": "cc0-raw/oga-75-cc0-breaking-falling-hit-sfx/bfh1_glass_hit_01.ogg",
+    "output_filename": "bloom/reel_stop_4.ogg",
+    "source_id": "glass"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_C4_med_01.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "3e88c006eef05e8f7891f8f6027042006199a4ec3b53a0ad7308f9782a52d4df",
+    "reference": "cc0-raw/VCSL/Marimba_hit_Outrigger_C4_med_01.wav",
+    "output_filename": "bloom/reel_stop_4.ogg",
+    "source_id": "marimba"
+  },
+  {
+    "source_url": "https://kenney.nl/assets/impact-sounds",
+    "author": "Kenney",
+    "license": "CC0-1.0",
+    "sha256": "4b76bf3ccc8e60d19188f3165b778a7817786faa6887c55d9049bcbeef3b425f",
+    "reference": "kenney/impact-sounds/Audio/impactWood_light_001.ogg",
+    "output_filename": "bloom/reel_stop_4.ogg",
+    "source_id": "wood"
+  },
+  {
+    "source_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "sha256": "eb32d258cb72a304a3571fb0849f4b89c212cf21f434aad304bfb7eacfe9cb49",
+    "reference": "cc0-raw/oga-75-cc0-breaking-falling-hit-sfx/bfh1_glass_hit_01.ogg",
+    "output_filename": "bloom/reel_stop_5.ogg",
+    "source_id": "glass"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_C4_med_01.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "3e88c006eef05e8f7891f8f6027042006199a4ec3b53a0ad7308f9782a52d4df",
+    "reference": "cc0-raw/VCSL/Marimba_hit_Outrigger_C4_med_01.wav",
+    "output_filename": "bloom/reel_stop_5.ogg",
+    "source_id": "marimba"
+  },
+  {
+    "source_url": "https://kenney.nl/assets/impact-sounds",
+    "author": "Kenney",
+    "license": "CC0-1.0",
+    "sha256": "4b76bf3ccc8e60d19188f3165b778a7817786faa6887c55d9049bcbeef3b425f",
+    "reference": "kenney/impact-sounds/Audio/impactWood_light_001.ogg",
+    "output_filename": "bloom/reel_stop_5.ogg",
+    "source_id": "wood"
+  },
+  {
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c",
+    "reference": "cc0-raw/VCSL/sus_C4_r01_main.wav",
+    "output_filename": "bloom/scatter_1.ogg",
+    "source_id": "chime"
+  },
+  {
+    "source_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "sha256": "eb32d258cb72a304a3571fb0849f4b89c212cf21f434aad304bfb7eacfe9cb49",
+    "reference": "cc0-raw/oga-75-cc0-breaking-falling-hit-sfx/bfh1_glass_hit_01.ogg",
+    "output_filename": "bloom/scatter_1.ogg",
+    "source_id": "glass"
+  },
+  {
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c",
+    "reference": "cc0-raw/VCSL/sus_C4_r01_main.wav",
+    "output_filename": "bloom/scatter_2.ogg",
+    "source_id": "chime"
+  },
+  {
+    "source_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "sha256": "eb32d258cb72a304a3571fb0849f4b89c212cf21f434aad304bfb7eacfe9cb49",
+    "reference": "cc0-raw/oga-75-cc0-breaking-falling-hit-sfx/bfh1_glass_hit_01.ogg",
+    "output_filename": "bloom/scatter_2.ogg",
+    "source_id": "glass"
+  },
+  {
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c",
+    "reference": "cc0-raw/VCSL/sus_C4_r01_main.wav",
+    "output_filename": "bloom/scatter_3.ogg",
+    "source_id": "chime"
+  },
+  {
+    "source_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "sha256": "eb32d258cb72a304a3571fb0849f4b89c212cf21f434aad304bfb7eacfe9cb49",
+    "reference": "cc0-raw/oga-75-cc0-breaking-falling-hit-sfx/bfh1_glass_hit_01.ogg",
+    "output_filename": "bloom/scatter_3.ogg",
+    "source_id": "glass"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/Clavisynth/Clavisynth_C4_vl2.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "ebd6b4553dbaae56e4baa62e2e1284d8bb7c8de258a036c96427e31ac227709f",
+    "reference": "cc0-raw/VCSL/Clavisynth_C4_vl2.wav",
+    "output_filename": "bloom/scatter_3.ogg",
+    "source_id": "keys"
+  },
+  {
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c",
+    "reference": "cc0-raw/VCSL/sus_C4_r01_main.wav",
+    "output_filename": "bloom/scatter_4.ogg",
+    "source_id": "chime"
+  },
+  {
+    "source_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "sha256": "eb32d258cb72a304a3571fb0849f4b89c212cf21f434aad304bfb7eacfe9cb49",
+    "reference": "cc0-raw/oga-75-cc0-breaking-falling-hit-sfx/bfh1_glass_hit_01.ogg",
+    "output_filename": "bloom/scatter_4.ogg",
+    "source_id": "glass"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/Clavisynth/Clavisynth_C4_vl2.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "ebd6b4553dbaae56e4baa62e2e1284d8bb7c8de258a036c96427e31ac227709f",
+    "reference": "cc0-raw/VCSL/Clavisynth_C4_vl2.wav",
+    "output_filename": "bloom/scatter_4.ogg",
+    "source_id": "keys"
+  },
+  {
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c",
+    "reference": "cc0-raw/VCSL/sus_C4_r01_main.wav",
+    "output_filename": "bloom/scatter_5.ogg",
+    "source_id": "chime"
+  },
+  {
+    "source_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "sha256": "eb32d258cb72a304a3571fb0849f4b89c212cf21f434aad304bfb7eacfe9cb49",
+    "reference": "cc0-raw/oga-75-cc0-breaking-falling-hit-sfx/bfh1_glass_hit_01.ogg",
+    "output_filename": "bloom/scatter_5.ogg",
+    "source_id": "glass"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/Clavisynth/Clavisynth_C4_vl2.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "ebd6b4553dbaae56e4baa62e2e1284d8bb7c8de258a036c96427e31ac227709f",
+    "reference": "cc0-raw/VCSL/Clavisynth_C4_vl2.wav",
+    "output_filename": "bloom/scatter_5.ogg",
+    "source_id": "keys"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_C4_med_01.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "3e88c006eef05e8f7891f8f6027042006199a4ec3b53a0ad7308f9782a52d4df",
+    "reference": "cc0-raw/VCSL/Marimba_hit_Outrigger_C4_med_01.wav",
+    "output_filename": "bloom/line_draw.ogg",
+    "source_id": "marimba"
+  },
+  {
+    "source_url": "https://freesound.org/people/philberts/sounds/71417/",
+    "author": "philberts",
+    "license": "CC0-1.0",
+    "sha256": "f62e24ca48214981177a9e2ac61a8def192d7d078bfd04b543bc8965a57e4c70",
+    "reference": "lumina-sfx/recipes/_recordings/field-wings.ts",
+    "output_filename": "bloom/line_moths.ogg",
+    "source_id": "wings"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/Clavisynth/Clavisynth_C4_vl2.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "ebd6b4553dbaae56e4baa62e2e1284d8bb7c8de258a036c96427e31ac227709f",
+    "reference": "cc0-raw/VCSL/Clavisynth_C4_vl2.wav",
+    "output_filename": "bloom/win_small.ogg",
+    "source_id": "keys"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Concert%20Harp/KSHarp_D4_mf1.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7",
+    "reference": "cc0-raw/VCSL/KSHarp_D4_mf1.wav",
+    "output_filename": "bloom/win_medium.ogg",
+    "source_id": "harp"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/Clavisynth/Clavisynth_C4_vl2.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "ebd6b4553dbaae56e4baa62e2e1284d8bb7c8de258a036c96427e31ac227709f",
+    "reference": "cc0-raw/VCSL/Clavisynth_C4_vl2.wav",
+    "output_filename": "bloom/win_medium.ogg",
+    "source_id": "keys"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/FM%20Piano/FMPiano_C4_vl3.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e",
+    "reference": "cc0-raw/VCSL/FMPiano_C4_vl3.wav",
+    "output_filename": "bloom/win_rollup_loop.ogg",
+    "source_id": "fm"
+  },
+  {
+    "source_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "sha256": "eb32d258cb72a304a3571fb0849f4b89c212cf21f434aad304bfb7eacfe9cb49",
+    "reference": "cc0-raw/oga-75-cc0-breaking-falling-hit-sfx/bfh1_glass_hit_01.ogg",
+    "output_filename": "bloom/win_rollup_loop.ogg",
+    "source_id": "glass"
+  },
+  {
+    "source_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "sha256": "eb32d258cb72a304a3571fb0849f4b89c212cf21f434aad304bfb7eacfe9cb49",
+    "reference": "cc0-raw/oga-75-cc0-breaking-falling-hit-sfx/bfh1_glass_hit_01.ogg",
+    "output_filename": "bloom/win_rollup_end.ogg",
+    "source_id": "glass"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/Clavisynth/Clavisynth_C4_vl2.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "ebd6b4553dbaae56e4baa62e2e1284d8bb7c8de258a036c96427e31ac227709f",
+    "reference": "cc0-raw/VCSL/Clavisynth_C4_vl2.wav",
+    "output_filename": "bloom/win_rollup_end.ogg",
+    "source_id": "keys"
+  },
+  {
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c",
+    "reference": "cc0-raw/VCSL/sus_C4_r01_main.wav",
+    "output_filename": "bloom/coin_shimmer.ogg",
+    "source_id": "chime"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32",
+    "reference": "cc0-raw/VCSL/Fing_Cymb.wav",
+    "output_filename": "bloom/coin_shimmer.ogg",
+    "source_id": "cymbal"
+  },
+  {
+    "source_url": "https://freesound.org/people/FunWithSound/sounds/406099/",
+    "author": "FunWithSound",
+    "license": "CC0-1.0",
+    "sha256": "8113af5e6667faa2fb4bac833d7631a5e16f39fcc3e803f6dd8a0a6f7ca371b2",
+    "reference": "lumina-sfx/recipes/_recordings/dry-vine-brush.ts",
+    "output_filename": "bloom/coin_shimmer.ogg",
+    "source_id": "leaf"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32",
+    "reference": "cc0-raw/VCSL/Fing_Cymb.wav",
+    "output_filename": "bloom/bigwin_hit.ogg",
+    "source_id": "cymbal"
+  },
+  {
+    "source_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "sha256": "451e56c4c581305c985ad58ca1e6b15cd7562a5ff1b2a49d66a732fec0ca9a0b",
+    "reference": "cc0-raw/oga-75-cc0-breaking-falling-hit-sfx/bfh1_glass_hit_02.ogg",
+    "output_filename": "bloom/bigwin_hit.ogg",
+    "source_id": "glass2"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/Clavisynth/Clavisynth_C4_vl2.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "ebd6b4553dbaae56e4baa62e2e1284d8bb7c8de258a036c96427e31ac227709f",
+    "reference": "cc0-raw/VCSL/Clavisynth_C4_vl2.wav",
+    "output_filename": "bloom/bigwin_hit.ogg",
+    "source_id": "keys"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Timpani%201/Hit/Timpani1_Hit_v3_rr3_Sum.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "25455f78f6a4dbbc9b26dad2e1896a4707f87eab458a55334b66e85bf05d0556",
+    "reference": "cc0-raw/VCSL/Timpani1_Hit_v3_rr3_Sum.wav",
+    "output_filename": "bloom/bigwin_hit.ogg",
+    "source_id": "timp"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32",
+    "reference": "cc0-raw/VCSL/Fing_Cymb.wav",
+    "output_filename": "bloom/win_big.ogg",
+    "source_id": "cymbal"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/FM%20Piano/FMPiano_C4_vl3.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e",
+    "reference": "cc0-raw/VCSL/FMPiano_C4_vl3.wav",
+    "output_filename": "bloom/win_big.ogg",
+    "source_id": "fm"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/Clavisynth/Clavisynth_C4_vl2.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "ebd6b4553dbaae56e4baa62e2e1284d8bb7c8de258a036c96427e31ac227709f",
+    "reference": "cc0-raw/VCSL/Clavisynth_C4_vl2.wav",
+    "output_filename": "bloom/win_big.ogg",
+    "source_id": "keys"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Timpani%201/Hit/Timpani1_Hit_v3_rr3_Sum.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "25455f78f6a4dbbc9b26dad2e1896a4707f87eab458a55334b66e85bf05d0556",
+    "reference": "cc0-raw/VCSL/Timpani1_Hit_v3_rr3_Sum.wav",
+    "output_filename": "bloom/win_big.ogg",
+    "source_id": "timp"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32",
+    "reference": "cc0-raw/VCSL/Fing_Cymb.wav",
+    "output_filename": "bloom/win_super.ogg",
+    "source_id": "cymbal"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/FM%20Piano/FMPiano_C4_vl3.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e",
+    "reference": "cc0-raw/VCSL/FMPiano_C4_vl3.wav",
+    "output_filename": "bloom/win_super.ogg",
+    "source_id": "fm"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/Clavisynth/Clavisynth_C4_vl2.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "ebd6b4553dbaae56e4baa62e2e1284d8bb7c8de258a036c96427e31ac227709f",
+    "reference": "cc0-raw/VCSL/Clavisynth_C4_vl2.wav",
+    "output_filename": "bloom/win_super.ogg",
+    "source_id": "keys"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Timpani%201/Hit/Timpani1_Hit_v3_rr3_Sum.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "25455f78f6a4dbbc9b26dad2e1896a4707f87eab458a55334b66e85bf05d0556",
+    "reference": "cc0-raw/VCSL/Timpani1_Hit_v3_rr3_Sum.wav",
+    "output_filename": "bloom/win_super.ogg",
+    "source_id": "timp"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32",
+    "reference": "cc0-raw/VCSL/Fing_Cymb.wav",
+    "output_filename": "bloom/win_mega.ogg",
+    "source_id": "cymbal"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/FM%20Piano/FMPiano_C4_vl3.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e",
+    "reference": "cc0-raw/VCSL/FMPiano_C4_vl3.wav",
+    "output_filename": "bloom/win_mega.ogg",
+    "source_id": "fm"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Concert%20Harp/KSHarp_D4_mf1.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7",
+    "reference": "cc0-raw/VCSL/KSHarp_D4_mf1.wav",
+    "output_filename": "bloom/win_mega.ogg",
+    "source_id": "harp"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/Clavisynth/Clavisynth_C4_vl2.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "ebd6b4553dbaae56e4baa62e2e1284d8bb7c8de258a036c96427e31ac227709f",
+    "reference": "cc0-raw/VCSL/Clavisynth_C4_vl2.wav",
+    "output_filename": "bloom/win_mega.ogg",
+    "source_id": "keys"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Timpani%201/Hit/Timpani1_Hit_v3_rr3_Sum.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "25455f78f6a4dbbc9b26dad2e1896a4707f87eab458a55334b66e85bf05d0556",
+    "reference": "cc0-raw/VCSL/Timpani1_Hit_v3_rr3_Sum.wav",
+    "output_filename": "bloom/win_mega.ogg",
+    "source_id": "timp"
+  },
+  {
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c",
+    "reference": "cc0-raw/VCSL/sus_C4_r01_main.wav",
+    "output_filename": "bloom/win_epic.ogg",
+    "source_id": "chime"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32",
+    "reference": "cc0-raw/VCSL/Fing_Cymb.wav",
+    "output_filename": "bloom/win_epic.ogg",
+    "source_id": "cymbal"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/FM%20Piano/FMPiano_C4_vl3.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e",
+    "reference": "cc0-raw/VCSL/FMPiano_C4_vl3.wav",
+    "output_filename": "bloom/win_epic.ogg",
+    "source_id": "fm"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Concert%20Harp/KSHarp_D4_mf1.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7",
+    "reference": "cc0-raw/VCSL/KSHarp_D4_mf1.wav",
+    "output_filename": "bloom/win_epic.ogg",
+    "source_id": "harp"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/Clavisynth/Clavisynth_C4_vl2.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "ebd6b4553dbaae56e4baa62e2e1284d8bb7c8de258a036c96427e31ac227709f",
+    "reference": "cc0-raw/VCSL/Clavisynth_C4_vl2.wav",
+    "output_filename": "bloom/win_epic.ogg",
+    "source_id": "keys"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Timpani%201/Hit/Timpani1_Hit_v3_rr3_Sum.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "25455f78f6a4dbbc9b26dad2e1896a4707f87eab458a55334b66e85bf05d0556",
+    "reference": "cc0-raw/VCSL/Timpani1_Hit_v3_rr3_Sum.wav",
+    "output_filename": "bloom/win_epic.ogg",
+    "source_id": "timp"
+  },
+  {
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c",
+    "reference": "cc0-raw/VCSL/sus_C4_r01_main.wav",
+    "output_filename": "bloom/win_max.ogg",
+    "source_id": "chime"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32",
+    "reference": "cc0-raw/VCSL/Fing_Cymb.wav",
+    "output_filename": "bloom/win_max.ogg",
+    "source_id": "cymbal"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/FM%20Piano/FMPiano_C4_vl3.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e",
+    "reference": "cc0-raw/VCSL/FMPiano_C4_vl3.wav",
+    "output_filename": "bloom/win_max.ogg",
+    "source_id": "fm"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Concert%20Harp/KSHarp_D4_mf1.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7",
+    "reference": "cc0-raw/VCSL/KSHarp_D4_mf1.wav",
+    "output_filename": "bloom/win_max.ogg",
+    "source_id": "harp"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/Clavisynth/Clavisynth_C4_vl2.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "ebd6b4553dbaae56e4baa62e2e1284d8bb7c8de258a036c96427e31ac227709f",
+    "reference": "cc0-raw/VCSL/Clavisynth_C4_vl2.wav",
+    "output_filename": "bloom/win_max.ogg",
+    "source_id": "keys"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Timpani%201/Hit/Timpani1_Hit_v3_rr3_Sum.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "25455f78f6a4dbbc9b26dad2e1896a4707f87eab458a55334b66e85bf05d0556",
+    "reference": "cc0-raw/VCSL/Timpani1_Hit_v3_rr3_Sum.wav",
+    "output_filename": "bloom/win_max.ogg",
+    "source_id": "timp"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/FM%20Piano/FMPiano_C4_vl3.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e",
+    "reference": "cc0-raw/VCSL/FMPiano_C4_vl3.wav",
+    "output_filename": "bloom/win_panel.ogg",
+    "source_id": "fm"
+  },
+  {
+    "source_url": "https://github.com/luminabench/lumina-sfx",
+    "author": "Lumina SFX (silk-swipe-right)",
+    "license": "LuminaOGAL-1.0",
+    "sha256": "41a3270eb73025ad866de368ef1b6c035136bc4b22d06f7a87129bcad1ea6f23",
+    "reference": "lumina-sfx/recipes/silk-swipe-right.ts",
+    "output_filename": "bloom/win_panel.ogg",
+    "source_id": "silk"
+  },
+  {
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c",
+    "reference": "cc0-raw/VCSL/sus_C4_r01_main.wav",
+    "output_filename": "bloom/win_cap.ogg",
+    "source_id": "chime"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32",
+    "reference": "cc0-raw/VCSL/Fing_Cymb.wav",
+    "output_filename": "bloom/win_cap.ogg",
+    "source_id": "cymbal"
+  },
+  {
+    "source_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "sha256": "eb32d258cb72a304a3571fb0849f4b89c212cf21f434aad304bfb7eacfe9cb49",
+    "reference": "cc0-raw/oga-75-cc0-breaking-falling-hit-sfx/bfh1_glass_hit_01.ogg",
+    "output_filename": "bloom/win_cap.ogg",
+    "source_id": "glass"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/Clavisynth/Clavisynth_C4_vl2.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "ebd6b4553dbaae56e4baa62e2e1284d8bb7c8de258a036c96427e31ac227709f",
+    "reference": "cc0-raw/VCSL/Clavisynth_C4_vl2.wav",
+    "output_filename": "bloom/win_cap.ogg",
+    "source_id": "keys"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Timpani%201/Hit/Timpani1_Hit_v3_rr3_Sum.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "25455f78f6a4dbbc9b26dad2e1896a4707f87eab458a55334b66e85bf05d0556",
+    "reference": "cc0-raw/VCSL/Timpani1_Hit_v3_rr3_Sum.wav",
+    "output_filename": "bloom/win_cap.ogg",
+    "source_id": "timp"
+  },
+  {
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c",
+    "reference": "cc0-raw/VCSL/sus_C4_r01_main.wav",
+    "output_filename": "bloom/fg_trigger.ogg",
+    "source_id": "chime"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Concert%20Harp/KSHarp_D4_mf1.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7",
+    "reference": "cc0-raw/VCSL/KSHarp_D4_mf1.wav",
+    "output_filename": "bloom/fg_trigger.ogg",
+    "source_id": "harp"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/Clavisynth/Clavisynth_C4_vl2.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "ebd6b4553dbaae56e4baa62e2e1284d8bb7c8de258a036c96427e31ac227709f",
+    "reference": "cc0-raw/VCSL/Clavisynth_C4_vl2.wav",
+    "output_filename": "bloom/fg_trigger.ogg",
+    "source_id": "keys"
+  },
+  {
+    "source_url": "https://freesound.org/people/FunWithSound/sounds/406099/",
+    "author": "FunWithSound",
+    "license": "CC0-1.0",
+    "sha256": "8113af5e6667faa2fb4bac833d7631a5e16f39fcc3e803f6dd8a0a6f7ca371b2",
+    "reference": "lumina-sfx/recipes/_recordings/dry-vine-brush.ts",
+    "output_filename": "bloom/fg_trigger.ogg",
+    "source_id": "leaf"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/FM%20Piano/FMPiano_C4_vl3.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e",
+    "reference": "cc0-raw/VCSL/FMPiano_C4_vl3.wav",
+    "output_filename": "bloom/fg_intro.ogg",
+    "source_id": "fm"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Concert%20Harp/KSHarp_D4_mf1.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7",
+    "reference": "cc0-raw/VCSL/KSHarp_D4_mf1.wav",
+    "output_filename": "bloom/fg_intro.ogg",
+    "source_id": "harp"
+  },
+  {
+    "source_url": "https://github.com/luminabench/lumina-sfx",
+    "author": "Lumina SFX (silk-swipe-right)",
+    "license": "LuminaOGAL-1.0",
+    "sha256": "41a3270eb73025ad866de368ef1b6c035136bc4b22d06f7a87129bcad1ea6f23",
+    "reference": "lumina-sfx/recipes/silk-swipe-right.ts",
+    "output_filename": "bloom/fg_intro.ogg",
+    "source_id": "silk"
+  },
+  {
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c",
+    "reference": "cc0-raw/VCSL/sus_C4_r01_main.wav",
+    "output_filename": "bloom/transition.ogg",
+    "source_id": "chime"
+  },
+  {
+    "source_url": "https://freesound.org/people/FunWithSound/sounds/406099/",
+    "author": "FunWithSound",
+    "license": "CC0-1.0",
+    "sha256": "8113af5e6667faa2fb4bac833d7631a5e16f39fcc3e803f6dd8a0a6f7ca371b2",
+    "reference": "lumina-sfx/recipes/_recordings/dry-vine-brush.ts",
+    "output_filename": "bloom/transition.ogg",
+    "source_id": "leaf"
+  },
+  {
+    "source_url": "https://github.com/luminabench/lumina-sfx",
+    "author": "Lumina SFX (silk-swipe-right)",
+    "license": "LuminaOGAL-1.0",
+    "sha256": "41a3270eb73025ad866de368ef1b6c035136bc4b22d06f7a87129bcad1ea6f23",
+    "reference": "lumina-sfx/recipes/silk-swipe-right.ts",
+    "output_filename": "bloom/transition.ogg",
+    "source_id": "silk"
+  },
+  {
+    "source_url": "https://freesound.org/people/philberts/sounds/71417/",
+    "author": "philberts",
+    "license": "CC0-1.0",
+    "sha256": "f62e24ca48214981177a9e2ac61a8def192d7d078bfd04b543bc8965a57e4c70",
+    "reference": "lumina-sfx/recipes/_recordings/field-wings.ts",
+    "output_filename": "bloom/transition.ogg",
+    "source_id": "wings"
+  },
+  {
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c",
+    "reference": "cc0-raw/VCSL/sus_C4_r01_main.wav",
+    "output_filename": "bloom/moon_lock.ogg",
+    "source_id": "chime"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/FM%20Piano/FMPiano_C4_vl3.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e",
+    "reference": "cc0-raw/VCSL/FMPiano_C4_vl3.wav",
+    "output_filename": "bloom/moon_lock.ogg",
+    "source_id": "fm"
+  },
+  {
+    "source_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "sha256": "eb32d258cb72a304a3571fb0849f4b89c212cf21f434aad304bfb7eacfe9cb49",
+    "reference": "cc0-raw/oga-75-cc0-breaking-falling-hit-sfx/bfh1_glass_hit_01.ogg",
+    "output_filename": "bloom/moon_lock.ogg",
+    "source_id": "glass"
+  },
+  {
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c",
+    "reference": "cc0-raw/VCSL/sus_C4_r01_main.wav",
+    "output_filename": "bloom/moon_respin.ogg",
+    "source_id": "chime"
+  },
+  {
+    "source_url": "https://github.com/luminabench/lumina-sfx",
+    "author": "Lumina SFX (silk-swipe-right)",
+    "license": "LuminaOGAL-1.0",
+    "sha256": "41a3270eb73025ad866de368ef1b6c035136bc4b22d06f7a87129bcad1ea6f23",
+    "reference": "lumina-sfx/recipes/silk-swipe-right.ts",
+    "output_filename": "bloom/moon_respin.ogg",
+    "source_id": "silk"
+  },
+  {
+    "source_url": "https://freesound.org/people/philberts/sounds/71417/",
+    "author": "philberts",
+    "license": "CC0-1.0",
+    "sha256": "f62e24ca48214981177a9e2ac61a8def192d7d078bfd04b543bc8965a57e4c70",
+    "reference": "lumina-sfx/recipes/_recordings/field-wings.ts",
+    "output_filename": "bloom/moon_respin.ogg",
+    "source_id": "wings"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Concert%20Harp/KSHarp_D4_mf1.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7",
+    "reference": "cc0-raw/VCSL/KSHarp_D4_mf1.wav",
+    "output_filename": "bloom/vine_grow.ogg",
+    "source_id": "harp"
+  },
+  {
+    "source_url": "https://freesound.org/people/FunWithSound/sounds/406099/",
+    "author": "FunWithSound",
+    "license": "CC0-1.0",
+    "sha256": "8113af5e6667faa2fb4bac833d7631a5e16f39fcc3e803f6dd8a0a6f7ca371b2",
+    "reference": "lumina-sfx/recipes/_recordings/dry-vine-brush.ts",
+    "output_filename": "bloom/vine_grow.ogg",
+    "source_id": "leaf"
+  },
+  {
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c",
+    "reference": "cc0-raw/VCSL/sus_C4_r01_main.wav",
+    "output_filename": "bloom/vine_wild.ogg",
+    "source_id": "chime"
+  },
+  {
+    "source_url": "https://github.com/luminabench/lumina-sfx",
+    "author": "Lumina SFX (bottle-cork-pull)",
+    "license": "LuminaOGAL-1.0",
+    "sha256": "610f2bcfb3cbf87c9d1cc4e4a67d40748fd8e728cfa77b7d480c3320368f3ead",
+    "reference": "lumina-sfx/recipes/bottle-cork-pull.ts",
+    "output_filename": "bloom/vine_wild.ogg",
+    "source_id": "cork"
+  },
+  {
+    "source_url": "https://freesound.org/people/FunWithSound/sounds/406099/",
+    "author": "FunWithSound",
+    "license": "CC0-1.0",
+    "sha256": "8113af5e6667faa2fb4bac833d7631a5e16f39fcc3e803f6dd8a0a6f7ca371b2",
+    "reference": "lumina-sfx/recipes/_recordings/dry-vine-brush.ts",
+    "output_filename": "bloom/vine_wild.ogg",
+    "source_id": "leaf"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Concert%20Harp/KSHarp_D4_mf1.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7",
+    "reference": "cc0-raw/VCSL/KSHarp_D4_mf1.wav",
+    "output_filename": "bloom/vine_spread.ogg",
+    "source_id": "harp"
+  },
+  {
+    "source_url": "https://freesound.org/people/FunWithSound/sounds/406099/",
+    "author": "FunWithSound",
+    "license": "CC0-1.0",
+    "sha256": "8113af5e6667faa2fb4bac833d7631a5e16f39fcc3e803f6dd8a0a6f7ca371b2",
+    "reference": "lumina-sfx/recipes/_recordings/dry-vine-brush.ts",
+    "output_filename": "bloom/vine_spread.ogg",
+    "source_id": "leaf"
+  },
+  {
+    "source_url": "https://kenney.nl/assets/impact-sounds",
+    "author": "Kenney",
+    "license": "CC0-1.0",
+    "sha256": "4b76bf3ccc8e60d19188f3165b778a7817786faa6887c55d9049bcbeef3b425f",
+    "reference": "kenney/impact-sounds/Audio/impactWood_light_001.ogg",
+    "output_filename": "bloom/vine_spread.ogg",
+    "source_id": "wood"
+  },
+  {
+    "source_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "sha256": "eb32d258cb72a304a3571fb0849f4b89c212cf21f434aad304bfb7eacfe9cb49",
+    "reference": "cc0-raw/oga-75-cc0-breaking-falling-hit-sfx/bfh1_glass_hit_01.ogg",
+    "output_filename": "bloom/sticky_lock.ogg",
+    "source_id": "glass"
+  },
+  {
+    "source_url": "https://freesound.org/people/FunWithSound/sounds/406099/",
+    "author": "FunWithSound",
+    "license": "CC0-1.0",
+    "sha256": "8113af5e6667faa2fb4bac833d7631a5e16f39fcc3e803f6dd8a0a6f7ca371b2",
+    "reference": "lumina-sfx/recipes/_recordings/dry-vine-brush.ts",
+    "output_filename": "bloom/sticky_lock.ogg",
+    "source_id": "leaf"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_C4_med_01.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "3e88c006eef05e8f7891f8f6027042006199a4ec3b53a0ad7308f9782a52d4df",
+    "reference": "cc0-raw/VCSL/Marimba_hit_Outrigger_C4_med_01.wav",
+    "output_filename": "bloom/sticky_lock.ogg",
+    "source_id": "marimba"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/FM%20Piano/FMPiano_C4_vl3.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e",
+    "reference": "cc0-raw/VCSL/FMPiano_C4_vl3.wav",
+    "output_filename": "bloom/potion_fall.ogg",
+    "source_id": "fm"
+  },
+  {
+    "source_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "sha256": "eb32d258cb72a304a3571fb0849f4b89c212cf21f434aad304bfb7eacfe9cb49",
+    "reference": "cc0-raw/oga-75-cc0-breaking-falling-hit-sfx/bfh1_glass_hit_01.ogg",
+    "output_filename": "bloom/potion_fall.ogg",
+    "source_id": "glass"
+  },
+  {
+    "source_url": "https://github.com/luminabench/lumina-sfx",
+    "author": "Lumina SFX (silk-swipe-right)",
+    "license": "LuminaOGAL-1.0",
+    "sha256": "41a3270eb73025ad866de368ef1b6c035136bc4b22d06f7a87129bcad1ea6f23",
+    "reference": "lumina-sfx/recipes/silk-swipe-right.ts",
+    "output_filename": "bloom/potion_fall.ogg",
+    "source_id": "silk"
+  },
+  {
+    "source_url": "https://freesound.org/people/felix.blume/sounds/208816/",
+    "author": "felix.blume",
+    "license": "CC0-1.0",
+    "sha256": "5f74faaa8250c4e2919e59eb941f48f2d3f5f2af8d74cfd35b554dc03e779dc2",
+    "reference": "lumina-sfx/recipes/_recordings/atlas-bubbles.ts",
+    "output_filename": "bloom/potion_splash_2.ogg",
+    "source_id": "bubble"
+  },
+  {
+    "source_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "sha256": "eb32d258cb72a304a3571fb0849f4b89c212cf21f434aad304bfb7eacfe9cb49",
+    "reference": "cc0-raw/oga-75-cc0-breaking-falling-hit-sfx/bfh1_glass_hit_01.ogg",
+    "output_filename": "bloom/potion_splash_2.ogg",
+    "source_id": "glass"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_C4_med_01.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "3e88c006eef05e8f7891f8f6027042006199a4ec3b53a0ad7308f9782a52d4df",
+    "reference": "cc0-raw/VCSL/Marimba_hit_Outrigger_C4_med_01.wav",
+    "output_filename": "bloom/potion_splash_2.ogg",
+    "source_id": "marimba"
+  },
+  {
+    "source_url": "https://freesound.org/people/felix.blume/sounds/434978/",
+    "author": "felix.blume",
+    "license": "CC0-1.0",
+    "sha256": "5ed95ccb1ebeb370b48190047bfb52454f47fa869e60acb5528eaa3ed6213ca4",
+    "reference": "lumina-sfx/recipes/_recordings/milestone-snapwater.ts",
+    "output_filename": "bloom/potion_splash_2.ogg",
+    "source_id": "splash"
+  },
+  {
+    "source_url": "https://freesound.org/people/felix.blume/sounds/208816/",
+    "author": "felix.blume",
+    "license": "CC0-1.0",
+    "sha256": "5f74faaa8250c4e2919e59eb941f48f2d3f5f2af8d74cfd35b554dc03e779dc2",
+    "reference": "lumina-sfx/recipes/_recordings/atlas-bubbles.ts",
+    "output_filename": "bloom/potion_splash_3.ogg",
+    "source_id": "bubble"
+  },
+  {
+    "source_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "sha256": "eb32d258cb72a304a3571fb0849f4b89c212cf21f434aad304bfb7eacfe9cb49",
+    "reference": "cc0-raw/oga-75-cc0-breaking-falling-hit-sfx/bfh1_glass_hit_01.ogg",
+    "output_filename": "bloom/potion_splash_3.ogg",
+    "source_id": "glass"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_C4_med_01.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "3e88c006eef05e8f7891f8f6027042006199a4ec3b53a0ad7308f9782a52d4df",
+    "reference": "cc0-raw/VCSL/Marimba_hit_Outrigger_C4_med_01.wav",
+    "output_filename": "bloom/potion_splash_3.ogg",
+    "source_id": "marimba"
+  },
+  {
+    "source_url": "https://freesound.org/people/felix.blume/sounds/434978/",
+    "author": "felix.blume",
+    "license": "CC0-1.0",
+    "sha256": "5ed95ccb1ebeb370b48190047bfb52454f47fa869e60acb5528eaa3ed6213ca4",
+    "reference": "lumina-sfx/recipes/_recordings/milestone-snapwater.ts",
+    "output_filename": "bloom/potion_splash_3.ogg",
+    "source_id": "splash"
+  },
+  {
+    "source_url": "https://freesound.org/people/felix.blume/sounds/208816/",
+    "author": "felix.blume",
+    "license": "CC0-1.0",
+    "sha256": "5f74faaa8250c4e2919e59eb941f48f2d3f5f2af8d74cfd35b554dc03e779dc2",
+    "reference": "lumina-sfx/recipes/_recordings/atlas-bubbles.ts",
+    "output_filename": "bloom/potion_splash_5.ogg",
+    "source_id": "bubble"
+  },
+  {
+    "source_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "sha256": "eb32d258cb72a304a3571fb0849f4b89c212cf21f434aad304bfb7eacfe9cb49",
+    "reference": "cc0-raw/oga-75-cc0-breaking-falling-hit-sfx/bfh1_glass_hit_01.ogg",
+    "output_filename": "bloom/potion_splash_5.ogg",
+    "source_id": "glass"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_C4_med_01.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "3e88c006eef05e8f7891f8f6027042006199a4ec3b53a0ad7308f9782a52d4df",
+    "reference": "cc0-raw/VCSL/Marimba_hit_Outrigger_C4_med_01.wav",
+    "output_filename": "bloom/potion_splash_5.ogg",
+    "source_id": "marimba"
+  },
+  {
+    "source_url": "https://freesound.org/people/felix.blume/sounds/434978/",
+    "author": "felix.blume",
+    "license": "CC0-1.0",
+    "sha256": "5ed95ccb1ebeb370b48190047bfb52454f47fa869e60acb5528eaa3ed6213ca4",
+    "reference": "lumina-sfx/recipes/_recordings/milestone-snapwater.ts",
+    "output_filename": "bloom/potion_splash_5.ogg",
+    "source_id": "splash"
+  },
+  {
+    "source_url": "https://freesound.org/people/felix.blume/sounds/208816/",
+    "author": "felix.blume",
+    "license": "CC0-1.0",
+    "sha256": "5f74faaa8250c4e2919e59eb941f48f2d3f5f2af8d74cfd35b554dc03e779dc2",
+    "reference": "lumina-sfx/recipes/_recordings/atlas-bubbles.ts",
+    "output_filename": "bloom/potion_stack.ogg",
+    "source_id": "bubble"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/Clavisynth/Clavisynth_C4_vl2.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "ebd6b4553dbaae56e4baa62e2e1284d8bb7c8de258a036c96427e31ac227709f",
+    "reference": "cc0-raw/VCSL/Clavisynth_C4_vl2.wav",
+    "output_filename": "bloom/potion_stack.ogg",
+    "source_id": "keys"
+  },
+  {
+    "source_url": "https://freesound.org/people/felix.blume/sounds/208816/",
+    "author": "felix.blume",
+    "license": "CC0-1.0",
+    "sha256": "5f74faaa8250c4e2919e59eb941f48f2d3f5f2af8d74cfd35b554dc03e779dc2",
+    "reference": "lumina-sfx/recipes/_recordings/atlas-bubbles.ts",
+    "output_filename": "bloom/potion_win.ogg",
+    "source_id": "bubble"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/FM%20Piano/FMPiano_C4_vl3.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e",
+    "reference": "cc0-raw/VCSL/FMPiano_C4_vl3.wav",
+    "output_filename": "bloom/potion_win.ogg",
+    "source_id": "fm"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Concert%20Harp/KSHarp_D4_mf1.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7",
+    "reference": "cc0-raw/VCSL/KSHarp_D4_mf1.wav",
+    "output_filename": "bloom/pick_sable.ogg",
+    "source_id": "harp"
+  },
+  {
+    "source_url": "https://freesound.org/people/FunWithSound/sounds/406099/",
+    "author": "FunWithSound",
+    "license": "CC0-1.0",
+    "sha256": "8113af5e6667faa2fb4bac833d7631a5e16f39fcc3e803f6dd8a0a6f7ca371b2",
+    "reference": "lumina-sfx/recipes/_recordings/dry-vine-brush.ts",
+    "output_filename": "bloom/pick_sable.ogg",
+    "source_id": "leaf"
+  },
+  {
+    "source_url": "https://github.com/luminabench/lumina-sfx",
+    "author": "Lumina SFX (silk-swipe-right)",
+    "license": "LuminaOGAL-1.0",
+    "sha256": "41a3270eb73025ad866de368ef1b6c035136bc4b22d06f7a87129bcad1ea6f23",
+    "reference": "lumina-sfx/recipes/silk-swipe-right.ts",
+    "output_filename": "bloom/pick_sable.ogg",
+    "source_id": "silk"
+  },
+  {
+    "source_url": "https://freesound.org/people/felix.blume/sounds/208816/",
+    "author": "felix.blume",
+    "license": "CC0-1.0",
+    "sha256": "5f74faaa8250c4e2919e59eb941f48f2d3f5f2af8d74cfd35b554dc03e779dc2",
+    "reference": "lumina-sfx/recipes/_recordings/atlas-bubbles.ts",
+    "output_filename": "bloom/pick_ruby.ogg",
+    "source_id": "bubble"
+  },
+  {
+    "source_url": "https://github.com/luminabench/lumina-sfx",
+    "author": "Lumina SFX (bottle-cork-pull)",
+    "license": "LuminaOGAL-1.0",
+    "sha256": "610f2bcfb3cbf87c9d1cc4e4a67d40748fd8e728cfa77b7d480c3320368f3ead",
+    "reference": "lumina-sfx/recipes/bottle-cork-pull.ts",
+    "output_filename": "bloom/pick_ruby.ogg",
+    "source_id": "cork"
+  },
+  {
+    "source_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "sha256": "eb32d258cb72a304a3571fb0849f4b89c212cf21f434aad304bfb7eacfe9cb49",
+    "reference": "cc0-raw/oga-75-cc0-breaking-falling-hit-sfx/bfh1_glass_hit_01.ogg",
+    "output_filename": "bloom/pick_ruby.ogg",
+    "source_id": "glass"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_C4_med_01.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "3e88c006eef05e8f7891f8f6027042006199a4ec3b53a0ad7308f9782a52d4df",
+    "reference": "cc0-raw/VCSL/Marimba_hit_Outrigger_C4_med_01.wav",
+    "output_filename": "bloom/pick_ruby.ogg",
+    "source_id": "marimba"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Concert%20Harp/KSHarp_D4_mf1.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7",
+    "reference": "cc0-raw/VCSL/KSHarp_D4_mf1.wav",
+    "output_filename": "bloom/act_sable.ogg",
+    "source_id": "harp"
+  },
+  {
+    "source_url": "https://github.com/luminabench/lumina-sfx",
+    "author": "Lumina SFX (silk-swipe-right)",
+    "license": "LuminaOGAL-1.0",
+    "sha256": "41a3270eb73025ad866de368ef1b6c035136bc4b22d06f7a87129bcad1ea6f23",
+    "reference": "lumina-sfx/recipes/silk-swipe-right.ts",
+    "output_filename": "bloom/act_sable.ogg",
+    "source_id": "silk"
+  },
+  {
+    "source_url": "https://freesound.org/people/felix.blume/sounds/208816/",
+    "author": "felix.blume",
+    "license": "CC0-1.0",
+    "sha256": "5f74faaa8250c4e2919e59eb941f48f2d3f5f2af8d74cfd35b554dc03e779dc2",
+    "reference": "lumina-sfx/recipes/_recordings/atlas-bubbles.ts",
+    "output_filename": "bloom/act_ruby.ogg",
+    "source_id": "bubble"
+  },
+  {
+    "source_url": "https://github.com/luminabench/lumina-sfx",
+    "author": "Lumina SFX (bottle-cork-pull)",
+    "license": "LuminaOGAL-1.0",
+    "sha256": "610f2bcfb3cbf87c9d1cc4e4a67d40748fd8e728cfa77b7d480c3320368f3ead",
+    "reference": "lumina-sfx/recipes/bottle-cork-pull.ts",
+    "output_filename": "bloom/act_ruby.ogg",
+    "source_id": "cork"
+  },
+  {
+    "source_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "sha256": "eb32d258cb72a304a3571fb0849f4b89c212cf21f434aad304bfb7eacfe9cb49",
+    "reference": "cc0-raw/oga-75-cc0-breaking-falling-hit-sfx/bfh1_glass_hit_01.ogg",
+    "output_filename": "bloom/act_ruby.ogg",
+    "source_id": "glass"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Concert%20Harp/KSHarp_D4_mf1.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7",
+    "reference": "cc0-raw/VCSL/KSHarp_D4_mf1.wav",
+    "output_filename": "bloom/hostess_win_sable.ogg",
+    "source_id": "harp"
+  },
+  {
+    "source_url": "https://freesound.org/people/FunWithSound/sounds/406099/",
+    "author": "FunWithSound",
+    "license": "CC0-1.0",
+    "sha256": "8113af5e6667faa2fb4bac833d7631a5e16f39fcc3e803f6dd8a0a6f7ca371b2",
+    "reference": "lumina-sfx/recipes/_recordings/dry-vine-brush.ts",
+    "output_filename": "bloom/hostess_win_sable.ogg",
+    "source_id": "leaf"
+  },
+  {
+    "source_url": "https://github.com/luminabench/lumina-sfx",
+    "author": "Lumina SFX (silk-swipe-right)",
+    "license": "LuminaOGAL-1.0",
+    "sha256": "41a3270eb73025ad866de368ef1b6c035136bc4b22d06f7a87129bcad1ea6f23",
+    "reference": "lumina-sfx/recipes/silk-swipe-right.ts",
+    "output_filename": "bloom/hostess_win_sable.ogg",
+    "source_id": "silk"
+  },
+  {
+    "source_url": "https://freesound.org/people/felix.blume/sounds/208816/",
+    "author": "felix.blume",
+    "license": "CC0-1.0",
+    "sha256": "5f74faaa8250c4e2919e59eb941f48f2d3f5f2af8d74cfd35b554dc03e779dc2",
+    "reference": "lumina-sfx/recipes/_recordings/atlas-bubbles.ts",
+    "output_filename": "bloom/hostess_win_ruby.ogg",
+    "source_id": "bubble"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/FM%20Piano/FMPiano_C4_vl3.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e",
+    "reference": "cc0-raw/VCSL/FMPiano_C4_vl3.wav",
+    "output_filename": "bloom/hostess_win_ruby.ogg",
+    "source_id": "fm"
+  },
+  {
+    "source_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "sha256": "eb32d258cb72a304a3571fb0849f4b89c212cf21f434aad304bfb7eacfe9cb49",
+    "reference": "cc0-raw/oga-75-cc0-breaking-falling-hit-sfx/bfh1_glass_hit_01.ogg",
+    "output_filename": "bloom/hostess_win_ruby.ogg",
+    "source_id": "glass"
+  },
+  {
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c",
+    "reference": "cc0-raw/VCSL/sus_C4_r01_main.wav",
+    "output_filename": "bloom/act_h1.ogg",
+    "source_id": "chime"
+  },
+  {
+    "source_url": "https://freesound.org/people/FunWithSound/sounds/406099/",
+    "author": "FunWithSound",
+    "license": "CC0-1.0",
+    "sha256": "8113af5e6667faa2fb4bac833d7631a5e16f39fcc3e803f6dd8a0a6f7ca371b2",
+    "reference": "lumina-sfx/recipes/_recordings/dry-vine-brush.ts",
+    "output_filename": "bloom/act_h1.ogg",
+    "source_id": "leaf"
+  },
+  {
+    "source_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "sha256": "eb32d258cb72a304a3571fb0849f4b89c212cf21f434aad304bfb7eacfe9cb49",
+    "reference": "cc0-raw/oga-75-cc0-breaking-falling-hit-sfx/bfh1_glass_hit_01.ogg",
+    "output_filename": "bloom/act_h2.ogg",
+    "source_id": "glass"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/Clavisynth/Clavisynth_C4_vl2.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "ebd6b4553dbaae56e4baa62e2e1284d8bb7c8de258a036c96427e31ac227709f",
+    "reference": "cc0-raw/VCSL/Clavisynth_C4_vl2.wav",
+    "output_filename": "bloom/act_h2.ogg",
+    "source_id": "keys"
+  },
+  {
+    "source_url": "https://github.com/luminabench/lumina-sfx",
+    "author": "Lumina SFX (silk-swipe-right)",
+    "license": "LuminaOGAL-1.0",
+    "sha256": "41a3270eb73025ad866de368ef1b6c035136bc4b22d06f7a87129bcad1ea6f23",
+    "reference": "lumina-sfx/recipes/silk-swipe-right.ts",
+    "output_filename": "bloom/act_h2.ogg",
+    "source_id": "silk"
+  },
+  {
+    "source_url": "https://freesound.org/people/felix.blume/sounds/208816/",
+    "author": "felix.blume",
+    "license": "CC0-1.0",
+    "sha256": "5f74faaa8250c4e2919e59eb941f48f2d3f5f2af8d74cfd35b554dc03e779dc2",
+    "reference": "lumina-sfx/recipes/_recordings/atlas-bubbles.ts",
+    "output_filename": "bloom/act_h3.ogg",
+    "source_id": "bubble"
+  },
+  {
+    "source_url": "https://github.com/luminabench/lumina-sfx",
+    "author": "Lumina SFX (bottle-cork-pull)",
+    "license": "LuminaOGAL-1.0",
+    "sha256": "610f2bcfb3cbf87c9d1cc4e4a67d40748fd8e728cfa77b7d480c3320368f3ead",
+    "reference": "lumina-sfx/recipes/bottle-cork-pull.ts",
+    "output_filename": "bloom/act_h3.ogg",
+    "source_id": "cork"
+  },
+  {
+    "source_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "sha256": "eb32d258cb72a304a3571fb0849f4b89c212cf21f434aad304bfb7eacfe9cb49",
+    "reference": "cc0-raw/oga-75-cc0-breaking-falling-hit-sfx/bfh1_glass_hit_01.ogg",
+    "output_filename": "bloom/act_h3.ogg",
+    "source_id": "glass"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Concert%20Harp/KSHarp_D4_mf1.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7",
+    "reference": "cc0-raw/VCSL/KSHarp_D4_mf1.wav",
+    "output_filename": "bloom/act_h4.ogg",
+    "source_id": "harp"
+  },
+  {
+    "source_url": "https://freesound.org/people/FunWithSound/sounds/406099/",
+    "author": "FunWithSound",
+    "license": "CC0-1.0",
+    "sha256": "8113af5e6667faa2fb4bac833d7631a5e16f39fcc3e803f6dd8a0a6f7ca371b2",
+    "reference": "lumina-sfx/recipes/_recordings/dry-vine-brush.ts",
+    "output_filename": "bloom/act_h4.ogg",
+    "source_id": "leaf"
+  },
+  {
+    "source_url": "https://kenney.nl/assets/impact-sounds",
+    "author": "Kenney",
+    "license": "CC0-1.0",
+    "sha256": "4b76bf3ccc8e60d19188f3165b778a7817786faa6887c55d9049bcbeef3b425f",
+    "reference": "kenney/impact-sounds/Audio/impactWood_light_001.ogg",
+    "output_filename": "bloom/act_h4.ogg",
+    "source_id": "wood"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Concert%20Harp/KSHarp_D4_mf1.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7",
+    "reference": "cc0-raw/VCSL/KSHarp_D4_mf1.wav",
+    "output_filename": "bloom/act_w_sable.ogg",
+    "source_id": "harp"
+  },
+  {
+    "source_url": "https://freesound.org/people/FunWithSound/sounds/406099/",
+    "author": "FunWithSound",
+    "license": "CC0-1.0",
+    "sha256": "8113af5e6667faa2fb4bac833d7631a5e16f39fcc3e803f6dd8a0a6f7ca371b2",
+    "reference": "lumina-sfx/recipes/_recordings/dry-vine-brush.ts",
+    "output_filename": "bloom/act_w_sable.ogg",
+    "source_id": "leaf"
+  },
+  {
+    "source_url": "https://freesound.org/people/felix.blume/sounds/208816/",
+    "author": "felix.blume",
+    "license": "CC0-1.0",
+    "sha256": "5f74faaa8250c4e2919e59eb941f48f2d3f5f2af8d74cfd35b554dc03e779dc2",
+    "reference": "lumina-sfx/recipes/_recordings/atlas-bubbles.ts",
+    "output_filename": "bloom/act_w_ruby.ogg",
+    "source_id": "bubble"
+  },
+  {
+    "source_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "sha256": "eb32d258cb72a304a3571fb0849f4b89c212cf21f434aad304bfb7eacfe9cb49",
+    "reference": "cc0-raw/oga-75-cc0-breaking-falling-hit-sfx/bfh1_glass_hit_01.ogg",
+    "output_filename": "bloom/act_w_ruby.ogg",
+    "source_id": "glass"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_C4_med_01.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "3e88c006eef05e8f7891f8f6027042006199a4ec3b53a0ad7308f9782a52d4df",
+    "reference": "cc0-raw/VCSL/Marimba_hit_Outrigger_C4_med_01.wav",
+    "output_filename": "bloom/act_w_ruby.ogg",
+    "source_id": "marimba"
+  },
+  {
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c",
+    "reference": "cc0-raw/VCSL/sus_C4_r01_main.wav",
+    "output_filename": "bloom/act_s.ogg",
+    "source_id": "chime"
+  },
+  {
+    "source_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "sha256": "eb32d258cb72a304a3571fb0849f4b89c212cf21f434aad304bfb7eacfe9cb49",
+    "reference": "cc0-raw/oga-75-cc0-breaking-falling-hit-sfx/bfh1_glass_hit_01.ogg",
+    "output_filename": "bloom/act_s.ogg",
+    "source_id": "glass"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_C4_med_01.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "3e88c006eef05e8f7891f8f6027042006199a4ec3b53a0ad7308f9782a52d4df",
+    "reference": "cc0-raw/VCSL/Marimba_hit_Outrigger_C4_med_01.wav",
+    "output_filename": "bloom/act_low.ogg",
+    "source_id": "marimba"
+  },
+  {
+    "source_url": "https://kenney.nl/assets/impact-sounds",
+    "author": "Kenney",
+    "license": "CC0-1.0",
+    "sha256": "4b76bf3ccc8e60d19188f3165b778a7817786faa6887c55d9049bcbeef3b425f",
+    "reference": "kenney/impact-sounds/Audio/impactWood_light_001.ogg",
+    "output_filename": "bloom/act_low.ogg",
+    "source_id": "wood"
+  },
+  {
+    "source_url": "https://freesound.org/people/philberts/sounds/71417/",
+    "author": "philberts",
+    "license": "CC0-1.0",
+    "sha256": "f62e24ca48214981177a9e2ac61a8def192d7d078bfd04b543bc8965a57e4c70",
+    "reference": "lumina-sfx/recipes/_recordings/field-wings.ts",
+    "output_filename": "bloom/amb_moth.ogg",
+    "source_id": "wings"
+  },
+  {
+    "source_url": "https://freesound.org/people/damarlo/sounds/736528/",
+    "author": "damarlo",
+    "license": "CC0-1.0",
+    "sha256": "c96372cc0db7d3eafdb3d6d38138dbbd602f73721ce225355bf69131469e0749",
+    "reference": "lumina-sfx/recipes/_recordings/water-drops-from-spout.ts",
+    "output_filename": "bloom/amb_drip.ogg",
+    "source_id": "drip"
+  },
+  {
+    "source_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+    "author": "rubberduck",
+    "license": "CC0-1.0",
+    "sha256": "451e56c4c581305c985ad58ca1e6b15cd7562a5ff1b2a49d66a732fec0ca9a0b",
+    "reference": "cc0-raw/oga-75-cc0-breaking-falling-hit-sfx/bfh1_glass_hit_02.ogg",
+    "output_filename": "bloom/amb_glass.ogg",
+    "source_id": "glass2"
+  },
+  {
+    "source_url": "https://freesound.org/people/BillyPalmer/sounds/434999/",
+    "author": "BillyPalmer",
+    "license": "CC0-1.0",
+    "sha256": "f21e142639dc57fa41b52edb922bcfedd3121e45464188f8f96ea18556c1ca1a",
+    "reference": "lumina-sfx/recipes/_recordings/field-glass-lid.ts",
+    "output_filename": "bloom/amb_glass.ogg",
+    "source_id": "glass_lid"
+  },
+  {
+    "source_url": "https://freesound.org/people/felix.blume/sounds/208816/",
+    "author": "felix.blume",
+    "license": "CC0-1.0",
+    "sha256": "5f74faaa8250c4e2919e59eb941f48f2d3f5f2af8d74cfd35b554dc03e779dc2",
+    "reference": "lumina-sfx/recipes/_recordings/atlas-bubbles.ts",
+    "output_filename": "bloom/amb_bubble.ogg",
+    "source_id": "bubble"
+  },
+  {
+    "source_url": "https://freesound.org/people/FunWithSound/sounds/406099/",
+    "author": "FunWithSound",
+    "license": "CC0-1.0",
+    "sha256": "8113af5e6667faa2fb4bac833d7631a5e16f39fcc3e803f6dd8a0a6f7ca371b2",
+    "reference": "lumina-sfx/recipes/_recordings/dry-vine-brush.ts",
+    "output_filename": "bloom/amb_leaves.ogg",
+    "source_id": "leaf"
+  },
+  {
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c",
+    "reference": "cc0-raw/VCSL/sus_C4_r01_main.wav",
+    "output_filename": "bloom/amb_chime.ogg",
+    "source_id": "chime"
+  },
+  {
+    "source_url": "https://freesound.org/people/SamsterBirdies/sounds/584269/",
+    "author": "SamsterBirdies",
+    "license": "CC0-1.0",
+    "sha256": "1ddc233cd2e82c6fefbc76149da174e01e3067033601c1ec43798a3ff1eb3406",
+    "reference": "lumina-sfx/recipes/_recordings/field-brook-bed.ts",
+    "output_filename": "bloom/amb_bed.ogg",
+    "source_id": "brook"
+  },
+  {
+    "source_url": "https://freesound.org/people/Vrymaa/sounds/734642/",
+    "author": "Vrymaa",
+    "license": "CC0-1.0",
+    "sha256": "c41c1e106288d6061d244d41a24bb5b65e7be3166789bc50568fe5d6c0a58989",
+    "reference": "lumina-sfx/recipes/_recordings/field-night-crickets.ts",
+    "output_filename": "bloom/amb_bed.ogg",
+    "source_id": "crickets"
+  },
+  {
+    "source_url": "https://freesound.org/people/damarlo/sounds/736528/",
+    "author": "damarlo",
+    "license": "CC0-1.0",
+    "sha256": "c96372cc0db7d3eafdb3d6d38138dbbd602f73721ce225355bf69131469e0749",
+    "reference": "lumina-sfx/recipes/_recordings/water-drops-from-spout.ts",
+    "output_filename": "bloom/amb_bed.ogg",
+    "source_id": "drip"
+  },
+  {
+    "source_url": "https://freesound.org/people/richwise/sounds/796396/",
+    "author": "richwise",
+    "license": "CC0-1.0",
+    "sha256": "3bb103592420d302f2c8bf7c2d9b306364fccf6893124651c75742dc498644c7",
+    "reference": "lumina-sfx/recipes/_recordings/demo-sheltered-wind.ts",
+    "output_filename": "bloom/amb_bed.ogg",
+    "source_id": "wind"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Contrabass/Pizz/BKCtbss_Pizz_A1_v1_rr1.wav",
+    "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+    "license": "CC0-1.0",
+    "sha256": "c88e632ac4f716d4e85112d6ea5bbe2d27d67019296787c25d27178a9e5f18ac",
+    "reference": "cc0-raw/VSCO-2-CE/BKCtbss_Pizz_A1_v1_rr1.wav",
+    "output_filename": "bloom/bgm_main.ogg",
+    "source_id": "bass"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32",
+    "reference": "cc0-raw/VCSL/Fing_Cymb.wav",
+    "output_filename": "bloom/bgm_main.ogg",
+    "source_id": "cymbal"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/FM%20Piano/FMPiano_C4_vl3.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e",
+    "reference": "cc0-raw/VCSL/FMPiano_C4_vl3.wav",
+    "output_filename": "bloom/bgm_main.ogg",
+    "source_id": "fm"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/FM%20Piano/FMPiano_C3_vl2.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "6f11eda294358ac5931225e3cf2400dadf0730a1fe092a75457f6e097148fdec",
+    "reference": "cc0-raw/VCSL/FMPiano_C3_vl2.wav",
+    "output_filename": "bloom/bgm_main.ogg",
+    "source_id": "fm_warm"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Concert%20Harp/KSHarp_D4_mf1.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7",
+    "reference": "cc0-raw/VCSL/KSHarp_D4_mf1.wav",
+    "output_filename": "bloom/bgm_main.ogg",
+    "source_id": "harp"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/Clavisynth/Clavisynth_C4_vl2.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "ebd6b4553dbaae56e4baa62e2e1284d8bb7c8de258a036c96427e31ac227709f",
+    "reference": "cc0-raw/VCSL/Clavisynth_C4_vl2.wav",
+    "output_filename": "bloom/bgm_main.ogg",
+    "source_id": "keys"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_C4_med_01.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "3e88c006eef05e8f7891f8f6027042006199a4ec3b53a0ad7308f9782a52d4df",
+    "reference": "cc0-raw/VCSL/Marimba_hit_Outrigger_C4_med_01.wav",
+    "output_filename": "bloom/bgm_main.ogg",
+    "source_id": "marimba"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Shaker%2C%20Large/LShaker_Hit_rr1_Mid.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "0d3d62742a6c01ec8b8812faee945eaa2e75bfe02f83df3cc622ba7f00213ddf",
+    "reference": "cc0-raw/VCSL/LShaker_Hit_rr1_Mid.wav",
+    "output_filename": "bloom/bgm_main.ogg",
+    "source_id": "shaker"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Legacy%20Snares/OldSnare/snare_f1.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "c332f9548c64202a6740d6ee327b17f87e1fd13fee034a9ad58fc8b4c07a80f2",
+    "reference": "cc0-raw/VCSL/snare_f1.wav",
+    "output_filename": "bloom/bgm_main.ogg",
+    "source_id": "snare"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Contrabass/Pizz/BKCtbss_Pizz_A1_v1_rr1.wav",
+    "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+    "license": "CC0-1.0",
+    "sha256": "c88e632ac4f716d4e85112d6ea5bbe2d27d67019296787c25d27178a9e5f18ac",
+    "reference": "cc0-raw/VSCO-2-CE/BKCtbss_Pizz_A1_v1_rr1.wav",
+    "output_filename": "bloom/bgm_fs_sable.ogg",
+    "source_id": "bass"
+  },
+  {
+    "source_url": "https://github.com/sgossner/VCSL",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "89980f18db9e08a137d1fc18f0505281bd6c192021b9dd33dafb7d3117ef608c",
+    "reference": "cc0-raw/VCSL/sus_C4_r01_main.wav",
+    "output_filename": "bloom/bgm_fs_sable.ogg",
+    "source_id": "chime"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32",
+    "reference": "cc0-raw/VCSL/Fing_Cymb.wav",
+    "output_filename": "bloom/bgm_fs_sable.ogg",
+    "source_id": "cymbal"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/FM%20Piano/FMPiano_C4_vl3.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e",
+    "reference": "cc0-raw/VCSL/FMPiano_C4_vl3.wav",
+    "output_filename": "bloom/bgm_fs_sable.ogg",
+    "source_id": "fm"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/FM%20Piano/FMPiano_C3_vl2.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "6f11eda294358ac5931225e3cf2400dadf0730a1fe092a75457f6e097148fdec",
+    "reference": "cc0-raw/VCSL/FMPiano_C3_vl2.wav",
+    "output_filename": "bloom/bgm_fs_sable.ogg",
+    "source_id": "fm_warm"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Concert%20Harp/KSHarp_D4_mf1.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7",
+    "reference": "cc0-raw/VCSL/KSHarp_D4_mf1.wav",
+    "output_filename": "bloom/bgm_fs_sable.ogg",
+    "source_id": "harp"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_C4_med_01.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "3e88c006eef05e8f7891f8f6027042006199a4ec3b53a0ad7308f9782a52d4df",
+    "reference": "cc0-raw/VCSL/Marimba_hit_Outrigger_C4_med_01.wav",
+    "output_filename": "bloom/bgm_fs_sable.ogg",
+    "source_id": "marimba"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Shaker%2C%20Large/LShaker_Hit_rr1_Mid.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "0d3d62742a6c01ec8b8812faee945eaa2e75bfe02f83df3cc622ba7f00213ddf",
+    "reference": "cc0-raw/VCSL/LShaker_Hit_rr1_Mid.wav",
+    "output_filename": "bloom/bgm_fs_sable.ogg",
+    "source_id": "shaker"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Legacy%20Snares/OldSnare/snare_f1.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "c332f9548c64202a6740d6ee327b17f87e1fd13fee034a9ad58fc8b4c07a80f2",
+    "reference": "cc0-raw/VCSL/snare_f1.wav",
+    "output_filename": "bloom/bgm_fs_sable.ogg",
+    "source_id": "snare"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Tambourine%201/Tamb1_Hit_v2_rr1_Mid.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "885ebf1d70f8e888f576682e4e4112b92b69649162f392c83b3379c91a09cf41",
+    "reference": "cc0-raw/VCSL/Tamb1_Hit_v2_rr1_Mid.wav",
+    "output_filename": "bloom/bgm_fs_sable.ogg",
+    "source_id": "tamb"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Contrabass/Pizz/BKCtbss_Pizz_A1_v1_rr1.wav",
+    "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+    "license": "CC0-1.0",
+    "sha256": "c88e632ac4f716d4e85112d6ea5bbe2d27d67019296787c25d27178a9e5f18ac",
+    "reference": "cc0-raw/VSCO-2-CE/BKCtbss_Pizz_A1_v1_rr1.wav",
+    "output_filename": "bloom/bgm_fs_ruby.ogg",
+    "source_id": "bass"
+  },
+  {
+    "source_url": "https://freesound.org/people/felix.blume/sounds/208816/",
+    "author": "felix.blume",
+    "license": "CC0-1.0",
+    "sha256": "5f74faaa8250c4e2919e59eb941f48f2d3f5f2af8d74cfd35b554dc03e779dc2",
+    "reference": "lumina-sfx/recipes/_recordings/atlas-bubbles.ts",
+    "output_filename": "bloom/bgm_fs_ruby.ogg",
+    "source_id": "bubble"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32",
+    "reference": "cc0-raw/VCSL/Fing_Cymb.wav",
+    "output_filename": "bloom/bgm_fs_ruby.ogg",
+    "source_id": "cymbal"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/FM%20Piano/FMPiano_C4_vl3.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e",
+    "reference": "cc0-raw/VCSL/FMPiano_C4_vl3.wav",
+    "output_filename": "bloom/bgm_fs_ruby.ogg",
+    "source_id": "fm"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/FM%20Piano/FMPiano_C3_vl2.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "6f11eda294358ac5931225e3cf2400dadf0730a1fe092a75457f6e097148fdec",
+    "reference": "cc0-raw/VCSL/FMPiano_C3_vl2.wav",
+    "output_filename": "bloom/bgm_fs_ruby.ogg",
+    "source_id": "fm_warm"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Concert%20Harp/KSHarp_D4_mf1.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7",
+    "reference": "cc0-raw/VCSL/KSHarp_D4_mf1.wav",
+    "output_filename": "bloom/bgm_fs_ruby.ogg",
+    "source_id": "harp"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_C4_med_01.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "3e88c006eef05e8f7891f8f6027042006199a4ec3b53a0ad7308f9782a52d4df",
+    "reference": "cc0-raw/VCSL/Marimba_hit_Outrigger_C4_med_01.wav",
+    "output_filename": "bloom/bgm_fs_ruby.ogg",
+    "source_id": "marimba"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Shaker%2C%20Large/LShaker_Hit_rr1_Mid.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "0d3d62742a6c01ec8b8812faee945eaa2e75bfe02f83df3cc622ba7f00213ddf",
+    "reference": "cc0-raw/VCSL/LShaker_Hit_rr1_Mid.wav",
+    "output_filename": "bloom/bgm_fs_ruby.ogg",
+    "source_id": "shaker"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Legacy%20Snares/OldSnare/snare_f1.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "c332f9548c64202a6740d6ee327b17f87e1fd13fee034a9ad58fc8b4c07a80f2",
+    "reference": "cc0-raw/VCSL/snare_f1.wav",
+    "output_filename": "bloom/bgm_fs_ruby.ogg",
+    "source_id": "snare"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Tambourine%201/Tamb1_Hit_v2_rr1_Mid.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "885ebf1d70f8e888f576682e4e4112b92b69649162f392c83b3379c91a09cf41",
+    "reference": "cc0-raw/VCSL/Tamb1_Hit_v2_rr1_Mid.wav",
+    "output_filename": "bloom/bgm_fs_ruby.ogg",
+    "source_id": "tamb"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32",
+    "reference": "cc0-raw/VCSL/Fing_Cymb.wav",
+    "output_filename": "bloom/reel_tension.ogg",
+    "source_id": "cymbal"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/FM%20Piano/FMPiano_C4_vl3.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e",
+    "reference": "cc0-raw/VCSL/FMPiano_C4_vl3.wav",
+    "output_filename": "bloom/reel_tension.ogg",
+    "source_id": "fm"
+  },
+  {
+    "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Electrophones/TX81Z/FM%20Piano/FMPiano_C3_vl2.wav",
+    "author": "Versilian Studios LLC / VCSL contributors",
+    "license": "CC0-1.0",
+    "sha256": "6f11eda294358ac5931225e3cf2400dadf0730a1fe092a75457f6e097148fdec",
+    "reference": "cc0-raw/VCSL/FMPiano_C3_vl2.wav",
+    "output_filename": "bloom/reel_tension.ogg",
+    "source_id": "fm_warm"
+  }
+]

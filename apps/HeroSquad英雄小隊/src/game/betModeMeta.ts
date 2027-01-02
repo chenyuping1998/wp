@@ -39,11 +39,11 @@ const pct = (lang: string, value: number) =>
 
 const idleTicker = () => pick('PLACE YOUR BET', 'READY TO PLAY');
 
-export type FeatureBuyKey = 'buy_hero' | 'bonus' | 'super_bonus';
+export type FeatureBuyKey = 'hero_strike' | 'bonus' | 'super_bonus';
 
 export type FeatureBuy = {
 	key: FeatureBuyKey;
-	mode: 'BUY_HERO' | 'BONUS' | 'SUPER_BONUS';
+	mode: 'HERO_STRIKE' | 'BONUS' | 'SUPER_BONUS';
 	/** product name, English in every language */
 	title: string;
 	/** one-sentence summary in the player's language: the feature card's own line (rulesText `tiers`) */
@@ -59,7 +59,7 @@ const tier = (index: 0 | 1 | 2) => () =>
  * come from config (costs, RTP, max win) and FEATURE_RULES (featureTextVars).
  */
 export const FEATURE_BUYS: FeatureBuy[] = [
-	{ key: 'buy_hero', mode: 'BUY_HERO', title: FEATURE_NAMES.car, summary: tier(2) },
+	{ key: 'hero_strike', mode: 'HERO_STRIKE', title: FEATURE_NAMES.car, summary: tier(2) },
 	{ key: 'bonus', mode: 'BONUS', title: FEATURE_NAMES.fg, summary: tier(0) },
 	{ key: 'super_bonus', mode: 'SUPER_BONUS', title: FEATURE_NAMES.sfg, summary: tier(1) },
 ];

@@ -1,0 +1,3 @@
+IMAGE EDIT, keep the image size. Three copies of the same resting pixel-art figure side by side. Change ONLY the visible eye: the left copy stays exactly as it is, the middle copy has the eye half shut, the right copy has the eye fully shut (one dark line). Every other pixel stays exactly the same. Every art pixel is a 5x5 block of image pixels; same colours only. No text, no effects. The background stays flat pure magenta #ff00ff.
+
+Character: a tall lean adult man in his late twenties with tousled black hair, brown skin and a sly look, big round goggles pushed up on the forehead, a long teal scarf with two loose tails behind his back, a short ivory jacket, a brown belt with two pouches, slim grey trousers, steel knee pads and ivory boots and gloves.

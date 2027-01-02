@@ -58,7 +58,7 @@
 	const TIER_ART = $derived<Record<string, TierArt>>({
 		// the picked hero's badge (heroPick.svelte.ts), as on the reels
 		// 12-13 (照噴漆猴): each card opens a window on the scene the buy takes you to, the icon over it
-		BUY_HERO: { icon: src(heroBadgeKey('hhCarRest')), scene: src('bbSceneMg'), crop: '10% 65%', accent: CLASS_ACCENT[heroPick.hero] ?? '#f2c25a', symbol: true, summary: G.tiers[2], rank: 1 },
+		HERO_STRIKE: { icon: src(heroBadgeKey('hhCarRest')), scene: src('bbSceneMg'), crop: '10% 65%', accent: CLASS_ACCENT[heroPick.hero] ?? '#f2c25a', symbol: true, summary: G.tiers[2], rank: 1 },
 		BONUS: { icon: src('bbBuyIconFg'), scene: src('bbSceneFg'), crop: '6% 55%', accent: '#7fd6e8', symbol: false, summary: G.tiers[0], rank: 1 },
 		SUPER_BONUS: { icon: src('bbBuyIconSfg'), corner: src('bbBuyIconFg'), scene: src('bbSceneSfg'), crop: '92% 70%', accent: '#ff7a3a', symbol: false, summary: G.tiers[1], rank: 2 },
 	});

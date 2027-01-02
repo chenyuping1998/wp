@@ -1,33 +1,27 @@
 <script lang="ts">
 	import { Sprite } from 'pixi-svelte';
 
-	import { SYMBOL_WIDTH, SYMBOL_HEIGHT, CARD_FILL, CARD_FILL_BY_NAME, SYMBOL_CARD } from '../game/constants';
-	import { boardLook } from '../game/boardLook';
-
-	// 12-02 board-look trial b: the deep cards (only the six pastel ones have a dark version)
-	const DARK: Record<string, string> = { bbCardH1: 'bbCardH1Dark', bbCardH2: 'bbCardH2Dark', bbCardH3: 'bbCardH3Dark', bbCardH4: 'bbCardH4Dark', bbCardH5: 'bbCardH5Dark', bbCardL: 'bbCardLDark' };
+	import { SYMBOL_WIDTH, SYMBOL_HEIGHT, SYMBOL_CARD } from '../game/constants';
 
 	/**
-	 * The framed card a symbol stands on (review 2026-11-18, "Low quality assets":
-	 * frameless stickers on a flat navy board). Static: the object art above it
-	 * keeps its own idle acts, landing and win motion; the card only follows the
-	 * cell's dimming and an optional brighten.
+	 * The niche a symbol stands in (design/build_board.py). It stays as it is while the symbol above it moves; it only
+	 * follows the cell's dimming and an optional brighten.
 	 */
-	type Props = { name: string; x?: number; y?: number; alpha?: number; tint?: number; scale?: number };
+	type Props = { name: string; x?: number; y?: number; alpha?: number; tint?: number; scale?: number; hidden?: boolean };
 	const props: Props = $props();
-	const key = $derived(boardLook === 'b' ? (DARK[SYMBOL_CARD[props.name]] ?? SYMBOL_CARD[props.name]) : SYMBOL_CARD[props.name]);
-	const fill = $derived(CARD_FILL_BY_NAME[props.name] ?? CARD_FILL);
+	const key = $derived(SYMBOL_CARD[props.name]);
 </script>
 
-{#if key}
-	<Sprite
-		{key}
-		anchor={0.5}
-		x={props.x ?? 0}
-		y={props.y ?? 0}
-		width={SYMBOL_WIDTH * fill.width * (props.scale ?? 1)}
-		height={SYMBOL_HEIGHT * fill.height * (props.scale ?? 1)}
-		alpha={props.alpha ?? 1}
-		tint={props.tint ?? 0xffffff}
-	/>
-{/if}
+<!-- CAR has none, and still this sprite is there, hidden: one that mounts later goes on top of its siblings.
+     The cell is re-used for the next symbol, whose card then covered it: an empty cell (12-25, after the free games). -->
+<Sprite
+	key={key ?? 'lkCellLow'}
+	visible={key !== undefined && !props.hidden}
+	anchor={0.5}
+	x={props.x ?? 0}
+	y={props.y ?? 0}
+	width={SYMBOL_WIDTH * (props.scale ?? 1)}
+	height={SYMBOL_HEIGHT * (props.scale ?? 1)}
+	alpha={props.alpha ?? 1}
+	tint={props.tint ?? 0xffffff}
+/>

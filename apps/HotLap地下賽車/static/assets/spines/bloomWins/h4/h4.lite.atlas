@@ -1,0 +1,14 @@
+h4@0.5x.webp
+size:768,677
+filter:Linear,Linear
+pma:false
+base
+bounds:2,2,345,367
+rim
+bounds:351,2,302,302
+blur
+bounds:2,373,302,302
+rest
+bounds:308,373,257,302
+hot
+bounds:569,373,161,202

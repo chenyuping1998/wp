@@ -11,6 +11,11 @@ export function musicDuckFactor(names: Iterable<string>, counting = false): numb
   else if (['feature_bell', 'fs_intro', 'fs_outro'].includes(name)) gain = Math.min(gain, 0.67);
   else if (['ladder_step', 'wild_release'].includes(name)) gain = Math.min(gain, 0.79);
   else if (['cast_release', 'cast_impact', 'convert_gold', 'convert_seal', 'transition'].includes(name)) gain = Math.min(gain, 0.75);
+  // 12-25: the hits on the beat. The tune is 10-15 dB louder there than between the beats; it gives way for the length of the hit.
+  else if (['theme_tier_hit', 'theme_ladder_hit', 'theme_plus3', 'theme_count_end'].includes(name)) gain = Math.min(gain, 0.67);
+  // the last reel, a merged block and the wind-up before the cast take the stage; the light stops only a step
+  else if (['theme_stop_last', 'theme_windup'].includes(name)) gain = Math.min(gain, 0.67);
+  else if (['theme_stop_slam', 'theme_pay_hit_a', 'theme_pay_hit_b', 'reel_stop', 'theme_pay_stop', 'reel_stop_block'].includes(name)) gain = Math.min(gain, 0.8);
  }
  return gain;
 }
@@ -23,7 +28,9 @@ export function rampGain(param: AudioParam, now: number, value: number, seconds 
  else param.linearRampToValueAtTime(Math.max(0, value), now + seconds);
 }
 
-type Voice<N> = { name:N; source:AudioBufferSourceNode; gain:GainNode; scale:number; retiring:boolean };
+/** 12-25: the music starts giving way this long before a scheduled hit sounds (the duck's own way down takes .035 s) */
+const DUCK_LEAD_SECONDS = 0.03;
+type Voice<N> = { name:N; source:AudioBufferSourceNode; gain:GainNode; scale:number; retiring:boolean; at:number };
 export class SampledVoicePool<N extends string = string> {
  active = new Set<Voice<N>>();
  private lastCue = new Map<string, number>();
@@ -53,8 +60,10 @@ export class SampledVoicePool<N extends string = string> {
   const gain=ctx.createGain();gain.gain.setValueAtTime(0,at);
   gain.gain.linearRampToValueAtTime(this.level(scale*crowd),at+0.004);gain.connect(masterBus(ctx));
   const source=ctx.createBufferSource();source.buffer=buffer;source.playbackRate.value=rate;source.connect(gain);
-  const voice:Voice<N>={name,source,gain,scale:scale*crowd,retiring:false};this.active.add(voice);
-  source.onended=()=>this.finish(voice);source.start(at);this.changed();return true;
+  const voice:Voice<N>={name,source,gain,scale:scale*crowd,retiring:false,at};this.active.add(voice);
+  source.onended=()=>this.finish(voice);source.start(at);this.changed();
+  if(delay>DUCK_LEAD_SECONDS)setTimeout(()=>{if(this.active.has(voice))this.changed();},(delay-DUCK_LEAD_SECONDS)*1000);
+  return true;
  }
  stop(name:N,seconds=0.04) { for(const voice of this.active)if(voice.name===name)this.retire(voice,seconds);this.changed(); }
  stopTiers(seconds=STINGER_RELEASE_SECONDS) { for(const voice of this.active)if(voice.name.startsWith('win_tier_'))this.retire(voice,seconds);this.changed(); }
@@ -74,7 +83,7 @@ export class SampledVoicePool<N extends string = string> {
    rampGain(voice.gain.gain,voice.source.context.currentTime,this.level(voice.scale)*(voice.retiring?0:1),0);
   }
  }
- names() { return [...this.active].filter(v=>!v.retiring).map(v=>v.name); }
+ names() { return [...this.active].filter(v=>!v.retiring&&v.source.context.currentTime>=v.at-DUCK_LEAD_SECONDS-0.006).map(v=>v.name); }
  clear() {
   for(const voice of this.active){voice.source.onended=null;try{voice.source.stop();}catch{}voice.source.disconnect();voice.gain.disconnect();}
   this.active.clear();this.lastCue.clear();this.changed();

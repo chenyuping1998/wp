@@ -82,7 +82,7 @@ const SYMBOL_NAMES: Record<RulesLang, Record<SymbolKey, string>> = {
  * Per language (Hero Squad 2026-12-06, SPEC §3-4; {fg} DEEP DUNGEON, {sfg} BOSS LAIR, {car} HERO STRIKE):
  *  0 WILD                 1 HERO lands           2 areas by shape and level   3 title of the multiplier section
  *  4 multipliers          5 Scatter              6 {fg}                       7 {sfg}
- *  8 the hero pick (looks only)                  9 buy_hero card             10 pay-table foot
+ *  8 the hero pick (looks only)                  9 hero_strike card             10 pay-table foot
  * 11 HERO short (pay table)                     12 multiplier values ({multList}, x1 left out)
  * 13 title of the pick section                  14 FG: the shape calls its hero, skill banner
  * 15 limits on added spins                      16 {fg} card line           17 {sfg} card line

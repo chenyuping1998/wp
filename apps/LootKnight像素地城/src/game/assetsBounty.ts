@@ -7,11 +7,7 @@ export default {
 	bbUiSpin: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/hud/spin_plate.png', import.meta.url).href, preload: false },
 	bbUiButton: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/hud/button_disc.png', import.meta.url).href, preload: false },
 	bbUiBuy: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/hud/buy_plate.png', import.meta.url).href, preload: false },
-	lkBuyTileIntro: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/hud/buy_tile_intro.png', import.meta.url).href, preload: false }, // 12-05 the opening card's Buy picture (HTML)
 	bbUiBuyLit: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/hud/buy_plate_lit.png', import.meta.url).href, preload: false },
-	bbTagPlate: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/hud/tag_plate.png', import.meta.url).href, preload: false },
-	bbBuyIconFg: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/hud/buy_icon_fg.png', import.meta.url).href, preload: false },
-	bbBuyIconSfg: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/hud/buy_icon_sfg.png', import.meta.url).href, preload: false },
 	bbIconMenu: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/hud/icon_menu.png', import.meta.url).href, preload: false },
 	bbIconMenuExit: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/hud/icon_menuExit.png', import.meta.url).href, preload: false },
 	bbIconSettings: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/hud/icon_settings.png', import.meta.url).href, preload: false },
@@ -22,24 +18,21 @@ export default {
 	bbIconAutoSpin: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/hud/icon_autoSpin.png', import.meta.url).href, preload: false },
 	bbIconIncrease: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/hud/icon_increase.png', import.meta.url).href, preload: false },
 	bbIconDecrease: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/hud/icon_decrease.png', import.meta.url).href, preload: false },
-	bbIconTurbo: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/hud/icon_turbo.png', import.meta.url).href, preload: false },
+	// the interface's art, one atlas: ui_pl_* plates (game/plates.ts), ui_sb_* the spin shield, ui_dk_* discs, ui_bt_* the buy tile, ui_ic_* icons
+	lkUiKit: { type: 'sprites', src: new URL('../../assets/sprites/lootKnight/ui/kit.json', import.meta.url).href, preload: true },
 	// ── frame, logo, panels, counter, SLASH SPIN meter ──────────────────────
 	// ── DOM menus' pixel frames (border-image, 24 px drawn at 4x; design/build_loot_knight_art.py ui_plates) ──
-	lkFramePanel: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/ui/frame_panel.png', import.meta.url).href },
-	lkFrameCard: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/ui/frame_card.png', import.meta.url).href },
-	lkFrameCardTop: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/ui/frame_card_top.png', import.meta.url).href },
-	lkFrameCardLit: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/ui/frame_card_lit.png', import.meta.url).href },
-	lkBtnGold: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/ui/btn_gold.png', import.meta.url).href },
-	lkBtnGoldLit: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/ui/btn_gold_lit.png', import.meta.url).href },
-	lkBtnStone: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/ui/btn_stone.png', import.meta.url).href },
-	lkBtnStoneLit: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/ui/btn_stone_lit.png', import.meta.url).href },
-	bbBoardFrame: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/hud/board_frame_v2.png', import.meta.url).href, preload: false },
+	// the frame round the reels (design/build_board.py): the dungeon's, DEEP DUNGEON's, BOSS LAIR's, the light in their
+	// joints, and the gilt lit up
+	bbBoardFrame: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/hud/board_frame_mg.png', import.meta.url).href, preload: false },
+	lkFrameFg: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/hud/board_frame_fg.png', import.meta.url).href, preload: false },
+	lkFrameSfg: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/hud/board_frame_sfg.png', import.meta.url).href, preload: false },
+	lkSeamsFg: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/hud/board_seams_fg.png', import.meta.url).href, preload: false },
+	lkSeamsSfg: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/hud/board_seams_sfg.png', import.meta.url).href, preload: false },
+	lkFrameGilt: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/hud/board_gilt.png', import.meta.url).href, preload: false },
+	lkLogoBig: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/hud/logo_big.png', import.meta.url).href, preload: false },
 	bbLogo: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/hud/logo.png', import.meta.url).href, preload: true },
 	bbPanel: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/hud/panel.png', import.meta.url).href, preload: true },
-	bbWinTitlePlate: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/hud/win_title_plate.png', import.meta.url).href, preload: false },
-	bbFsCounter: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/hud/fs_counter.png', import.meta.url).href, preload: false },
-	bbScrollPanel: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/hud/scroll_panel.png', import.meta.url).href, preload: false },
-	bbMeterHolder: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/hud/meter_holder.png', import.meta.url).href, preload: false },
 	bbMeterPipLit: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/hud/meter_pip_lit.png', import.meta.url).href, preload: false },
 	bbMeterPipUnlit: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/hud/meter_pip_unlit.png', import.meta.url).href, preload: false },
 	// ── big-win backgrounds and people ───────────────────────────────────────
@@ -47,27 +40,12 @@ export default {
 	bbWinSuperBg: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/hud/win_super_bg.png', import.meta.url).href },
 	bbWinMegaBg: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/hud/win_mega_bg.png', import.meta.url).href },
 	// paper veil over the scene, strongest where the side character stands (Background.svelte)
-	bbSceneVeil: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/scene/veil_right.png', import.meta.url).href, preload: false },
 	// ── symbol cards (the cell's ground; card_W = the whole road cell) and board ──
-	bbCardH1: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/cards/card_H1.png', import.meta.url).href, preload: false },
-	bbCardH2: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/cards/card_H2.png', import.meta.url).href, preload: false },
-	bbCardH3: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/cards/card_H3.png', import.meta.url).href, preload: false },
-	bbCardH4: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/cards/card_H4.png', import.meta.url).href, preload: false },
-	bbCardH5: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/cards/card_H5.png', import.meta.url).href, preload: false },
-	bbCardL: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/cards/card_L.png', import.meta.url).href, preload: false },
-	bbCardSP: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/cards/card_SP.png', import.meta.url).href, preload: false },
+	lkCellHigh: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/cards/card_H.png', import.meta.url).href, preload: false },
+	lkCellLow: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/cards/card_L.png', import.meta.url).href, preload: false },
+	lkCellSpecial: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/cards/card_SP.png', import.meta.url).href, preload: false },
 	bbCardW: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/cards/card_W.png', import.meta.url).href, preload: false },
-	bbCardH1Dark: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/cards_dark/card_H1.png', import.meta.url).href, preload: false }, // 12-02 board-look trial b
-	bbCardH2Dark: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/cards_dark/card_H2.png', import.meta.url).href, preload: false }, // 12-02 board-look trial b
-	bbCardH3Dark: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/cards_dark/card_H3.png', import.meta.url).href, preload: false }, // 12-02 board-look trial b
-	bbCardH4Dark: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/cards_dark/card_H4.png', import.meta.url).href, preload: false }, // 12-02 board-look trial b
-	bbCardH5Dark: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/cards_dark/card_H5.png', import.meta.url).href, preload: false }, // 12-02 board-look trial b
-	bbCardLDark: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/cards_dark/card_L.png', import.meta.url).href, preload: false }, // 12-02 board-look trial b
-	bbBoardPanel: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/hud/board_panel.png', import.meta.url).href, preload: false },
-	bbTitleBig: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/hud/title_big.png', import.meta.url).href, preload: false },
-	bbTitleSuper: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/hud/title_super.png', import.meta.url).href, preload: false },
-	bbTitleMega: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/hud/title_mega.png', import.meta.url).href, preload: false },
-	bbTitleMax: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/hud/title_max.png', import.meta.url).href, preload: false },
+	lkCardLight: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/cards/card_light.png', import.meta.url).href, preload: false }, // design/build_card_light.py
 	// burnout plumes (bottom-anchored, normal blend): CarRun's launch smoke
 	bbFlame0: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/fx/burnout_0.png', import.meta.url).href, preload: false },
 	bbFlame1: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/fx/burnout_1.png', import.meta.url).href, preload: false },
@@ -86,23 +64,12 @@ export default {
 	hhSceneSfgPort: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/scene/sfg/base_portrait.png', import.meta.url).href, preload: true },
 	// HUD extras of this game: lit plates for hover, the amount plate, the meter's unlock panel, the light
 	// (cream) icons for dark panels, the car icon for the buy tile
-	hhUiButtonLit: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/hud/button_disc_lit.png', import.meta.url).href, preload: false },
-	hhUiSpinLit: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/hud/spin_plate_lit.png', import.meta.url).href, preload: false },
-	hhAmountPlate: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/hud/amount_plate.png', import.meta.url).href, preload: false },
-	hhUnlockPanel: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/hud/unlock_panel.png', import.meta.url).href, preload: false },
-	hhIconInfoLight: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/hud/icon_info_light.png', import.meta.url).href, preload: false },
-	hhIconPayTableLight: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/hud/icon_payTable_light.png', import.meta.url).href, preload: false },
-	hhIconSettingsLight: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/hud/icon_settings_light.png', import.meta.url).href, preload: false },
-	hhIconSoundOnLight: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/hud/icon_soundOn_light.png', import.meta.url).href, preload: false },
-	hhIconSoundOffLight: { type: 'sprite', src: new URL('../../assets/sprites/hairpinHeat/hud/icon_soundOff_light.png', import.meta.url).href, preload: false },
-	hhIconCar: { type: 'sprite', src: new URL('../../assets/sprites/lootKnight/hud/icon_car.png', import.meta.url).href, preload: false },
-	// ── hand-drawn symbol frame acts (symbolFrames/, game/symbolFrameAct.ts, brief 1124F): drawings 2..7 of each;
-	// 1 and 8 are the symbol art itself. 512 px canvas (384 + 64 a side); H4, H5 640 px (384 + 128 a side).
-	// H4, S, VS, KILL lossless, the rest webp q92 (export_report.json: still parts' p99 at board size).
-	// 12-12 round 2 (design/cels/round2_symbols.py): each symbol's 15-drawing act (a01..a13 between the resting art)
-	// and 12-drawing idle (i01..i10), 70 x 70 canvases (symbolFrameAct.ts BIG)
-	// 12-12: all 288 drawings in ONE atlas (design/cels/pack_symbol_frames.py); type 'sprites' spreads its frames
-	// into loadedAssets under the old keys (hh<code>a01..a13, i01..i10, and a00 = the resting art on the 70 px canvas)
 	lkPaidFx: { type: 'sprites', src: new URL('../../assets/sprites/lootKnight/fx/win-underlay/paid.json', import.meta.url).href, preload: false },
+	// ── the symbols' drawn acts and idles, one atlas: hh<code>a00 (resting), a01..a13, i01..i10, the gems' p01..p04,
+	// 72 x 72 art px each with the outline in it (design/cels/pack_symbol_frames.py, game/symbolFrameAct.ts)
+	// the reels at speed: every symbol falling, the shaft behind them, its fire (design/build_reel_smear.py)
+	lkReelRun: { type: 'sprites', src: new URL('../../assets/sprites/lootKnight/fx/reel/reel_run.json', import.meta.url).href, preload: false },
+	// what they do on every stop and when they pay, 36 and 34 drawings each (design/build_symbol_stops.py)
+	hhSymStops: { type: 'sprites', src: new URL('../../assets/sprites/lootKnight/symbolFrames/stop_frames.json', import.meta.url).href, preload: false },
 	hhSymFrames: { type: 'sprites', src: new URL('../../assets/sprites/lootKnight/symbolFrames/sym_frames.json', import.meta.url).href, preload: false },
 } as const;

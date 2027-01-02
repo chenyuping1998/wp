@@ -87,7 +87,7 @@ here means redoing everything downstream of the guess:
    "here's what I understood, confirm or correct" before scaffolding.
 4. **Which bet bar (UI bar) version.** Ask with AskUserQuestion every time,
    even when the source game already has one — the user picks per game, and
-   the source's bar is not a default. The three versions (named by the user,
+   the source's bar is not a default. The five versions (named by the user,
    2026-11-07):
    - **v1** — the shared `components-ui-pixi` bar as the template ships it,
      reskinned with the game's sprites/colours.
@@ -116,6 +116,13 @@ here means redoing everything downstream of the guess:
      64 px with `buy-icons/render.mjs`) — README §「買入按鈕圖示」 has the rules
      that came out of the user rejecting a coffin that "did not look like a
      coffin".
+   - **v5** — `GlassBar` (2026-12-26, design approved by the user): v4's split
+     layout on clear glass, after Trench Diver. Two large see-through tiles
+     leaning in perspective (buy bottom-left, spin bottom-right), small square
+     glass buttons, white icons, BALANCE / WIN / BET with no plates over a soft
+     corner shade, one accent colour per game (`src/game/glassBar.ts`), sizes
+     that grow in small windows. Template + port steps:
+     `wp/tools/ui-bar-v5/` (README); the buy glyph uses v4's `buyIcon.ts`.
 5. **Art style.** Not the source game's style by default, and not "whatever
    the image model draws" — that default (glossy semi-real metal, even
    micro-detail, soft glow) is what five of this repo's games already look

@@ -22,6 +22,10 @@ const registry = fs
 // (an entry may also be built by a helper call: `key: scene(url)`)
 const known = new Set([...registry.matchAll(/^\s{1,2}([A-Za-z][A-Za-z0-9_]*)\s*:\s*(?:\{|[A-Za-z_]\w*\()/gm)].map((m) => m[1]));
 
+// a 'sprites' atlas adds its frames under their own names
+for (const [, file] of registry.matchAll(/type: 'sprites', src: new URL\('\.\.\/\.\.\/(assets\/[^']+\.json)'/g))
+	for (const name of Object.keys(JSON.parse(fs.readFileSync(path.join(appRoot, 'static', file), 'utf8')).frames)) known.add(name);
+
 const walk = (dir) =>
 	fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
 		const full = path.join(dir, entry.name);

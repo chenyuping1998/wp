@@ -21,7 +21,7 @@ export default {
 			"rtp": 0.96,
 			"max_win": 10000
 		},
-		"buy_hero": {
+		"hero_strike": {
 			"cost": 30.0,
 			"feature": false,
 			"buyBonus": true,

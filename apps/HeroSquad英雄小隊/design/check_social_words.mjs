@@ -27,6 +27,8 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
+import { mathGameDir } from '../../../tools/math_game_dir.mjs';
+
 const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const repoRoot = path.resolve(appRoot, '../..');
 
@@ -129,7 +131,7 @@ let problems = 0;
 // 2026-12-18: a restricted word left in ON PURPOSE so the game fails review (Engine approves one game per
 // 7 days). Listed here so the build still runs; printed as a warning every time. Empty this list (and put
 // the original line back in src/game/socialTerms.ts) before the real submission.
-const DECOY = ['Go straight to a feature, at the cost shown on its card.'];
+const DECOY = [];
 const report = (file, kind, text, hits) => {
 	if (DECOY.includes(text.trim())) {
 		console.log(`  ~~ DELIBERATE restricted word (DECOY, game will fail review): ${path.relative(repoRoot, file)}: "${text.trim()}"`);
@@ -342,6 +344,26 @@ const SOCIAL_GUARDED = new Set([
 			const hits = String(langs.en ?? '').match(pattern);
 			if (hits) report(I18N_TEXT, `i18nText "${key}".en (shown in social play)`, String(langs.en), hits);
 		}
+	}
+}
+
+// ── rule 7: maths mode names (Engine review 2026-12-21, "Game mode names contain restricted terminology") ──
+// The mode key is public: Engine lists index.json's modes, and a replay link carries it as ?mode=. `buy_hero`
+// shipped because rules 1-6 only read on-screen copy. Names are split on _ so buy_hero reads as "buy hero".
+{
+	const configSource = fs.readFileSync(path.join(appRoot, 'src/game/config.ts'), 'utf8');
+	const block = configSource.slice(configSource.indexOf('"betModes"'), configSource.indexOf('"paylines"'));
+	const frontModes = [...block.matchAll(/"(\w+)": \{\s*"cost"/g)].map((m) => m[1]);
+	const indexFile = path.join(mathGameDir('HeroSquad'), 'library/publish_files/index.json');
+	const mathModes = fs.existsSync(indexFile) ? JSON.parse(fs.readFileSync(indexFile, 'utf8')).modes : null;
+	const names = [...frontModes, ...(mathModes ?? []).flatMap((m) => [m.name, m.events, m.weights])];
+	for (const name of new Set(names)) {
+		const hits = name.replace(/[_.]/g, ' ').match(pattern);
+		if (hits) report(indexFile, 'maths mode name', name, hits);
+	}
+	if (!frontModes.length || (mathModes && frontModes.join() !== mathModes.map((m) => m.name).join())) {
+		console.log(`  !! mode names differ: config.ts [${frontModes}] vs index.json [${mathModes?.map((m) => m.name)}]`);
+		problems++;
 	}
 }
 

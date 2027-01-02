@@ -150,7 +150,7 @@
 	const modeRows = (
 		[
 			[C.baseGame, 'base', C.everySpin],
-			[FEATURE_NAMES.car, 'buy_hero', buyFor(config.betModes.buy_hero.cost)],
+			[FEATURE_NAMES.car, 'hero_strike', buyFor(config.betModes.hero_strike.cost)],
 			[FEATURE_NAMES.fg, 'bonus', buyFor(config.betModes.bonus.cost)],
 			[FEATURE_NAMES.sfg, 'super_bonus', buyFor(config.betModes.super_bonus.cost)],
 		] as const

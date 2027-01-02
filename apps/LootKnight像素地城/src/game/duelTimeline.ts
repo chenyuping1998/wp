@@ -146,16 +146,8 @@ export const DUEL_PEOPLE = {
  */
 export const DUEL_FX = {
 	fps: 15,
-	/** both stances, from the slide-in to the decision: the knight's holy shield, the boss's curse */
-	aura: { from: 0.3, alpha: 0.55, fadeOut: 0.1, size: 2 },
-	/** the clash: a heavy cleave whose impact frame (5 at 15 fps) lands on the decision, over the seam */
-	clash: { impactFrame: 5, size: 2, anchor: { x: 0.56, y: 0.78 } },
 	/** the loser: the boss goes up in a puff, the knight takes a blunt hit (chest height, art px above the feet) */
 	loser: { at: 0.05, size: 3, chest: 70 },
-	/** the winner, behind it once it starts to take the reel, looping until the next spin: the knight's sunburst
-	 *  behind his chest; the boss's eclipse corona behind his head (12-05: was a one-shot dark explosion) */
-	winner: { size: 2, chest: 75, alpha: 0.85 },
-	winnerBoss: { size: 1.5, chest: 112, alpha: 0.9 },
 } as const;
 
 /** false only in the dev build with ?duel=cars */

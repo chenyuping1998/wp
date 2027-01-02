@@ -1,10 +1,8 @@
 <script lang="ts">
-	import { Popup } from 'components-shared';
-	import { zIndex } from 'constants-shared/zIndex';
+	import Panel from './Panel.svelte';
 	import { stateModal, stateUrlDerived } from 'state-shared';
 
 	import config from '../../game/config';
-	import { popupGhost } from './popupGhost';
 	import { getSocialTerms } from '../../game/socialTerms';
 	import assets from '../../game/assets';
 	import { commonText, numberIn, rulesLang } from '../../game/rulesCommon';
@@ -29,34 +27,11 @@
 		W: 'bbW', CAR: 'hhCarRest', VS: 'bbVS', KILL: 'bbKILL', S: 'bbS',
 	};
 
-	// Must match the drawn art (ART_AUDIO_BRIEF.md §2). These were still Hot Miami's
-	// names — the art is a briefcase of notes and the label read "Flamingo", the
-	// art is a whiskey glass and the label read "Boombox". A paytable that names
-	// the symbol beside a picture of a different symbol is the single most
-	// checkable thing in the panel, and it does not survive submission.
-	//
-	// Named from the DELIVERED ART, not from the brief — the two disagreed on
-	// H5, where ART_AUDIO_BRIEF.md §2 specified a uniform number patch and the
-	// art drew tally marks on a cloth patch. The paytable has to say what the
-	// player is looking at.
-	//
-	// This whole map was still Capo Nostra's on 2026-09-14 — Signet Ring, City
-	// Skyline, Briefcase, Whiskey & Cigar, Black Sedan, Vault Door, Tommy Gun —
-	// shipped in the built bundle over completely different prison artwork. It is
-	// the same failure the reskin skill names as its own example ("a paytable
-	// naming a briefcase Flamingo"), and no guard catches it: the labels are
-	// valid strings and every asset resolves.
-	//
-	// "Cash Case" and "Money Case" are both out: design/check_social_words.mjs
-	// bans `cash` and `money` in player-facing copy.
-	// The names live in game/rulesText.ts, in every language the UI ships (2026-10-13).
+	// (the names are game/rulesText.ts's, after the drawn art)
 
 	// keep high -> low ordering for readability
 	const ORDER = ['W', 'CAR', 'VS', 'KILL', 'S', 'H1', 'H2', 'H3', 'H4', 'H5', 'L1', 'L2', 'L3', 'L4'];
-	// rows that carry a sentence instead of pay chips. 1123E: their names grew to two or three words
-	// (Racing Car, WHEEL TO WHEEL, EXTRA LAP, Trophy — Scatter) and were squeezed into a column a word
-	// wide ("Trophy / — / Scatter"): the name now stays on one line, and on a narrow screen the
-	// sentence goes under the symbol at full width.
+	// rows that carry a sentence instead of pays
 	const SPECIAL_ROWS = new Set(['CAR', 'VS', 'KILL', 'S']);
 
 	// the maths cap, from config (never typed: brief 1123E)
@@ -112,7 +87,6 @@
 
 	/* 12-12 polish: special symbols as feature cards (accent rule + drawn act in a lit well), the pay symbols as a
 	   card grid, highest pay first. One symbol plays its drawn act at a time (restraint: an act, then rest). */
-	const ACCENT: Record<string, string> = { W: '#ffce73', CAR: '#d34242', VS: '#9b5ad8', KILL: '#e88a3c', S: '#ed713e' };
 	type Anim = Record<string, unknown>;
 	const SPECIAL_ANIM: Record<string, Anim> = {
 		CAR: { atlas: assets.hhCarDrive.src, fps: 14, flip: true, pauseMs: 900 },
@@ -137,478 +111,96 @@
 	});
 </script>
 
-{#snippet payCard(row: PayRow, big: boolean)}
-	<div
-		class="lk-sym"
-		class:big
-		role="group"
-		aria-label={row.label}
-		onpointerenter={() => (hover = row.name)}
-		onpointerleave={() => (hover = '')}
-	>
-		<div class="lk-sym-well" style={row.card ? `background-image: url(${row.card})` : ''}>
-			<PixelAnim class="lk-sym-anim" {...symbolAct(row.name)} active={hover === row.name || (!hover && spot === row.name)} label={row.label} />
+{#snippet payCard(row: PayRow)}
+	<div class="sym" role="group" aria-label={row.label} onpointerenter={() => (hover = row.name)} onpointerleave={() => (hover = '')}>
+		<div class="cell" style:background-image={`url("${row.card}")`}>
+			<PixelAnim {...symbolAct(row.name)} active={hover === row.name || (!hover && spot === row.name)} label={row.label} />
 		</div>
-		<span class="lk-sym-name">{row.label}</span>
-		<ol class="lk-sym-pays">
-			{#each byPay(row.pays) as pay, k (pay.count)}
-				<li class:top={k === 0}><b>{pay.count}</b><em>{payValue(pay.value)}</em></li>
-			{/each}
-		</ol>
+		<strong>{row.label}</strong>
+		<ol>{#each byPay(row.pays) as pay (pay.count)}<li><b>{pay.count}</b><em>{payValue(pay.value)}</em></li>{/each}</ol>
 	</div>
 {/snippet}
 
 {#if stateModal.modal?.name === 'payTable'}
-	<Popup zIndex={zIndex.modal} onclose={() => (stateModal.modal = null)}>
-		<div class="wp-paytable" use:popupGhost dir={C.dir}>
-			<h2>{C.payTableTitle}</h2>
-			<p class="wp-note">{C.ptNote(Object.keys(config.paylines).length)}</p>
-
-			<div class="lk-specials">
-				{#each specials as row, i (row.name)}
-					<div class="lk-spec" style:--accent={ACCENT[row.name]} style="animation-delay: {i * 50}ms">
-						<div class="lk-spec-well" class:car={row.name === 'CAR'}>
-							{#if SPECIAL_ANIM[row.name]}
-								<PixelAnim class="lk-spec-anim" {...SPECIAL_ANIM[row.name]} label={row.label} />
-							{:else if row.img}
-								<span class="lk-spec-card" style={row.card ? `background-image: url(${row.card})` : ''}><img src={row.img} alt={row.label} /></span>
-							{/if}
-						</div>
-						<div class="lk-spec-body">
-							<strong>{row.label}</strong>
-							{#if row.name === 'S'}
-								<p>{G.scatter(FREE_SPINS)}</p>
-							{:else if row.name === 'CAR' || row.name === 'VS' || row.name === 'KILL'}
-								<p>{G.special[row.name]}</p>
-							{:else if row.pays.length}
-								<span class="lk-spec-pays">
-									{#each byPay(row.pays) as pay (pay.count)}
-										<span class="wp-pay-chip"><b>{pay.count}</b> &times; <em>{payValue(pay.value)}</em></span>
-									{/each}
-								</span>
-							{/if}
-						</div>
+	<Panel book title={C.payTableTitle} dir={C.dir} onclose={() => (stateModal.modal = null)}>
+		<div class="chapter">
+			{#each specials as row (row.name)}
+				<div class="special">
+					<div class="cell" style:background-image={row.card ? `url("${row.card}")` : undefined} class:car={row.name === 'CAR'}>
+						{#if row.name === 'CAR'}
+							<PixelAnim {...SPECIAL_ANIM.CAR} label={row.label} />
+						{:else if SPECIAL_ANIM[row.name]}
+							<PixelAnim {...SPECIAL_ANIM[row.name]} label={row.label} />
+						{:else}
+							<img src={row.img} alt={row.label} />
+						{/if}
 					</div>
-				{/each}
-			</div>
-
-			<div class="lk-divider" aria-hidden="true"><i></i></div>
-			<div class="lk-syms high">
-				{#each high as row (row.name)}{@render payCard(row, true)}{/each}
-			</div>
-			<div class="lk-syms low">
-				{#each low as row (row.name)}{@render payCard(row, false)}{/each}
-			</div>
-
-			<div class="lk-divider" aria-hidden="true"><i></i></div>
-			<h3 class="wp-lines-title">{C.ptLinesTitle(paylines.length)}</h3>
-			<p class="wp-note">{C.ptLinesNote(paylines.length)}</p>
-
-			<div class="wp-lines">
-				{#each paylines as line (line.id)}
-					<div class="wp-line">
-						<div class="wp-line-grid" style:--reels={REELS}>
-							{#each Array(ROWS) as _, row (row)}
-								{#each Array(REELS) as _, reel (reel)}
-									<span class="wp-cell" class:lit={isLit(line.cells, reel, row)}></span>
-								{/each}
-							{/each}
-						</div>
-						<!-- numbered 1–50 for the player; config keys are 0-based -->
-						<span class="wp-line-id">{line.id + 1}</span>
+					<div>
+						<strong>{row.label}</strong>
+						{#if row.name === 'S'}
+							<p>{G.scatter(FREE_SPINS)}</p>
+						{:else if row.name === 'CAR' || row.name === 'VS' || row.name === 'KILL'}
+							<p>{G.special[row.name]}</p>
+						{:else if row.pays.length}
+							<p>{#each byPay(row.pays) as pay (pay.count)}<b>{pay.count} × {payValue(pay.value)}</b>{/each}</p>
+						{/if}
 					</div>
-				{/each}
-			</div>
-
-			<p class="wp-note">{G.ptFoot(num(maxWin))}</p>
+				</div>
+			{/each}
 		</div>
-	</Popup>
+		<div class="chapter syms">
+			{#each [...high, ...low] as row (row.name)}{@render payCard(row)}{/each}
+		</div>
+		<div class="chapter">
+			<h3>{C.ptLinesTitle(paylines.length)}</h3>
+			<p>{C.ptNote(paylines.length)}</p>
+			<p>{C.ptLinesNote(paylines.length)}</p>
+			<div class="lines">
+				{#each paylines as line (line.id)}
+					<div>
+						<span class="grid" style:--reels={REELS}>
+							{#each Array(ROWS) as _, row (row)}{#each Array(REELS) as _, reel (reel)}<i class:lit={isLit(line.cells, reel, row)}></i>{/each}{/each}
+						</span>
+						<!-- numbered from 1 for the player; the config counts from 0 -->
+						<b>{line.id + 1}</b>
+					</div>
+				{/each}
+			</div>
+			<p>{G.ptFoot(num(maxWin))}</p>
+		</div>
+	</Panel>
 {/if}
 
 <style lang="scss">
-	/* ─── entrance animation ─── */
-	@keyframes slideUp {
-		from {
-			opacity: 0;
-			transform: translateY(18px);
-		}
-		to {
-			opacity: 1;
-			transform: translateY(0);
-		}
+	@function dots($n) {
+		@return calc(var(--d) * #{$n});
 	}
-
-	@keyframes rowSlideIn {
-		from {
-			opacity: 0;
-			transform: translateX(-12px);
-		}
-		to {
-			opacity: 1;
-			transform: translateX(0);
-		}
-	}
-
-	@keyframes shimmer {
-		0% { background-position: -200% center; }
-		100% { background-position: 200% center; }
-	}
-
-	.wp-paytable {
-		/* sit above the Popup's full-screen click-to-close layer (z-index 2),
-		   otherwise the overlay swallows wheel/touch events and blocks scrolling */
+	/* ink on the handbook's pages (Panel.svelte): a page for the special symbols, one for the others, one for the lines */
+	.chapter { margin-bottom: dots(8); & + .chapter { break-before: column; } }
+	p { margin: 0 0 dots(4); }
+	strong { display: block; font: 700 max(10px, dots(5)) / 1.25 var(--hm-title-font); color: #9c263d; }
+	.cell {
 		position: relative;
-		z-index: 100;
-		display: flex;
-		flex-direction: column;
-		gap: 0.85rem;
-		width: min(46rem, 92vw);
-		max-width: 46rem;
-		max-height: 86vh;
-		overflow-y: auto;
-		-webkit-overflow-scrolling: touch;
-		overscroll-behavior: contain;
-		padding: 0.6rem 0.9rem;
-		/* Loot Knight 12-05: the panel is a stepped slate plate (ui/frame_panel.png, game/pixelFrames.ts) */
-		box-sizing: border-box;
-		border: 24px solid transparent;
-		border-image: var(--lk-frame-panel) 32 fill / 24px stretch;
+		flex: none;
+		width: dots(64);
+		height: dots(42);
+		background: center / 100% 100% no-repeat;
+		box-shadow: 0 0 0 var(--d) var(--capo-ink-deep);
 		image-rendering: pixelated;
-		color: var(--capo-bone);
-		text-align: center;
-		/* Body copy in Saira.
-
-		   These two panels are NOT rendered inside .pop-up-wrap — verified in the
-		   running game, the parent chain is div > div > body — so every
-		   :global(.pop-up-wrap p) rule in Modals.svelte misses them and they
-		   inherited the font from <body>, which the shared template still sets to
-		   'proxima-nova'. That is a domain-locked Adobe Typekit face this app never
-		   loads, so it resolved to the browser's default sans and these panels ran
-		   in the operating system's UI font: the exact "standard fonts" finding
-		   game/fonts.ts records certification raising once already. Confirmed live
-		   with getComputedStyle before the fix, which reported proxima-nova on the
-		   paragraph under the PAY TABLE heading. */
-		font-family: var(--gb-body-font);
-		animation: slideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
-
-		/* custom scrollbar */
-		/* square gold scrollbar on an ink track (pixel UI) */
-		&::-webkit-scrollbar {
-			width: 6px;
-		}
-
-
-		&::-webkit-scrollbar-track {
-			background: rgba(var(--capo-bone-rgb), 0.04);
-			border-radius: 4px;
-		}
-		&::-webkit-scrollbar-thumb {
-			background: linear-gradient(180deg, var(--capo-gold) 0%, var(--capo-gold-light) 100%);
-			border-radius: 4px;
-		}
-
-		h2 {
-			margin: 0 0 0.25rem;
-			text-align: center;
-			font-size: 1.75rem;
-			font-weight: 700;
-			letter-spacing: 0.1em;
-			font-family: var(--hm-title-font);
-			color: var(--capo-gold-light);
-			text-shadow: 3px 3px 0 var(--capo-ink-deep);
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			gap: 0.8rem;
-			&::before,
-			&::after {
-				content: '';
-				width: 3.5rem;
-				height: 4px;
-				background: linear-gradient(90deg, transparent 0 25%, var(--capo-gold) 25% 50%, transparent 50% 62%, var(--capo-gold) 62%);
-				box-shadow: 2px 2px 0 var(--capo-ink-deep);
-			}
-			&::after { transform: scaleX(-1); }
-		}
+		:global(canvas), img { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: dots(72); height: auto; image-rendering: pixelated; }
+		img { width: dots(42); }
 	}
-
-	.wp-note {
-		margin: 0;
-		font-size: 0.82rem;
-		opacity: 0.7;
-		line-height: 1.5;
-		letter-spacing: 0.02em;
+	/* the knight at the size he runs in, his head and shoulders in the window */
+	.car { background: var(--lk-cell-high) center / 100% 100%; overflow: hidden; :global(canvas) { width: dots(280); left: dots(-106); top: dots(-46); transform: scaleX(-1) !important; } }
+	.special { break-inside: avoid; display: flex; align-items: center; gap: dots(7); padding: dots(2.5) var(--d); & + .special { border-top: var(--d) dotted var(--capo-gold-dark); }
+		strong { font-size: max(10px, dots(6.667)); }
+		p { margin: 0; }
+		b { display: inline-block; margin-inline-end: dots(6); }
 	}
-
-	/* ─── payline diagrams: one mini board per payline, lit cells in reel gold.
-	   Count and dimensions are derived from config (REELS/ROWS above), so no
-	   number belongs in this comment — it used to say "15 mini 5x5 boards" for
-	   a 14-payline 5x4 game. ─── */
-	.wp-lines-title {
-		margin: 0.5rem 0 0;
-		font-size: 1.05rem;
-		font-family: var(--hm-title-font);
-		font-weight: 700;
-		letter-spacing: 0.14em;
-		color: var(--capo-gold);
-	}
-
-	.wp-lines {
-		display: grid;
-		/* auto-fit keeps the sheet readable from phone to desktop without
-		   hard-coding a column count */
-		grid-template-columns: repeat(auto-fit, minmax(4.6rem, 1fr));
-		gap: 0.55rem;
-	}
-
-	.wp-line {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 0.28rem;
-		padding: 0.5rem 0.35rem 0.4rem;
-		background: var(--capo-ink-deep);
-		box-shadow:
-			inset 3px 3px 0 #000,
-			inset -3px -3px 0 var(--lk-stone);
-
-		&:hover {
-		box-shadow:
-			inset 3px 3px 0 #000,
-			inset -3px -3px 0 var(--capo-gold-dark);
-		}
-	}
-
-	.wp-line-grid {
-		display: grid;
-		/* one column per reel, from config (this was a fixed 5 on a 6-reel grid) */
-		grid-template-columns: repeat(var(--reels), 1fr);
-		gap: 2px;
-		width: 100%;
-		max-width: 4.2rem;
-	}
-
-	.wp-cell {
-		aspect-ratio: 1;
-		background: var(--lk-slate);
-
-		&.lit {
-			background: var(--capo-gold);
-			box-shadow: inset -2px -2px 0 var(--capo-gold-dark);
-		}
-	}
-
-	.wp-line-id {
-		font-size: 0.7rem;
-		font-weight: 700;
-		font-family: var(--hm-number-font);
-		letter-spacing: 0.06em;
-		color: var(--capo-gold);
-	}
-
-	/* each pay is a small stepped stone chip; numbers in the pixel face, tabular */
-	.wp-pay-chip {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.25rem;
-		padding: 0 0.15rem;
-		border: 9px solid transparent;
-		border-image: var(--lk-btn-stone) 32 fill / 9px stretch;
-		image-rendering: pixelated;
-		font-family: var(--hm-number-font);
-		font-variant-numeric: tabular-nums;
-		color: var(--capo-parchment);
-
-		b {
-			color: var(--capo-gold-light);
-			font-weight: 700;
-		}
-
-		em {
-			font-style: normal;
-			font-weight: 700;
-			color: var(--capo-gold-light);
-		}
-	}
-
-
-
-
-	/* ─── 12-12 polish ─── */
-	@keyframes cardIn {
-		from { opacity: 0; transform: translateY(8px); }
-		to { opacity: 1; transform: translateY(0); }
-	}
-
-	/* special symbols: two-up feature cards, an accent rule on top, the drawn act in a lit well */
-	.lk-specials {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 8px;
-		text-align: start;
-	}
-	.lk-spec {
-		display: flex;
-		align-items: center;
-		gap: 0.7rem;
-		padding: 8px 10px 8px 8px;
-		background: var(--capo-ink-deep);
-		box-shadow: inset 3px 3px 0 #000, inset -3px -3px 0 var(--lk-stone);
-		border-top: 4px solid var(--accent);
-		animation: cardIn 0.3s steps(3) both;
-	}
-	.lk-spec:last-child:nth-child(odd) { grid-column: 1 / -1; }
-	.lk-spec-well {
-		flex: 0 0 5.2rem;
-		height: 4.4rem;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		background: radial-gradient(ellipse 50% 58% at 50% 62%, color-mix(in srgb, var(--accent) 42%, transparent) 0%, transparent 74%);
-	}
-	.lk-spec-well :global(.lk-spec-anim) { height: 100%; width: auto; max-width: 100%; }
-	/* the dash sheet has room for the run on its canvas: drawn larger so the knight matches the other acts */
-	.lk-spec-well.car :global(.lk-spec-anim) { height: 150%; max-width: 150%; }
-	.lk-spec-well { overflow: visible; }
-	.lk-spec-card {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		width: 5rem;
-		height: 3.3rem;
-		background-size: 100% 100%;
-		image-rendering: pixelated;
-		img { width: 2.9rem; height: 2.9rem; object-fit: contain; image-rendering: pixelated; }
-	}
-	.lk-spec-body {
-		min-width: 0;
-		strong {
-			display: block;
-			font-family: var(--hm-title-font);
-			font-size: 1rem;
-			letter-spacing: 0.06em;
-			color: var(--capo-gold-light);
-			text-shadow: 2px 2px 0 #000;
-		}
-		p {
-			margin: 3px 0 0;
-			font-size: 0.82rem;
-			line-height: 1.35;
-			color: var(--capo-parchment);
-			overflow-wrap: anywhere;
-		}
-	}
-	.lk-spec-pays { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 4px; font-size: 0.9rem; }
-
-	/* a stepped gold rule with a gem in the middle between the sections */
-	.lk-divider {
-		display: flex;
-		align-items: center;
-		gap: 8px;
-		margin: 0.1rem 0;
-		&::before,
-		&::after {
-			content: '';
-			flex: 1;
-			height: 3px;
-			background: linear-gradient(90deg, transparent, var(--capo-gold-dark) 30%, var(--capo-gold-dark) 70%, transparent);
-		}
-		i {
-			width: 10px;
-			height: 10px;
-			background: var(--capo-gold);
-			box-shadow: inset -2px -2px 0 var(--capo-gold-dark), 2px 2px 0 #000;
-			transform: rotate(45deg);
-		}
-	}
-
-	/* pay symbols: one card each, highest pay on top in gold */
-	.lk-syms {
-		display: grid;
-		gap: 8px;
-		&.high { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-		&.low { grid-template-columns: repeat(4, minmax(0, 1fr)); padding-inline: 6%; }
-	}
-	.lk-sym {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 4px;
-		padding: 8px 6px 7px;
-		background: linear-gradient(180deg, #2c3148 0%, var(--capo-ink-deep) 70%);
-		box-shadow: inset 3px 3px 0 var(--lk-stone), inset -3px -3px 0 #000;
-		animation: cardIn 0.3s steps(3) both;
-		transition: transform 0.12s steps(2);
-		&:hover {
-			transform: translateY(-2px);
-			box-shadow: inset 3px 3px 0 var(--capo-gold-dark), inset -3px -3px 0 #000;
-		}
-	}
-	.lk-sym-well {
-		position: relative;
-		width: 100%;
-		max-width: 6.2rem;
-		aspect-ratio: 46 / 31;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		background-size: 100% 100%;
-		background-repeat: no-repeat;
-		image-rendering: pixelated;
-	}
-	/* the act canvas is 70 px with the resting art 42 px in its middle: drawn at 70/42 of the art's size so the
-	   resting frame sits where the card's own symbol would, and the act's reach can leave the card */
-	.lk-sym-well :global(.lk-sym-anim) {
-		position: absolute;
-		left: 50%;
-		top: 50%;
-		width: 118%;
-		height: auto;
-		transform: translate(-50%, -50%);
-		pointer-events: none;
-	}
-	.lk-sym:not(.big) .lk-sym-well { max-width: 5.2rem; }
-	.lk-sym-well { margin-bottom: 2px; }
-	.lk-sym-name {
-		font-family: var(--hm-title-font);
-		font-size: 0.78rem;
-		letter-spacing: 0.05em;
-		line-height: 1.15;
-		min-height: 2.3em;
-		display: flex;
-		align-items: center;
-		color: var(--capo-parchment);
-	}
-	.lk-sym-pays {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		width: 100%;
-		display: grid;
-		gap: 2px;
-		font-family: var(--hm-number-font);
-		font-variant-numeric: tabular-nums;
-		li {
-			display: flex;
-			justify-content: space-between;
-			padding: 1px 6px;
-			background: rgba(0, 0, 0, 0.28);
-			font-size: 0.85rem;
-			color: var(--capo-parchment);
-		}
-		b { font-weight: 700; opacity: 0.75; }
-		b::after { content: '×'; margin-inline-start: 1px; }
-		em { font-style: normal; font-weight: 700; color: var(--capo-gold-light); }
-		li.top {
-			background: color-mix(in srgb, var(--capo-gold-dark) 45%, #000);
-			box-shadow: inset 0 -2px 0 var(--capo-gold-dark);
-			em { color: #fff3c4; text-shadow: 1px 1px 0 #000; }
-		}
-	}
-
-	@media (max-width: 620px) {
-		.lk-specials { grid-template-columns: 1fr; }
-		.lk-syms.high { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-		.lk-syms.low { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-inline: 0; }
-	}
+	.syms { display: grid; grid-template-columns: repeat(3, dots(64)); justify-content: space-between; gap: dots(3) 0; }
+	.sym { break-inside: avoid; text-align: center; strong { margin: dots(2) dots(-3) var(--d); } }
+	ol { margin: 0; padding: 0; list-style: none; li { display: flex; justify-content: space-between; padding: dots(1) dots(8); border-top: var(--d) dotted var(--capo-gold-dark); line-height: 1.1; } b::after { content: '×'; } em { font-style: normal; font-weight: 700; } }
+	h3 { margin: 0 0 dots(3); padding-bottom: dots(2); border-bottom: var(--d) solid var(--capo-gold-dark); font: 700 max(10px, dots(6.667)) / 1.3 var(--hm-title-font); text-transform: uppercase; color: #9c263d; }
+	.lines { display: grid; grid-template-columns: repeat(5, 1fr); gap: dots(5); margin: dots(6) 0; > div { display: flex; flex-direction: column; align-items: center; gap: dots(2); } }
+	.grid { display: grid; grid-template-columns: repeat(var(--reels), dots(5)); gap: var(--d); padding: dots(2); background: var(--capo-ink-deep); i { height: dots(4); background: var(--lk-stone); } .lit { background: var(--capo-gold-light); } }
 </style>

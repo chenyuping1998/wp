@@ -1,14 +1,14 @@
 <script lang="ts">
-	import { getContextApp, getContextParent } from 'pixi-svelte';
+	import { Graphics } from 'pixi.js';
+	import { getContextParent } from 'pixi-svelte';
 
-	import { createFlameFrame } from '../game/flameFrame';
+	import { drawRunningLight } from '../game/runningLight';
 
-	/** The kerb warning frame (game/flameFrame.ts: red-and-white kerb + sparks) round `rect`, in the parent's units. */
-	type Props = { rect: { x: number; y: number; width: number; height: number }; t: number; alpha?: number; strength?: number; zIndex?: number };
+	/** The warning frame with the running lights (game/runningLight.ts) round `rect`, in the parent's units; `t` in seconds. */
+	type Props = { rect: { x: number; y: number; width: number; height: number }; t: number; alpha?: number; thick?: number; dot?: number };
 	const props: Props = $props();
-	const app = getContextApp();
-	const frame = createFlameFrame((app.stateApp.loadedAssets ?? {}) as Record<string, unknown>);
-	frame.view.zIndex = props.zIndex ?? 30;
-	getContextParent().addToParent(frame.view);
-	$effect(() => frame.draw(props.rect, props.t, props.alpha ?? 1, props.strength ?? 1));
+	const frame = new Graphics();
+	frame.zIndex = 30;
+	getContextParent().addToParent(frame);
+	$effect(() => drawRunningLight(frame, props.rect, props.t, props.alpha ?? 1, { thick: props.thick, dot: props.dot }));
 </script>

@@ -27,7 +27,7 @@ import { FIGHT_CHANCE_FACTOR, KO_SPINS, LADDER, OPP_HP, SFG_START_MULT, SUPER_MA
 export const FEATURE_NAMES = {
 	/** the game, title case */
 	game: 'KO Arcade',
-	/** KO Arcade: the fighter's super move and its one-spin buy (event superMove, buy_super) */
+	/** KO Arcade: the fighter's super move and its one-spin buy (event superMove, super_move) */
 	car: 'SUPER MOVE',
 	/** the red car and the blue car side by side (event duelReel, symbol VS, buy_vs) */
 	duel: 'BOSS BATTLE',
@@ -66,7 +66,7 @@ export const HERO_RULES = {
 	maxLevel: 3,
 	/** SUPER free games: every new hero starts at this level (SFG_START_LEVEL) */
 	sfgStartLevel: 2,
-	/** buy_super: this many heroes, each covering at least `buyMinCells` cells */
+	/** super_move: this many heroes, each covering at least `buyMinCells` cells */
 	buyHeroes: 2,
 	buyMinCells: 3,
 	/** every multiplier a hero can carry; a level-up climbs one rung (LADDER). x1 shows no plate. */

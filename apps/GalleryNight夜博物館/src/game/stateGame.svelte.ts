@@ -3,6 +3,9 @@ import type { CastCellAct } from './castSpine43';
 import { kickLand } from './boardKick.svelte';
 import { shakeReel, slamPunch, slamStrength } from './boardShake.svelte';
 import { landReel } from './reelLand.svelte';
+import { AIM_EARLY_MS, reelRhythm } from './reelRhythm';
+import { REF_TIMING } from './refTiming';
+import type { StopEvent } from './stopPlan';
 import landThemeManifest from './artBriefSymbols.json';
 // 11-28: big blocks land heavier the bigger, in all three games now (Spray Monkey first)
 const SPRAY_LAND = !!landThemeManifest;
@@ -50,8 +53,37 @@ const onSymbolLand = ({ rawSymbol, reelIndex }: { rawSymbol: RawSymbol; reelInde
 
 
 const isLastReel = (reel: number) => reel === BOARD_DIMENSIONS.x - 1;
-const isWideReel = (reel: number): boolean =>
+/** the reel is part of a merged block: Blocks draws the block as one card over its cells */
+export const isWideReel = (reel: number): boolean =>
 	stateGame.bars.some((bar: RevealBar) => bar.size > 1 && reel >= bar.reel && reel < bar.reel + bar.size);
+
+/**
+ * 12-25 (user: a stronger rhythm in the reels): this spin's landings, in the music's time (reelRhythm.ts). One
+ * event per single reel or merged block; called by the first reel at the moment all the slides start.
+ */
+const planLandings = (): void => {
+	const cellsPerMs = REF_TIMING.reelSpeed / REF_TIMING.refCell.height / 1000;
+	const events: StopEvent[] = [];
+	for (let reel = 0; reel < BOARD_DIMENSIONS.x; ) {
+		const block: RevealBar | undefined = stateGame.bars.find((bar: RevealBar) => bar.size > 1 && bar.reel === reel);
+		const size = block?.size ?? 1;
+		events.push({ reel, size, mergeMs: block ? Math.max(0, stateGame.mergeExtra[reel] ?? 0) / cellsPerMs : 0 });
+		reel += size;
+	}
+	const tier = spraySpinTier(stateBet.isTurbo, stateBet.turboLevel);
+	// a free spin has no pre-spin: its reels wind up inside the same slide (COLD_START)
+	const cold = stateGame.board[0].reelState.motion !== 'spinning';
+	const stops = reelRhythm.plan(events, tier, stateGame.gameType === 'freegame', cold ? COLD_START[tier].rampMs * 0.86 : 0);
+	// the merging blocks beat while they spin on (WideReels)
+	eventEmitter.broadcast({ type: 'mergeTiming', stops: stops.filter((stop) => stop.size > 1) });
+};
+
+/** 12-25: the free spins' wind-up per tier (the press has its own, longer one: reel FX v1's 442 ms) */
+const COLD_START = [
+	{ rampMs: 320, back: 1.25, staggerMs: 45 },
+	{ rampMs: 160, back: 1.25, staggerMs: 0 },
+	{ rampMs: 110, back: 1.1, staggerMs: 0 },
+] as const;
 
 const board = _.range(BOARD_DIMENSIONS.x).map((reelIndex) => {
 	const reel = createAlchemyReel({
@@ -60,6 +92,15 @@ const board = _.range(BOARD_DIMENSIONS.x).map((reelIndex) => {
 		initialSymbols: INITIAL_BOARD[reelIndex],
 		initialSymbolState: INITIAL_SYMBOL_STATE,
 		heavyLanding: (): boolean => isLastReel(reelIndex) || isWideReel(reelIndex),
+		planLandings,
+		landingAt: () => reelRhythm.landingAt(reelIndex),
+		aimEarlyMs: AIM_EARLY_MS,
+		coldStart: (): { rampMs: number; back: number; delayMs: number } => {
+			const { rampMs, back, staggerMs } = COLD_START[spraySpinTier(stateBet.isTurbo, stateBet.turboLevel)];
+			// a merged block winds up as one wide reel, with its first reel
+			const block: RevealBar | undefined = stateGame.bars.find((bar: RevealBar) => bar.size > 1 && reelIndex >= bar.reel && reelIndex < bar.reel + bar.size);
+			return { rampMs, back, delayMs: staggerMs * (block?.reel ?? reelIndex) };
+		},
 		onReelStopping: () => {
 			// Every physical reel stop gets one click, including a reel carrying a
 			// sticky Wild. Skipping those reels made free-game spins audibly produce
@@ -84,11 +125,19 @@ const board = _.range(BOARD_DIMENSIONS.x).map((reelIndex) => {
 			// for the whole block (SPEC §2.2 "大格停輪另一聲"), from its first reel.
 			const block = stateGame.bars.find((bar) => bar.size > 1 && reelIndex >= bar.reel && reelIndex < bar.reel + bar.size);
 			if (block && reelIndex !== block.reel) return;
-			eventEmitter.broadcast({
-				type: 'soundOnce',
-				name: teasing || block ? 'sfx_reel_stop_tease' : 'sfx_reel_stop',
-				forcePlay: !stateBet.isTurbo,
-			});
+			// 12-25: how hard this one lands in the board's run, and how long its sound still has to its beat
+			const hit = reelRhythm.hit(reelIndex);
+			// The stop button cuts the rest short together: that is one hit and its last reel, not a train of
+			// six clicks still running after the reels are at rest.
+			if (hit.slam !== 'rest' || hit.last) {
+				eventEmitter.broadcast({
+					type: 'soundOnce',
+					name: teasing || block ? 'sfx_reel_stop_tease' : 'sfx_reel_stop',
+					forcePlay: !stateBet.isTurbo,
+					delay: hit.delay,
+					stop: { accent: hit.accent, climb: hit.climb, last: hit.last, size: block?.size ?? 1 },
+				});
+			}
 			// The housing takes the hit too — a much lighter version of the win
 			// recoil, so a symbol landing reads as weight arriving in the frame
 			// rather than a sprite appearing. Skipped in turbo, where five recoils
@@ -98,10 +147,12 @@ const board = _.range(BOARD_DIMENSIONS.x).map((reelIndex) => {
 			// in turbo every reel lands at once, so the board takes one hit on the last
 			shakeReel(reelIndex);
 			// 12-11：大獎圖越大撞越重（2x2 1.0 → 6x6 2.5，boardShake.slamStrength），並加一下 punch
-			const heavy = block ? slamStrength(block.size) : isLastReel(reelIndex) ? 0.7 : 0;
+			const heavy = block ? slamStrength(block.size) : hit.last ? 0.8 : 0;
 			if (block) slamPunch(block.size);
 			if (heavy) strikeSprayReel(reelIndex, block?.size ?? 1, heavy);
-			if (heavy || !stateBet.isTurbo) eventEmitter.broadcast({ type: 'boardFrameImpact', strength: heavy || 0.12 });
+			// 12-25: the pickups grow into the last stop (0.08 → 0.26) instead of six equal taps
+			if (heavy || !stateBet.isTurbo)
+				eventEmitter.broadcast({ type: 'boardFrameImpact', strength: heavy || 0.08 + 0.13 * hit.climb + (hit.accent === 'beat' ? 0.05 : 0) });
 			if (!stateBet.isTurbo) {
 				// a big block lands with weight: the settled cells beside it are shoved and spring back
 				// (boardKick.kickLand, round 22); only cells on reels already at rest move
@@ -210,6 +261,8 @@ export const stateGame = $state({
 	castRelease: null as null | { x: number; y: number; at: number },
 	/** where the figure looks (a global point: the cell being revealed, the line being paid), null = its clip's own way (2026-11-25) */
 	castFocus: null as null | { x: number; y: number },
+	/** the throw of the conversion: when it was cued (performance.now()) and how long after that the light leaves (s) */
+	castThrow: null as null | { at: number; release: number },
 	castCell: null as CastCellAct | null,
 	castResult: null as { success: boolean; at: number } | null,
 	/** a quick reaction kicked on top of the clip: a nod for a gold, a flinch for a seal */

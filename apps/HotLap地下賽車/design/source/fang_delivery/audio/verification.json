@@ -1,0 +1,253 @@
+{
+  "passed": true,
+  "files": 35,
+  "total_runtime_bytes": 7366471,
+  "errors": [],
+  "rows": [
+    {
+      "file": "bgm_main.ogg",
+      "duration": 43.636371882086166,
+      "true_peak": -6.27352905568091,
+      "seam": 0.001305488112848252,
+      "lufs": -19.99483934640383
+    },
+    {
+      "file": "bgm_freespin.ogg",
+      "duration": 34.285714285714285,
+      "true_peak": -6.013594815872394,
+      "seam": 0.0007879724180384073,
+      "lufs": -20.001566210926836
+    },
+    {
+      "file": "bgm_hold.ogg",
+      "duration": 48.0,
+      "true_peak": -6.593912565406043,
+      "seam": 0.0006206157086126041,
+      "lufs": -19.976259643005662
+    },
+    {
+      "file": "count_wave.ogg",
+      "duration": 2.2999773242630384,
+      "true_peak": -7.184997195201436,
+      "seam": 3.5748289519688115e-05,
+      "lufs": null
+    },
+    {
+      "file": "count_laugh.ogg",
+      "duration": 2.2999773242630384,
+      "true_peak": -4.328386954287381,
+      "seam": 1.0836464753083419e-05,
+      "lufs": null
+    },
+    {
+      "file": "count_cheer.ogg",
+      "duration": 2.2999773242630384,
+      "true_peak": -8.036020350552329,
+      "seam": 5.709638571715914e-05,
+      "lufs": null
+    },
+    {
+      "file": "count_scared.ogg",
+      "duration": 2.2999773242630384,
+      "true_peak": -6.81494888150561,
+      "seam": 2.2867490770295262e-05,
+      "lufs": null
+    },
+    {
+      "file": "cape_sweep.ogg",
+      "duration": 1.7588662131519275,
+      "true_peak": -4.925639250447117,
+      "seam": 6.500086442429165e-07,
+      "lufs": null
+    },
+    {
+      "file": "bat_rise.ogg",
+      "duration": 0.9798639455782313,
+      "true_peak": -4.673957699072625,
+      "seam": 0.0,
+      "lufs": null
+    },
+    {
+      "file": "bat_fly.ogg",
+      "duration": 0.8235600907029479,
+      "true_peak": -4.904837928559384,
+      "seam": 0.009839585982263088,
+      "lufs": null
+    },
+    {
+      "file": "bat_sink.ogg",
+      "duration": 0.8762358276643991,
+      "true_peak": -3.8494485605869357,
+      "seam": 3.934057417609438e-07,
+      "lufs": null
+    },
+    {
+      "file": "bat_press.ogg",
+      "duration": 0.4240589569160998,
+      "true_peak": -4.490985815351552,
+      "seam": 0.002883017063140869,
+      "lufs": null
+    },
+    {
+      "file": "bat_tick.ogg",
+      "duration": 0.6035827664399093,
+      "true_peak": -5.117940239011332,
+      "seam": 0.00029900341178290546,
+      "lufs": null
+    },
+    {
+      "file": "moon_tick.ogg",
+      "duration": 0.5953968253968254,
+      "true_peak": -3.466397425450497,
+      "seam": 0.001388903590850532,
+      "lufs": null
+    },
+    {
+      "file": "bat_stop.ogg",
+      "duration": 0.8994104308390023,
+      "true_peak": -4.8141691555539365,
+      "seam": 0.00041932371095754206,
+      "lufs": null
+    },
+    {
+      "file": "moon_stop.ogg",
+      "duration": 0.8854648526077098,
+      "true_peak": -4.714488740404739,
+      "seam": 0.0016351573867723346,
+      "lufs": null
+    },
+    {
+      "file": "moon_line.ogg",
+      "duration": 1.0514739229024943,
+      "true_peak": -4.658932673709029,
+      "seam": 0.01784970983862877,
+      "lufs": null
+    },
+    {
+      "file": "moon_intro.ogg",
+      "duration": 2.178798185941043,
+      "true_peak": -4.577675553627409,
+      "seam": 2.590045733086299e-05,
+      "lufs": null
+    },
+    {
+      "file": "moon_level1.ogg",
+      "duration": 2.155442176870748,
+      "true_peak": -4.711652194507565,
+      "seam": 5.792522301817371e-07,
+      "lufs": null
+    },
+    {
+      "file": "moon_level2.ogg",
+      "duration": 2.2014285714285715,
+      "true_peak": -4.717508896716508,
+      "seam": 3.852574445772916e-05,
+      "lufs": null
+    },
+    {
+      "file": "moon_level3.ogg",
+      "duration": 2.275918367346939,
+      "true_peak": -5.242262469462467,
+      "seam": 9.891663648886606e-05,
+      "lufs": null
+    },
+    {
+      "file": "sun_show.ogg",
+      "duration": 2.425260770975057,
+      "true_peak": -5.302244707063929,
+      "seam": 1.5514794995397096e-06,
+      "lufs": null
+    },
+    {
+      "file": "sun_start.ogg",
+      "duration": 1.584013605442177,
+      "true_peak": -8.251087492942178,
+      "seam": 0.0003074583946727216,
+      "lufs": null
+    },
+    {
+      "file": "sun_levelup.ogg",
+      "duration": 1.9951473922902494,
+      "true_peak": -4.1461837511867685,
+      "seam": 0.006562794093042612,
+      "lufs": null
+    },
+    {
+      "file": "sun_win_1.ogg",
+      "duration": 2.335238095238095,
+      "true_peak": -4.209498425895988,
+      "seam": 0.006396064534783363,
+      "lufs": null
+    },
+    {
+      "file": "sun_win_2.ogg",
+      "duration": 2.8114739229024943,
+      "true_peak": -4.275800403127193,
+      "seam": 0.0077157095074653625,
+      "lufs": null
+    },
+    {
+      "file": "sun_win_3.ogg",
+      "duration": 3.1892743764172335,
+      "true_peak": -4.254305047144664,
+      "seam": 0.005280366633087397,
+      "lufs": null
+    },
+    {
+      "file": "sun_win_4.ogg",
+      "duration": 3.7341496598639456,
+      "true_peak": -4.288408733733494,
+      "seam": 0.006191979628056288,
+      "lufs": null
+    },
+    {
+      "file": "win_big.ogg",
+      "duration": 2.2143310657596373,
+      "true_peak": -4.3727705946026845,
+      "seam": 0.006396064534783363,
+      "lufs": null
+    },
+    {
+      "file": "win_super.ogg",
+      "duration": 2.7265759637188207,
+      "true_peak": -4.252390313552851,
+      "seam": 0.007991200312972069,
+      "lufs": null
+    },
+    {
+      "file": "win_mega.ogg",
+      "duration": 3.136439909297052,
+      "true_peak": -4.200831098191501,
+      "seam": 0.004713565576821566,
+      "lufs": null
+    },
+    {
+      "file": "win_epic.ogg",
+      "duration": 3.700204081632653,
+      "true_peak": -4.149639653588291,
+      "seam": 0.006192843895405531,
+      "lufs": null
+    },
+    {
+      "file": "win_max.ogg",
+      "duration": 4.107165532879819,
+      "true_peak": -4.341643572790307,
+      "seam": 0.0011511698830872774,
+      "lufs": null
+    },
+    {
+      "file": "fg_trigger.ogg",
+      "duration": 2.6786621315192742,
+      "true_peak": -4.433849822161212,
+      "seam": 0.0070707183331251144,
+      "lufs": null
+    },
+    {
+      "file": "fg_intro.ogg",
+      "duration": 3.1720861678004537,
+      "true_peak": -4.354526171966015,
+      "seam": 0.005656999070197344,
+      "lufs": null
+    }
+  ]
+}

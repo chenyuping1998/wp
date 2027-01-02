@@ -17,10 +17,10 @@ const core = await import(pathToFileURL(path.join(app, 'src/vendor/spine-core-4.
 const unit = (s) => { const r = new core.TextureRegion(); r.u2 = r.v2 = 1; r.width = r.height = r.originalWidth = r.originalHeight = 1; s.regions.fill(r); };
 const loader = { newRegionAttachment: (_a, _b, n, _p, s) => { unit(s); return new core.RegionAttachment(n, s); }, newMeshAttachment: (_a, _b, n, _p, s) => { unit(s); return new core.MeshAttachment(n, s); } };
 // acts that get a release; the rest only breathe
-const ACTS = /^(win_|cheer|signature|tease|convert_yes|react_small|idle_prop|trans_in|trans_loop)/;
+const ACTS = /^(win_|cheer|signature|tease|convert_yes|react_small|idle_prop|trans_out)/;
 const out = {};
 for (const who of ['alchemist', 'homunculus']) {
-  const file = path.join(app, 'static/assets/castSpine43', who, 'cast-motion-v9.json');
+  const file = path.join(app, 'static/assets/castSpine43', who, 'cast-motion-v10.json');
   if (!fs.existsSync(file)) continue;
   const data = new core.SkeletonJson(loader).readSkeletonData(JSON.parse(fs.readFileSync(file, 'utf8')));
   const clips = {};
@@ -43,6 +43,9 @@ for (const who of ['alchemist', 'homunculus']) {
       }
       prev = tip;
     }
+    // a throw releases where the light really leaves (its event), not on its fastest frame
+    const thrown = JSON.parse(fs.readFileSync(file, 'utf8')).animations[anim.name].events?.find((e) => e.name === 'cast_release');
+    if (thrown) at = thrown.time;
     clips[anim.name] = { duration: +anim.duration.toFixed(3), release: +at.toFixed(3), speed: Math.round(best) };
   }
   const top = Math.max(...Object.values(clips).map((c) => c.speed), 1);

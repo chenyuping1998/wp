@@ -75,11 +75,55 @@
 		stroke: { color: 0x14021b, width: Math.round(props.size * 0.08 * props.mainScale) / props.mainScale, join: 'round' as const },
 		letterSpacing: 2,
 	});
+	// 12-21: the SUPER MOVE's multiplier (one-spin super modes): the KO ladder's own plate, slammed over the board
+	// in three hard steps, then stepped down onto the frame's top edge until the next spin
+	let powerAt = 0;
+	let lastPower: typeof fight.power = null;
+	$effect(() => {
+		const p = fight.power;
+		if (p !== lastPower) {
+			lastPower = p;
+			powerAt = performance.now();
+		}
+	});
+	const powerStep = $derived(Math.min(3, Math.floor((now - powerAt) / 50)));
+	const power = $derived.by(() => {
+		const p = fight.power;
+		if (!p) return null;
+		const tier = p.mult >= 100 ? 'Rainbow' : p.mult >= 25 ? 'Gold' : p.mult >= 5 ? 'Silver' : 'Bronze';
+		// board art px per plate px: 4 in the middle, 1.5 on the frame
+		const k = p.docked ? [3.2, 2.4, 1.3, 1.5][powerStep] : [6.4, 5, 3.7, 4][powerStep];
+		const snap = (v: number) => Math.round(v * props.mainScale) / props.mainScale;
+		const top = housingInkTop();
+		const u = snap(k * artPx);
+		const text = `x${p.mult}`;
+		return {
+			key: `koMult${tier}`,
+			text,
+			u,
+			x: snap(props.x),
+			y: snap(p.docked ? top + (props.y - top) * [0.6, 0.3, 0, 0][powerStep] - artPx * 11 : props.y),
+			style: {
+				fontFamily: DISPLAY_FONT,
+				fontWeight: DISPLAY_FONT_WEIGHT,
+				// the plate's window is 26×16 art px (as FightHud)
+				fontSize: snap(u * Math.min(11, 24 / (0.62 * text.length))),
+				fill: p.mult >= 100 ? 0xfaeee7 : p.mult >= 25 ? 0xffb04a : p.mult >= 5 ? 0xfaeee7 : 0xffb04a,
+				stroke: { color: 0x14021b, width: snap(u * 1.6), join: 'round' as const },
+			},
+		};
+	});
 	// the board shakes a pixel or two as KO! lands (step 0–1)
 	const shake = $derived(ko && step < 2 ? (step === 0 ? 3 : -2) / props.mainScale : 0);
 </script>
 
 <MainContainer>
+	{#if power}
+		<Container x={power.x} y={power.y}>
+			<Sprite key={power.key} x={-power.u * 22} y={-power.u * 17} width={power.u * 44} height={power.u * 36} roundPixels />
+			<Text text={power.text} anchor={0.5} style={power.style} />
+		</Container>
+	{/if}
 	{#if fight.word}
 		<Container x={props.x + shake} y={props.y} scale={scale}>
 			{#if hasMark && mark}

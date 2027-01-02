@@ -1,0 +1,66 @@
+R1 待機
+R1-walk（等中間格 6）
+R1-hop（等中間格 6）
+R1-absorb（等中間格 8）
+R1-land（等中間格 6）
+R1-win（等中間格 7）
+R2 待機
+R2-walk（等中間格 6）
+R2-hop（等中間格 6）
+R2-absorb（等中間格 8）
+R2-land（等中間格 6）
+R2-win（等中間格 7）
+R2-grow（等中間格 8）
+F2-walk（等中間格 6）
+F2-hop（等中間格 6）
+F2-absorb（等中間格 5）
+F2-land（等中間格 6）
+F2-win（等中間格 7）
+F2-grow（等關鍵格）
+T1 待機
+T1-walk（等中間格 6）
+T1-hop（等中間格 6）
+T1-absorb（等中間格 8）
+T1-land（等中間格 6）
+T1-win（等中間格 7）
+T2 待機
+T2-walk（等關鍵格）
+T2-hop（等中間格 6）
+T2-absorb（等中間格 8）
+T2-land（等中間格 6）
+T2-win（等中間格 7）
+T2-grow（等關鍵格）
+TI 待機
+TI-walk（等中間格 6）
+TI-hop（等關鍵格）
+TI-absorb（等關鍵格）
+TI-land（等關鍵格）
+TI-win（等關鍵格）
+TI-power（等關鍵格）
+TI-merge（等關鍵格）
+P1-watch（等中間格 5）
+P1-command（等中間格 8）
+P1-upgrade（等中間格 8）
+P1-win-small（等中間格 7）
+P1-win-big（等中間格 8）
+P1-win-big-low（等中間格 7）
+P1-sigh（等中間格 7）
+P1-flourish（等中間格 7）
+P2-watch（等中間格 6）
+P2-command（等中間格 8）
+P2-upgrade（等中間格 8）
+P2-win-small（等中間格 7）
+P2-win-big（等中間格 8）
+P2-win-big-low（等中間格 7）
+P2-sigh（等中間格 7）
+P2-flourish（等中間格 7）
+P3-watch（等中間格 6）
+P3-command（等中間格 8）
+P3-upgrade（等中間格 8）
+P3-win-small（等中間格 7）
+P3-win-big（等中間格 8）
+P3-win-big-low（等中間格 7）
+P3-sigh（等中間格 7）
+P3-flourish（等中間格 7）
+場景 fg/sfg/mfg、讀取頁、直式底圖
+LOGO、大獎字、模式插圖、面板

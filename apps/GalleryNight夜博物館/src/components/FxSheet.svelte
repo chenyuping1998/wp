@@ -16,6 +16,8 @@
 				Array.from({ length: frames }, (_, f) => new Texture({ source: atlas.source, frame: new Rectangle((f % COLS) * px, Math.floor(f / COLS) * px, px, px) })),
 			);
 			cache.set(stem, p);
+			// a fetch that failed may be tried again by the next effect that needs it
+			p.catch(() => cache.delete(stem));
 		}
 		return p;
 	};
@@ -58,7 +60,7 @@
 		let live = true;
 		void loadSheet(stem, frames, px).then((f) => {
 			if (live) textures = f;
-		});
+		}, () => {});
 		return () => {
 			live = false;
 		};

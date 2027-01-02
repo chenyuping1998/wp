@@ -7,9 +7,9 @@
 		| { type: 'ladderHide' }
 		/** orbs from the WILD cells fly to the flask; resolves when the last one lands (SPEC §2.5) */
 		| { type: 'pointsFly'; positions: Position[]; points: number }
-		/** ladder step: giant "xN" then the fireball to the ladder; resolves at 0.8 s */
+		/** ladder step: giant "xN" struck on the next beat; resolves a beat later as the fireball leaves for the ladder */
 		| { type: 'ladderStep'; mult: number }
-		/** "+3 FREE SPINS": in at 1.0, hit at 1.3, flask reset at 1.8, resolves at 2.0 (relative to the step) */
+		/** "+3 FREE SPINS": counts in over half a beat, the fireball lands on the beat, the flask resets on the next */
 		| { type: 'ladderPlus'; totalFs: number };
 </script>
 
@@ -25,7 +25,12 @@
 	import { getContext } from '../game/context';
 	import { stateGame } from '../game/stateGame.svelte';
 	import { SYMBOL_SIZE, BOARD_DIMENSIONS } from '../game/constants';
-	import { REF_TIMING } from '../game/refTiming';
+	import { REF_TIMING, WINDUP_S } from '../game/refTiming';
+	import { BPM, moment, musicClock } from '../game/musicClock';
+	import { flashScene } from '../game/boardKick.svelte';
+	import { waveBoard } from '../game/boardWave.svelte';
+	import symbolManifest from '../game/artBriefSymbols.json';
+	import type { SoundEffectName } from '../game/sound';
 	import { featureScaled } from '../game/timeScale';
 	import { canvasLine, gameText } from '../game/i18nText';
 	import { FEATURE_RULES } from '../game/featureRules';
@@ -38,16 +43,15 @@
 	// ladder x2 / x3 / x5 / x8 / x12, read bottom-up. Every number is runtime
 	// text on a clean plate field — never baked, never on the illustration.
 	//
-	// Beats (all times from REF_TIMING, unchanged):
-	//   pointsFly   energyDelay, then one orb per WILD cell arcs into the flask
-	//               mouth over fgEnergyFly; the liquid rises when they land.
-	//   ladderStep  the flask flares (flame over the mouth); at multipleIn the
-	//               "XN" plate pops over the board; at multipleOut it closes and
-	//               a fireball leaves it for the ladder.
-	//   ladderPlus  "+3 FREE SPINS" plate at plusIn; at hit the fireball lands,
-	//               the rung lights with a flash and the FREE SPINS total takes
-	//               its +3; at reset the flame dies and the liquid drains to the
-	//               overflow that is left.
+	// Beats. 12-25 (user: tighter on the beat): these were fixed times from REF_TIMING (0.4 / 0.8 / 1.0 / 1.3 / 1.8 s)
+	// that fell anywhere in the free games' tune. Now every one of them IS a beat of it (0.58 s apart), its sound with it:
+	//   pointsFly   energyDelay, then one orb per WILD cell arcs into the flask; the last lands on a beat, and the
+	//               flask takes the weight.
+	//   ladderStep  +1  the flask has flared and a swell runs up to it: the "XN" plate is struck over the board
+	//               +2  the plate closes and a fireball leaves it for the ladder
+	//   ladderPlus  +2½ "+3 FREE SPINS" counts itself in, one, two, three
+	//               +3  the fireball lands: the rung lights and the FREE SPINS total takes its +3
+	//               +4  the flame dies and the liquid drains to the overflow that is left
 
 	const context = getContext();
 	// the rungs above the starting ×1, and the points per rung, from the maths'
@@ -84,6 +88,20 @@
 	$effect(() => { if (show && !stateGame.featureStarted) displayedMult = stateGame.ladder.mult; });
 
 	const pause = (seconds: number) => waitForTimeout(featureScaled(seconds * 1000));
+	const sound = (name: SoundEffectName, delay = 0, gain = 1, rate = 1) =>
+		context.eventEmitter.broadcast({ type: 'soundOnce', name, delay, gain, rate });
+	/** one beat of the tune that is on (the free games' tempo without sampled music), ms */
+	const beatMs = () => 1000 * (musicClock.beat() ?? 60 / (BPM[symbolManifest.theme] ?? BPM.gallery).feature);
+	/** the orbs' shortest flight, s: they take up to a beat longer to land on one */
+	const ORB_FLIGHT_S = 0.7;
+	/** the "XN" plate comes down on the board over this long, and is struck home on the beat, s */
+	const PLATE_FALL_S = 0.14;
+	/** the strike's pitch per rung, up the scale of the tune: D, E, F, G, A for x2 … x12 */
+	const RUNG_SEMITONES = [0, 2, 3, 5, 7];
+	/** the beat the fireball lands on the rung (performance.now ms); ladderStep sets it for the ladderPlus after it */
+	let rungAt = 0;
+	/** 1 as the orbs land in the flask, then away: it takes the weight on its base */
+	let gulp = $state(0);
 
 	const layout = $derived(context.stateGameDerived.boardLayout());
 	const hud = $derived(hudLayout(context));
@@ -113,6 +131,7 @@
 		level += (vial - level) * Math.min(1, dt * 6);
 		flame += (flameTarget - flame) * Math.min(1, dt * 9);
 		if (hitFlash > 0) hitFlash = Math.max(0, hitFlash - dt * 2.2);
+		if (gulp > 0) gulp = Math.max(0, gulp - dt * 2.4);
 		raf = requestAnimationFrame(tick);
 	};
 	$effect(() => {
@@ -136,12 +155,11 @@
 			requestAnimationFrame(frame);
 		});
 
-	const flyFireball = (mult: number) => {
+	const flyFireball = (mult: number, landAt: number) => {
 		const centre = toMain((BOARD_DIMENSIONS.x * SYMBOL_SIZE) / 2, (BOARD_DIMENSIONS.y * SYMBOL_SIZE) / 2);
 		fireball = { from: centre, to: rungCentre(mult), t: 0 };
-		const ms = featureScaled((REF_TIMING.ladder.hit - REF_TIMING.ladder.multipleOut) * 1000);
-		// not awaited: it lands inside ladderPlus, at `hit`
-		animate(ms, (p) => {
+		// not awaited: it lands inside ladderPlus
+		animate(landAt - performance.now(), (p) => {
 			if (fireball) fireball = { ...fireball, t: p };
 		}).then(() => {
 			fireball = null;
@@ -174,9 +192,12 @@
 			fireball = null;
 		},
 		pointsFly: async ({ positions, points }) => {
+			const landAt = musicClock.nextAt(1, REF_TIMING.energyDelay + ORB_FLIGHT_S);
 			await pause(REF_TIMING.energyDelay);
-			// staggered launch, common landing: the last orb still lands at
-			// fgEnergyFly, so the beat's length is unchanged
+			// staggered launch, common landing: they all arrive on the beat, a coin's worth of sound with them
+			const flight = landAt - performance.now();
+			sound('sfx_multiplier_landing', 0, 0.5);
+			sound('sfx_points_land', flight / 1000);
 			const spread = Math.min(0.3, 0.06 * (positions.length - 1));
 			orbs = positions.map((p, i) => ({
 				key: `${p.reel}:${p.row}:${i}`,
@@ -185,8 +206,9 @@
 				delay: positions.length > 1 ? (spread * i) / (positions.length - 1) : 0,
 			}));
 			orbT = 0;
-			await animate(featureScaled(REF_TIMING.fgEnergyFly * 1000), (p) => (orbT = p));
+			await animate(flight, (p) => (orbT = p));
 			orbs = [];
+			gulp = 1;
 			// A full flask shows full until the step beat resets it. Steps already
 			// taken are read off the ladder the first time (the SUPER buy starts
 			// at x2 with 12 points banked, so 13 points is NOT a pending step).
@@ -197,21 +219,36 @@
 		ladderStep: async ({ mult }) => {
 			stepped = true;
 			flameTarget = 1;
-			await pause(REF_TIMING.ladder.multipleIn);
+			const beat = beatMs();
+			const strikeAt = musicClock.nextAt(1, WINDUP_S + 0.02);
+			sound('sfx_windup', (strikeAt - performance.now()) / 1000 - WINDUP_S);
+			await moment(strikeAt - PLATE_FALL_S * 1000);
 			message = { text: `X${mult}`, big: true, born: clock };
-			await pause(REF_TIMING.ladder.multipleOut - REF_TIMING.ladder.multipleIn);
+			const toStrike = await moment(strikeAt);
+			sound('sfx_ladder_hit', toStrike, 1, 2 ** ((RUNG_SEMITONES[LADDER.indexOf(mult)] ?? 0) / 12));
+			sound('sfx_winlevel_nice', toStrike, 0.45);
+			context.eventEmitter.broadcast({ type: 'boardFrameImpact', strength: 0.5 });
+			flashScene(0.9);
+			waveBoard(0.6);
+			const toThrow = await moment(strikeAt + beat);
 			message = null;
-			flyFireball(mult);
+			sound('sfx_cast_release', toThrow, 0.7);
+			rungAt = strikeAt + 2 * beat;
+			flyFireball(mult, rungAt);
 		},
 		ladderPlus: async ({ totalFs }) => {
-			await pause(REF_TIMING.ladder.plusIn - (stepped ? REF_TIMING.ladder.multipleOut : 0));
+			const beat = beatMs();
+			if (!stepped) rungAt = musicClock.nextAt(1, beat / 2000 + 0.02);
 			stepped = false;
+			// one, two, three in thirds of the half beat before the light lands (theme_plus3 is cut to this tempo)
+			sound('sfx_plus_three', await moment(rungAt - beat / 2));
 			message = { text: plusSpinsLabel(), big: false, born: clock };
-			await pause(REF_TIMING.ladder.hit - REF_TIMING.ladder.plusIn);
+			await moment(rungAt);
+			context.eventEmitter.broadcast({ type: 'boardFrameImpact', strength: 0.35 });
 			stateUi.freeSpinCounterTotal = totalFs;
 			// the denominator takes its +3 as the fireball lands, not after the beat
 			context.eventEmitter.broadcast({ type: 'freeSpinCounterUpdate', total: totalFs });
-			await pause(REF_TIMING.ladder.reset - REF_TIMING.ladder.hit);
+			await moment(rungAt + beat);
 			stepsTaken = Math.max(0, stepsTaken) + 1;
 			pendingSteps = Math.max(0, Math.floor(stateGame.ladder.points / POINTS_PER_STEP) - stepsTaken);
 			vial = pendingSteps > 0 ? POINTS_PER_STEP : stateGame.ladder.points % POINTS_PER_STEP;
@@ -231,7 +268,31 @@
 	});
 
 	const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
-	const popScale = (age: number) => (age < 0.18 ? 0.6 + 0.55 * (age / 0.18) : 1.15 - 0.15 * Math.min(1, (age - 0.18) / 0.14));
+	const keyed = (keys: number[][], s: number) => {
+		if (s <= keys[0][0]) return keys[0][1];
+		for (let i = 1; i < keys.length; i++) {
+			const [a, x] = keys[i - 1];
+			const [b, y] = keys[i];
+			if (s <= b) {
+				const v = (s - a) / (b - a);
+				return x + (y - x) * v * v * (3 - 2 * v);
+			}
+		}
+		return keys[keys.length - 1][1];
+	};
+	// 12-25: both plates move with their sound. "XN" comes down over PLATE_FALL_S and is struck flat on the beat, then
+	// springs back; "+3" grows a step on each of its three notes and jumps as the light lands (thirds of a half beat).
+	const STRUCK = [[0, 1], [0.05, 0.9], [0.14, 1.07], [0.25, 0.985], [0.36, 1]];
+	const NOTE_S = 60 / (BPM[symbolManifest.theme] ?? BPM.gallery).feature / 6;
+	const COUNTED = [
+		[0, 0.55], [0.05, 0.78], [NOTE_S, 0.78], [NOTE_S + 0.05, 0.9], [2 * NOTE_S, 0.9], [2 * NOTE_S + 0.05, 1.01],
+		[3 * NOTE_S, 1.01], [3 * NOTE_S + 0.06, 1.17], [3 * NOTE_S + 0.18, 0.97], [3 * NOTE_S + 0.28, 1],
+	];
+	const plateScale = (big: boolean, age: number) => {
+		if (!big) return keyed(COUNTED, age);
+		const u = age / PLATE_FALL_S;
+		return u < 1 ? 1.85 - 0.85 * u * u : keyed(STRUCK, age - PLATE_FALL_S);
+	};
 
 	// text on the plaques: bone on the lit field, near-white on the current one,
 	// muted ochre on the unlit brown — all three read on their own ground. Flat
@@ -247,7 +308,13 @@
 {#if show}
 	<MainContainer>
 		<!-- ── flask ─────────────────────────────────────────────────────────── -->
-		<Container x={hud.flask.x} y={hud.flask.y} scale={artScale}>
+		{@const squash = 0.05 * gulp * Math.sin((1 - gulp) * 13)}
+		<Container
+			x={hud.flask.x + hud.flask.width / 2}
+			y={hud.flask.y + HUD_ART.flaskBody.h * artScale}
+			pivot={{ x: HUD_ART.flaskBody.w / 2, y: HUD_ART.flaskBody.h }}
+			scale={{ x: artScale * (1 + squash), y: artScale * (1 - squash) }}
+		>
 			<Container>
 				<Sprite
 					key="waFlaskLiquid"
@@ -376,7 +443,8 @@
 			<Container
 				x={(BOARD_DIMENSIONS.x * SYMBOL_SIZE) / 2}
 				y={(BOARD_DIMENSIONS.y * SYMBOL_SIZE) / 2}
-				scale={popScale(age)}
+				scale={plateScale(message.big, age)}
+				alpha={message.big ? Math.min(1, age / 0.08) : 1}
 			>
 				<Sprite key="waWinTitlePlate" anchor={0.5} width={plateW} height={plateH} />
 				<GoldText

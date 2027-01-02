@@ -133,11 +133,13 @@
 		slam stop starts every reel's squash at once.
 	-->
 	{@const forState = props.reelSymbol.symbolState}
+	<!-- 12-25: a card that wins is drawn in the board's front pass (Board.svelte): over its neighbours and clear of the
+	     board's mask, so a head that leans out of the frame is not cut off by the card above or to its right. The pass was
+	     there for Spine symbols only, and the framed cards never reached it. -->
 	<SymbolWrap
 		x={getSymbolX(props.reelIndex) + kick.x + (boardShake.rattle[props.reelIndex] ?? 0)}
 		y={props.reelSymbol.symbolY() + kick.y}
-		animating={'animationName' in symbolInfo &&
-			(props.reelSymbol.symbolState === 'land' || props.reelSymbol.symbolState === 'win')}
+		animating={props.reelSymbol.symbolState === 'win'}
 	>
 		<!-- a shoved card also tips away a touch, like it was knocked (round 33: ~2° at the hardest shove) -->
 		<Container x={wave.x + land.x} y={wave.y + land.y} scale={{ x: pulse * wave.sx * land.sx, y: pulse * wave.sy * land.sy }} rotation={kick.x * 0.005 + wave.r + land.r}>

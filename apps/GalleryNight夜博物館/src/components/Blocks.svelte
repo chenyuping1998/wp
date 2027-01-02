@@ -16,7 +16,7 @@
 </script>
 
 <script lang="ts">
-	import { onDestroy } from 'svelte';
+	import { onDestroy, untrack } from 'svelte';
 	import { Container, Rectangle } from 'pixi-svelte';
 
 	import BoardContainer from './BoardContainer.svelte';
@@ -30,6 +30,7 @@
 	import { wavePose } from '../game/boardWave.svelte';
 	import { idleClock, useIdleClock } from '../game/idleClock.svelte';
 	import { framedIdleProgress } from '../game/symbolIdleMotion';
+	import { blockLandAct, blockLandPose } from '../game/reelLand.svelte';
 
 	const context = getContext();
 
@@ -144,6 +145,40 @@
 		&& context.stateGame.winningCells.length === 0 && context.stateGame.spotCells.length === 0);
 	$effect(() => { if (resting) return useIdleClock(); });
 
+	/**
+	 * 12-25: a block the paying line does not reach steps back over 140 ms, like the small cards round it
+	 * (SymbolSprite DIM_MS). It used to switch, so a big card blinked dark and bright between two lines.
+	 */
+	const DIM_MS = 140;
+	const covers = (block: Block, cells: { reel: number; row: number }[]) =>
+		cells.some((c) => c.reel >= block.reel && c.reel < block.reel + block.size && c.row >= block.row && c.row < block.row + block.size);
+	const standsBack = (block: Block) => {
+		const win = context.stateGame.winningCells;
+		const spot = context.stateGame.spotCells;
+		return (win.length > 0 && !context.stateGame.winCelebrationShow && !covers(block, win)) || (spot.length > 0 && !covers(block, spot));
+	};
+	let dims = $state.raw<Record<string, number>>({});
+	$effect(() => {
+		const to = blocks.map((block) => [block.key, standsBack(block) ? 1 : 0] as const);
+		let last = performance.now();
+		let frame = 0;
+		const step = (t: number) => {
+			const move = Math.max(0, t - last) / DIM_MS;
+			last = t;
+			dims = Object.fromEntries(to.map(([key, goal]) => {
+				const from = dims[key] ?? 0;
+				return [key, goal > from ? Math.min(goal, from + move) : Math.max(goal, from - move)];
+			}));
+			frame = to.some(([key, goal]) => dims[key] !== goal) ? requestAnimationFrame(step) : 0;
+		};
+		if (untrack(() => to.some(([key, goal]) => (dims[key] ?? 0) !== goal))) frame = requestAnimationFrame(step);
+		return () => cancelAnimationFrame(frame);
+	});
+	const dimTint = (d: number) => {
+		const channel = (c: number) => Math.round(255 + (c - 255) * d);
+		return (channel(0x7a) << 16) | (channel(0x6a) << 8) | channel(0x5e);
+	};
+
 	const winTime = (key: string) => {
 		const started = winAt[key];
 		const elapsed = started === undefined ? -1 : Math.max(0, now - started);
@@ -232,22 +267,24 @@
 					{@const pose = poseOf(block.key)}
 					{@const pz = block.anchor ? 1 : pulseScaleBlock(block.reel, block.row, block.size)}
 					{@const wv = block.anchor ? { x: 0, y: 0, r: 0, sx: 1, sy: 1 } : wavePose(block.reel, block.row, block.size)}
-					<Container x={span * 0.5 + wv.x} y={span * 0.5 + pose.lift + wv.y} scale={{ x: pose.sx * pz * wv.sx, y: pose.sy * pz * wv.sy }} rotation={pose.tilt + kick.x * 0.004 + wv.r}>
+					<!-- 12-25: this layer takes over a frame after the last reel stops, and the big card used to be at rest from
+					     that frame on — its drop and swing (WideReels) were cut off. It goes on with them here. -->
+					{@const ld = block.anchor ? { x: 0, y: 0, r: 0, sx: 1, sy: 1 } : blockLandPose(block.reel, block.size)}
+					<Container x={span * 0.5 + wv.x + ld.x} y={span * 0.5 + pose.lift + wv.y + ld.y} scale={{ x: pose.sx * pz * wv.sx * ld.sx, y: pose.sy * pz * wv.sy * ld.sy }} rotation={pose.tilt + kick.x * 0.004 + wv.r + ld.r}>
 						<!-- round 23: a block the paying line does not reach stands back like the small cards do -->
-						{@const sw = context.stateGame.winningCells}
-						{@const sp = context.stateGame.spotCells}
-						{@const dimmed = (sw.length > 0 && !context.stateGame.winCelebrationShow && !sw.some((c) => c.reel >= block.reel && c.reel < block.reel + block.size && c.row >= block.row && c.row < block.row + block.size)) || (sp.length > 0 && !sp.some((c) => c.reel >= block.reel && c.reel < block.reel + block.size && c.row >= block.row && c.row < block.row + block.size))}
+						{@const dim = dims[block.key] ?? 0}
 						{@const win = block.anchor ? -1 : winTime(block.key)}
-						{@const idle = resting && win < 0
+						{@const land = block.anchor || win >= 0 ? -1 : blockLandAct(block.reel)}
+						{@const idle = resting && win < 0 && land < 0
 							? framedIdleProgress(idleClock.t, block.reel, block.row, BOARD_DIMENSIONS.x, BOARD_DIMENSIONS.y)
 							: -1}
-						<Container alpha={dimmed ? 0.6 : 1} tint={dimmed ? 0x7a6a5e : 0xffffff}>
+						<Container alpha={1 - 0.4 * dim} tint={dimTint(dim)}>
 							<SymbolArt
 								symbolInfo={symbolInfoOf(block.symbol).static}
 								symbolName={block.symbol.name}
 								squareSize={span * fitOf(block.symbol)}
-								mode={win >= 0 ? 'win' : idle >= 0 ? 'idle' : 'none'}
-								t={win >= 0 ? win : Math.max(0, idle)}
+								mode={win >= 0 ? 'win' : land >= 0 ? 'land' : idle >= 0 ? 'idle' : 'none'}
+								t={win >= 0 ? win : land >= 0 ? land : Math.max(0, idle)}
 							/>
 						</Container>
 					</Container>

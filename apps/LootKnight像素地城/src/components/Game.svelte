@@ -17,6 +17,7 @@
 	import ReplayIntro from './ui/ReplayIntro.svelte';
 
 	import { getContext } from '../game/context';
+	import '../game/bindGroupGuard';
 	// side-effect import: paints the shared bet bar in the jungle palette
 	import { fitBuyBonusLabel } from '../game/uiTheme';
 	import EnableSound from './EnableSound.svelte';
@@ -44,9 +45,13 @@
 	import Transition from './Transition.svelte';
 	import { portraitBand } from '../game/cornerLogo';
 	import { stateGame } from '../game/stateGame.svelte';
+	import { boardThud } from '../game/boardThud.svelte';
+	import { BOARD_ART_DOT } from '../game/constants';
 
 	const context = getContext();
 	const spinBoard = $derived(context.stateGameDerived.boardLayout());
+	/** the last reel's weight on the board, in whole art dots (boardThud.svelte.ts) */
+	const thudY = $derived(boardThud.dots * BOARD_ART_DOT * spinBoard.scale);
 	const spinCamera = $derived.by(() => {
 		const main = context.stateLayoutDerived.mainLayout();
 		const pivot = anchorToPivot({ anchor: main.anchor, sizes: { width: main.width, height: main.height } });
@@ -97,13 +102,8 @@
 		-->
 		<Sound />
 
-		<!-- The side character stands right of the board (Cast.svelte): the driver in the base game,
-		     the rival in the free games once her rig is exported (until then nobody, design/INTERIM.md).
-		     Behind the board's housing so the reels always win any overlap. -->
-		<Cast />
-
 		<MainContainer>
-			<Container x={spinBoard.x} y={spinBoard.y} pivot={spinBoard} scale={sprayBoardScale()}>
+			<Container x={spinBoard.x} y={spinBoard.y + thudY} pivot={spinBoard} scale={sprayBoardScale()}>
 				<BoardFrame />
 			</Container>
 		</MainContainer>
@@ -111,7 +111,7 @@
 		<!-- label: CastSpine puts the warden's striking forearm directly above
 		     this layer (over the symbols, under the UI and the win banners) -->
 		<MainContainer label="ht-board">
-			<Container x={spinBoard.x} y={spinBoard.y} pivot={spinBoard} scale={sprayBoardScale()}>
+			<Container x={spinBoard.x} y={spinBoard.y + thudY} pivot={spinBoard} scale={sprayBoardScale()}>
 				<Board />
 				<ReelDust />
 				<!-- expanded VOLLEY / DUEL / SLASH reels: over the symbols, under the lines -->
@@ -121,6 +121,10 @@
 				<WinLines />
 			</Container>
 		</MainContainer>
+		<!-- The side character stands right of the board (Cast.svelte): the knight in the base game, the boss in the
+		     free games. 12-26: over the board's frame, not behind it: the sword of the charge and the boss's staff
+		     reach out of the picture's plane for a moment instead of being cut off by the moulding. -->
+		<Cast />
 		<SlashMeter />
 		<ScatterFly />
 
@@ -131,7 +135,7 @@
 				<!-- app copy of UiGameName: the shared one is hard-coded white,
 				     unreadable on the parchment plate -->
 				<!-- the logo art carries the title (CornerLogo): the line shows the clock only -->
-				<GameClock name="" />
+				<GameClock />
 			{/snippet}
 			{#snippet logo()}
 				<!--

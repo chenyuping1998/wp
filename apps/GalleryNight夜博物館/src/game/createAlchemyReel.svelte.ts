@@ -31,7 +31,20 @@ const LEAD_CELLS = 0.25 * (REF_TIMING.reelSpeed / REF_TIMING.refCell.height);
 export type SpinningReelSymbolState = 'static' | 'land' | 'spin';
 
 export function createAlchemyReel<TRawSymbol extends object, TSymbolState extends string>(
-	reelOptions: SpinningReelCreateOptions<TRawSymbol, TSymbolState> & { heavyLanding?: () => boolean },
+	reelOptions: SpinningReelCreateOptions<TRawSymbol, TSymbolState> & {
+		heavyLanding?: () => boolean;
+		/** 12-25: called once per spin, on the first reel, as every slide is about to start: fix the board's landings on the music */
+		planLandings?: () => void;
+		/** 12-25: performance.now() at which this reel must be HEARD landing; null keeps v1's own table */
+		landingAt?: () => number | null;
+		/** 12-25: ms the picture is aimed ahead of that moment (the audio clock closes the gap) */
+		aimEarlyMs?: number;
+		/**
+		 * 12-25: a spin whose result is already here (every free spin) has no pre-spin, so its reels used to be at full
+		 * speed in one frame. With this they wind up first: `rampMs` of the same back.in start the press has.
+		 */
+		coldStart?: () => { rampMs: number; back: number; delayMs: number };
+	},
 ) {
 	// reelSymbols
 	const createReelSymbol = (reelSymbolOptions: { rawSymbol: TRawSymbol; symbolIndex: number }) => {
@@ -127,6 +140,12 @@ export function createAlchemyReel<TRawSymbol extends object, TSymbolState extend
 	let onSpinFinishing: () => void = () => {};
 	let noStop = false;
 	let paddingSize = 0;
+	/** 12-25: when this spin's landing must be heard (reelRhythm), null = v1's table */
+	let landing: number | null = null;
+	/** 12-25: this spin starts from standstill (no pre-spin): how it winds up */
+	let cold: { rampMs: number; back: number; delayMs: number } | null = null;
+	/** the slide in progress; a stop press leaves the rest of its chain without effect */
+	let slideToken = 0;
 	// 轉輪效果 v1：落地過衝要從撞擊當下的速度開始減速
 	let lastSlideSpeed = 0;
 
@@ -195,17 +214,17 @@ export function createAlchemyReel<TRawSymbol extends object, TSymbolState extend
 	// ── 轉輪效果 v1（wp/tools/reel-fx-v1，Silver Ricochet；與 utils-slots 同一套）──
 	// 啟動：速度用 back.in 從 0 漲到全速，位置是速度的積分，所以會先往上回拉約 0.23 格
 	// 再衝下去，接上等速時不跳速。轉輪上方的 strip 不夠長就回到原本的滑動。
+	/** share of the full-speed distance a back.in(s) ramp covers, and its position curve (the speed's integral) */
+	const rampArea = (s: number) => (s + 1) / 4 - s / 3;
+	const rampCurve = (s: number) => (t: number) => (((s + 1) * t ** 4) / 4 - (s * t ** 3) / 3) / rampArea(s);
 	const rampStart = async (ramp: { durationMs: number; back?: number }) => {
 		const v = reelState.spinOptions().reelSpinSpeed;
 		const s = ramp.back ?? 1.25;
-		const area = (s + 1) / 4 - s / 3;
+		const area = rampArea(s);
 		const distance = v * ramp.durationMs * area;
 		const available = defaultY - reelY.current;
 		if (area <= 0 || distance <= 0 || distance > available) return false;
-		await reelY.set(reelY.current + distance, {
-			duration: ramp.durationMs,
-			easing: (t: number) => ((s + 1) * t ** 4) / 4 / area - (s * t ** 3) / 3 / area,
-		});
+		await reelY.set(reelY.current + distance, { duration: ramp.durationMs, easing: rampCurve(s) });
 		lastSlideSpeed = v;
 		await slideY({ reelY: defaultY, speed: v, easing: linear });
 		return true;
@@ -242,8 +261,30 @@ export function createAlchemyReel<TRawSymbol extends object, TSymbolState extend
 		reelState.spinOptions().reelLandOvershoot
 			? 0
 			: reelOptions.symbolHeight * reelState.spinOptions().reelBounceSizeMulti;
+	/** how long after crossing rest the hit itself comes: 0, or the overshoot's low point for a heavy landing */
+	const hitAfterRest = () => {
+		const { reelLandOvershoot: overshoot, reelSpinSpeed } = reelState.spinOptions();
+		if (!overshoot || !reelOptions.heavyLanding?.()) return 0;
+		return reelOvershootMotion(reelOptions.symbolHeight, reelSpinSpeed, overshoot).peakMs;
+	};
 	const scheduledSlide = async () => {
-		await slideY({ reelY: defaultY + getBounceSize(), speed: reelState.spinOptions().reelSpinSpeed });
+		const target = defaultY + getBounceSize();
+		if (landing === null) return slideY({ reelY: target, speed: reelState.spinOptions().reelSpinSpeed });
+		const token = ++slideToken;
+		if (cold) {
+			if (cold.delayMs > 0) await waitForTimeout(cold.delayMs);
+			if (token !== slideToken) return;
+			const distance = reelState.spinOptions().reelSpinSpeed * cold.rampMs * rampArea(cold.back);
+			await reelY.set(reelY.current + distance, { duration: cold.rampMs, easing: rampCurve(cold.back) });
+			if (token !== slideToken) return;
+		}
+		// 12-25：滑行剛好在音樂的拍點結束。padding 是整數格，剩下不到半格的差用速度補（差幾個百分點，看不出來）。
+		// A heavy landing goes through two tweens, each rounded up to a frame, so it is aimed a frame earlier still.
+		const lead = hitAfterRest();
+		const aim = (reelOptions.aimEarlyMs ?? 0) * (lead > 0 ? 2 : 1);
+		const duration = Math.max(60, landing - lead - aim - performance.now());
+		lastSlideSpeed = Math.abs(target - reelY.current) / duration;
+		await reelY.set(target, { duration });
 	};
 
 	const placeY = (targetY: number) => reelY.set(targetY, { duration: 0 });
@@ -376,6 +417,7 @@ export function createAlchemyReel<TRawSymbol extends object, TSymbolState extend
 			await interruptible.add(slideDown);
 		}
 
+		slideToken += 1;
 		reelState.motion = 'bouncing';
 		reelState.symbols = [...targetSymbols];
 		const { landOnImpact, reelLandOvershoot: overshoot } = reelState.spinOptions();
@@ -431,6 +473,8 @@ export function createAlchemyReel<TRawSymbol extends object, TSymbolState extend
 	const anticipatedSpin = () =>
 		generalSpinWith({
 			slideDown: async () => {
+				// a merged block spins on in the same single slide, to its own beat
+				if (landing !== null) return scheduledSlide();
 				const bounceSize = getBounceSize();
 
 				await slideY({
@@ -490,6 +534,19 @@ export function createAlchemyReel<TRawSymbol extends object, TSymbolState extend
 			normal: prepareToSpinOptions.previousPaddingSize + basePaddingSize(),
 			anticipated: prepareToSpinOptions.previousPaddingSize + anticipatedPaddingSize(),
 		};
+
+		// 12-25：整盤的落點在滑行開始這一刻排定（六軸同一個 tick），第一軸負責排、其他軸只讀自己的
+		if (reelOptions.reelIndex === 0) reelOptions.planLandings?.();
+		landing = reelOptions.landingAt?.() ?? null;
+		if (landing !== null) {
+			cold = reelState.motion === 'spinning' ? null : (reelOptions.coldStart?.() ?? null);
+			const cellsPerMs = reelState.spinOptions().reelSpinSpeed / reelOptions.symbolHeight;
+			// a wind-up covers only part of the distance full speed would have in the same time
+			const windUp = cold ? cold.delayMs + cold.rampMs * (1 - rampArea(cold.back)) : 0;
+			const travelMs = Math.max(0, landing - hitAfterRest() - windUp - performance.now());
+			paddingSize = Math.max(0, Math.round(cellsPerMs * travelMs) - getReelLength());
+			return paddingSize;
+		}
 
 		paddingSize = GET_PADDING_SIZE_MAP[prepareToSpinOptions.spinType];
 		// On the first reel only: every later reel's padding is built on the

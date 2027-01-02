@@ -1,0 +1,142 @@
+[
+ {
+  "game": "hotlap",
+  "name": "tyre_smoke",
+  "file": "tyre_smoke.png",
+  "use": "輪胎煙：Wild 落地、角色出手、過場車尾",
+  "source": "Effekseer sample 01_Pierre02/Texture/Smoke_Lighting.png",
+  "license": "CC0",
+  "tint": [
+   214,
+   220,
+   226
+  ],
+  "size": [
+   512,
+   512
+  ],
+  "sha256": "13a6c9425c2f9b32f40cdff4b29075a43dc028d85759a5c98d200734efdf70ac"
+ },
+ {
+  "game": "hotlap",
+  "name": "burnout_haze",
+  "file": "burnout_haze.png",
+  "use": "低處白煙：Full Burn 整軸下緣",
+  "source": "Effekseer sample 01_NextSoft01/Texture/Fog001.png",
+  "license": "CC0",
+  "tint": [
+   196,
+   206,
+   214
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "sha256": "51eae5bc81c19a98a00340865a1b69e37d259a0fdb622d3901bbc4c89f09e192"
+ },
+ {
+  "game": "hotlap",
+  "name": "burn_embers",
+  "file": "burn_embers.png",
+  "use": "火痕起火的碎焰（只在點燃當下，不常駐）",
+  "source": "Effekseer sample 01_NextSoft01/Texture/FlameRadiation.png",
+  "license": "CC0",
+  "tint": null,
+  "size": [
+   128,
+   128
+  ],
+  "sha256": "f4304062323d5a27db3527f339bda2ec5e943d2ad5a211add311211a3802af0a"
+ },
+ {
+  "game": "hotlap",
+  "name": "light_trail",
+  "file": "light_trail.png",
+  "use": "車燈流光：大獎光軌、背景遠車",
+  "source": "Effekseer sample 01_NextSoft01/Texture/Line01.png",
+  "license": "CC0",
+  "tint": [
+   255,
+   96,
+   46
+  ],
+  "size": [
+   64,
+   256
+  ],
+  "sha256": "31fa859449550f50212b122f135fe976295b6dda5f7d4d7a1f901159ff83c46e"
+ },
+ {
+  "game": "hotlap",
+  "name": "tail_streak",
+  "file": "tail_streak.png",
+  "use": "尾燈拖曳：得獎線的線頭",
+  "source": "Effekseer sample 01_AndrewFM01/Texture/clockHand.png",
+  "license": "CC0",
+  "tint": [
+   255,
+   58,
+   42
+  ],
+  "size": [
+   566,
+   58
+  ],
+  "sha256": "2b34cf91f3f419aaa36ac46dfaaaf780d65900ece9ccc6cbcbdac8fc0cf1071f"
+ },
+ {
+  "game": "hotlap",
+  "name": "gas_jet",
+  "file": "gas_jet.png",
+  "use": "氮氣洩壓的直噴氣柱",
+  "source": "Effekseer sample 01_Pierre02/Texture/Burst_3.png",
+  "license": "CC0",
+  "tint": [
+   150,
+   232,
+   255
+  ],
+  "size": [
+   256,
+   256
+  ],
+  "sha256": "b48becf8d80ddc33c6873ca0431281abf9556d96f62a2c9cd7567976443ce0d2"
+ },
+ {
+  "game": "hotlap",
+  "name": "wet_spray",
+  "file": "wet_spray.png",
+  "use": "積水濺起：過場駛過、Scatter 落地",
+  "source": "Effekseer sample 01_Pierre02/Texture/Splash.png",
+  "license": "CC0",
+  "tint": [
+   190,
+   214,
+   232
+  ],
+  "size": [
+   512,
+   512
+  ],
+  "sha256": "e51d5df1a6477b3e5213ffa889b1c72b48bc7311faeb5130d2c6a80ea350a554"
+ },
+ {
+  "game": "hotlap",
+  "name": "rubber_grit",
+  "file": "rubber_grit.png",
+  "use": "胎紋刮痕：火痕底層的方向性刮絲",
+  "source": "Effekseer sample 01_AndrewFM01/Texture/drillshi.png",
+  "license": "CC0",
+  "tint": [
+   255,
+   150,
+   60
+  ],
+  "size": [
+   256,
+   128
+  ],
+  "sha256": "844e99ca98aee9a199cf820a6b71ef19f08413689e48492c8db1a78ddf1b841e"
+ }
+]

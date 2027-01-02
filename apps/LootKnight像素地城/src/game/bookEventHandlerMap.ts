@@ -8,7 +8,7 @@ import { waitForTimeout } from 'utils-shared/wait';
 import { eventEmitter } from './eventEmitter';
 import { playBookEvent } from './utils';
 import { winLevelMap, withMaxWin, type WinLevel, type WinLevelData } from './winLevelMap';
-import { stateGame, stateGameDerived, type CastCue } from './stateGame.svelte';
+import { castCue, stateGame, stateGameDerived } from './stateGame.svelte';
 import type { BookEvent, BookEventOfType, BookEventContext } from './typesBookEvent';
 import type { Position, RawSymbol } from './types';
 import { BOARD_DIMENSIONS, INITIAL_BOARD, BOARD_NUMBER_MULTIPLE, BIG_WIN_MULTIPLE, SCORE_PREVIEW_MULTIPLES } from './constants';
@@ -18,7 +18,11 @@ import { turboPick } from './timeScale';
 import { pickLoserMultiplier, pickDuelWinner } from './duelPick';
 import config from './config';
 import { FEATURE_RULES } from './featureRules';
-import { landActsRemainingMs } from './symbolFrameAct';
+import { frameActMs, landActsRemainingMs, stopActKind, stopActMs } from './symbolFrameAct';
+import { rowDown } from './rowDown';
+import { castStage } from './castStage';
+import { musicClock, until } from './musicClock';
+import { lineGroups, planWinPhrase, type WinPhrase } from './winPhrase';
 
 /**
  * Hairpin Heat's book events, in the math's order (SPEC §6; the board is still Bounty Blade's
@@ -41,7 +45,7 @@ import { landActsRemainingMs } from './symbolFrameAct';
 
 const sec = (seconds: number) => seconds * 1000;
 const pause = (seconds: number) => waitForTimeout(sec(seconds));
-// A Scatter / VS / KILL that just landed plays its hand-drawn landing act (symbolFrameAct.ts, 633 ms). Three things
+// A Scatter / VS / KILL that just landed plays its hand-drawn landing act (symbolFrameAct.ts, two beats). Three things
 // take that cell over before it can finish, so they wait for it first — at most one act, usually ~350 ms (the reels
 // stop ~280 ms after touchdown): the next free spin, the trigger's scatter win, the retrigger's scatter fly.
 // Logged in 1124F (actlog, whole bonus): the next free spin cut a VS after drawing 5, and the trigger's win flash
@@ -51,8 +55,11 @@ const landActsDone = async () => {
 	if (ms > 0) await waitForTimeout(ms + 17);
 };
 
-const cue = (kind: CastCue) => {
-	stateGame.castReaction = { kind, seq: stateGame.castReaction.seq + 1 };
+/** The figure's leap, coming down on the first beat (turbo: eighth) at least `leadMs` away that leaves it time to wind up; that moment. */
+const leapOnBeat = (leadMs: number) => {
+	const at = musicClock.next(Math.max(leadMs, castStage.current?.leadMs('jump', stateBet.isTurbo) ?? 0), stateBet.isTurbo ? 2 : 1);
+	castCue('winBig', { at });
+	return at;
 };
 
 // The win lines of the round's last winInfo, kept so the board can keep showing
@@ -152,13 +159,21 @@ export const setBoardCell = (position: Position, rawSymbol: RawSymbol) => {
 
 /** The DUEL / SLASH reels of a board already played (for the second one's lead-in). */
 let featuresPlayedThisBoard = 0;
-/** the side character's small-win nod plays once per board */
-let castWinCuedThisBoard = false;
-/**
- * a car drove, or a duel was raced, on this board: its pay is the driver's big reaction (win_big),
- * not the small nod (brief 1125G: "賽車和對決贏：win_big")
- */
+/** a car drove, or a duel was raced, on this board: what it pays gets the figure's leap, however small (brief 1125G) */
 let castRaceThisBoard = false;
+/** this board's lines, planned when the last reel came down (rowIsDown); winInfo plays them */
+let boardPhrase: WinPhrase | undefined;
+/**
+ * when the scatters burst (free games won or added), planned at the same moment: the figure leaps as the last of them
+ * lands and comes down with the burst two beats later. 12-25: it only began to crouch when their landing act was over,
+ * so the board stood still for five beats
+ */
+let boardLeap: number | undefined;
+const scatterLeap = () => {
+	const at = boardLeap ?? leapOnBeat(landActsRemainingMs());
+	boardLeap = undefined;
+	return at;
+};
 
 /**
  * Whether another reel presentation (a car, or an expanded DUEL / SLASH)
@@ -170,11 +185,79 @@ const featureAhead = (bookEvents: BookEvent[], index: number) =>
 		(event) => event.index > index && (event.type === 'carReel' || (event.type === 'duelReel' && event.expanded)),
 	);
 
+/** the reel presentations are over: the figure lets go, unless a win on this board has its next move */
+const standDown = (bookEvents: BookEvent[], index: number) => {
+	const won = boardEvents(bookEvents, index).some((event) => event.type === 'winInfo' && event.totalWin > 0);
+	if (!won && !featureAhead(bookEvents, index)) castCue('watchEnd');
+};
+
+/** from here on the stroke for the lines is followed by the leap */
+const LEAP_MULTIPLE = 3;
+/**
+ * The board's lines as a phrase of the music (winPhrase.ts), and the figure's part in it. The crescent is always the
+ * figure's stroke (使用者 12-19：「得分時連線搭配角色揮劍」); what follows goes by what the board pays:
+ *   under 3x      a laugh
+ *   3x to 10x     the leap, coming down on the last amount (any amount after a car or a duel)
+ *   10x and more  the leap, coming down on the board's number (setWin)
+ * `landMs`: the winning cells are still landing for so long, and are not hit before that.
+ */
+const planLines = (win: BookEventOfType<'winInfo'>, landMs = 0): WinPhrase => {
+	const turbo = stateBet.isTurbo;
+	const { cells } = lineGroups(win.wins);
+	const x = multiple(win.totalWin);
+	const figure = castStage.current;
+	const phrase = planWinPhrase({
+		cells,
+		turbo,
+		strikeMs: figure?.leadMs('cut', turbo),
+		stampMs: landMs > 0 ? landMs + (musicClock.beatMs() * (turbo ? 0.5 : 1)) / 2 : 0,
+	});
+	const leaps = (castRaceThisBoard || x >= LEAP_MULTIPLE) && x < BOARD_NUMBER_MULTIPLE;
+	if (figure) castCue('winSmall', { at: phrase.cut, then: leaps ? { kind: 'winBig', at: phrase.end } : undefined });
+	// a shout on the stroke, or words as the leap comes down; under a bigger win its own moment speaks (setWin)
+	if (leaps) eventEmitter.broadcast({ type: 'soundVoice', cue: 'leap', at: phrase.end, delay: 120 });
+	else if (x < BOARD_NUMBER_MULTIPLE) eventEmitter.broadcast({ type: 'soundVoice', cue: 'cut', at: phrase.cut, delay: -60 });
+	return phrase;
+};
+
+/**
+ * The last reel is down (rowDown.ts) and what the board brings is known: the figure answers right then, a second
+ * sooner than before 12-25. A plain line win gets its phrase from here, so its first beat is this touchdown.
+ */
+/** boards in a row that brought nothing: every third one is worth a shrug (the boss: a snicker) */
+let emptyBoards = 0;
+const rowIsDown = (bookEvent: BookEventOfType<'reveal'>, bookEvents: BookEvent[]) => {
+	const events = boardEvents(bookEvents, bookEvent.index);
+	// a car, a duel or a finish line comes first: the figure keeps watching
+	if (featureAhead(bookEvents, bookEvent.index)) return;
+	const win = events.find((event): event is BookEventOfType<'winInfo'> => event.type === 'winInfo' && event.totalWin > 0);
+	if (win) {
+		emptyBoards = 0;
+		// (100x and more: the frame burns first, then winInfo plans the lines)
+		if (multiple(stateGame.boardWin) < SCORE_PREVIEW_MULTIPLES[0]) boardPhrase = planLines(win, stopActMs(stateBet.isTurbo));
+		return;
+	}
+	if (events.some((event) => event.type === 'freeSpinTrigger' || (event.type === 'freeSpinRetrigger' && event.positions.length > 0))) {
+		boardLeap = leapOnBeat(frameActMs('S', stopActKind(stateBet.isTurbo)));
+		return;
+	}
+	const tease = !stateGame.slashSpin && bookEvent.anticipation.some((value) => value > 0);
+	emptyBoards += 1;
+	const shrug = !tease && !stateBet.isTurbo && emptyBoards % 3 === 0;
+	castCue(tease ? 'teaseLost' : shrug ? 'nothing' : 'watchEnd');
+	if (tease) eventEmitter.broadcast({ type: 'soundVoice', cue: 'teaseLost', delay: 700 });
+	else if (shrug) eventEmitter.broadcast({ type: 'soundVoice', cue: 'nothing', delay: 350 });
+};
+
 export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContext> = {
 	reveal: async (bookEvent: BookEventOfType<'reveal'>, { bookEvents }: BookEventContext) => {
 		const isBonusGame = checkIsMultipleRevealEvents({ bookEvents });
 		// a free spin (not the round's first board): the last board's landing acts finish first
-		if (isBonusGame && bookEvents.findIndex((event) => event.type === 'reveal') !== bookEvent.index) await landActsDone();
+		if (isBonusGame && bookEvents.findIndex((event) => event.type === 'reveal') !== bookEvent.index) {
+			await landActsDone();
+			// 12-25: free spins go round on the music: the reels let go on an eighth, a beat before the first one lands
+			await until(musicClock.next(0, 2));
+		}
 		if (isBonusGame) {
 			eventEmitter.broadcast({ type: 'stopButtonEnable' });
 			recordBookEvent({ bookEvent });
@@ -184,8 +267,9 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		stateGame.spinRandom = seededRandom(boardSeed(bookEvents, bookEvent.index));
 		stateGame.boardWin = boardWinOf(bookEvents, bookEvent.index);
 		featuresPlayedThisBoard = 0;
-		castWinCuedThisBoard = false;
 		castRaceThisBoard = false;
+		boardPhrase = undefined;
+		boardLeap = undefined;
 		// a new board: the last board's lines are no longer what is on screen
 		clearLastWinLines();
 		// last board's expanded reels stay until this spin (SPEC §2.2)
@@ -205,24 +289,20 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 
 		const padding = config.paddingReels[bookEvent.gameType];
 		// 12-02 (audit qa/1202-vs-bounty: on 57-67 % of spins nothing pays and the side figure only idled; Sumo's
-		// 11-30 review named the characters): the figure leans in to watch every spin while the reels run
-		if (!slash) cue('watch');
+		// 11-30 review named the characters): the figure leans in to watch every spin while the reels run (reelsStart,
+		// stateGame.svelte.ts), and answers as the last one lands
+		rowDown.arm(() => rowIsDown(bookEvent, bookEvents));
 		await stateGameDerived.enhancedBoard.spin({
 			revealEvent: { ...bookEvent, anticipation },
 			paddingBoard: padding.map((reel) => reel.map((symbol) => ({ ...symbol }) as RawSymbol)),
 		});
+		rowDown.fire();
 		// 12-18: every symbol plays its stop act from touchdown (SymbolSprite); win lines and features wait for the
-		// last one to finish (Hero Squad's order), so a win never cuts a landing short
+		// last one to finish (Hero Squad's order), so a win never cuts a landing short (the win phrase counts that in)
 		await tick();
-		await landActsDone();
+		if (!boardPhrase && !boardLeap) await landActsDone();
 		stateGame.teaseFrames = bookEvent.board.map(() => false);
 		stateGame.board.forEach((reel) => (reel.reelState.anticipating = false));
-		// the scatter tease (cued as it starts, Anticipations.svelte) is over with
-		// the reels; a reel presentation right after keeps the character watching
-		// (12-12: a lost tease: the figure sighs down onto one knee and gets back up, castbig lose + getup)
-		if (!slash && bookEvent.anticipation.some((value) => value > 0) && !featureAhead(bookEvents, bookEvent.index)) cue('teaseLost');
-		// ...and stands down when the board brings nothing (a win's cue or a reel presentation takes over otherwise)
-		else if (!slash && !featureAhead(bookEvents, bookEvent.index) && !boardEvents(bookEvents, bookEvent.index).some((event) => event.type === 'winInfo')) cue('watchEnd');
 		eventEmitter.broadcast({ type: 'soundScatterCounterClear' });
 
 		// Score preview (SPEC §0 ④): a big board burns the frame after the reels
@@ -259,7 +339,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		// STRAIGHT DASH (brief 1123A, carTimeline.ts): omen, launch, drive down turning every cell
 		// it covers into a WILD road tile (on the board too, as W), out under the board, the
 		// multiplier plate. A second car on the board plays after the first, with a shorter start.
-		cue('watch');
+		castCue('watch');
 		castRaceThisBoard = true;
 		const second = boardEvents(bookEvents, bookEvent.index).some(
 			(event) => event.type === 'carReel' && event.index < bookEvent.index,
@@ -273,13 +353,15 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			second,
 			onCell: (position: Position) => setBoardCell(position, { name: 'W', wild: true } as RawSymbol),
 		});
-		if (!featureAhead(bookEvents, bookEvent.index)) cue('watchEnd');
+		standDown(bookEvents, bookEvent.index);
 	},
 
 	duelReel: async (bookEvent: BookEventOfType<'duelReel'>, { bookEvents }: BookEventContext) => {
 		// Not inside a winning run: nothing plays, the symbol stays small (SPEC §1).
 		if (!bookEvent.expanded) return;
-		cue('watch');
+		// (the result's reaction is DuelReel's: it knows the moment)
+		castCue(bookEvent.symbol === 'VS' ? 'duel' : 'watch');
+		if (bookEvent.symbol === 'VS') eventEmitter.broadcast({ type: 'soundVoice', cue: 'duel', delay: 260 });
 		const row = stateGame.board[bookEvent.reel].reelState.symbols.findIndex(
 			(symbol) => symbol.rawSymbol.name === bookEvent.symbol,
 		);
@@ -300,7 +382,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 				winner,
 				loserMultiplier: pickLoserMultiplier(random, bookEvent.multiplier),
 			});
-			if (!featureAhead(bookEvents, bookEvent.index)) cue('watchEnd');
+			standDown(bookEvents, bookEvent.index);
 			return;
 		}
 		await eventEmitter.broadcastAsync({
@@ -310,11 +392,10 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			multiplier: bookEvent.multiplier,
 			lead: first ? turboPick(REF_TIMING.slash.expandAt) : 0,
 		});
-		if (!featureAhead(bookEvents, bookEvent.index)) cue('watchEnd');
+		standDown(bookEvents, bookEvent.index);
 	},
 
 	winInfo: async (bookEvent: BookEventOfType<'winInfo'>, { bookEvents }: BookEventContext) => {
-		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_winlevel_small' });
 		stateGame.currentWinTotal = bookEvent.totalWin;
 		// A board the cap cuts short (a wincap follows this winInfo) pays the
 		// capped total, not the sum of its lines (19 lines of 3,000 would read
@@ -339,22 +420,16 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			multiplier: lineMultiplier(win.meta),
 		}));
 		const total = capped ? bookEvent.totalWin : undefined;
-		// a line win under 10x, once per board, as the lines are drawn: a small nod — or the big reaction
-		// when a car drove or a duel was raced on this board. A board of 10x and more gets win_big from
-		// setWin's number instead (cueing it here too played it twice, 0.15 s apart: bigWin book, 1125G)
-		if (multiple(bookEvent.totalWin) < BOARD_NUMBER_MULTIPLE && bookEvent.totalWin > 0 && !castWinCuedThisBoard) {
-			castWinCuedThisBoard = true;
-			cue(castRaceThisBoard ? 'winBig' : 'winSmall');
-			// 12-19 (「得分時連線搭配角色揮劍」): the small reaction swings the sword at its drawing 4 (~0.25 s);
-			// WinLines holds the volley until that swing and launches the sword crescent on it
-			if (!castRaceThisBoard) stateGame.lineSwingPending = true;
-		} else if (bookEvent.totalWin > 0 && !castWinCuedThisBoard && !castRaceThisBoard) {
-			// a 10x+ board: win_big comes from setWin after the lines; the lines still open with the swing
-			castWinCuedThisBoard = true;
-			cue('winSmall');
-			stateGame.lineSwingPending = true;
-		}
-		await eventEmitter.broadcastAsync({ type: 'winLinesShow', wins: winLineData, total });
+		const phrase = bookEvent.totalWin > 0 ? (boardPhrase ?? planLines(bookEvent)) : undefined;
+		boardPhrase = undefined;
+		await eventEmitter.broadcastAsync({
+			type: 'winLinesShow',
+			wins: winLineData,
+			total,
+			phrase,
+			// 10x and more is counted out on the board next (setWin): the total flies to the WIN field only without that
+			bank: multiple(bookEvent.totalWin) < BOARD_NUMBER_MULTIPLE,
+		});
 		lastWinLines = winLineData;
 		lastWinTotal = total;
 	},
@@ -366,22 +441,26 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		if (x < BOARD_NUMBER_MULTIPLE) return;
 		eventEmitter.broadcast({ type: 'winLinesHide' });
 		stateGame.winningCells = [];
+		const { count, turboCount } = REF_TIMING.boardNumber;
+		const countMs = sec(stateBet.isTurbo ? turboCount : count) - 200;
 		if (x < BIG_WIN_MULTIPLE) {
-			// 10x-25x: the number counts up in the middle of the board
-			cue('winBig');
-			eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_winlevel_nice' });
-			await eventEmitter.broadcastAsync({ type: 'boardNumber', amount: bookEvent.amount, to: bookEvent.amount, hold: true });
+			// 10x-25x: the number counts up in the middle of the board; the figure comes down from its leap as it stops
+			const landAt = leapOnBeat(countMs);
+			eventEmitter.broadcast({ type: 'soundVoice', cue: 'haul', at: landAt, delay: 180 });
+			await eventEmitter.broadcastAsync({ type: 'boardNumber', amount: bookEvent.amount, to: bookEvent.amount, hold: true, landAt });
 			return;
 		}
 		// >= 25x: count to 25x on the board, then the big-win screen, one level
 		// per boundary (BIG / SUPER / MEGA), the number stopping on each.
-		cue('winBig');
-		await eventEmitter.broadcastAsync({ type: 'boardNumber', amount: bookEvent.amount, to: BIG_WIN_MULTIPLE * 100, hold: false });
+		// (the screen brings its own figure: the one beside the board only follows the number)
+		castCue('watch');
+		await eventEmitter.broadcastAsync({ type: 'boardNumber', amount: bookEvent.amount, to: BIG_WIN_MULTIPLE * 100, hold: false, landAt: musicClock.next(countMs) });
 		const winLevelData = withMaxWin(winLevelMap[bookEvent.winLevel as WinLevel] ?? winLevelMap[4], bookEvent.amount);
 		winLevelSoundsPlay(winLevelData, { sting: false });
 		stateGame.winCelebrationShow = true;
 		await eventEmitter.broadcastAsync({ type: 'bigWinShow', amount: bookEvent.amount });
 		stateGame.winCelebrationShow = false;
+		castCue('watchEnd');
 		winLevelSoundsStop();
 	},
 
@@ -392,13 +471,16 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 	freeSpinTrigger: async (bookEvent: BookEventOfType<'freeSpinTrigger'>) => {
 		clearLastWinLines();
 		eventEmitter.broadcast({ type: 'winLinesHide' });
-		eventEmitter.broadcast({ type: 'soundStop', name: 'bgm_main' });
-		eventEmitter.broadcast({ type: 'soundFreeGameBell' });
 
 		// SPEC §2.6: the scatters flash about 1 s, one flies to the centre, the
 		// full-screen transition, the panel waits for START, the scene changes.
 		// The last Scatter's landing act first (its win flash would replay the drawings from 2).
-		await landActsDone();
+		// 12-25: then everything at once, on a beat: the figure comes down from its leap, the scatters burst, the bell
+		// rings and the music stops
+		await until(scatterLeap());
+		eventEmitter.broadcast({ type: 'soundStop', name: 'bgm_main' });
+		eventEmitter.broadcast({ type: 'soundFreeGameBell' });
+		eventEmitter.broadcast({ type: 'soundVoice', cue: bookEvent.bonusType === 'SFG' ? 'gateLair' : 'gate', who: 'driver', delay: 260 });
 		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_scatter_win_v2' });
 		eventEmitter.broadcast({ type: 'scatterBurst', positions: bookEvent.positions });
 		await Promise.all([animateSymbols({ positions: bookEvent.positions }), pause(REF_TIMING.enter.flash)]);
@@ -407,22 +489,22 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_superfreespin' });
 		await eventEmitter.broadcastAsync({ type: 'uiHide' });
 		// returns at full cover: the scene becomes the feature where the player cannot see it
-		eventEmitter.broadcast({ type: 'soundCue', name: 'poster_tear', volume: 0.8 });
 		await eventEmitter.broadcastAsync({ type: 'transition' });
 
 		stateGame.gameType = 'freegame';
 		stateGame.bonusType = bookEvent.bonusType;
 		// the free games' figure takes the driver's place under the cover (the rival enters as it clears;
 		// until her rig is exported nobody does — the driver simply left with the transition)
-		cue('enter');
+		castCue('enter');
 		stateGame.slashPoints = 0;
 		stateGame.slashSpin = false;
 		eventEmitter.broadcast({ type: 'featureReelsClear' });
 		eventEmitter.broadcast({ type: 'boardFrameGlowShow' });
 
 		eventEmitter.broadcast({ type: 'freeSpinIntroShow' });
-		eventEmitter.broadcast({ type: 'soundOnce', name: 'jng_intro_fs' });
+		// the music first: the fanfare is played in the key of the track it opens
 		eventEmitter.broadcast({ type: 'soundMusic', name: 'bgm_freespin' });
+		eventEmitter.broadcast({ type: 'soundOnce', name: 'jng_intro_fs' });
 		await eventEmitter.broadcastAsync({
 			type: 'freeSpinIntroUpdate',
 			totalFreeSpins: bookEvent.totalFs,
@@ -464,7 +546,8 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		const added = Math.max(0, bookEvent.totalFs - stateUi.freeSpinCounterTotal);
 		if (bookEvent.positions.length > 0) {
 			// BOUNTY HUNT: the scatters glow and fly to the spin counter, +2 / +4 (after the last one's landing act).
-			await landActsDone();
+			await until(scatterLeap());
+			eventEmitter.broadcast({ type: 'soundVoice', cue: 'more', delay: 260 });
 			eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_scatter_win_v2' });
 			eventEmitter.broadcast({ type: 'scatterBurst', positions: bookEvent.positions });
 			await Promise.all(
@@ -483,6 +566,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 				(event) => event.type === 'freeSpinRetrigger' && event.positions.length === 0,
 			);
 			eventEmitter.broadcast({ type: 'soundCue', name: 'slash_unlock' });
+			eventEmitter.broadcast({ type: 'soundVoice', cue: 'slash', delay: 300 });
 			await eventEmitter.broadcastAsync({
 				type: 'slashUnlock',
 				added,
@@ -539,7 +623,6 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		await eventEmitter.broadcastAsync({ type: 'uiHide' });
 		eventEmitter.broadcast({ type: 'boardFrameGlowHide' });
 		eventEmitter.broadcast({ type: 'slashMeterHide' });
-		if (multiple(bookEvent.amount) >= BOARD_NUMBER_MULTIPLE) cue('winBig');
 		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_youwon_panel' });
 		// a capped feature already played MAX on its wincap card (Win.svelte wincapShow) 3.4 s earlier
 		// (1126K): the outro keeps the coin loop but not a second MAX sting
@@ -563,7 +646,8 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		stateGame.slashSpin = false;
 		stateGame.featureSplashShow = false;
 		// the driver is back: he slides in as the cover clears
-		cue('enter');
+		castCue('enter');
+		eventEmitter.broadcast({ type: 'soundVoice', cue: 'back', who: 'driver', delay: 1500 });
 		eventEmitter.broadcast({ type: 'soundMusic', name: 'bgm_main' });
 		eventEmitter.broadcast({ type: 'featureReelsClear' });
 		stateGameDerived.enhancedBoard.settle(INITIAL_BOARD);
@@ -594,6 +678,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		eventEmitter.broadcast({ type: 'winLinesHide' });
 		stateGame.winningCells = [];
 		winLevelSoundsPlay(winLevelMap.max, { sting: false });
+		castCue('watchEnd');
 		stateGame.winCelebrationShow = true;
 		await eventEmitter.broadcastAsync({ type: 'wincapShow', amount: bookEvent.amount });
 		stateGame.winCelebrationShow = false;

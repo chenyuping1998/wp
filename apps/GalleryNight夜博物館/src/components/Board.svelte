@@ -14,11 +14,12 @@
 </script>
 
 <script lang="ts">
-	import { waitForResolve } from 'utils-shared/wait';
+	import { waitForResolve, waitForTimeout } from 'utils-shared/wait';
 	import { BoardContext } from 'components-shared';
 
 	import { getContext } from '../game/context';
 	import { HOLD_MS } from '../game/symbolWinMotion';
+	import { isWideReel } from '../game/stateGame.svelte';
 	import BoardContainer from './BoardContainer.svelte';
 	import BoardMask from './BoardMask.svelte';
 	import BoardBase from './BoardBase.svelte';
@@ -48,6 +49,9 @@
 				symbolPositions.map(async (position) => {
 					const reelSymbol = context.stateGame.board[position.reel].reelState.symbols[position.row];
 					if (!reelSymbol) return; // guard against invalid positions
+					// 12-25: a merged block acts as the one card it is (Blocks). The cells it covers used to play theirs
+					// underneath, up to 36 at once, and showed along its edge whenever the big card dipped.
+					if (isWideReel(position.reel)) return waitForTimeout(HOLD_MS);
 					// Reset to static first to ensure the state transition triggers $effect
 					if (reelSymbol.symbolState === 'win') {
 						reelSymbol.symbolState = 'static';

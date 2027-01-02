@@ -1,0 +1,8 @@
+IMAGE EDIT of the attached input sheet, keep the image size.
+
+The sheet is a grid of 3 rows x 4 columns on a flat background, read left to right, top row first. Every cell shows the same finished pixel-art drawing, the resting frame of a short looping idle, with empty room around it. Each art pixel is exactly 4x4 image pixels: keep that grid and the palette.
+Redraw each cell as one frame of the idle, like neighbouring frames of a hand-drawn pixel animation: the drawing MOVES as described, by whole art pixels. Same design in every cell: same parts, same size, same outline, same colours. Parts a cell does not mention stay exactly as in the input, pixel for pixel. Both feet stay exactly where they are.
+Cell 1: unchanged. Cell 2: tail tip swings 2 pixels to the right. Cell 3: tail 3 pixels to the right, body 1 pixel lower. Cell 4: tail 2 pixels higher, near ear turns back. Cell 5: near ear back, eyes narrow. Cell 6: eyes half shut, head 1 pixel to the left. Cell 7: eyes half shut, fingers of the front hand curl. Cell 8: fingers open again, tail 2 pixels lower. Cell 9: tail swings 2 pixels to the left. Cell 10: near ear flicks forward, body 1 pixel higher. Cell 11: eyes open, tail 1 pixel to the left. Cell 12: almost unchanged, tail 1 pixel to the right.
+No new parts, no sparkles, stars, glow, rays, motion lines or trails, no text, borders or shadows. Nothing leaves its cell. The background stays flat pure green #00ff00.
+
+Object: a lanky big bad wolf with deep indigo-blue shaggy fur, a pale blue chest and belly, a long muzzle with one fang, patched ragged brown shorts, bare pale-blue feet and a bushy tail held away from his body, scheming but ragged and funny, never scary.

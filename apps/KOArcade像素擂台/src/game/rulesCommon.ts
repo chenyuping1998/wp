@@ -149,7 +149,7 @@ const english = (T: Terms, social: boolean): CommonText => ({
 	controls: {
 		buy: [
 			T.buyBonusName,
-			`The gold tile at the left end of the bar, marked with a treasure chest. Opens the feature menu, where any of the four features (a {car} spin, a {duel} spin, {fg} or {sfg}) can be ${T.bought} outright for the stated multiple of your ${T.bet}; the ${T.cost} is shown before you confirm, and the ${T.bet} can still be changed at the top of that menu. It is dimmed while a round is playing and hidden during free spins.`,
+			`The gold tile at the left end of the bar, marked with a boxing glove. Opens the feature menu, where any of the four features (a {car} spin, {fg}, {sfg} or {ufg}) can be ${T.bought} outright for the stated multiple of your ${T.bet}; the ${T.cost} is shown before you confirm, and the ${T.bet} can still be changed at the top of that menu. It is dimmed while a round is playing and hidden during free spins.`,
 		],
 		menu: [
 			'Menu',
@@ -210,7 +210,7 @@ const english = (T: Terms, social: boolean): CommonText => ({
 		`Instead of waiting for Scatters, each feature can be ${T.bought} directly with the ${T.buyBonusName} button, for the ${T.cost} shown in the table above. Each mode's RTP is shown there alongside its ${T.cost}; across all modes it ranges from ${v.rtpLow} to ${v.rtpHigh}.`,
 	maxTitle: 'Max Win',
 	max: (v) =>
-		`The maximum ${T.payout} is capped at ${v.maxWin}× the ${T.baseBet} in every mode. Once the cap is reached the round ends immediately and the maximum win is awarded.`,
+		`The maximum ${T.payout} is capped at up to ${v.maxWin}× the ${T.baseBet}, depending on the mode (see the table above). Once the cap is reached the round ends immediately and the maximum win is awarded.`,
 	foot: `${T.disclaimerOpening} A consistent internet connection is required. In the event of a disconnection, reload the game to finish any uncompleted rounds. The expected return is calculated over many plays. The game display is not representative of any physical device and is for illustrative purposes only. Winnings are settled according to the amount received from the Remote Game Server and not from events within the web browser.`,
 	payTableTitle: T.payTableUpper,
 	ptNote: (lines) =>
@@ -236,7 +236,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'Bonus kaufen',
-				'Das goldene Feld mit der Schatztruhe am linken Ende der Leiste. Öffnet das Feature-Menü, in dem jedes der vier Features (Dreh mit {car}, Dreh mit {duel}, {fg} oder {sfg}) direkt zum angegebenen Vielfachen Ihres Einsatzes gekauft werden kann; der Preis wird vor der Bestätigung angezeigt, und der Einsatz lässt sich oben im Menü noch ändern. Während einer Runde ist es abgeblendet, in Freispielen ausgeblendet.',
+				'Das goldene Feld mit dem Boxhandschuh am linken Ende der Leiste. Öffnet das Feature-Menü, in dem jedes der vier Features (Dreh mit {car}, {fg}, {sfg} oder {ufg}) direkt zum angegebenen Vielfachen Ihres Einsatzes gekauft werden kann; der Preis wird vor der Bestätigung angezeigt, und der Einsatz lässt sich oben im Menü noch ändern. Während einer Runde ist es abgeblendet, in Freispielen ausgeblendet.',
 			],
 			menu: [
 				'Menü',
@@ -299,7 +299,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			`Statt auf Scatter zu warten, kann jedes Feature direkt über die Schaltfläche „${v.buyName}“ gekauft werden – zum Preis aus der Tabelle oben. Dort steht neben dem Preis auch der RTP jedes Modus; über alle Modi liegt er zwischen ${v.rtpLow} und ${v.rtpHigh}.`,
 		maxTitle: 'Maximalgewinn',
 		max: (v) =>
-			`Die maximale Auszahlung ist in jedem Modus auf das ${v.maxWin}-Fache des Grundeinsatzes begrenzt. Sobald die Obergrenze erreicht ist, endet die Runde sofort und der Maximalgewinn wird ausgezahlt.`,
+			`Die maximale Auszahlung ist je nach Modus auf bis zu das ${v.maxWin}-Fache des Grundeinsatzes begrenzt (siehe Tabelle oben). Sobald die Obergrenze erreicht ist, endet die Runde sofort und der Maximalgewinn wird ausgezahlt.`,
 		foot: 'Bei Fehlfunktionen werden alle Auszahlungen und Spiele ungültig. Eine stabile Internetverbindung ist erforderlich. Laden Sie das Spiel nach einem Verbindungsabbruch neu, um nicht abgeschlossene Runden zu beenden. Die erwartete Auszahlung wird über sehr viele Spiele berechnet. Die Spieldarstellung entspricht keinem physischen Gerät und dient nur der Veranschaulichung. Gewinne werden nach dem Betrag abgerechnet, den der Remote Game Server übermittelt, nicht nach Ereignissen im Webbrowser.',
 		payTableTitle: plate('PAYTABLE'),
 		ptNote: (lines) =>
@@ -320,7 +320,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'Comprar bono',
-				'El recuadro dorado del extremo izquierdo de la barra, con un cofre del tesoro. Abre el menú de funciones, donde cualquiera de las cuatro funciones (giro {car}, giro {duel}, {fg} o {sfg}) puede comprarse directamente por el múltiplo indicado de tu apuesta; el coste se muestra antes de confirmar y la apuesta aún puede cambiarse en la parte superior de ese menú. Se atenúa mientras se juega una ronda y se oculta durante los giros gratis.',
+				'El recuadro dorado del extremo izquierdo de la barra, con un guante de boxeo. Abre el menú de funciones, donde cualquiera de las cuatro funciones (giro {car}, {fg}, {sfg} o {ufg}) puede comprarse directamente por el múltiplo indicado de tu apuesta; el coste se muestra antes de confirmar y la apuesta aún puede cambiarse en la parte superior de ese menú. Se atenúa mientras se juega una ronda y se oculta durante los giros gratis.',
 			],
 			menu: [
 				'Menú',
@@ -382,7 +382,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			`En lugar de esperar a los Scatters, cada función puede comprarse directamente con el botón ${v.buyName}, por el coste indicado en la tabla de arriba. Allí también figura el RTP de cada modo junto a su coste; entre todos los modos va de ${v.rtpLow} a ${v.rtpHigh}.`,
 		maxTitle: 'Ganancia máxima',
 		max: (v) =>
-			`El pago máximo está limitado a ${v.maxWin}× la apuesta base en todos los modos. Al alcanzar el límite, la ronda termina de inmediato y se otorga la ganancia máxima.`,
+			`El pago máximo está limitado a un máximo de ${v.maxWin}× la apuesta base, según el modo (ver la tabla de arriba). Al alcanzar el límite, la ronda termina de inmediato y se otorga la ganancia máxima.`,
 		foot: 'Un mal funcionamiento anula todos los pagos y jugadas. Se requiere una conexión a internet estable. En caso de desconexión, vuelve a cargar el juego para terminar las rondas pendientes. El retorno esperado se calcula sobre muchas jugadas. La pantalla del juego no representa ningún dispositivo físico y es solo ilustrativa. Las ganancias se liquidan según el importe recibido del servidor remoto de juego (Remote Game Server) y no según lo que ocurra en el navegador.',
 		payTableTitle: plate('PAYTABLE'),
 		ptNote: (lines) =>
@@ -404,7 +404,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'Acheter bonus',
-				'La case dorée à l\'extrémité gauche de la barre, marquée d\'un coffre au trésor. Ouvre le menu des fonctions, où chacune des quatre fonctions (tour {car}, tour {duel}, {fg} ou {sfg}) peut être achetée directement pour le multiple indiqué de votre mise ; le coût s\'affiche avant de confirmer, et la mise peut encore être modifiée en haut de ce menu. Il est atténué pendant une partie et masqué pendant les tours gratuits.',
+				'La case dorée à l\'extrémité gauche de la barre, marquée d\'un gant de boxe. Ouvre le menu des fonctions, où chacune des quatre fonctions (tour {car}, {fg}, {sfg} ou {ufg}) peut être achetée directement pour le multiple indiqué de votre mise ; le coût s\'affiche avant de confirmer, et la mise peut encore être modifiée en haut de ce menu. Il est atténué pendant une partie et masqué pendant les tours gratuits.',
 			],
 			menu: [
 				'Menu',
@@ -466,7 +466,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			`Au lieu d’attendre les Scatters, chaque fonction peut être achetée directement avec le bouton ${v.buyName}, au coût indiqué dans le tableau ci-dessus. Le RTP de chaque mode y figure à côté de son coût ; tous modes confondus, il va de ${v.rtpLow} à ${v.rtpHigh}.`,
 		maxTitle: 'Gain maximal',
 		max: (v) =>
-			`Le paiement maximal est plafonné à ${v.maxWin}× la mise de base dans tous les modes. Une fois le plafond atteint, la partie se termine immédiatement et le gain maximal est attribué.`,
+			`Le paiement maximal est plafonné à ${v.maxWin}× la mise de base au plus, selon le mode (voir le tableau ci-dessus). Une fois le plafond atteint, la partie se termine immédiatement et le gain maximal est attribué.`,
 		foot: 'Tout dysfonctionnement annule tous les paiements et toutes les parties. Une connexion Internet stable est nécessaire. En cas de déconnexion, rechargez le jeu pour terminer les parties inachevées. Le retour attendu est calculé sur un grand nombre de parties. L’affichage du jeu ne représente aucun appareil physique et n’est fourni qu’à titre d’illustration. Les gains sont réglés selon le montant reçu du serveur de jeu distant (Remote Game Server) et non selon les événements du navigateur.',
 		payTableTitle: plate('PAYTABLE'),
 		ptNote: (lines) =>
@@ -488,7 +488,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'Comprar bônus',
-				'O bloco dourado na ponta esquerda da barra, com um baú do tesouro. Abre o menu de recursos, onde qualquer um dos quatro recursos (rodada {car}, rodada {duel}, {fg} ou {sfg}) pode ser comprado diretamente pelo múltiplo indicado da sua aposta; o custo aparece antes de confirmar, e a aposta ainda pode ser alterada no topo desse menu. Fica esmaecida durante uma rodada e oculta durante as rodadas grátis.',
+				'O bloco dourado na ponta esquerda da barra, com uma luva de boxe. Abre o menu de recursos, onde qualquer um dos quatro recursos (rodada {car}, {fg}, {sfg} ou {ufg}) pode ser comprado diretamente pelo múltiplo indicado da sua aposta; o custo aparece antes de confirmar, e a aposta ainda pode ser alterada no topo desse menu. Fica esmaecida durante uma rodada e oculta durante as rodadas grátis.',
 			],
 			menu: [
 				'Menu',
@@ -550,7 +550,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			`Em vez de esperar pelos Scatters, cada recurso pode ser comprado diretamente com o botão ${v.buyName}, pelo custo mostrado na tabela acima. Lá também aparece o RTP de cada modo ao lado do custo; entre todos os modos, ele vai de ${v.rtpLow} a ${v.rtpHigh}.`,
 		maxTitle: 'Ganho máximo',
 		max: (v) =>
-			`O pagamento máximo é limitado a ${v.maxWin}× a aposta base em todos os modos. Ao atingir o limite, a rodada termina na hora e o ganho máximo é concedido.`,
+			`O pagamento máximo é limitado a até ${v.maxWin}× a aposta base, conforme o modo (veja a tabela acima). Ao atingir o limite, a rodada termina na hora e o ganho máximo é concedido.`,
 		foot: 'Defeitos anulam todos os pagamentos e jogadas. É necessária uma conexão estável com a internet. Em caso de desconexão, recarregue o jogo para concluir as rodadas pendentes. O retorno esperado é calculado sobre muitas jogadas. A tela do jogo não representa nenhum aparelho físico e é apenas ilustrativa. Os ganhos são liquidados conforme o valor recebido do servidor remoto de jogo (Remote Game Server), e não por eventos no navegador.',
 		payTableTitle: plate('PAYTABLE'),
 		ptNote: (lines) =>
@@ -572,7 +572,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'Kup bonus',
-				'Złote pole na lewym końcu paska, ze skrzynią skarbów. Otwiera menu funkcji, w którym każdą z czterech funkcji (obrót {car}, obrót {duel}, {fg} lub {sfg}) można kupić bezpośrednio za podaną wielokrotność zakładu; koszt jest widoczny przed potwierdzeniem, a zakład można jeszcze zmienić u góry tego menu. Podczas rundy jest przyciemniona, a w darmowych obrotach ukryta.',
+				'Złote pole na lewym końcu paska, z rękawicą bokserską. Otwiera menu funkcji, w którym każdą z czterech funkcji (obrót {car}, {fg}, {sfg} lub {ufg}) można kupić bezpośrednio za podaną wielokrotność zakładu; koszt jest widoczny przed potwierdzeniem, a zakład można jeszcze zmienić u góry tego menu. Podczas rundy jest przyciemniona, a w darmowych obrotach ukryta.',
 			],
 			menu: [
 				'Menu',
@@ -635,7 +635,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			`Zamiast czekać na symbole Scatter, każdą funkcję można kupić bezpośrednio przyciskiem ${v.buyName} za koszt podany w tabeli powyżej. Obok kosztu znajduje się tam też RTP każdego trybu; we wszystkich trybach wynosi od ${v.rtpLow} do ${v.rtpHigh}.`,
 		maxTitle: 'Maksymalna wygrana',
 		max: (v) =>
-			`Maksymalna wypłata jest ograniczona do ${v.maxWin}× zakładu podstawowego w każdym trybie. Po osiągnięciu limitu runda natychmiast się kończy i przyznawana jest maksymalna wygrana.`,
+			`Maksymalna wypłata jest ograniczona do nawet ${v.maxWin}× zakładu podstawowego, zależnie od trybu (patrz tabela powyżej). Po osiągnięciu limitu runda natychmiast się kończy i przyznawana jest maksymalna wygrana.`,
 		foot: 'Awaria unieważnia wszystkie wypłaty i gry. Wymagane jest stabilne połączenie z internetem. W razie rozłączenia wczytaj grę ponownie, aby dokończyć nieukończone rundy. Oczekiwany zwrot jest obliczany na podstawie bardzo wielu gier. Obraz gry nie przedstawia żadnego fizycznego urządzenia i ma charakter wyłącznie poglądowy. Wygrane są rozliczane według kwoty otrzymanej z serwera gry (Remote Game Server), a nie według zdarzeń w przeglądarce.',
 		payTableTitle: plate('PAYTABLE'),
 		ptNote: (lines) =>
@@ -657,7 +657,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'Купить бонус',
-				'Золотая плитка на левом конце панели, с сундуком сокровищ. Открывает меню функций, где любую из четырёх функций (вращение {car}, вращение {duel}, {fg} или {sfg}) можно купить сразу за указанный множитель ставки; стоимость показывается до подтверждения, а ставку ещё можно изменить вверху этого меню. Во время раунда плитка приглушена, во время бесплатных вращений скрыта.',
+				'Золотая плитка на левом конце панели, с боксёрской перчаткой. Открывает меню функций, где любую из четырёх функций (вращение {car}, {fg}, {sfg} или {ufg}) можно купить сразу за указанный множитель ставки; стоимость показывается до подтверждения, а ставку ещё можно изменить вверху этого меню. Во время раунда плитка приглушена, во время бесплатных вращений скрыта.',
 			],
 			menu: [
 				'Меню',
@@ -719,7 +719,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			`Вместо того чтобы ждать Scatter, любую функцию можно купить сразу кнопкой «${v.buyName}» по стоимости из таблицы выше. Там же рядом со стоимостью указан RTP каждого режима; по всем режимам он составляет от ${v.rtpLow} до ${v.rtpHigh}.`,
 		maxTitle: 'Максимальный выигрыш',
 		max: (v) =>
-			`Максимальная выплата во всех режимах ограничена ${v.maxWin}× базовой ставки. При достижении лимита раунд сразу завершается и выплачивается максимальный выигрыш.`,
+			`Максимальная выплата ограничена и зависит от режима: до ${v.maxWin}× базовой ставки (см. таблицу выше). При достижении лимита раунд сразу завершается и выплачивается максимальный выигрыш.`,
 		foot: 'Неисправность аннулирует все выплаты и игры. Требуется стабильное интернет-соединение. При разрыве соединения перезагрузите игру, чтобы завершить незаконченные раунды. Ожидаемый возврат рассчитывается на большом количестве игр. Изображение игры не соответствует какому-либо физическому устройству и служит только для иллюстрации. Выигрыши рассчитываются по сумме, полученной от удалённого игрового сервера (Remote Game Server), а не по событиям в браузере.',
 		payTableTitle: plate('PAYTABLE'),
 		ptNote: (lines) =>
@@ -741,7 +741,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'Bonus satın al',
-				'Çubuğun sol ucundaki, üzerinde hazine sandığı olan altın kare. Özellik menüsünü açar; dört özellikten herhangi biri ({car} dönüşü, {duel} dönüşü, {fg} veya {sfg}) bahsinizin belirtilen katı karşılığında doğrudan satın alınabilir. Tutar onaylamadan önce gösterilir ve bahis o menünün üstünden hâlâ değiştirilebilir. Tur oynanırken soluklaşır, ücretsiz dönüşlerde gizlenir.',
+				'Çubuğun sol ucundaki, üzerinde boks eldiveni olan altın kare. Özellik menüsünü açar; dört özellikten herhangi biri ({car} dönüşü, {fg}, {sfg} veya {ufg}) bahsinizin belirtilen katı karşılığında doğrudan satın alınabilir. Tutar onaylamadan önce gösterilir ve bahis o menünün üstünden hâlâ değiştirilebilir. Tur oynanırken soluklaşır, ücretsiz dönüşlerde gizlenir.',
 			],
 			menu: [
 				'Menü',
@@ -800,7 +800,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			`Scatter’ları beklemek yerine her özellik, yukarıdaki tabloda gösterilen maliyet karşılığında ${v.buyName} düğmesiyle doğrudan satın alınabilir. Her modun RTP’si orada maliyetinin yanında gösterilir; tüm modlarda ${v.rtpLow} ile ${v.rtpHigh} arasındadır.`,
 		maxTitle: 'Maksimum kazanç',
 		max: (v) =>
-			`Maksimum ödeme, her modda temel bahsin ${v.maxWin} katıyla sınırlıdır. Sınıra ulaşıldığında tur hemen sona erer ve maksimum kazanç verilir.`,
+			`Maksimum ödeme, moda göre temel bahsin en fazla ${v.maxWin} katıyla sınırlıdır (yukarıdaki tabloya bakın). Sınıra ulaşıldığında tur hemen sona erer ve maksimum kazanç verilir.`,
 		foot: 'Arıza durumunda tüm ödemeler ve oyunlar geçersizdir. Kesintisiz bir internet bağlantısı gerekir. Bağlantı kesilirse tamamlanmamış turları bitirmek için oyunu yeniden yükleyin. Beklenen getiri çok sayıda oyun üzerinden hesaplanır. Oyun ekranı herhangi bir fiziksel cihazı temsil etmez ve yalnızca görsel amaçlıdır. Kazançlar, web tarayıcısındaki olaylara göre değil, Uzak Oyun Sunucusu’ndan (Remote Game Server) alınan tutara göre ödenir.',
 		payTableTitle: plate('PAYTABLE'),
 		ptNote: (lines) =>
@@ -821,7 +821,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'Osta bonus',
-				'Palkin vasemmassa päässä oleva kultainen ruutu, jossa on aarrearkku. Avaa ominaisuusvalikon, josta minkä tahansa neljästä ominaisuudesta ({car} -pyöräytys, {duel} -pyöräytys, {fg} tai {sfg}) voi ostaa suoraan ilmoitetulla panoksen kerrannaisella; hinta näytetään ennen vahvistusta, ja panosta voi yhä muuttaa valikon yläosassa. Kyltti himmenee kierroksen ajaksi ja piiloutuu ilmaiskierroksilla.',
+				'Palkin vasemmassa päässä oleva kultainen ruutu, jossa on nyrkkeilyhansikas. Avaa ominaisuusvalikon, josta minkä tahansa neljästä ominaisuudesta ({car} -pyöräytys, {fg}, {sfg} tai {ufg}) voi ostaa suoraan ilmoitetulla panoksen kerrannaisella; hinta näytetään ennen vahvistusta, ja panosta voi yhä muuttaa valikon yläosassa. Kyltti himmenee kierroksen ajaksi ja piiloutuu ilmaiskierroksilla.',
 			],
 			menu: [
 				'Valikko',
@@ -883,7 +883,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			`Scattereita odottamatta jokaisen ominaisuuden voi ostaa suoraan ${v.buyName}-painikkeella yllä olevan taulukon hintaan. Taulukossa näkyy myös kunkin tilan RTP hinnan vieressä; kaikissa tiloissa se on ${v.rtpLow}–${v.rtpHigh}.`,
 		maxTitle: 'Maksimivoitto',
 		max: (v) =>
-			`Suurin mahdollinen voitonmaksu on kaikissa tiloissa rajattu ${v.maxWin}-kertaiseen peruspanokseen. Kun raja saavutetaan, kierros päättyy heti ja maksimivoitto maksetaan.`,
+			`Suurin mahdollinen voitonmaksu on tilan mukaan enintään ${v.maxWin}-kertainen peruspanos (katso yllä oleva taulukko). Kun raja saavutetaan, kierros päättyy heti ja maksimivoitto maksetaan.`,
 		foot: 'Toimintahäiriö mitätöi kaikki voitot ja pelit. Vakaa internetyhteys on välttämätön. Jos yhteys katkeaa, lataa peli uudelleen keskeneräisten kierrosten loppuun viemiseksi. Odotettu palautus lasketaan hyvin suuren pelimäärän perusteella. Pelinäkymä ei kuvaa mitään fyysistä laitetta, ja se on vain havainnollistava. Voitot tilitetään etäpelipalvelimelta (Remote Game Server) saadun summan mukaan, ei selaimessa tapahtuvien asioiden perusteella.',
 		payTableTitle: plate('PAYTABLE'),
 		ptNote: (lines) =>
@@ -904,7 +904,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'Beli bonus',
-				'Kotak emas di ujung kiri bilah, bergambar peti harta. Membuka menu fitur, tempat salah satu dari empat fitur (putaran {car}, putaran {duel}, {fg}, atau {sfg}) dapat dibeli langsung seharga kelipatan taruhan yang tertera; biayanya ditampilkan sebelum Anda mengonfirmasi, dan taruhan masih bisa diubah di bagian atas menu itu. Papan ini meredup selama ronde berjalan dan disembunyikan selama putaran gratis.',
+				'Kotak emas di ujung kiri bilah, bergambar sarung tinju. Membuka menu fitur, tempat salah satu dari empat fitur (putaran {car}, {fg}, {sfg}, atau {ufg}) dapat dibeli langsung seharga kelipatan taruhan yang tertera; biayanya ditampilkan sebelum Anda mengonfirmasi, dan taruhan masih bisa diubah di bagian atas menu itu. Papan ini meredup selama ronde berjalan dan disembunyikan selama putaran gratis.',
 			],
 			menu: [
 				'Menu',
@@ -966,7 +966,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			`Daripada menunggu Scatter, setiap fitur dapat dibeli langsung dengan tombol ${v.buyName} seharga biaya di tabel di atas. RTP setiap mode juga tercantum di sana di samping biayanya; di semua mode berkisar dari ${v.rtpLow} hingga ${v.rtpHigh}.`,
 		maxTitle: 'Kemenangan maksimum',
 		max: (v) =>
-			`Pembayaran maksimum dibatasi ${v.maxWin}× taruhan dasar di setiap mode. Setelah batas tercapai, ronde langsung berakhir dan kemenangan maksimum diberikan.`,
+			`Pembayaran maksimum dibatasi hingga ${v.maxWin}× taruhan dasar, tergantung mode (lihat tabel di atas). Setelah batas tercapai, ronde langsung berakhir dan kemenangan maksimum diberikan.`,
 		foot: 'Kerusakan membatalkan semua pembayaran dan permainan. Diperlukan koneksi internet yang stabil. Jika koneksi terputus, muat ulang permainan untuk menyelesaikan ronde yang belum selesai. Pengembalian yang diharapkan dihitung dari banyak permainan. Tampilan permainan tidak mewakili perangkat fisik apa pun dan hanya untuk ilustrasi. Kemenangan diselesaikan berdasarkan jumlah yang diterima dari Remote Game Server, bukan dari kejadian di peramban web.',
 		payTableTitle: plate('PAYTABLE'),
 		ptNote: (lines) =>
@@ -987,7 +987,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'Mua thưởng',
-				'Ô vàng ở đầu trái thanh điều khiển, có hình rương báu. Mở menu tính năng, nơi có thể mua ngay một trong bốn tính năng (lượt quay {car}, lượt quay {duel}, {fg} hoặc {sfg}) với bội số tiền cược đã ghi; chi phí hiện trước khi bạn xác nhận, và vẫn có thể đổi mức cược ở đầu menu đó. Tấm biển này mờ đi khi đang chơi một ván và ẩn đi trong vòng quay miễn phí.',
+				'Ô vàng ở đầu trái thanh điều khiển, có hình găng tay đấm bốc. Mở menu tính năng, nơi có thể mua ngay một trong bốn tính năng (lượt quay {car}, {fg}, {sfg} hoặc {ufg}) với bội số tiền cược đã ghi; chi phí hiện trước khi bạn xác nhận, và vẫn có thể đổi mức cược ở đầu menu đó. Tấm biển này mờ đi khi đang chơi một ván và ẩn đi trong vòng quay miễn phí.',
 			],
 			menu: [
 				'Menu',
@@ -1049,7 +1049,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			`Thay vì chờ Scatter, mỗi tính năng có thể được mua trực tiếp bằng nút ${v.buyName} với chi phí ghi trong bảng phía trên. RTP của từng chế độ cũng có ở đó, cạnh chi phí; trên mọi chế độ, RTP nằm trong khoảng ${v.rtpLow} đến ${v.rtpHigh}.`,
 		maxTitle: 'Thắng tối đa',
 		max: (v) =>
-			`Khoản trả tối đa được giới hạn ở ${v.maxWin}× mức cược cơ bản trong mọi chế độ. Khi chạm mức trần, lượt chơi kết thúc ngay và khoản thắng tối đa được trao.`,
+			`Khoản trả tối đa được giới hạn tới ${v.maxWin}× mức cược cơ bản, tùy chế độ (xem bảng ở trên). Khi chạm mức trần, lượt chơi kết thúc ngay và khoản thắng tối đa được trao.`,
 		foot: 'Lỗi trục trặc làm vô hiệu mọi khoản trả và lượt chơi. Cần có kết nối internet ổn định. Nếu mất kết nối, hãy tải lại trò chơi để hoàn tất các lượt chưa xong. Mức hoàn trả kỳ vọng được tính trên rất nhiều lượt chơi. Hình ảnh trò chơi không đại diện cho bất kỳ thiết bị vật lý nào và chỉ mang tính minh họa. Tiền thắng được thanh toán theo số tiền nhận từ máy chủ trò chơi từ xa (Remote Game Server), không theo các sự kiện trong trình duyệt.',
 		payTableTitle: plate('PAYTABLE'),
 		ptNote: (lines) =>
@@ -1070,7 +1070,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'ボーナス購入',
-				'バーの左端にある、宝箱の描かれた金色のタイル。フィーチャーメニューを開き、4つの機能（{car}スピン、{duel}スピン、{fg}、{sfg}）のいずれも、表示されたベット倍率で直接購入できます。確定前に費用が表示され、メニュー上部でベット額を変更することもできます。ラウンド中は薄く表示され、フリースピン中は非表示になります。',
+				'バーの左端にある、ボクシンググローブの描かれた金色のタイル。フィーチャーメニューを開き、4つの機能（{car}スピン、{fg}、{sfg}、{ufg}）のいずれも、表示されたベット倍率で直接購入できます。確定前に費用が表示され、メニュー上部でベット額を変更することもできます。ラウンド中は薄く表示され、フリースピン中は非表示になります。',
 			],
 			menu: [
 				'メニュー',
@@ -1126,7 +1126,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			`スキャッターを待たずに、各フィーチャーは「${v.buyName}」ボタンから上の表に記載の費用で直接購入できます。各モードのRTPも費用と並べて表に記載しており、全モードで${v.rtpLow}～${v.rtpHigh}です。`,
 		maxTitle: '最大配当',
 		max: (v) =>
-			`最大配当はすべてのモードでベースベットの${v.maxWin}倍が上限です。上限に達するとラウンドは直ちに終了し、最大配当が支払われます。`,
+			`最大配当の上限はモードにより異なり、最高でベースベットの${v.maxWin}倍です（上の表を参照）。上限に達するとラウンドは直ちに終了し、最大配当が支払われます。`,
 		foot: '誤作動が発生した場合、すべての配当とプレイは無効となります。安定したインターネット接続が必要です。接続が切れた場合は、ゲームを再読み込みして未完了のラウンドを完了してください。期待還元率は多数のプレイを通じて算出されます。ゲーム画面は実在の機器を表すものではなく、説明のためのイメージです。配当はウェブブラウザ上の出来事ではなく、リモートゲームサーバー（Remote Game Server）から受信した金額に基づいて確定します。',
 		payTableTitle: plate('PAYTABLE'),
 		ptNote: (lines) =>
@@ -1147,7 +1147,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'보너스 구매',
-				'바 왼쪽 끝에 있는, 보물상자가 그려진 금색 타일. 기능 메뉴를 열며, 네 가지 기능({car} 스핀, {duel} 스핀, {fg}, {sfg}) 중 하나를 표시된 베팅 배수로 바로 구매할 수 있습니다. 확인 전에 비용이 표시되며, 메뉴 상단에서 베팅액을 바꿀 수도 있습니다. 라운드 진행 중에는 흐리게, 무료 스핀 중에는 숨겨집니다.',
+				'바 왼쪽 끝에 있는, 권투 글러브가 그려진 금색 타일. 기능 메뉴를 열며, 네 가지 기능({car} 스핀, {fg}, {sfg}, {ufg}) 중 하나를 표시된 베팅 배수로 바로 구매할 수 있습니다. 확인 전에 비용이 표시되며, 메뉴 상단에서 베팅액을 바꿀 수도 있습니다. 라운드 진행 중에는 흐리게, 무료 스핀 중에는 숨겨집니다.',
 			],
 			menu: [
 				'메뉴',
@@ -1203,7 +1203,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			`스캐터를 기다리는 대신 ${v.buyName} 버튼으로 위 표에 나온 비용에 각 기능을 바로 구매할 수 있습니다. 각 모드의 RTP도 비용 옆에 표시되며, 모든 모드에서 ${v.rtpLow}~${v.rtpHigh}입니다.`,
 		maxTitle: '최대 당첨',
 		max: (v) =>
-			`최대 지급액은 모든 모드에서 기본 베팅의 ${v.maxWin}배로 제한됩니다. 상한에 도달하면 라운드가 즉시 종료되고 최대 당첨이 지급됩니다.`,
+			`최대 지급액은 모드에 따라 기본 베팅의 최대 ${v.maxWin}배로 제한됩니다(위 표 참고). 상한에 도달하면 라운드가 즉시 종료되고 최대 당첨이 지급됩니다.`,
 		foot: '오작동 시 모든 지급과 플레이는 무효가 됩니다. 안정적인 인터넷 연결이 필요합니다. 연결이 끊기면 게임을 다시 불러와 완료되지 않은 라운드를 마치세요. 기대 환수율은 매우 많은 플레이를 기준으로 계산됩니다. 게임 화면은 실제 기기를 나타내지 않으며 설명을 위한 것입니다. 당첨금은 웹 브라우저 내 이벤트가 아니라 원격 게임 서버(Remote Game Server)에서 받은 금액에 따라 정산됩니다.',
 		payTableTitle: plate('PAYTABLE'),
 		ptNote: (lines) =>
@@ -1224,7 +1224,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'購買獎勵',
-				'下注列最左端畫著寶箱的金色方塊。開啟特色功能選單，四種功能（{car} 一轉、{duel} 一轉、{fg}、{sfg}）都可按標示的押注倍數直接購買；確認前會先顯示費用，選單上方也還能調整押注。一手進行中會變淡，免費遊戲期間隱藏。',
+				'下注列最左端畫著拳擊手套的金色方塊。開啟特色功能選單，四種功能（{car} 一轉、{fg}、{sfg}、{ufg}）都可按標示的押注倍數直接購買；確認前會先顯示費用，選單上方也還能調整押注。一手進行中會變淡，免費遊戲期間隱藏。',
 			],
 			menu: [
 				'選單',
@@ -1277,7 +1277,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		entry: (v) =>
 			`不必等待分散符號，每個特色功能都可用「${v.buyName}」按鈕，以上表所列費用直接購買。各模式的 RTP 也列在表中費用旁；所有模式介於 ${v.rtpLow} 至 ${v.rtpHigh}。`,
 		maxTitle: '最高贏分',
-		max: (v) => `各模式的最高派彩上限皆為基本押注的 ${v.maxWin} 倍。達到上限時該手立即結束，並支付最高贏分。`,
+		max: (v) => `最高派彩上限依模式而定，最高為基本押注的 ${v.maxWin} 倍（各模式上限見上方表格）。達到上限時該手立即結束，並支付最高贏分。`,
 		foot: '如遇故障，所有派彩與遊戲一律無效。需要穩定的網路連線。如連線中斷，請重新載入遊戲以完成未結束的回合。預期回報是以大量遊戲次數計算。遊戲畫面不代表任何實體設備，僅供示意。贏分以遠端遊戲伺服器（Remote Game Server）傳回的金額結算，而非依網頁瀏覽器中的事件。',
 		payTableTitle: plate('PAYTABLE'),
 		ptNote: (lines) => `賠付以基本押注的倍數表示。連線贏分在 ${lines} 條固定賠付線上由左至右計算。`,
@@ -1298,7 +1298,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'شراء المكافأة',
-				'المربع الذهبي في الطرف الأيسر من الشريط، وعليه صندوق كنز. تفتح قائمة الميزات، حيث يمكن شراء أيٍّ من الميزات الأربع (دورة {car}، دورة {duel}، {fg} أو {sfg}) مباشرة بالمضاعف المحدد من رهانك؛ تظهر التكلفة قبل التأكيد، ويمكن تغيير الرهان من أعلى تلك القائمة. تَبهت أثناء الجولة وتُخفى أثناء الدورات المجانية.',
+				'المربع الذهبي في الطرف الأيسر من الشريط، وعليه قفاز ملاكمة. تفتح قائمة الميزات، حيث يمكن شراء أيٍّ من الميزات الأربع (دورة {car}، {fg}، {sfg} أو {ufg}) مباشرة بالمضاعف المحدد من رهانك؛ تظهر التكلفة قبل التأكيد، ويمكن تغيير الرهان من أعلى تلك القائمة. تَبهت أثناء الجولة وتُخفى أثناء الدورات المجانية.',
 			],
 			menu: [
 				'القائمة',
@@ -1354,7 +1354,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			`بدلًا من انتظار رموز Scatter، يمكن شراء كل ميزة مباشرة بزر «${v.buyName}» مقابل التكلفة الموضحة في الجدول أعلاه. تظهر هناك أيضًا نسبة العائد لكل وضع بجانب تكلفته؛ وتتراوح في جميع الأوضاع بين ${v.rtpLow} و${v.rtpHigh}.`,
 		maxTitle: 'أقصى ربح',
 		max: (v) =>
-			`الحد الأقصى للدفع هو ${v.maxWin} ضعف الرهان الأساسي في كل الأوضاع. عند بلوغ الحد تنتهي الجولة فورًا ويُمنح أقصى ربح.`,
+			`يصل الحد الأقصى للدفع إلى ${v.maxWin} ضعف الرهان الأساسي بحسب الوضع (انظر الجدول أعلاه). عند بلوغ الحد تنتهي الجولة فورًا ويُمنح أقصى ربح.`,
 		foot: 'أي عطل يُلغي جميع المدفوعات وجولات اللعب. يلزم اتصال مستقر بالإنترنت. في حال انقطاع الاتصال، أعد تحميل اللعبة لإكمال أي جولات غير مكتملة. يُحسب العائد المتوقع على عدد كبير جدًا من الجولات. لا تمثل شاشة اللعبة أي جهاز فعلي وهي لأغراض التوضيح فقط. تُسوّى الأرباح وفق المبلغ المستلم من خادم اللعب البعيد (Remote Game Server) وليس وفق ما يحدث داخل متصفح الويب.',
 		payTableTitle: plate('PAYTABLE'),
 		ptNote: (lines) =>
@@ -1375,7 +1375,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'बोनस खरीदें',
-				'बार के बाएँ सिरे पर सुनहरी टाइल, जिस पर ख़ज़ाने का संदूक बना है। फ़ीचर मेनू खोलती है, जहाँ चारों फ़ीचर ({car} स्पिन, {duel} स्पिन, {fg} या {sfg}) में से कोई भी आपके दांव के बताए गए गुणक पर सीधे खरीदा जा सकता है; पुष्टि से पहले कीमत दिखती है, और उस मेनू के ऊपर से दांव अब भी बदला जा सकता है। राउंड चलते समय यह धुंधली रहती है और फ्री स्पिन के दौरान छिपी रहती है।',
+				'बार के बाएँ सिरे पर सुनहरी टाइल, जिस पर बॉक्सिंग दस्ताना बना है। फ़ीचर मेनू खोलती है, जहाँ चारों फ़ीचर ({car} स्पिन, {fg}, {sfg} या {ufg}) में से कोई भी आपके दांव के बताए गए गुणक पर सीधे खरीदा जा सकता है; पुष्टि से पहले कीमत दिखती है, और उस मेनू के ऊपर से दांव अब भी बदला जा सकता है। राउंड चलते समय यह धुंधली रहती है और फ्री स्पिन के दौरान छिपी रहती है।',
 			],
 			menu: [
 				'मेनू',
@@ -1431,7 +1431,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			`स्कैटर का इंतज़ार करने के बजाय, हर फ़ीचर को ${v.buyName} बटन से ऊपर की तालिका में दी गई लागत पर सीधे खरीदा जा सकता है। हर मोड का RTP भी वहीं उसकी लागत के साथ दिया गया है; सभी मोड में यह ${v.rtpLow} से ${v.rtpHigh} तक है।`,
 		maxTitle: 'अधिकतम जीत',
 		max: (v) =>
-			`अधिकतम भुगतान हर मोड में बेस दांव के ${v.maxWin}× तक सीमित है। सीमा पहुँचते ही राउंड तुरंत समाप्त हो जाता है और अधिकतम जीत दी जाती है।`,
+			`अधिकतम भुगतान मोड के अनुसार बेस दांव के ${v.maxWin}× तक सीमित है (ऊपर की तालिका देखें)। सीमा पहुँचते ही राउंड तुरंत समाप्त हो जाता है और अधिकतम जीत दी जाती है।`,
 		foot: 'खराबी होने पर सभी भुगतान और खेल रद्द हो जाते हैं। स्थिर इंटरनेट कनेक्शन आवश्यक है। कनेक्शन टूटने पर अधूरे राउंड पूरे करने के लिए खेल को फिर से लोड करें। अपेक्षित रिटर्न बहुत सारे खेलों के आधार पर गणना किया जाता है। खेल का प्रदर्शन किसी भौतिक उपकरण का प्रतिनिधित्व नहीं करता और केवल उदाहरण के लिए है। जीत का निपटान वेब ब्राउज़र की घटनाओं से नहीं, बल्कि रिमोट गेम सर्वर (Remote Game Server) से प्राप्त राशि के अनुसार होता है।',
 		payTableTitle: plate('PAYTABLE'),
 		ptNote: (lines) =>

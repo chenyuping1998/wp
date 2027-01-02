@@ -1,0 +1,8 @@
+IMAGE EDIT, keep the image size. The image is four equal panels, 2 columns x 2 rows, read left to right, top row first. Panel 1 (top left) and panel 4 (bottom right) are two key frames of one pixel-art animation; do not change a single pixel of them. Draw ONLY the two empty panels: panel 2 (top right) is one third of the way from panel 1 to panel 4, panel 3 (bottom left) is two thirds of the way.
+
+First key: drops into a deep crouch, squashed 8 pixels, fists on the ground.
+Last key: exactly the BIG robot of the first attached drawing, at rest.
+
+Object: the friendly enamel-red rhinoceros robot with ivory belly and fists, steel joints, one big ivory horn and a round glass window in the chest, growing from its small form into its big form.
+
+Same design, same scale, same pixel grid as the keys (every art pixel is a 8x8 block of image pixels), the same colours only, the same dark outline. An in-between sits between its two neighbouring keys, never beyond either of them. Every part and prop that is in both keys is also in the in-between, exactly once. Feet on the same ground line as the keys unless the keys leave the ground. Let the two ears trail a little behind the body. Hands stay empty and the chest window stays plain glass. No motion lines, no blur, no glow, no sparkles, no effects, no text. The background stays flat pure green #00ff00.

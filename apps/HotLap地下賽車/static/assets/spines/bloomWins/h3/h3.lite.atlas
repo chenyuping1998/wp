@@ -1,0 +1,10 @@
+h3@0.5x.webp
+size:640,504
+filter:Linear,Linear
+pma:false
+shell
+bounds:2,2,311,359
+visor
+bounds:317,2,303,141
+shine
+bounds:2,365,299,137

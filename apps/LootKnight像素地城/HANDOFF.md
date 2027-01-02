@@ -227,6 +227,7 @@
 
 ### 得分連線改劍氣＋騎士揮劍（12-19，取代火把引信）
 - 使用者：火把效果不好，要「改成類似英雄小隊那樣的劍氣，得分時連線搭配角色揮劍」。
+- （12-25 起得分線改用自己的 `line_cut`，以下的圖與元件已換掉，見最後一節。）
 - **素材**：`fx/line/` 改放英雄小隊的 `proj_knight`（劍氣弧）和 `hit_knight`（命中）原檔，key 是 `lkLineSlash` / `lkLineHit`；音效 `line_hit_sword.wav` 是英雄小隊的 `line_hit_knight`。火把素材已刪。
 - **WinLines**：劍氣沿線飛，朝向跟著線段；後面拖 3 個用線色上色的殘影（間隔 34 ms，透明度 0.55／0.35／0.2）；每個得分格在劍氣到達時播命中（24 fps、半尺寸），每組第一條線出一聲斬擊。原本的十字線頭拿掉。
 - **揮劍同步**：
@@ -265,3 +266,132 @@
 - `SymbolArt.actGrow`：停輪動作期間，圖會往頂點姿勢放大到 1.14 倍再收回。
 - `noteLandAct` 只有 S/VS/KILL/W/CAR 會擋後續（自動轉、按住空白鍵、中獎）；H/L 的停輪動作不擋，所以不會拖慢每一轉。
 - 備份在 `D:/stake-tmp/lk-symbolFrameAct.1219.bak.ts`、`lk-SymbolArt.1219.bak.svelte`。
+
+## 2026-12-25 節奏、人物與獎圖動態、得分線、看得清楚的數字
+
+使用者：「繼續加強獎圖動態、人物動態(更流暢自然)、音效節奏(更對上節拍有力吸引人)。轉輪的節奏也加強」
+
+**全部做完，build 通過；沒上 Stake、沒有人聽過聲音、手機尺寸沒看**
+
+### 節奏
+- 配樂三首重做（`design/loot_knight_rhythm.py`）：同一個調、同一個速度（D 小調 132 bpm；FG 高 2 個半音、SLASH 高 3 個），一組音效用 `musicClock.rate()` 播就對拍又對調。重出：`PYTHONPATH="E:/stake/tools/pyshim" python design/build_loot_knight_audio.py --only <名稱>`。音效包 5.78 MB，上限 6 MB（快滿了，加新的要先瘦身）。
+- `src/game/musicClock.ts` 節拍時鐘；`Sound.svelte` 重寫：BGM 用 AudioBuffer 循環、總線壓縮、重擊時配樂讓位。有旋律的舊音效（`PITCHED`）也跟著目前配樂的調。
+- 轉輪（`reelBeat.ts`）：一般速度第 1、3、5 軸停在拍上，2、4 停在半拍；快轉用十六分音符。聽牌軸剛好一小節。第 5 軸最重，盤面跟著震（`boardThud`）。
+- `wp/packages/utils-slots` 加了選用參數 `reelStopSchedule.anticipated / landAt`、`reelLaunch`，預設關閉，其他遊戲不受影響。
+- 得分：劍氣到第一格、連線走完、金額蓋章都落在格線上；每格往上走一個音；金額音效改在金額出現時響（以前連線還沒出發就響）。10–25 倍的數字在拍上落定才響；大獎每級 6 拍（快轉 5 拍）。
+- 修掉：免費遊戲每次連線前空等約 1.2 秒（12-19 留下的錯，連線在等不在場的騎士揮劍）。
+- 新守門：`design/check_reel_beat.mjs`；`check_reel_stop_sound.mjs` 改成新規則。都通過。
+
+### 人物
+- `castActs.ts`：每個動作是一張停格表，全部停整數個 60 fps 畫格。每個動作有一張 KEY 畫格，預約在音樂的格線上；要換動作時走短收勢（EXITS）或直接接上（LINKS），不再硬切。
+- `castStage.ts` 記誰站在盤邊、手在哪裡（劍氣從這裡出去）；`rowDown.ts` 是最後一軸落地的時刻，人物和得分樂句都在這時排好；`cardCast.ts` 給大獎和免費遊戲卡片上的人物用。
+- 依金額反應（我自己訂的，使用者沒確認過）：3 倍以下揮劍＋笑；3–10 倍（或衝刺／對決之後）揮劍後在最後一個金額上跳起；10 倍以上在盤面大數字上跳起；25 倍以上站著看，到大獎畫面才演。
+
+### 獎圖
+- `symbolFrameAct.ts`：12 個獎圖（H1–H5、L1–L4、S、KILL、VS）各有 13 張動作＋10 張待機，寶石另有 p01–p04；W 和衝刺騎士（CAR）只有 5 張落地。紅寶石自轉、藍寶石翻滾、祖母綠切層滑開、紫水晶長晶柱（`design/gem_art.py`）。
+- `design/cels/symbol_frames.webp/json`（共 314 張）裡的 H1–H5、S、KILL、VS 畫格是**唯一一份**，不能刪；`pack_symbol_frames.py` 由它出 `symbolFrames/sym_frames`。
+- `symbolPose / symbolLandMotion / symbolWinMotion / symbolIdleMotion` 重寫；`idlePhase.ts` 取代 `idleBreathe.ts`；`SymbolIdleFx.svelte` 刪掉。
+
+### 得分線「一刀開出寶藏」（使用者：「得分的線演繹要再精緻一點，可參考吸血鬼、英雄小隊、koarcade，來做出符合這款的演繹」）
+- 騎士揮劍 → 劍氣沿線往右，切開獎圖之間的石板，先白熱再冷成細線 → 每格被打出金幣（寶石線另掉同色碎寶石）→ 金幣跟著拍子往右跳，第一枚在金額蓋章那一刻落到牌上 → 線從左往右流掉，總額飛去 WIN。
+- 第一種得分獎圖用金色，第二種銀，第三種起銅。線只畫在獎圖之間，不壓圖；共用的線段只切一次；每條得獎線都看得到。
+- 金額牌放在獎圖之間的橫縫上：1–2 條線各一張，3 條以上每種獎圖一張。封頂的盤面只在正中放一張兩倍大的總額。
+- 程式：`lineLoot.ts`（切痕、金額牌、掉落物，純函式）、`lineFlight.ts`（劍氣路徑）、`winPhrase.ts`（拍子）、`celLayer.ts`＋`CelSheet.svelte`（一層一次畫完的畫格）、`WinLines.svelte`。
+- 圖：`python design/build_line_cut.py` 出 `fx/line/line_cut.webp/json`（462 張；`--sheet <png>` 看總表）。新音效 `coin_hop`。
+
+### 看得清楚的數字
+- 深色牌上的字原本是瀏覽器畫的，邊緣發灰、間距不齊。改成照字型表逐點畫：`pixelText.ts`（`PixelLine`、`dotsWide`、`dotsFor`、`stacked`、`pixelPlate`）、`PixelText.svelte`、字表 `pixelGlyphs.ts`。大小一律是美術點的整數倍。沒有字模的語言退回一般文字。
+- 用在：金額牌、盤面大數字、大獎、倍率牌、進場卡、結算卡、免費次數、鑰匙條。牌子用九宮格切，框線不再被拉寬。
+- 字型補了 14 個幣別符號（¥ ₩ ₹ ₽ ₱ ₺ ₫ ₦ ₪ ₡ ₵ ₨ Ł ł）。改字型：`E:/stake/math-sdk/env/Scripts/python.exe design/build_loot_knight_font.py`，會同時寫 TTF 和 `pixelGlyphs.ts`。
+
+### 順手換掉的賽車殘留
+- 寶箱旋轉的軸（`SlashReel.svelte`）：原本的底圖掛在終點線的位置，蓋住五格裡的四格，寶箱從頭到尾沒打開。現在寶箱真的彈開、噴金幣，金色從寶箱往上下鋪滿。`finish/line.png` 由 `alcove()` 重畫，`finish/banner.png` 刪掉。
+- 大獎的金幣雨原本小到看不見（`WinCoins*.svelte`）；彩帶和紙花改成火把火星（`Embers.svelte`）。
+- 鑰匙條：每張 WILD 飛出一把鑰匙掛到架上，十把平均排開（`SlashMeter.svelte`）。
+- 期待框、大獎預告框、騎士衝刺前的紅框：金白／紅白路緣石條紋改成金屬細框加沿邊跑的光（`runningLight.ts`，取代 `flameFrame.ts` 和 `drawKerbFrame`）。
+
+### 修掉的錯
+- 免費遊戲後出現整格空白：pixi-svelte 晚掛載的節點會排到父層最後面，卡片蓋住獎圖。`SymbolCard / SymbolArt / SymbolWinAnim / CornerLogo / FreeSpinAnimation / FreeSpinIntro / LoadingScreen` 都改了，`design/check_late_mount.mjs` 進了 build。
+- 使用者 12-19 截圖那格全黑**沒有重現過**：42 個開發盤面都逐畫格檢查過（一般盤面三種速度都跑，特色盤面至少一種），約 400 萬次，0 缺格。
+- 多條線在同一格交叉時，整層得分線會停住（重複的 key）；靜止重播有四、五種得獎圖時，有的牌分不到金幣。
+
+### 守門
+- 進 build：`check_undefined_refs`、`check_late_mount`、`check_assets_exist`、`check_loot_knight_assets.py`、`check_social_words`、`run_svelte_check`。
+- 另外跑（`node design/<名稱>.mjs`）：`check_symbol_motion`、`check_symbol_idle`、`check_anticipation`、`check_sounds`、`check_reel_beat`、`check_reel_motion`、`check_reel_stop_sound`、`check_car_timeline`、`check_cast_acts`；得分線三支是 `pnpm check:line`（`check_win_phrase`、`check_line_flight`、`check_line_loot`）。12-25 全過。
+- `check_transition_cover` 一定失敗：它要開 Hairpin 的圖，這款沒有。
+
+### 重跑產生器的順序
+- `round2_cast.py` 之後跑 `design/cels/fix_shield/small_hide_fist.py --pack`、`raise_shield.py --pack`。
+- `build_loot_knight_art.py` 之後跑 `build_symbol_contrast.py`；`build_scene_life.py` 之後跑 `round2_bg.py`；`gem_art.py` 之後跑 `cels/pack_symbol_frames.py`。
+- `E:/stake/proposals/LootKnight像素地城/` 已經不在（不是我刪的）。第二輪原圖和盤框需求單在裡面，所以 `round2_symbols.py`、`round2_cast.py` 目前跑不起來。
+
+### 沒在用、檔案還留著
+- `Petals / WinLineRunner / SymbolSpineMain / GoldText / FlagWave .svelte`、`posePlan.ts`、`symbolParts.ts`；`fx/` 的 `coin_* / spark_* / star_* / confetti_* / streamer_*`、`hud/scroll_panel.png`、`hud/amount_plate.png` 已從註冊表拿掉。
+
+### 本機逐格檢查的坑
+- `lootknight-dev`（3066）＋`?mock=1&book=<類別>&bookIndex=<n>&skipLoading=1&hmdebug=1`，再用虛擬時鐘一格一格推。腳本在 `D:/stake-tmp/lk1225/`（`boot.js` 會載入其他幾支）。
+- 瀏覽器面板隱藏時 rAF 不跑，頁面會卡在讀取。
+- 熱更新過的模組帶 `?t=`，從主控台 `import()` 會拿到另一份死的 `stateGame`；要用 `window.__ef.stateGame`。
+- `__HM_TURBO__(true)` 只管一局；要一直快轉用 `__ef.stateBetDerived.updateIsTurbo(true, { persistent: true })` 加 `__ef.stateBet.turboLevel`。
+
+## 2027-01-01 送審評語「generic or AI art, standard fonts, emoji icons, gradient fills」的修改（12-26 ～ 01-01）
+
+使用者三句話：①又被評 low quality asset，找哪邊能加強；②演繹和人物動作更流暢有趣；③一般轉的獎圖動態要流暢、自然、生動、動作大（評審進來先看到這裡）。
+
+### 對著評語改的
+- **standard fonts**：字全部是自己的。標題字體 `lk_display_face.py`／`build_loot_knight_display.py`（`DisplayText`），內文 `LootKnightText.ttf`；字標重畫 `build_loot_knight_logo.py`。只有沒有字模的語言才退回一般字。
+- **emoji icons**：按鈕圖示全部重畫在同一個點格上，和介面板件一起由 `build_ui_kit.py` 出（`ui/kit`、`ui/pl_*`）。程式對照 `kitPlates.ts`、`Plate.svelte`、`pixelFrames.ts`（選單用 border-image，開頁就先抓好，不會字先出來框後到）。
+- **gradient fills**：平滑漸層、柔光圓、細線圓圈拿掉，改成抖色和點陣。寶石重畫（`gem3d.py`、`gem_art.py`）、盤框與格子（`build_board.py`）、轉動模糊（`build_reel_smear.py`）。
+- **generic art**：素材庫的對決光環、放射光、日蝕拿掉，改成贏家自己的放射紋（`build_duel_rays.py`：騎士直、魔王旋）；魔王消失的煙去掉白閃和小星星（`clean_duel_poof.py`，只跑一次）。大獎金庫 `build_hoard.py`＋`Hoard.svelte`、進免費遊戲的閘門與鐵鍊 `build_stage.py`＋`TransitionAnimation.svelte`、熔岩 `build_lava.py`。
+
+### 一般轉的獎圖
+- `design/build_symbol_stops.py` 出 `symbolFrames/stop_frames`（900 張、196 KB、一秒 30 張）：九個付費獎圖各有停輪 `s01–36`、中獎 `w01–34`、待機 `d01–30`。位移、旋轉、壓扁都畫在點格裡，不是程式拉圖。
+- 停輪：劍拔出翻一圈插回、頭盔翻跟斗後裡面有人左右看、書跳起翻四頁、藥水噴塞子再接住、錢袋拋金幣接回、紅寶石轉桌面、藍寶石翻滾、祖母綠切三片、紫水晶晶柱衝出。待機是同一件東西的小動作。
+- 排程在 `symbolFrameAct.ts`：`stopActMs` 不能超過三拍（1363 ms）；上下排差 2 張起動；快轉只放 16 張。`symbolLandMotion.ts` 只剩特色獎圖（S、KILL、VS、W、CAR）。
+- 預覽：`python -X utf8 design/build_symbol_stops.py out.png H1,H2 [s|w|d]`。
+
+### 人物
+- 待機加布料和羽飾的延遲（`build_cast_idle.py`），動作表與大獎表重排（`castActs.ts`、`castBigTimeline.ts`），落地塵土、金屬火花（`build_cast_dust.py`）。
+
+### 重跑順序（補充）
+- `gem_art.py` → `cels/pack_symbol_frames.py` → `build_symbol_stops.py`；`build_board.py` 或獎圖改過 → `build_reel_smear.py`。
+- `round2_cast.py` 那串最後再跑 `clean_cast_sheets.py`；`build_scene_life.py` → `round2_bg.py` → `build_lava.py`。
+
+### 其他
+- `bindGroupGuard.ts`：擋掉 pixi WebGPU 材質釋放後 `_resourceId` 為 null 的例外。
+- 沒在用的元件、程式、圖搬到 `design/_inherited_unused/`（沒有刪）。對手車的圖也在那裡，只有 dev 的 `?lap=car`、`?duel=cars` 會用到。
+- `check_symbol_motion.mjs` 改成九個付費獎圖直接量畫格；`check_car_timeline.mjs` 拿掉對手車。除了本來就會失敗的 `check_transition_cover`，其餘守門全過。
+
+### 還沒做、要使用者決定或生圖
+- `封面圖/` 是 12-05 的生圖原檔：點格大小不一、沒有字標，和現在的遊戲對不上。
+- 供應商片頭（SILVERSTARS STUDIO）的字形像 Arial Black，是使用者自己的標誌，沒動。
+- 未上 Stake、沒人聽過聲音、沒在真手機上跑過。
+
+### 01-01 第二輪：Buy Bonus 字樣、三個面板統一、買入頁一頁式
+使用者三句話：①Buy Bonus 按鈕要有字，不然看不出來；②自動轉的面板要像注額那樣，選單字太大、要統一；③買入頁盡量一頁、不要上下拖拉，說明縮短。
+- **Buy Bonus 按鈕**：寶箱下緣加紅布條「BUY BONUS」（`build_ui_kit.py buy_sign()` → `ui_bt_sign(_lit)`，字由 `MummyBar.svelte` 寫；社交模式是「GET BONUS」）。
+- **三個面板同一個外殼** `ui/BarSheet.svelte`（標題 20px、×、按鈕 52px 高、底部金色按鈕）：`InlineBetMenu`（注額）、`AutoSheet`（自動轉）、`MenuSheet`（選單＋兩條音量，軌道是 `VolumeRange.svelte`，設定頁共用）。位置和開關在 `src/game/barSheets.svelte.ts`。原本畫在 pixi 裡的自動轉／選單面板已從 `MummyBar.svelte` 拿掉；`inlineBetAnchor`、`inlineBetLayout` 搬到 `design/_inherited_unused/src/`。
+- **買入頁** `ModalBuyBonus.svelte`：所有尺寸一頁放完、沒有捲軸。說明縮成一句（`i18nText.ts` 的 `buyLineCar / Duel / Fg / Sfg`，16 語言）；完整說明仍在確認視窗和規則頁。空間不夠時先縮上方的小場景，很矮的直式手機再收掉倍率那行（按鈕上本來就有）。
+- 檢查過 16 語言＋社交模式 × 1280×720、1366×650、390×844、360×640、320×568、400×225、844×390：買入頁沒有捲軸、沒有字出框；注額清單本身仍可捲（金額太多）。
+
+### 01-01 第三輪：背景動態、人物動作
+使用者：「繼續加強背景動態效果 人物動作流暢自然度」。
+- **人物停格會動**：`design/build_cast_flow.py` 從 `castActs.ts` 讀出每個停 8 格以上的畫面，各做一段新畫格（每 3 個顯示格一張；騎士 34 段 228 張、魔王 33 段 225 張）。身體先衝過頭再回到姿勢、落地下沉、大笑抖動；披風和盔羽慢半拍跟上。轉輪轉動時的備戰姿勢是 40 張循環。輸出 `castbig/<who>_flow` 和 `src/game/castFlow.json`，`PixelFigure.svelte` 依 `CastView.held` 選張。動作的時間點沒有改。
+  - `castActs.ts` 的停格長度或 `castbig` 圖改過，要重跑這支。預覽：`python -X utf8 design/build_cast_flow.py out.png driver small_10`。
+- **背景**：`design/build_scene_stir.py` 出 `scene/stir_{mg,fg,sfg}`、`scene/critters` 和 `src/game/sceneStir.json`，`BackgroundLife.svelte` 播放。
+  - 火把、火盆、十支蠟燭各自有 12 張火焰；火光照到的石頭逐張換亮階（取代原本改透明度的光暈）。大獎、衝刺、對決時火焰竄高並噴火星（`castReaction`）。
+  - 一般場：遠處有人提燈走過、水窪漣漪、三隻蝙蝠、老鼠走架子、蜘蛛。免費遊戲：岩漿水花、晶石亮度流動、火魚跳出岩漿、蝙蝠。魔王廳：大鍋煙絲、幽靈。直式三張底圖也有動態。
+  - 桌機 16:9 看得見的只有底圖 x 0–93、380–512（左上再被 logo 擋到 y 58），新東西只放這裡。
+- **重跑順序**：`build_scene_life.py` → `round2_bg.py` → `build_lava.py` → `build_scene_stir.py`（最後這支會把被取代的舊火焰從舊圖集拿掉，可重複跑）。
+- 守門：`build` 流程的檢查全過。跑不過的四支都不是這次造成：`check_transition_cover`（要 Hairpin 的檔）、`check_hairpin_audio`／`check_bounty_blade_audio`（檢查別款的舊音檔）、`check_math_bundle`（系統 Python 沒有 `zstandard`）。
+
+### 01-01 第四輪：人物語音（81 句已裝）
+使用者：「將人物接入語音 搭配不同事件有不同的台詞」。81 句都在遊戲裡（1.1 MB），聲音是本機的 Kokoro 82M（Apache-2.0，和午夜花開同一套）產生，試聽頁在 `proposals/LootKnight像素地城/人物語音試聽.html`。
+- **台詞**：`design/voice_lines.json`（騎士 47 句、魔王 34 句，25 種時機）是唯一來源。改完要重跑 `design/build_voice_sheet.py`（產生 `design/LOOTKNIGHT_語音錄製單.md`）。
+- **產生聲音**：`python -X utf8 design/build_cast_voices.py [--only 編號,編號]`（每句約 10 秒；模型在 `D:/AI-work/temp/midnight-bloom/english-voice`，那個資料夾不要清）。只調語氣用 `--reshape`，幾秒就好。騎士＝george＋fable；魔王＝lewis＋michael，降 1.2 半音加胸腔低頻。模型只會念不會演，喊叫的上揚和尾音是這支加的。
+  - 坑：魔王降太低、疊聲或硬加子音都會糊（用 Windows 語音辨識比對出來的）；模型固定帶 4.8／9.6 kHz 細哨音，已濾；單字喊聲要連念三次再切，只適合純喊聲，有字的會切歪。
+- **安裝**：檔案在 `design/source/loot_knight_audio/voice/out/<編號>.wav` → `python -X utf8 design/install_cast_voices.py` → `node design/check_cast_voice.mjs` → 重新建置。安裝工具會修邊、拉平音量、補 3 kHz、轉 m4a、從音量算嘴型，寫 `src/game/castVoices.ts`。全部約 1 MB，進遊戲後才在背景下載，不擋讀取。
+- **誰講、何時講**：`src/game/castVoice.ts`。五級優先：高的可以打斷低的，小聲閒話要等安靜 4.5 秒；同一句不會連兩次；快轉只留重要時刻。事件用 `soundVoice` 廣播，`Sound.svelte` 播放，講話時音樂退到 55%。音效關掉就不講、嘴也不動。
+- **嘴型**：`design/build_cast_talk.py` → `castbig/<who>_talk`、`src/game/castTalk.json`。271 張閉嘴的畫面各有半開、全開兩種嘴；原本就張嘴的不動。人物圖或 `build_cast_flow.py` 重跑後要再跑這支。
+- 台詞不提金錢字眼，也不催玩家繼續玩（守門會擋 `check_social_words` 的字表和 spin / again / almost / lucky 之類）。
+- 用 Windows 測試音在本機走過一般轉、衝刺、對決、落空、免費遊戲、魔王廳、大獎三級、結算、閒置：時機、打斷、嘴型都對。測試音沒有放進遊戲。換成現在的聲音後只跑守門和建置，沒有重走一遍。想改用真人感更強的錄音，可把 `LOOTKNIGHT_語音錄製單.md` 交給 Codex 的 Sound，檔名相同直接覆蓋。除錯：`?hmdebug=1` 後看 `__HM_VOICE__()`。MAX WIN、購買鍵那兩處沒有實際走過。

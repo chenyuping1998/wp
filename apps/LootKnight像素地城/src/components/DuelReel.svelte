@@ -3,12 +3,13 @@
 	import * as PIXI from 'pixi.js';
 	import { getContextApp } from 'pixi-svelte';
 
+	import { castCue } from '../game/stateGame.svelte';
 	import { getContext } from '../game/context';
 	import { REF_TIMING } from '../game/refTiming';
 	import { duelSpeed } from '../game/timeScale';
 	import { hitFeel } from '../game/hitFeel';
 	import { UI_COLORS } from '../game/palette';
-	import { reelCenterX, rowCenterY, SYMBOL_HEIGHT, SYMBOL_WIDTH } from '../game/constants';
+	import { BOARD_ART_DOT, reelCenterX, rowCenterY, SYMBOL_HEIGHT, SYMBOL_WIDTH } from '../game/constants';
 	import { DUEL_FPS, DUEL_REEL, DUEL_TIME, DUEL_FALL_HOLD, DUEL_CUT_FRAME, DUEL_PEOPLE, DUEL_FX, duelPeopleOn, duelDuration, type DuelWinner } from '../game/duelTimeline';
 	import { castBigSequence, castBigHolds, castBigDrawingAt, CAST_BIG_FPS, CAST_ART_FACTOR } from '../game/castBigTimeline';
 	import { CAR_SHEET, CAR_STAGE, carLaunchStepAt, carDriveDrawingAt } from '../game/carTimeline';
@@ -18,11 +19,10 @@
 		clamp01,
 		smooth,
 		punch,
+		makeMultiplierPlate,
 		multiplierGrade,
-		plateNumberStyle,
-		fitPlate,
+		onDot,
 		wildWordOffset,
-		PLATE_MAX_CELL,
 		PLATE_SINGLE_Y,
 		WILD_WORD,
 	} from '../game/featureStage';
@@ -250,84 +250,21 @@
 		return s;
 	});
 
-	// plates
-	const makePlate = (multiplier: number, size: number) => {
-		const c = new PIXI.Container();
-		const back = new PIXI.Sprite(tex(`hhMultPlate${Math.min(2, multiplierGrade(multiplier))}`));
-		back.anchor.set(0.5);
-		const num = new PIXI.Text({ text: `×${multiplier}`, style: plateNumberStyle(multiplier, size) });
-		num.anchor.set(0.5);
-		c.addChild(back, num);
-		c.visible = false;
-		return { c, back, num };
-	};
-	/**
-	 * The two plates over the cars (Stone 2026-11-26 「對決的雙方倍數不夠明顯 加速時看不出來」). The long
-	 * laurel banner squeezed into half a reel came out 28 units tall with ~13 px digits at 1440x900, and the
-	 * two banners touched and read as one strip. Each car now carries a compact badge as wide as LANE_PLATE
-	 * of its lane: cream face, ink edge, an inner rim in its own car's colour (red car = racing red, blue
-	 * car = racing blue) so the number belongs to a car. The "×" is set smaller than the digits (they get the
-	 * width) and both numbers share one scale, the largest that fits both faces: ×10 never reads smaller
-	 * than ×4 beside it.
-	 */
-	const LANE_PLATE = { w: 0.9, h: 0.44, radius: 12, ink: 5, rim: 5, capsH: 0.6, numW: 0.86, times: 0.62 } as const;
-	const laneNumber = (multiplier: number) => {
-		const num = new PIXI.Container();
-		const style = plateNumberStyle(multiplier, 64);
-		const times = new PIXI.Text({ text: '×', style });
-		const digits = new PIXI.Text({ text: `${multiplier}`, style });
-		times.anchor.set(0, 0.5);
-		digits.anchor.set(0, 0.5);
-		times.scale.set(LANE_PLATE.times);
-		// optical spacing: the stroked glyphs' side bearings overlap a little
-		const gap = -Number(style.fontSize) * 0.04;
-		const total = times.width + gap + digits.width;
-		times.x = -total / 2;
-		digits.x = times.x + times.width + gap;
-		times.y = digits.height * 0.04;
-		num.addChild(times, digits);
-		return { num, width: total, caps: digits.height * 0.43 };
-	};
-	const makeLanePlate = (multiplier: number, rim: number) => {
-		const c = new PIXI.Container();
-		const w = LANE * LANE_PLATE.w;
-		const h = H * LANE_PLATE.h;
-		const back = new PIXI.Graphics()
-			.roundRect(-w / 2, -h / 2, w, h, LANE_PLATE.radius)
-			.fill(UI_COLORS.ink)
-			.roundRect(-w / 2 + LANE_PLATE.ink, -h / 2 + LANE_PLATE.ink, w - 2 * LANE_PLATE.ink, h - 2 * LANE_PLATE.ink, LANE_PLATE.radius - 3)
-			.fill(rim)
-			.roundRect(
-				-w / 2 + LANE_PLATE.ink + LANE_PLATE.rim,
-				-h / 2 + LANE_PLATE.ink + LANE_PLATE.rim,
-				w - 2 * (LANE_PLATE.ink + LANE_PLATE.rim),
-				h - 2 * (LANE_PLATE.ink + LANE_PLATE.rim),
-				LANE_PLATE.radius - 6,
-			)
-			.fill(UI_COLORS.paper);
-		const { num, width, caps } = laneNumber(multiplier);
-		// the display face's caps measure ~0.43 of its text box (featureStage.fitPlate)
-		const fit = Math.min((h * LANE_PLATE.capsH) / Math.max(1, caps), (w * LANE_PLATE.numW) / Math.max(1, width));
-		c.addChild(back, num);
-		c.visible = false;
-		return { c, back, num, fit };
-	};
-	const plateL = makeLanePlate(red.mult, UI_COLORS.vermilion);
-	const plateR = makeLanePlate(blue.mult, UI_COLORS.indigo);
-	const laneFit = Math.min(plateL.fit, plateR.fit);
-	plateL.num.scale.set(laneFit);
-	plateR.num.scale.set(laneFit);
-	const plateWin = makePlate(props.multiplier, CAR_STAGE.plate.fontSize[multiplierGrade(props.multiplier)]);
-	// over each car
-	const laneSize = { width: LANE * LANE_PLATE.w, height: H * LANE_PLATE.h };
+	// plates: one over each fighter's head while they square up, then the winner's on the reel (12-25: the two were half
+	// this size in the corner; Stone 2026-11-26 「對決的雙方倍數不夠明顯 加速時看不出來」)
+	const plateArt = [0, 1, 2].map((i) => tex(`hhMultPlate${i}`));
+	const plateL = makeMultiplierPlate(red.mult, plateArt);
+	const plateR = makeMultiplierPlate(blue.mult, plateArt);
+	const plateWin = makeMultiplierPlate(props.multiplier, plateArt);
+	/** (dev, ?duel=cars: side by side, each as wide as its lane) */
+	const laneFit = duelPeopleOn() ? 1 : (LANE * 0.95) / Math.max(plateL.width, plateR.width);
+	const laneHeight = plateL.height * laneFit;
 	/** the plates' highest centre: under the frame's ink + gold lines (they draw over the frame) */
-	const laneTopY = laneSize.height / 2 + 15;
-	// the result plate: CarRun's size by grade, never wider than PLATE_MAX_CELL of the reel
-	const winSize = fitPlate(plateWin.back, plateWin.num, H * CAR_STAGE.plate.artHeight[multiplierGrade(props.multiplier)], SYMBOL_WIDTH * PLATE_MAX_CELL);
+	const laneTopY = onDot(laneHeight / 2 + 15);
 	const midRow = Math.floor(RH / H / 2);
 	// 12-05 (「乘倍數字往上移一些，不要擋到人物的臉」): with the drivers the winner stands in the lower half (its head
 	// ~2.2 cells down a 5-cell reel) and the plate on the middle cell covered the face: it sits over the head instead
-	const plateWinY = duelPeopleOn() ? H * 1.3 : midRow * H + H / 2 + H * PLATE_SINGLE_Y;
+	const plateWinY = onDot(duelPeopleOn() ? H * 1.3 : midRow * H + H / 2 + H * PLATE_SINGLE_Y);
 
 	// ── 12-02 people (DUEL_PEOPLE) ───────────────────────────────────────────
 	const PEOPLE = duelPeopleOn();
@@ -364,10 +301,13 @@
 		return { s, frames };
 	};
 	const knightWins = props.winner === 'top';
-	const fxAuraTop = mkFx('lkDuelAuraKnight');
-	const fxAuraBot = mkFx('lkDuelAuraBoss');
 	const fxLoser = mkFx(knightWins ? 'lkDuelBossPoof' : 'lkDuelKnightHit');
-	const fxWin = mkFx(knightWins ? 'lkDuelWinKnight' : 'lkDuelWinBoss');
+	/** the winner's colours, the whole reel high (design/build_duel_rays.py) */
+	const rayTex = Array.from({ length: 12 }, (_, i) => tex(`lkRay${knightWins ? 'K' : 'B'}${String(i).padStart(2, '0')}`));
+	const rays = new PIXI.Sprite(rayTex[0]);
+	rays.position.set(x0, 0);
+	rays.tint = knightWins ? 0xffce73 : 0xa469a4;
+	rays.visible = false;
 	/** frame `index` of `fx` at (x, y), `scale` units per effect pixel; hidden outside 0..n-1 unless it loops */
 	const showFx = (fx: FxPlay, index: number, x: number, y: number, scale: number, opts: { loop?: boolean; alpha?: number; flipX?: boolean; anchor?: { x: number; y: number } } = {}) => {
 		const n = fx.frames.length;
@@ -393,12 +333,6 @@
 	const artPx = (f: Fig) => Math.abs(f.body.scale.x) * CAST_ART_FACTOR;
 	const updateDuelFx = (t: number) => {
 		const frameAt = (start: number) => Math.floor((t - start) * FX.fps);
-		// auras behind both figures until the decision
-		const auraA = FX.aura.alpha * (1 - clamp01((t - tDecide) / FX.aura.fadeOut));
-		for (const [fx, f, loop] of [[fxAuraTop, figTop, true], [fxAuraBot, figBot, false]] as const) {
-			if (!f.body.visible) { fx.s.visible = false; continue; }
-			showFx(fx, frameAt(FX.aura.from), f.body.x, f.body.y, artPx(f) * FX.aura.size, { loop, alpha: auraA });
-		}
 		const unit = artPx(figTop);
 		knightSteel.clear();
 		const pixel = Math.max(2, Math.round(unit * 3));
@@ -438,13 +372,16 @@
 		const lu = artPx(loser);
 		const ly = knightWins ? loser.body.y : loser.body.y - FX.loser.chest * lu;
 		showFx(fxLoser, frameAt(tDecide + FX.loser.at), loser.body.x, ly, lu * FX.loser.size);
-		// the winner's light behind it as it takes the reel
-		const winner = knightWins ? figTop : figBot;
-		const wu = artPx(winner);
-		const W = knightWins ? FX.winner : FX.winnerBoss;
-		showFx(fxWin, frameAt(tDecide + P.growDelay), winner.body.x, winner.body.y - W.chest * wu, wu * W.size, { loop: true, alpha: W.alpha });
+		// the winner's rays as it takes the reel: a ray's width on in 12 drawings
+		const grown = winGrow(t);
+		rays.visible = grown > 0;
+		if (rays.visible) {
+			rays.texture = rayTex[Math.floor(Math.max(0, t - tDecide) * 10) % rayTex.length];
+			rays.setSize(RW, RH);
+			rays.alpha = Math.ceil(grown * 4) / 4 * 0.38;
+		}
 	};
-	peopleLayer.addChild(panels, fxAuraTop.s, fxAuraBot.s, fxWin.s, figTop.shadow, figTop.body, figBot.shadow, figBot.body, spell, knightSteel, fxLoser.s);
+	peopleLayer.addChild(panels, rays, figTop.shadow, figTop.body, figBot.shadow, figBot.body, spell, knightSteel, fxLoser.s);
 	peopleLayer.visible = PEOPLE;
 	/** the winner's share of the reel after the decision (0 = its half, 1 = the whole reel) */
 	const winGrow = (t: number) => (t <= tDecide ? 0 : smooth(clamp01((t - tDecide - P.growDelay) / P.grow)));
@@ -545,7 +482,7 @@
 	stage.addChild(roadLayer, skidLayer, ...streaks.map((s) => s.s));
 	for (const car of cars) stage.addChild(car.shadow, car.edge, car.body);
 	// the two car plates over the frame lines and the white flashes: the numbers stay readable through the start
-	stage.addChild(smokeLayer, peopleLayer, plateWin.c, lines, flash, plateL.c, plateR.c);
+	stage.addChild(smokeLayer, peopleLayer, plateWin.plate, lines, flash, plateL.plate, plateR.plate);
 
 	// ── road travel: piecewise speed, integrated once, rescaled so it ends on the cell grid ─────────────
 	const roadV = (t: number) => {
@@ -629,11 +566,11 @@
 		car.shadow.scale.set(scale * 1.07);
 		car.shadow.position.set(x + 3, gy + 9);
 	};
-	const placePlate = (p: { c: PIXI.Container }, x: number, y: number, k: number, alpha: number) => {
-		p.c.visible = k > 0.01 && alpha > 0.01;
-		p.c.position.set(x, y);
-		p.c.scale.set(Math.max(0.01, k));
-		p.c.alpha = clamp01(alpha);
+	const placePlate = ({ plate }: { plate: PIXI.Container }, x: number, y: number, k: number, alpha: number) => {
+		plate.visible = k > 0.01 && alpha > 0.01;
+		plate.position.set(x, y);
+		plate.scale.set(Math.max(0.01, k));
+		plate.alpha = clamp01(alpha);
 	};
 
 	let finished = false;
@@ -688,6 +625,9 @@
 	const wallFlag = stopWall > 0 ? wallStop + stopWall : wallDecide;
 	const flagSeconds = tPort + 0.4 - (stopWall > 0 ? tStop : tDecide);
 	let plateImpact = false;
+	/** the side figure takes sides: its key falls on the decision, and it needs this long to get there */
+	const CAST_LEAD = speed > 1 ? 0.45 : 0.8;
+	let castTold = false;
 
 	const root = createStage((wall) => {
 		const t = duelClock(wall);
@@ -704,7 +644,15 @@
 			const k = (t + SWIRL) / SWIRL;
 			for (let i = 0; i < 3; i++) {
 				const a = k * Math.PI * 3 + (i * Math.PI * 2) / 3;
-				swirl.arc(cx, cell.y + cell.h / 2, 30 + i * 12, a, a + 2.2).stroke({ width: 5, color: UI_COLORS.paper, alpha: 0.85 * (1 - i * 0.2) });
+				// a tail of square dots on the board's grid, thinning out behind
+				for (let j = 0; j < 14; j++) {
+					const at = a + 2.2 * (1 - j / 14);
+					const reach = 30 + i * 12 - 10 * k;
+					const size = BOARD_ART_DOT * (j < 5 ? 2 : 1);
+					const snap = (v: number) => Math.round(v / BOARD_ART_DOT) * BOARD_ART_DOT;
+					if (j > 8 && j % 2) continue;
+					swirl.rect(snap(cx + Math.cos(at) * reach), snap(cell.y + cell.h / 2 + Math.sin(at) * reach), size, size).fill({ color: j < 3 ? UI_COLORS.paper : UI_COLORS.gold });
+				}
 			}
 			stage.visible = false;
 			return;
@@ -850,25 +798,22 @@
 			const pk = showNums ? punch(t - T.multipliers - (side === 'right' ? T.multiplierStagger : 0), T.multiplierPunch) : 0;
 			const winner = side === winSide;
 			if (PEOPLE) {
-				// left plate = the driver's (top half), right plate = the rival's (bottom half): each in its half's top right
-				const top = side === 'left';
-				const px = x0 + RW - laneSize.width / 2 - 10;
-				const py = top ? laneTopY : RH / 2 + laneSize.height / 2 + 12;
-				placePlate(p, px, py, pk, winner ? 1 : loseFade);
+				// left plate = the knight's (top half), right plate = the boss's (bottom half): each over its figure's head
+				placePlate(p, cx, side === 'left' ? laneTopY : onDot(RH / 2 + laneHeight / 2 + 12), pk, winner ? 1 : loseFade);
 				continue;
 			}
 			const gy = carGround(side, t);
-			const y = gy - carTop - laneSize.height / 2 - 6;
+			const y = gy - carTop - laneHeight / 2 - 6;
 			// the winner's plate is gone by the time its lower edge meets the frame's lines (it draws over them)
-			const alpha = winner ? clamp01((RH - 15 - (y + laneSize.height / 2)) / 50) : loseFade;
-			placePlate(p, laneX(side), Math.max(laneTopY, y), pk, alpha);
+			const alpha = winner ? clamp01((RH - 15 - (y + laneHeight / 2)) / 50) : loseFade;
+			placePlate(p, laneX(side), Math.max(laneTopY, y), pk * laneFit, alpha);
 		}
 
 		// result: WILD on every cell, the winner's plate slams onto the middle cell's lower third
 		const res = clamp01((t - (tPort - 0.1)) / 0.15);
 		tiles.forEach((tile, i) => {
 			tile.word.alpha = PEOPLE ? 0 : res;
-			tile.word.y = wildWordOffset(plateWinY - tile.c.y, H, winSize.height);
+			tile.word.y = wildWordOffset(plateWinY - tile.c.y, H, plateWin.height);
 			const pn = pennants[i];
 			if (!pn.played && tile.word.alpha > 0.6 && tile.c.y > 0 && tile.c.y < RH) {
 				pn.played = true;
@@ -883,6 +828,13 @@
 			plateImpact = true;
 			const strength = CAR_STAGE.plate.shake[multiplierGrade(props.multiplier)];
 			if (strength > 0) context.eventEmitter.broadcast({ type: 'boardFrameImpact', strength });
+		}
+
+		if (!castTold && wall >= wallStop - CAST_LEAD) {
+			castTold = true;
+			castCue(knightWins ? 'duelWon' : 'duelLost', { at: performance.now() + (wallStop - wall) * 1000 });
+			// the winner has the last word, whoever stands beside the board
+			context.eventEmitter.broadcast({ type: 'soundVoice', cue: knightWins ? 'duelWon' : 'duelLost', who: knightWins ? 'driver' : 'rival', at: performance.now() + (wallStop - wall) * 1000, delay: 160 });
 		}
 
 		// the flag waves as the race is decided

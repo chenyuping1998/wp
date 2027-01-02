@@ -1,0 +1,14 @@
+w_jade@0.5x.webp
+size:768,606
+filter:Linear,Linear
+pma:false
+base
+bounds:2,2,368,373
+edge
+bounds:374,2,368,373
+figure
+bounds:2,379,214,225
+flash
+bounds:220,379,214,225
+needle
+bounds:438,379,107,20

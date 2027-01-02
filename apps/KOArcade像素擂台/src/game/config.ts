@@ -21,12 +21,12 @@ export default {
 			"rtp": 0.9602,
 			"max_win": 10000
 		},
-		"buy_super": {
+		"super_move": {
 			"cost": 30.0,
 			"feature": false,
 			"buyBonus": true,
 			"rtp": 0.9604,
-			"max_win": 10000
+			"max_win": 5000
 		},
 		"bonus": {
 			"cost": 100.0,
@@ -61,14 +61,14 @@ export default {
 			"feature": true,
 			"buyBonus": false,
 			"rtp": 0.9603,
-			"max_win": 10000
+			"max_win": 1000
 		},
 		"double_super": {
 			"cost": 15.0,
 			"feature": true,
 			"buyBonus": false,
 			"rtp": 0.9603,
-			"max_win": 10000
+			"max_win": 2500
 		}
 	},
 	"paylines": {

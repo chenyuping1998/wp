@@ -213,6 +213,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		eventEmitter.broadcast({ type: 'featureReelsClear' });
 		// base-game heroes last one spin; sticky free-game heroes stay over the new board
 		eventEmitter.broadcast({ type: 'heroLayerSpinEnd' });
+		fight.power = null;
 		for (const [id, hero] of activeHeroes) if (!hero.sticky) activeHeroes.delete(id);
 		eventEmitter.broadcast({ type: 'winLinesHide' });
 		stateGame.winningCells = [];
@@ -294,6 +295,18 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 				levelUp: false,
 				onCell: paveWild,
 			});
+		}
+		// 12-21: the one-spin super modes: after the last punch the move's multiplier slams over the board, then
+		// steps down onto the frame and stays while the lines count (winInfo's multiplier is the same number)
+		const mult = bookEvent.multiplier ?? 1;
+		if (mult > 1) {
+			const s = stateBet.isTurbo ? 2 : 1;
+			fight.power = { mult, docked: false };
+			eventEmitter.broadcast({ type: 'soundCue', name: `multiplier_stamp${mult >= 25 ? '_3' : mult >= 5 ? '_2' : ''}` as const, volume: 0.8 });
+			eventEmitter.broadcast({ type: 'boardFrameImpact', strength: mult >= 25 ? 2 : 1.2 });
+			await pause((mult >= 25 ? 1.1 : 0.75) / s);
+			fight.power = { mult, docked: true };
+			await pause(0.15 / s);
 		}
 	},
 

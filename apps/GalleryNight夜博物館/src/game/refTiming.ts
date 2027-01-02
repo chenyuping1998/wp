@@ -41,7 +41,8 @@ export const REF_TIMING = {
 	transStart: 0.4,
 	trans: { in: 0.5, loop: 1.0, out: 1.0, back: 1.53 },
 	/** cast dissolves into the swarm this far into `trans_out` (0.2 → 0.3 with the v7 spring-and-snap; the swarm then flies 0.45 s, CastStream) */
-	transOutDissolve: 0.3,
+	/** 12-25: 0.42 with the v10 acting (its `cast_release` event); the wind-up before it can be drawn out to meet the beat */
+	transOutDissolve: 0.42,
 	/** fog covers / clears each cell at a delay of distance-from-centre ÷ speed (px/s) */
 	fog: { inSpeed: 590, outSpeed: 295 },
 	/** fog hold while every cell is covered and nothing is revealed yet */
@@ -90,6 +91,21 @@ export const REF_TIMING = {
 	/** BIG measured: smoke + count start, panel, count length, hold, fade */
 	bigWinBeat: { smoke: 1.6, panel: 2.0, count: 1.4, hold: 1.2, fade: 0.4 },
 } as const;
+
+/**
+ * 12-25: share of a win line's time its light runs before it strikes the first card. winInfo stops waiting this much
+ * before the beat and WinLines starts each line this much before it, so the strike itself is on the beat.
+ */
+export const LINE_LEAD = 0.08;
+
+/**
+ * 12-25: how long the swell before a big hit lasts (theme_windup.wav, design/build_beat_audio.py WINDUP_S): it starts this
+ * much before the figure's throw leaves the lamp and before the ladder's new multiplier is struck.
+ */
+export const WINDUP_S = 0.42;
+
+/** 12-25: the big win's plate falls this long before it lands, on the slam's beat (bookEventHandlerMap setWin, Win.svelte) */
+export const WIN_PLATE_FALL_S = 0.32;
 
 /** px/s in the reference frame -> cells per second */
 export const refPxPerSecondToCells = (pxPerSecond: number) => pxPerSecond / REF_TIMING.refCell.height;

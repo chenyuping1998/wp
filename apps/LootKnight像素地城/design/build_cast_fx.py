@@ -1,4 +1,6 @@
-"""Loot Knight side-figure effects from wp/library/pixelfx (MIT; NOTICE in the library) — 12-18, after build_duel_fx.py.
+"""NOT USED since 12-26 (design/build_cast_dust.py draws them at the figure's own dot; running this would overwrite them).
+
+Loot Knight side-figure effects from wp/library/pixelfx (MIT; NOTICE in the library) — 12-18, after build_duel_fx.py.
 
 Renders are made with the library's own tool, then this script packs them for pixi:
   cd wp/library/pixelfx && node tools/render.mjs <ids> --sheet --no-actor --out D:/AI-work/temp/lk-motion/pfx
@@ -30,8 +32,7 @@ EFFECTS = {
     #   node tools/render.mjs impacts/ground-slam --sheet --no-actor --out D:/AI-work/temp/lk-motion/pfx-cast --opts '{"stone":"#3a425e","reach":72}'
     'cast_clang': ('impacts/parry', 24, 2, 4),       # the shield takes the hit: a gold ring breaks into sparks
     'cast_slam': ('impacts/ground-slam', 72, 3, 4),  # the big win's landing: shock ring, crater glow, a column of dust
-    # 12-19 win lines: the torch-fuse try (spirit-flame + hit-spark) was turned down; fx/line/ now holds Hero Squad's
-    # proj_knight / hit_knight sheets, copied as they are (no render here).
+    # win lines: fx/line/line_cut is drawn by build_line_cut.py (12-25; before it, a torch fuse and Hero Squad's crescent)
 }
 
 for name, (fx_id, last, *rest) in EFFECTS.items():

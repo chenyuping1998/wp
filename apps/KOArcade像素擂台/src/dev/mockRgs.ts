@@ -101,7 +101,7 @@ export const installMockRgs = async () => {
 	// then the buys and features.
 	const ORDER = [
 		'baseNoWin', 'baseWin', 'baseScatter2', 'superColumn', 'superRow', 'superTwo', 'superThree', 'superDry',
-		'midWin', 'bigWin', 'superWin', 'megaWin', 'buySuper', 'bonusNoKo', 'bonus', 'bonusDoubleKo', 'bonusBoss',
+		'midWin', 'bigWin', 'superWin', 'megaWin', 'buySuper', 'powerX3', 'powerX25', 'powerCap', 'readyX2', 'readyCap', 'doubleX10', 'doubleCap', 'bonusNoKo', 'bonus', 'bonusDoubleKo', 'bonusBoss',
 		'bonusChallenger', 'superBonus', 'superBonusBoss', 'naturalFg', 'wincap',
 	];
 	// &book=<category> forces one shape (all its books in turn); &bookIndex=n one book of it

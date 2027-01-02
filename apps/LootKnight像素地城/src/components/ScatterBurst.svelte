@@ -12,11 +12,11 @@
 	import BoardContainer from './BoardContainer.svelte';
 	import FxBurst from './FxBurst.svelte';
 
-	// Free-game trigger celebration: a gold burst on every scatter, staggered
-	// left to right so the board lights up as a wave.
+	// Free-game trigger: a blow on every scatter, all of them on the beat the round has been waiting for
+	// (bookEventHandlerMap freeSpinTrigger).
 	const context = getContext();
 
-	let bursts = $state<{ id: number; x: number; y: number; delay: number }[]>([]);
+	let bursts = $state<{ id: number; x: number; y: number }[]>([]);
 	let nextId = 0;
 
 	// padded book rows: visible row r centre sits at r*SYMBOL_SIZE - SYMBOL_SIZE/2
@@ -24,16 +24,7 @@
 
 	context.eventEmitter.subscribeOnMount({
 		scatterBurst: ({ positions }) => {
-			const ordered = [...positions].sort((a, b) => a.reel - b.reel);
-			bursts = [
-				...bursts,
-				...ordered.map((pos, index) => ({
-					id: nextId++,
-					x: getSymbolX(pos.reel),
-					y: rowCenterY(pos.row),
-					delay: index * 110,
-				})),
-			];
+			bursts = [...bursts, ...positions.map((pos) => ({ id: nextId++, x: getSymbolX(pos.reel), y: rowCenterY(pos.row) }))];
 		},
 	});
 </script>
@@ -44,7 +35,6 @@
 			x={burst.x}
 			y={burst.y}
 			scale={1.15}
-			delay={burst.delay}
 			oncomplete={() => (bursts = bursts.filter((b) => b.id !== burst.id))}
 		/>
 	{/each}

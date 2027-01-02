@@ -1,11 +1,25 @@
-"""Build the original 5×7 pixel face: numerals, capitals (lowercase maps onto them), currency and UI punctuation."""
+"""Build the game's own 5x7 pixel faces, letter by letter:
+
+  static/fonts/LootKnightPixels.ttf      labels, bar, buttons: capitals only (a small letter shows its capital)
+  static/fonts/LootKnightText.ttf        running text: the same capitals with real small letters
+  static/fonts/LootKnightText-Bold.ttf   the same, every stroke two dots wide
+  src/game/pixelGlyphs.ts                the same dots for pixi, which sets them one by one (src/game/pixelText.ts)
+
+12-26 (Stake: "standard fonts"): every paragraph was in Saira. The accents of the Latin languages and the Cyrillic letters
+are drawn here too, so a word never stands half in one face and half in another. Arabic, Hindi, Vietnamese, Chinese,
+Japanese and Korean still take the system's letters (src/game/fonts.ts).
+
+fontTools: run it with math-sdk/env's python.
+"""
 
 from pathlib import Path
 
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 
+APP = Path(__file__).resolve().parents[1]
 
+# capitals, figures, currencies: seven dots high, '1' is ink
 GLYPHS = {
     '0': ('01110','10001','10011','10101','11001','10001','01110'),
     '1': ('00100','01100','00100','00100','00100','00100','01110'),
@@ -52,6 +66,20 @@ GLYPHS = {
     '$': ('00100', '01111', '10100', '01110', '00101', '11110', '00100'),
     '€': ('00111', '01000', '11110', '01000', '11110', '01000', '00111'),
     '£': ('00110', '01001', '01000', '11110', '01000', '01000', '11111'),
+    # the rest of packages/utils-shared/amount.ts's currencies (Arabic ones fall back to the text face)
+    '¥': ('10001', '10001', '01010', '11111', '00100', '11111', '00100'),
+    '₩': ('10101', '10101', '11111', '10101', '11111', '01010', '01010'),
+    '₹': ('11111', '00010', '11111', '00010', '11100', '01000', '00110'),
+    '₽': ('01110', '01001', '01001', '11110', '01000', '11100', '01000'),
+    '₱': ('01110', '11111', '01001', '11111', '01110', '01000', '01000'),
+    '₺': ('01000', '01010', '01100', '11010', '01101', '11001', '01110'),
+    '₫': ('00010', '00111', '01110', '10010', '10010', '01110', '11111'),
+    '₦': ('10001', '11001', '11111', '10101', '11111', '10011', '10001'),
+    '₪': ('11101', '10101', '10101', '10101', '10101', '10101', '10111'),
+    '₡': ('01010', '01111', '11010', '11010', '11010', '01111', '01010'),
+    '₵': ('00100', '01111', '10100', '10100', '10100', '01111', '00100'),
+    '₨': ('1110000', '1001000', '1001011', '1110100', '1010010', '1001001', '1001110'),
+    'Ł': ('01000', '01000', '01010', '01100', '11000', '01000', '01111'),
     '%': ('11001', '11010', '00010', '00100', '01000', '01011', '10011'),
     '/': ('00001', '00010', '00010', '00100', '01000', '01000', '10000'),
     ':': ('00', '11', '11', '00', '11', '11', '00'),
@@ -66,50 +94,211 @@ GLYPHS = {
     ' ': ('000',),
     '\u00a0': ('000',),
 }
+# small letters: five dots high, two below the line; the first row is the top of the capitals
+SMALL = {
+    'a': '...../...../.###./....#/.####/#...#/.####',
+    'b': '#..../#..../####./#...#/#...#/#...#/####.',
+    'c': '..../..../.###/#.../#.../#.../.###',
+    'd': '....#/....#/.####/#...#/#...#/#...#/.####',
+    'e': '...../...../.###./#...#/#####/#..../.####',
+    'f': '..##/.#../####/.#../.#../.#../.#..',
+    'g': '...../...../.####/#...#/#...#/#...#/.####/....#/.###.',
+    'h': '#..../#..../####./#...#/#...#/#...#/#...#',
+    'i': '#/./#/#/#/#/#',
+    'ı': '././#/#/#/#/#',
+    'j': '..#/.../..#/..#/..#/..#/..#/#.#/.#.',
+    'k': '#.../#.../#..#/#.#./##../#.#./#..#',
+    'l': '#./#./#./#./#./#./.#',
+    'm': '......./......./###.##./#..#..#/#..#..#/#..#..#/#..#..#',
+    'n': '...../...../####./#...#/#...#/#...#/#...#',
+    'o': '...../...../.###./#...#/#...#/#...#/.###.',
+    'p': '...../...../####./#...#/#...#/#...#/####./#..../#....',
+    'q': '...../...../.####/#...#/#...#/#...#/.####/....#/....#',
+    'r': '..../..../#.##/##../#.../#.../#...',
+    's': '..../..../.###/#.../.##./...#/###.',
+    't': '.#../.#../####/.#../.#../.#../..##',
+    'u': '...../...../#...#/#...#/#...#/#...#/.####',
+    'v': '...../...../#...#/#...#/#...#/.#.#./..#..',
+    'w': '......./......./#..#..#/#..#..#/#..#..#/#..#..#/.##.##.',
+    'x': '...../...../#...#/.#.#./..#../.#.#./#...#',
+    'y': '...../...../#...#/#...#/#...#/#...#/.####/....#/.###.',
+    'z': '..../..../####/...#/.##./#.../####',
+    'ß': '.##../#..#./#..#./#.#../#..#./#..#./#.##.',
+    'æ': '......./......./.##.##./...#..#/.######/#..#.../.######',
+    'œ': '......./......./.##.##./#..#..#/#..####/#..#.../.##.###',
+    'ø': '...../...../.####/#..##/#.#.#/##..#/####.',
+    'đ': '...#./..###/.####/#..#./#..#./#..#./.###.',
+    'ł': '.#./.#./.##/##./.#./.#./..#',
+}
+MARKS = {
+    'Æ': '.######/#..#.../#..#.../######./#..#.../#..#.../#..####',
+    'Œ': '.######/#..#.../#..#.../#..###./#..#.../#..#.../.######',
+    'Ø': '.####/#..##/#.#.#/#.#.#/#.#.#/##..#/####.',
+    'Đ': '.###../.#..#./.#..#./###.#./.#..#./.#..#./.###..',
+    '"': '#.#/#.#/.../.../.../.../...', '“': '#.#/#.#/.../.../.../.../...', '”': '#.#/#.#/.../.../.../.../...', '„': '.../.../.../.../.../#.#/#.#',
+    '’': '#/#/././././.', '‘': '#/#/././././.', '‚': './././././#/#', '`': '#/#/././././.',
+    '«': '...../...../.#.#./#.#../.#.#./...../.....', '»': '...../...../.#.#./..#.#/.#.#./...../.....',
+    '¡': '##/../##/##/##/##/##', '¿': '..#../...../..#../.##../#..../#...#/.###.',
+    '•': '../../##/##/../../..', '·': './././#/././.', '…': '......../......../......../......../......../......../##.##.##',
+    '—': '......./......./......./#######/......./......./.......', '–': '..../..../..../####/..../..../....', '−': '..../..../..../####/..../..../....',
+    ';': '../##/##/../##/.#/#.', '*': '...../#.#.#/.###./#####/.###./#.#.#/.....', '_': '...../...../...../...../...../...../#####',
+    '[': '##/#./#./#./#./#./##', ']': '##/.#/.#/.#/.#/.#/##', '<': '...#/..#./.#../#.../.#../..#./...#', '>': '#.../.#../..#./...#/..#./.#../#...', '|': '#/#/#/#/#/#/#',
+    '@': '.###./#...#/#.###/#.#.#/#.##./#..../.####', '°': '.#./#.#/.#./.../.../.../...', '~': '...../...../.#..#/#.##./...../...../.....',
+    '≥': '#.../.##./...#/.##./#.../..../####', '≤': '...#/.##./#.../.##./...#/..../####', '≈': '...../.#..#/#.##./...../.#..#/#.##./.....', '≠': '...../...#./#####/..#../#####/.#.../.....',
+    '→': '...../..#../...#./#####/...#./..#../.....', '←': '...../..#../.#.../#####/.#.../..#../.....', '↑': '..#../.###./#.#.#/..#../..#../..#../..#..', '↓': '..#../..#../..#../..#../#.#.#/.###./..#..',
+    '×': '...../#...#/.#.#./..#../.#.#./#...#/.....', '©': '.#####./#.....#/#..##.#/#.#...#/#..##.#/#.....#/.#####.', '™': '###.#.#/.#..###/.#..#.#/......./......./......./.......',
+}
+CYRILLIC = {
+    **dict(zip('АВЕКМНОРСТХІЈЅаеорсухіј', 'ABEKMHOPCTXIJSaeopcyxij')),
+    'Б': '#####/#..../#..../####./#...#/#...#/####.', 'Г': '#####/#..../#..../#..../#..../#..../#....', 'Д': '..##../.#.#../.#.#../.#.#../.#.#../.#.#../######/#....#',
+    'Ж': '#..#..#/#..#..#/.#.#.#./..###../.#.#.#./#..#..#/#..#..#', 'З': '.###./#...#/....#/..##./....#/#...#/.###.', 'И': '#...#/#...#/#..##/#.#.#/##..#/#...#/#...#',
+    'Л': '..###/.#..#/.#..#/.#..#/.#..#/.#..#/#...#', 'П': '#####/#...#/#...#/#...#/#...#/#...#/#...#', 'У': '#...#/#...#/#...#/.####/....#/#...#/.###.',
+    'Ф': '...#.../.#####./#..#..#/#..#..#/.#####./...#.../...#...', 'Ц': '#...#./#...#./#...#./#...#./#...#./#...#./######/.....#', 'Ч': '#...#/#...#/#...#/.####/....#/....#/....#',
+    'Ш': '#..#..#/#..#..#/#..#..#/#..#..#/#..#..#/#..#..#/#######', 'Щ': '#..#..#./#..#..#./#..#..#./#..#..#./#..#..#./#..#..#./########/.......#', 'Ъ': '##..../.#..../.#..../.###../.#..#./.#..#./.###..',
+    'Ы': '#.....#/#.....#/#.....#/####..#/#...#.#/#...#.#/####..#', 'Ь': '#..../#..../#..../####./#...#/#...#/####.', 'Э': '.###./#...#/....#/..###/....#/#...#/.###.',
+    'Ю': '#..###./#.#...#/#.#...#/###...#/#.#...#/#.#...#/#..###.', 'Я': '.####/#...#/#...#/.####/..#.#/.#..#/#...#', 'Є': '.###/#.../#.../###./#.../#.../.###',
+    'б': '...##/.##../#..../####./#...#/#...#/.###.', 'в': '..../..../###./#..#/###./#..#/###.', 'г': '..../..../####/#.../#.../#.../#...', 'д': '....../....../..##../.#.#../.#.#../.#.#../######/#....#',
+    'ж': '......./......./#..#..#/.#.#.#./..###../.#.#.#./#..#..#', 'з': '..../..../###./...#/.##./...#/###.', 'и': '...../...../#...#/#..##/#.#.#/##..#/#...#', 'к': '..../..../#..#/#.#./##../#.#./#..#',
+    'л': '...../...../..###/.#..#/.#..#/.#..#/#...#', 'м': '...../...../#...#/##.##/#.#.#/#...#/#...#', 'н': '..../..../#..#/#..#/####/#..#/#..#', 'п': '..../..../####/#..#/#..#/#..#/#..#',
+    'т': '...../...../#####/..#../..#../..#../..#..', 'ф': '...#.../...#.../.#####./#..#..#/#..#..#/.#####./...#.../...#...', 'ц': '...../...../#..#./#..#./#..#./#..#./#####/....#', 'ч': '..../..../#..#/#..#/.###/...#/...#',
+    'ш': '...../...../#.#.#/#.#.#/#.#.#/#.#.#/#####', 'щ': '....../....../#.#.#./#.#.#./#.#.#./#.#.#./######/.....#', 'ъ': '...../...../##.../.#.../.###./.#..#/.###.', 'ы': '....../....../#....#/#....#/###..#/#..#.#/###..#',
+    'ь': '..../..../#.../#.../###./#..#/###.', 'э': '..../..../###./...#/.###/...#/###.', 'ю': '....../....../#..##./#.#..#/###..#/#.#..#/#..##.', 'я': '..../..../.###/#..#/.###/.#.#/#..#', 'є': '..../..../.###/#.../###./#.../.###',
+}
+# accents, from the top; a letter wears them one dot above its head
+ACCENTS = {
+    'acute': ('.#', '#.'), 'grave': ('#.', '.#'), 'hat': ('.#.', '#.#'), 'caron': ('#.#', '.#.'), 'tilde': ('.#..#', '#.##.'), 'two': ('#.#',),
+    'ring': ('.#.', '#.#', '.#.'), 'breve': ('#..#', '.##.'), 'dot': ('#',), 'double': ('.#.#', '#.#.'), 'bar': ('###',),
+}
+WORN = {
+    'acute': ('ÁÉÍÓÚÝáéíóúýĆćŃńŚśŹźĹĺŔŕ', 'AEIOUYaeıouyCcNnSsZzLlRr'), 'grave': ('ÀÈÌÒÙàèìòù', 'AEIOUaeıou'), 'hat': ('ÂÊÎÔÛâêîôûĈĉĜĝŜŝŴŵŶŷ', 'AEIOUaeıouCcGgSsWwYy'),
+    'caron': ('ČčĎĚěŇňŘřŠšŽž', 'CcDEeNnRrSsZz'), 'tilde': ('ÃÑÕãñõ', 'ANOano'), 'two': ('ÄËÏÖÜäëïöüŸÿЁёЇї', 'AEIOUaeıouYyЕеІı'), 'ring': ('ÅåŮů', 'AaUu'),
+    'breve': ('ĂăĞğŬŭЙй', 'AaGgUuИи'), 'dot': ('ĖėİŻżĠġ', 'EeIZzGg'), 'double': ('ŐőŰű', 'OoUu'), 'bar': ('ĀāĒēĪīŌōŪū', 'AaEeIıOoUu'),
+}
+# hooks and tails, two rows below the line
+HUNG = {
+    **{c: (b, '..#..', '.#...') for c, b in zip('ÇŞŢȘȚ', 'CSTST')}, **{c: (b, '.#..', '#...') for c, b in zip('çşţșț', 'cstst')},
+    'Ą': ('A', '...#.', '....#'), 'ą': ('a', '...#.', '....#'), 'Ę': ('E', '...#.', '....#'), 'ę': ('e', '...#.', '....#'), 'Į': ('I', '.#.', '..#'), 'į': ('i', '#', '#'),
+}
+# (a caron that has slipped behind the letter)
+BESIDE = {'ď': 'd', 'ť': 't', 'ľ': 'l', 'Ľ': 'L'}
 
 
-def main():
+def rows_of(dots):
+    return tuple(row.replace('#', '1').replace('.', '0') for row in dots.split('/'))
+
+
+def laid(base, dots, first, shift=None):
+    """`dots` laid over a letter (rows, top): their first row at `first`, over its middle unless `shift` says where"""
+    rows, top = base
+    ink = [x for row in rows for x, dot in enumerate(row) if dot == '1']
+    if shift is None:
+        shift = (min(ink) + max(ink) + 1 - len(dots[0])) // 2
+    lead = max(0, -shift)
+    grid = {(y + top, x + lead) for y, row in enumerate(rows) for x, dot in enumerate(row) if dot == '1'}
+    grid |= {(y + first, x + shift + lead) for y, row in enumerate(dots) for x, dot in enumerate(row) if dot == '#'}
+    width = max(len(rows[0]) + lead, max(x for _, x in grid) + 1)
+    low, high = min(top, first), max(top + len(rows), first + len(dots))
+    return tuple(''.join('1' if (y, x) in grid else '0' for x in range(width)) for y in range(low, high)), low
+
+
+def assemble():
+    """{character: (rows, where the first one lies: 0 is the top of the capitals, -3 three dots above it)}"""
+    out = {c: (rows, 0) for c, rows in GLYPHS.items() if c not in 'x×'}
+    out.update({c: (rows_of(dots), 0) for table in (SMALL, MARKS) for c, dots in table.items()})
+    for c, dots in CYRILLIC.items():
+        out[c] = out[dots] if len(dots) == 1 else (rows_of(dots), 0)
+    for name, (letters, bases) in WORN.items():
+        mark = ACCENTS[name]
+        assert len(letters) == len(bases), name
+        for c, base in zip(letters, bases):
+            rows, _ = out[base]
+            head = next(y for y, row in enumerate(rows) if '1' in row)
+            out[c] = laid(out[base], mark, head - 1 - len(mark))
+    for c, (base, *dots) in HUNG.items():
+        out[c] = laid(out[base], dots, 7)
+    for c, base in BESIDE.items():
+        out[c] = laid(out[base], ('#', '#'), 0, len(out[base][0][0]) + (1 if base != 'L' else -2))
+    return out
+
+
+def write_table(table):
+    """what pixi sets: a small letter shows its capital there, so only the ones without are listed"""
+    rows = []
+    for c, (pattern, top) in table.items():
+        if c.islower() and len(c.upper()) == 1 and c.upper() in table:
+            continue
+        key = {"'": '"\'"', '\u00a0': "'\\u00a0'", '\\': "'\\\\'"}.get(c, f"'{c}'")
+        rows.append(f"\t{key}: '{'/'.join(pattern)}{f'^{-top}' if top else ''}',")
+    save(APP/'src/game/pixelGlyphs.ts', (
+        '/** The pixel face, row by row from the top of the capitals ("^3": the first row lies three above it, an accent). '
+        'Written by design/build_loot_knight_font.py. */\n'
+        'export const PIXEL_GLYPHS: Record<string, string> = {\n' + '\n'.join(rows) + '\n};\n').encode('utf-8'))
+
+
+def save(path, data):
+    """over a file another program may be holding for a moment (it happened on this disk)"""
+    import os
+    import time
+    fresh = path.with_name(path.name + '.new')
+    fresh.write_bytes(data)
+    for attempt in range(20):
+        try:
+            os.replace(fresh, path)
+            return
+        except OSError:
+            time.sleep(0.25)
+    raise SystemExit(f'{path} is held by another program')
+
+
+def build(file, family, style, weight, table, bold=False):
     builder = FontBuilder(1000, isTTF=True)
-    cmap = {ord(c): f'uni{ord(c):04X}' for c in GLYPHS}
-    builder.setupGlyphOrder(['.notdef', *cmap.values()])
-    # lowercase shares the capitals: every caption reads in the pixel face whatever its case
-    full = dict(cmap)
-    for c in GLYPHS:
-        if c.isalpha() and c.isupper() and c.isascii():
-            full[ord(c.lower())] = cmap[ord(c)]
-    builder.setupCharacterMap(full)
-    glyphs = {'.notdef': TTGlyphPen(None).glyph()}
-    metrics = {'.notdef': (600, 0)}
-    for character, pattern in GLYPHS.items():
-        name = cmap[ord(character)]
-        pen = TTGlyphPen(None)
-        for row, line in enumerate(pattern):
-            col = 0
-            while col < len(line):
-                if line[col] == '0':
-                    col += 1
+    names = {c: f'uni{ord(c):04X}' for c in table}
+    builder.setupGlyphOrder(['.notdef', *names.values()])
+    builder.setupCharacterMap({ord(c): name for c, name in names.items()})
+    glyphs, metrics = {'.notdef': TTGlyphPen(None).glyph()}, {'.notdef': (600, 0)}
+    for c, (pattern, top) in table.items():
+        pen, width = TTGlyphPen(None), len(pattern[0])
+        for y, line in enumerate(pattern):
+            dots = [dot == '1' for dot in line]
+            if bold:
+                dots = [a or b for a, b in zip([*dots, False], [False, *dots])]
+            x = 0
+            while x < len(dots):
+                if not dots[x]:
+                    x += 1
                     continue
-                start = col
-                while col < len(line) and line[col] == '1':
-                    col += 1
-                left, right = 50 + 100 * start, 50 + 100 * col
-                low, high = 600 - 100 * row, 700 - 100 * row
-                pen.moveTo((left, low))
-                pen.lineTo((left, high))
-                pen.lineTo((right, high))
-                pen.lineTo((right, low))
+                start = x
+                while x < len(dots) and dots[x]:
+                    x += 1
+                left, right, low, high = 50 + 100 * start, 50 + 100 * x, 600 - 100 * (y + top), 700 - 100 * (y + top)
+                for i, corner in enumerate(((left, low), (left, high), (right, high), (right, low))):
+                    (pen.lineTo if i else pen.moveTo)(corner)
                 pen.closePath()
         glyph = pen.glyph()
         glyph.recalcBounds(None)
-        glyphs[name] = glyph
-        metrics[name] = ((len(pattern[0]) + 1) * 100, getattr(glyph, 'xMin', 0))
+        glyphs[names[c]] = glyph
+        metrics[names[c]] = ((width + 1 + (bold and c.strip() != '')) * 100, getattr(glyph, 'xMin', 0))
     builder.setupGlyf(glyphs)
     builder.setupHorizontalMetrics(metrics)
     builder.setupHorizontalHeader(ascent=800, descent=-200)
-    builder.setupNameTable({'familyName':'Loot Knight Pixels','styleName':'Bold','uniqueFontIdentifier':'LootKnightPixels-1','fullName':'Loot Knight Pixels Bold','psName':'LootKnightPixels-Bold'})
-    builder.setupOS2(sTypoAscender=800, sTypoDescender=-200, usWinAscent=800, usWinDescent=200, usWeightClass=700)
+    plain = family.replace(' ', '')
+    builder.setupNameTable({'familyName': family, 'styleName': style, 'uniqueFontIdentifier': f'{plain}-{style}-2', 'fullName': f'{family} {style}', 'psName': f'{plain}-{style}'})
+    builder.setupOS2(sTypoAscender=800, sTypoDescender=-200, usWinAscent=1100, usWinDescent=200, usWeightClass=weight)
     builder.setupPost()
-    builder.save(Path(__file__).resolve().parents[1]/'static/fonts/LootKnightPixels.ttf')
+    from io import BytesIO
+    data = BytesIO()
+    builder.save(data)
+    save(APP/'static/fonts'/file, data.getvalue())
+    print(file, len(table), 'characters', len(data.getvalue()) // 1024, 'KB')
+
+
+def main():
+    table = assemble()
+    labels = {c: table[c.upper()] if c.islower() and len(c.upper()) == 1 and c.upper() in table else glyph for c, glyph in table.items()}
+    build('LootKnightPixels.ttf', 'Loot Knight Pixels', 'Bold', 700, labels)
+    build('LootKnightText.ttf', 'Loot Knight Text', 'Regular', 400, table)
+    build('LootKnightText-Bold.ttf', 'Loot Knight Text', 'Bold', 700, table, bold=True)
+    write_table(table)
 
 
 if __name__ == '__main__':

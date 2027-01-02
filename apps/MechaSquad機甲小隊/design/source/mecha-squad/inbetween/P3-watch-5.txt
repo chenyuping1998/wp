@@ -1,0 +1,8 @@
+IMAGE EDIT, keep the image size. The image is four equal panels, 2 columns x 2 rows, read left to right, top row first. Panel 1 (top left) and panel 4 (bottom right) are two key frames of one pixel-art animation; do not change a single pixel of them. Draw ONLY the two empty panels: panel 2 (top right) is one third of the way from panel 1 to panel 4, panel 3 (bottom left) is two thirds of the way.
+
+First key: leans on the wrench, one eyebrow up.
+Last key: holds the lean, looking at the board.
+
+Character: a short stocky man in his sixties with a bald head, white side hair, bushy eyebrows and a big square white beard, an amber work apron over a grey-green shirt with rolled sleeves, a brown tube of tools on his back, brown trousers, heavy boots, and one oversized steel wrench in the hand nearer the left edge. Three-quarter side view facing LEFT.
+
+Same design, same scale, same pixel grid as the keys (every art pixel is a 6x6 block of image pixels), the same colours only, the same dark outline. An in-between sits between its two neighbouring keys, never beyond either of them. Every part and prop that is in both keys is also in the in-between, exactly once. Feet on the same ground line as the keys unless the keys leave the ground. Let the beard, the apron hem and the tool tube on his back trail a little behind the body. No motion lines, no blur, no glow, no sparkles, no effects, no text. The background stays flat pure green #00ff00.

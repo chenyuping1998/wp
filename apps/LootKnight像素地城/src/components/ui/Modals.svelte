@@ -1,9 +1,8 @@
 <script lang="ts">
-	import { tick, type Snippet } from 'svelte';
+	import type { Snippet } from 'svelte';
 	import { stateModal, stateUrlDerived } from 'state-shared';
 
-	import { boxOf, inkCentre, whenLaidOut } from '../../game/inkCentreHtml';
-	// sets --lk-frame-* / --lk-btn-* (the DOM panels' pixel frames) on :root
+	// sets --pl-* (the interface's plates as border-images) on :root
 	import '../../game/pixelFrames';
 
 	// Reuse the shared modals for everything except the pay table, the game rules
@@ -17,7 +16,7 @@
 	// the raw error text the shared one prints (self-check 2026-11-14 [274]).
 	import ModalError from './ModalError.svelte';
 
-	import ModalBuyBonusConfirm from 'components-ui-html/src/components/ModalBuyBonusConfirm.svelte';
+	import ModalBuyBonusConfirm from './ModalBuyBonusConfirm.svelte';
 	import ModalAutoSpin from 'components-ui-html/src/components/ModalAutoSpin.svelte';
 	import ModalAutoSpinMessage from 'components-ui-html/src/components/ModalAutoSpinMessage.svelte';
 
@@ -26,6 +25,9 @@
 	// (InlineBetMenu.svelte). The full-screen ModalBetMenu.svelte (local since
 	// 2026-09-21) stays in the tree, unmounted, for the old bar.
 	import InlineBetMenu from './InlineBetMenu.svelte';
+	// the bar's other two panels, in the same shell (BarSheet.svelte)
+	import AutoSheet from './AutoSheet.svelte';
+	import MenuSheet from './MenuSheet.svelte';
 	import ModalPayTable from './ModalPayTable.svelte';
 	import ModalGameRules from './ModalGameRules.svelte';
 	// The insufficient-balance / limit notice ([222]); see ModalMessage.svelte.
@@ -46,10 +48,6 @@
 
 	const props: Props = $props();
 
-	// The shared confirm dialog has no dir of its own; in Arabic its paragraph
-	// (betModeMeta's localized dialog text) must lay out right to left.
-	const rtl = stateUrlDerived.lang() === 'ar' ? 'rtl' : undefined;
-
 	// Korean breaks lines between words, not between syllables (2026-11-24, 1123E
 	// check: buy-card and rules lines split "1회전" into "1회 / 전"). html keeps
 	// lang="en" for every language, so this is a class, scoped to ko only.
@@ -58,32 +56,14 @@
 		root.classList.toggle('hh-keep-all', stateUrlDerived.lang() === 'ko');
 		return () => root.classList.remove('hh-keep-all');
 	});
-
-	// The shared confirm dialog's button label, ink-centred on the button
-	// (game/inkCentreHtml.ts; self-check 2026-11-17 H12: German BESTÄTIGEN sat
-	// 2 px high, its umlaut dots lifting the ink). Applied from here so the shared
-	// component stays as it is.
-	let confirmScope = $state<HTMLDivElement>();
-	$effect(() => {
-		if (stateModal.modal?.name !== 'buyBonusConfirm' || !confirmScope) return;
-		const scope = confirmScope;
-		let stop = () => {};
-		void tick().then(() => {
-			stop = whenLaidOut(() => {
-				const pairs = [...scope.querySelectorAll<HTMLElement>('[data-test="confirm-button"] span')]
-					.map((el) => ({ el, box: boxOf(el) }))
-					.filter((p): p is { el: HTMLElement; box: HTMLElement } => !!p.box);
-				inkCentre(pairs);
-			});
-		});
-		return () => stop();
-	});
 </script>
 
 <ModalError />
 <InlineBetMenu />
+<AutoSheet />
+<MenuSheet />
 <ModalBuyBonus />
-<div class="dir-scope" dir={rtl} bind:this={confirmScope}><ModalBuyBonusConfirm /></div>
+<ModalBuyBonusConfirm />
 <ModalAutoSpin />
 <ModalAutoSpinMessage />
 <ModalMessage />
@@ -95,11 +75,6 @@
 <div style="display:none">{@render props.version()}</div>
 
 <style lang="scss">
-	/* carries dir only; takes no box, so the dialog positions as before */
-	.dir-scope {
-		display: contents;
-	}
-
 	:global(html.hh-keep-all) {
 		word-break: keep-all;
 		overflow-wrap: break-word;
@@ -123,35 +98,6 @@
 			font-size: 75%;
 		}
 	}
-
-	/* ══════════════════════════════════════════════════════
-	   Capo Nostra — modal skin.
-	   Warm near-black canvas, gold trim: the same palette as
-	   the reel housing (BoardFrame), the free-spin plaques and the bet bar
-	   (game/uiTheme.ts), so Buy Bonus and every other modal read as one game.
-
-	   EVERY COLOUR IN THIS FILE IS A --capo-* CUSTOM PROPERTY, and there are no
-	   raw hex or rgb literals left except pure black shadows. They come from
-	   game/palette.ts, which is ART_AUDIO_BRIEF.md §0's 色票 table and nothing else.
-
-	   Why: this block was already "warm near-black and gold" and had been since
-	   the reskin, and it was still wrong. The golds in it were GoBananas' banana
-	   ramp — #ffd75e / #ffe98a / #a87a1e / #d8a334 — one step brighter and more
-	   yellow than this game's #C9A227 / #E8D48B / #8A6D1F, close enough that
-	   nobody looking at a screenshot would call it, and far enough that the
-	   modals and the board were not the same gold. A palette that lives only in
-	   a markdown table gets approximated by eye; one that lives in a module gets
-	   imported.
-
-	   ⚠ Do not add #C1272D, in any notation. §0 reserves the signal red for the
-	   Tommy Gun wild so that red on screen means that mechanic. It is not in
-	   game/palette.ts on purpose.
-	   Targets the shared component class names:
-	   - .button (components-shared/Button.svelte)
-	   - .rectangle (components-ui-html/BaseIcon.svelte)
-	   - .pop-up-wrap (components-shared/Popup.svelte)
-	   - .close-button (components-shared/Popup.svelte)
-	   ═════════════════════════════════════════════════════ */
 
 	/* ── typography ────────────────────────────────────────────────────────
 	   Two faces with separated jobs. Headings take the game's display face so a
@@ -198,74 +144,6 @@
 	:global(.pop-up-wrap .ui-modal-title-wrap) {
 		color: var(--capo-gold) !important;
 		text-indent: 0.06em;
-	}
-
-	/* ── Bonus buy menu sizing (Hot Miami only) ─────────────────────────────
-	   Certification flagged the buy menu as unreadable on Mobile S and hard to
-	   read/trigger in Popout S. Two separate causes:
-
-	     · text scaled with the root font size, so a small screen shrank it past
-	       legibility (root floor raised above)
-	     · two fixed-width cards side by side leave each one too narrow to read on
-	       a phone, and too small to hit comfortably
-
-	   These overrides live here rather than in the shared BonusCards component so
-	   only this game is affected. Everything is scoped under .bonus-card-wrap,
-	   which is the card container — .title/.description/.price are generic class
-	   names used elsewhere and must not be restyled globally.
-
-	   clamp() sets an absolute floor in px: whatever the root size does, the text
-	   cannot go below a readable size, and it still scales up on a large screen. */
-	:global(.bonus-card-wrap) {
-		min-width: 0 !important;
-		max-width: none !important;
-		padding: 0.75rem !important;
-		gap: 0.6rem !important;
-	}
-
-	:global(.bonus-card-wrap .title) {
-		font-size: clamp(13px, 1.05rem, 20px) !important;
-		line-height: 1.25 !important;
-	}
-
-	:global(.bonus-card-wrap .description) {
-		font-size: clamp(11px, 0.8rem, 15px) !important;
-		line-height: 1.35 !important;
-		/* the fixed 4rem min-height wasted vertical space on short viewports and
-		   pushed the buy button out of reach in Popout S */
-		min-height: 0 !important;
-	}
-
-	:global(.bonus-card-wrap .price) {
-		font-size: clamp(14px, 1.05rem, 20px) !important;
-		font-weight: 700 !important;
-	}
-
-	/* Narrow screens: stack the cards instead of splitting the width between
-	   them. One full-width card per row is readable and gives a large tap target. */
-	@media screen and (max-width: 560px) {
-		:global(.ui-popup-standard-content-wrap .content.row) {
-			flex-direction: column !important;
-			align-items: stretch !important;
-			width: 100% !important;
-		}
-
-		:global(.bonus-card-wrap) {
-			width: 100% !important;
-		}
-	}
-
-	/* Short viewports (Popout S): trim the vertical padding so both cards and the
-	   bet stepper stay on screen together. */
-	@media screen and (max-height: 420px) {
-		:global(.bonus-card-wrap) {
-			padding: 0.5rem !important;
-			gap: 0.4rem !important;
-		}
-
-		:global(.bonus-card-wrap .description) {
-			font-size: clamp(10px, 0.72rem, 13px) !important;
-		}
 	}
 
 	/* Button icon background (the rounded rectangle inside buttons) */
@@ -361,57 +239,45 @@
 		text-indent: 0.16em;
 	}
 
-	/* Close button (×) — every panel's, from components-shared/Popup.svelte.
-	   Popup draws it as the TEXT "×" at 3rem with line-height 0, so where the
-	   cross lands depends on the glyph's ink inside whatever face loads: measured
-	   3.9px below the button's centre. The glyph is hidden (font-size 0) and the
-	   cross drawn as two bars about the centre instead, in the same gold ring as
-	   the bet stepper's − and +, so it cannot sit off-centre in any font. */
+	/* Close button (×), every panel's (components-shared/Popup.svelte): a gold plate. The text is hidden and the cross is
+	   drawn about the centre, so that it cannot sit off it in any face. */
 	:global(.close-button) {
 		position: relative !important;
 		font-size: 0 !important;
-		width: 2.5rem !important;
-		height: 2.5rem !important;
-		margin: 0.6rem !important;
-		padding: 0 !important;
-		/* a stepped stone button (ui/btn_stone.png), not a round gold ring */
 		box-sizing: border-box !important;
-		border-radius: 0 !important;
-		border: 12px solid transparent !important;
-		border-image: var(--lk-btn-stone) 32 fill / 12px stretch !important;
+		width: 48px !important;
+		height: 48px !important;
+		margin: 10px !important;
+		padding: 0 !important;
+		border: solid transparent !important;
+		border-width: 18px 20px !important;
+		border-image: var(--pl-stone) !important;
 		image-rendering: pixelated;
 		background: none !important;
-		box-shadow: none !important;
-		transition: none !important;
 	}
-
-	:global(.close-button::before),
-	:global(.close-button::after) {
+	:global(.close-button::before) {
 		content: '';
 		position: absolute;
 		left: 50%;
 		top: 50%;
-		width: 18px;
-		height: 3px;
+		width: 4px;
+		height: 4px;
+		margin: -2px;
 		background: var(--capo-gold-light);
+		box-shadow: 4px 4px 0 var(--capo-gold-light), 8px 8px 0 var(--capo-gold-light), -4px -4px 0 var(--capo-gold-light), -8px -8px 0 var(--capo-gold-light), 4px -4px 0 var(--capo-gold-light), 8px -8px 0 var(--capo-gold-light), -4px 4px 0 var(--capo-gold-light), -8px 8px 0 var(--capo-gold-light);
 	}
-
-	:global(.close-button::before) {
-		transform: translate(-50%, -50%) rotate(45deg);
-	}
-
-	:global(.close-button::after) {
-		transform: translate(-50%, -50%) rotate(-45deg);
-	}
-
 	:global(.close-button:hover) {
-		border-image-source: var(--lk-btn-stone-lit) !important;
+		border-image: var(--pl-stone-lit) !important;
 	}
 
-	/* Modal backdrop — warm near-black. Was a jungle shade carried over from
-	   GoBananas, which tinted every panel's surround green. */
+	/* behind a panel: the game itself, dimmed. It stays as sharp as it is, and so does the panel while it comes in. */
 	:global(.blur-layer) {
-		background-color: rgba(var(--capo-ink-deep-rgb), 0.78) !important;
+		background-color: rgba(var(--capo-ink-deep-rgb), 0.7) !important;
+		backdrop-filter: none !important;
+		-webkit-backdrop-filter: none !important;
+	}
+	:global(.top-layer) {
+		filter: none !important;
 	}
 
 	/* Content wrapper in modals (Buy Bonus, Bet Menu, Auto Spin, Settings…) */
@@ -431,82 +297,17 @@
 	:global(.ui-popup-standard-content-wrap) {
 		box-sizing: border-box !important;
 		background: none !important;
-		border: 24px solid transparent !important;
-		border-image: var(--lk-frame-panel) 32 fill / 24px stretch !important;
+		border: 48px solid transparent !important;
+		border-image: var(--pl-panel) !important;
 		image-rendering: pixelated;
 		border-radius: 0 !important;
-		padding: 0.6rem !important;
+		padding: 0 !important;
 		box-shadow: none !important;
-	}
-
-	/* Buy Bonus cards (components-ui-html/BonusCard.svelte → .bonus-card-wrap):
-	   the shared component paints a flat black panel, which read as unfinished
-	   next to the rest of the game. Gold-edged dark plate instead. */
-	:global(.bonus-card-wrap) {
-		background: linear-gradient(
-			165deg,
-			rgba(var(--capo-ink-rgb), 0.95) 0%,
-			rgba(var(--capo-ink-deep-rgb), 0.97) 100%
-		) !important;
-		border: 18px solid transparent !important;
-		border-image: var(--lk-frame-card) 32 fill / 18px stretch !important;
-		border-radius: 0 !important;
-		box-shadow: none !important;
-		transition: none !important;
-	}
-
-	:global(.bonus-card-wrap:hover) {
-		filter: brightness(1.12) !important;
-		box-shadow: 0 0 22px rgba(var(--capo-gold-rgb), 0.18) !important;
-	}
-
-	/* Buy Bonus cards enlarged 60%. The card's children (.title/.description/
-	   .price) carry no font-size of their own, so setting one on the wrap scales
-	   all of them by exactly the same factor and the original proportions are
-	   preserved. Dimensions and spacing are multiplied to match; the button's
-	   height rides a CSS variable and its label has an inline font-size, so both
-	   need naming explicitly. */
-	:global(.bonus-card-wrap) {
-		min-width: 248px !important;   /* 155 x 1.6 */
-		max-width: 288px !important;   /* 180 x 1.6 */
-		padding: 0.8rem !important;
-		gap: 0.8rem !important;
-		border-radius: 0 !important;
-		font-size: 1.6rem !important;
-	}
-
-	:global(.bonus-card-wrap .info) {
-		gap: 0.8em !important;
-	}
-
-	:global(.bonus-card-wrap .rectangle) {
-		--height-value: 3.2rem !important;
-	}
-
-	:global(.bonus-card-wrap span) {
-		font-size: 1.6rem !important;
-	}
-
-	/* card copy: title in banana gold, price in the brass used on the bet bar */
-	:global(.bonus-card-wrap .title) {
-		color: var(--capo-gold) !important;
-		font-weight: 800 !important;
-		letter-spacing: 0.04em !important;
-	}
-
-	:global(.bonus-card-wrap .price) {
-		color: var(--capo-bone) !important;
-		font-weight: 800 !important;
-		text-shadow: 0 0 10px rgba(var(--capo-gold-rgb), 0.45) !important;
-	}
-
-	:global(.bonus-card-wrap .description) {
-		color: rgba(var(--capo-bone-rgb), 0.72) !important;
 	}
 
 	/* Scrollbars */
 	:global(::-webkit-scrollbar) {
-		width: 6px;
+		width: 8px;
 	}
 	:global(::-webkit-scrollbar-track) {
 		background: var(--capo-ink-deep);

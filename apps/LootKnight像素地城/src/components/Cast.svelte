@@ -1,10 +1,13 @@
 <script lang="ts">
 	import { MainContainer } from 'components-layout';
 
+	import { stateModal } from 'state-shared';
+
 	import { getContext } from '../game/context';
 	import { hudLayout } from '../game/hudLayout';
 	import { barFootprint } from '../game/barFootprint.svelte';
-	import { stateGame, housingInkRight, housingInkBottom } from '../game/stateGame.svelte';
+	import { stateGame, housingInkRight, housingInkBottom, type CastCue } from '../game/stateGame.svelte';
+	import type { CastAct, CastCueSpec } from '../game/castActs';
 	import PixelFigure from './PixelFigure.svelte';
 
 	/**
@@ -87,31 +90,67 @@
 		return { show: bandPx >= MIN_BAND, left, right, inkRight, inkBottom: housingInkBottom(), foot, maxHeight: Math.min(main.height * MAX_HEIGHT, foot - main.height * 0.03), topLimit };
 	});
 
-	// 12-05: the spin's `watch` holds a ready pose (it played the 0.5 s small reaction and twitched back on the stop);
-	// Small wins use their own short reaction.
-	// 12-19 (「角色動作可以慢一點，讓畫面流暢」): every drawing of the side figure holds 25% longer
-	const CAST_RATE = 0.8;
-	const action = $derived(
-		stateGame.castReaction.kind === 'winBig' ? 'celebrate'
-		: stateGame.castReaction.kind === 'winSmall' ? 'react'
-		: stateGame.castReaction.kind === 'watch' ? 'watch'
-		: stateGame.castReaction.kind === 'teaseLost' ? 'sigh'
-		: 'idle',
-	);
+	// 12-25: what each cue plays is castActs.ts; `at` is the moment its key belongs on (a beat), `then` what follows it
+	// 12-26: a list is taken in turn. The boss is on the other side: what the player wins is his loss, and it shows
+	type Acting = Record<CastCue, CastAct | readonly CastAct[]>;
+	const ACT: Record<'driver' | 'rival', Acting> = {
+		driver: {
+			idle: 'rest', watchEnd: 'rest', enter: 'show', watch: 'watch', teaseLost: 'sigh', winSmall: 'cut', winBig: ['jump', 'boast'],
+			dash: 'charge', duel: 'startle', duelWon: 'charge', duelLost: 'dread', nothing: 'scoff',
+		},
+		rival: {
+			idle: 'rest', watchEnd: 'rest', enter: 'show', watch: 'watch', teaseLost: 'scoff', winSmall: 'cut', winBig: ['fume', 'boast', 'jump'],
+			dash: 'charge', duel: 'startle', duelWon: 'dread', duelLost: 'boast', nothing: 'scoff',
+		},
+	};
+	const actOf = (kind: CastCue, turn: number): CastAct => {
+		const act = ACT[who][kind];
+		return typeof act === 'string' ? act : act[turn % act.length];
+	};
+	/**
+	 * One art pixel of the figure is a whole number of device pixels, like every other dot on the screen (12-26, after
+	 * "low quality asset": at 2.7 of them, some of its pixels came out 2 wide and some 3). Under three the step would
+	 * cost too much height, and the screen is a phone's.
+	 */
+	const GRID = { w: 112, h: 160 } as const; // PixelFigure's idle grid
+	const figureHeight = $derived.by(() => {
+		const scale = context.stateLayoutDerived.mainLayout().scale * (typeof devicePixelRatio === 'number' ? devicePixelRatio : 1);
+		const dot = Math.min(Math.min(place.maxHeight, place.foot - place.topLimit) / GRID.h, (place.right - place.left) / GRID.w) * scale;
+		const whole = dot >= 3 ? Math.floor(dot + 0.15) : dot;
+		return (whole / scale) * GRID.h;
+	});
+	/** the figure steps in once the transition's cover has cleared */
+	const held = $derived(stateGame.castReaction.kind === 'enter' && stateGame.sceneCovered);
+	const acts = $derived.by((): CastCueSpec[] => {
+		if (held) return [{ act: 'rest' }];
+		const { kind, at, quick, then, turn = 0 } = stateGame.castReaction;
+		return [{ act: actOf(kind, turn), at, quick }, ...(then ? [{ act: actOf(then.kind, turn), at: then.at, quick }] : [])];
+	});
+
+	// 2027-01-01: nobody has pressed anything for a while: a remark to himself, three at most, further and further apart
+	const IDLE_TALK_MS = [24000, 55000, 110000];
+	const alone = $derived(place.show && !stateGame.featureSplashShow && !context.stateLayout.showLoadingScreen && !stateModal.modal && context.stateXstateDerived.isIdle());
+	$effect(() => {
+		if (!alone) return;
+		const timers = IDLE_TALK_MS.map((ms) =>
+			setTimeout(() => document.visibilityState === 'visible' && context.eventEmitter.broadcast({ type: 'soundVoice', cue: 'idle' }), ms),
+		);
+		return () => timers.forEach(clearTimeout);
+	});
 </script>
 
 <MainContainer>
 	{#if place.show && !stateGame.featureSplashShow}
+		{#key who}
 		<PixelFigure
 			{who}
 			x={(place.left + place.right) / 2}
 			y={place.foot}
-			width={place.right - place.left}
-			height={Math.min(place.maxHeight, place.foot - place.topLimit)}
-			{action}
-			seq={stateGame.castReaction.seq}
+			height={figureHeight}
+			{acts}
+			seq={held ? -1 : stateGame.castReaction.seq}
 			fx
-			rate={CAST_RATE}
 		/>
+		{/key}
 	{/if}
 </MainContainer>

@@ -72,6 +72,20 @@ export type SoundEffectName =
 	| 'sfx_convert_seal'
 	// a new WILD settling with weight (boardKick, 11-27): the merged-block stop, lower
 	| 'sfx_wild_land'
+	// 12-25: a merging block beats while it spins on (WideReels), and the last beat before it lands
+	| 'sfx_merge_beat'
+	// 12-25: the hits that carry the beat (design/build_beat_audio.py). windup: the swell that ends where the next hit
+	// begins; ladder_hit: the new multiplier struck; plus_three: 1-2-3 and the light on the rung; tier_hit: under each
+	// step of the big win and the free games' trigger; count_pickup: the two notes leading into the next step;
+	// count_end: the total stands
+	| 'sfx_windup'
+	| 'sfx_ladder_hit'
+	| 'sfx_plus_three'
+	| 'sfx_tier_hit'
+	| 'sfx_count_pickup'
+	| 'sfx_count_end'
+	// the WILDs' points dropping into the ladder's meter
+	| 'sfx_points_land'
 	// the velvet curtains over the converting cards (2026-11-27, WildTransfer): one swish per
 	// ring of curtains drawn shut, brighter as the ring spreads; swept open on a gold, parted on a hold
 	| 'sfx_drape_shut_1'

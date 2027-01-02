@@ -1,0 +1,16 @@
+l1.png
+size:981,428
+filter:Linear,Linear
+pma:false
+plate
+bounds:2,2,292,315
+glow
+bounds:296,2,256,256
+glyph
+bounds:554,2,262,234
+moth_wing_l
+bounds:818,2,80,126
+moth_wing_r
+bounds:900,2,79,112
+moth_body
+bounds:2,319,68,107

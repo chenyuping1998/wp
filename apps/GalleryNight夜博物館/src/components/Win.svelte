@@ -4,7 +4,8 @@
 	export type EmitterEventWin =
 		| { type: 'winShow' }
 		| { type: 'winHide' }
-		| { type: 'winUpdate'; amount: number; winLevelData: WinLevelData };
+		/** slamAt: the beat the banner lands on (performance.now ms); its plate falls just before it */
+		| { type: 'winUpdate'; amount: number; winLevelData: WinLevelData; slamAt?: number };
 </script>
 
 <script lang="ts">
@@ -29,7 +30,8 @@
 	import { canvasLine, gameText } from '../game/i18nText';
 	import { getContext } from '../game/context';
 	import { stateGame } from '../game/stateGame.svelte';
-	import { musicClock } from '../game/musicClock';
+	import { moment, musicClock } from '../game/musicClock';
+	import { WIN_PLATE_FALL_S } from '../game/refTiming';
 	import { winLevelMap } from '../game/winLevelMap';
 	import type { SoundEffectName } from '../game/sound';
 	import symbolManifest from '../game/artBriefSymbols.json';
@@ -94,6 +96,10 @@
 	const CLIMB = ['big', 'superwin', 'mega', 'epic'];
 	const FLOOR: Record<string, number> = { big: 0, superwin: 50, mega: 100, epic: 200 };
 	const ALIAS_LEVEL: Record<string, number> = { big: 2, superwin: 3, mega: 4, epic: 5, max: 6 };
+	// 12-25 (user: tighter on the beat): the count starts HOLD_MS after the slam, and the steps were counted from
+	// there, so every tier after the first came 90 ms behind its beat. They are counted from the slam now, and the
+	// total stands on a beat too.
+	const HOLD_MS = 90;
 	type Climb = { tiers: string[]; knots: number[]; duration: number; toMax: boolean };
 	let climb = $state<Climb>({ tiers: ['big'], knots: [0], duration: 0, toMax: false });
 	const planClimb = (data: WinLevelData): Climb => {
@@ -103,10 +109,38 @@
 		const beat = musicClock.beat();
 		const seg = beat ? beat * 2 : 1.2;
 		const steps = tiers.length - 1 + (toMax ? 1 : 0);
-		const duration = steps ? Math.max(data.presentDuration, (steps + 1) * seg * 1000) : data.presentDuration;
-		// the share of the count at which each tier takes over
-		const knots = tiers.map((_, k) => (k * seg * 1000) / duration);
+		const least = steps ? Math.max(data.presentDuration, (steps + 1) * seg * 1000) : data.presentDuration;
+		// whole beats (BIG alone: a bar of the base tune, four beats of the free games')
+		const end = beat ? Math.round(least / (beat * 1000)) * beat * 1000 : least;
+		const duration = end - HOLD_MS;
+		// the share of the count at which each tier takes over (half a frame early: a step shows on the next frame)
+		const knots = tiers.map((_, k) => (k ? (k * seg * 1000 - HOLD_MS - 8) / duration : 0));
 		return { tiers, knots, duration, toMax };
+	};
+	/**
+	 * 12-25: two notes lead from each step into the next, on the last two thirds of the beat before it: da-da-DUM, the
+	 * same figure the reels stop in, a step higher each time, and once more into the total. (Nothing to lead into
+	 * without the music's own time.) The coins under the count grow with the tiers.
+	 */
+	const PICKUP_NOTES = [[-5, 0], [0, 3], [3, 7], [7, 10], [10, 12]];
+	let slamAt = 0;
+	let counting = false;
+	let bannerRun = 0;
+	const leadOn = (index: number) => {
+		if (!counting) return;
+		context.eventEmitter.broadcast({ type: 'soundLoop', name: 'sfx_bigwin_coinloop', gain: 0.72 + 0.1 * index });
+		const beat = musicClock.beat();
+		if (!beat) return;
+		const next = index + 1 < climb.tiers.length ? (index + 1) * beat * 2 : (climb.duration + HOLD_MS) / 1000;
+		const left = next - (performance.now() - slamAt) / 1000;
+		[2 / 3, 1 / 3].forEach((before, i) => {
+			const delay = left - before * beat;
+			if (delay < 0) return;
+			context.eventEmitter.broadcast({
+				type: 'soundOnce', name: 'sfx_count_pickup', delay,
+				gain: (0.8 + 0.25 * i) * (0.85 + 0.05 * index), rate: 2 ** (PICKUP_NOTES[Math.min(index, PICKUP_NOTES.length - 1)][i] / 12),
+			});
+		});
 	};
 	/** where the count is (0..1 of the paid amount) → the tier on the banner and the number to show */
 	const climbAt = (p: number, paid: number) => {
@@ -130,6 +164,8 @@
 		tierAt = fxNow;
 		const sfx = winLevelMap[ALIAS_LEVEL[alias] as keyof typeof winLevelMap]?.sound?.sfx;
 		if (sfx) context.eventEmitter.broadcast({ type: 'soundOnce', name: sfx as SoundEffectName });
+		const index = climb.tiers.indexOf(alias);
+		if (index > 0) leadOn(index);
 	};
 
 	let show = $state(false);
@@ -211,11 +247,13 @@
 	let fxRaf = 0;
 	let burstShown = $state(false);
 	let nextBurstAt = 0;
+	/** seconds from the banner's first frame to its slam (12-25): the scene closes in and the plate falls over them */
+	let landS = 0;
 
-	const startBannerFx = () => {
+	const startBannerFx = (lead: number) => {
 		cancelAnimationFrame(fxRaf);
-		nextBurstAt = 0;
-		burstShown = true;
+		landS = lead;
+		nextBurstAt = lead;
 		const start = performance.now();
 		const tick = (now: number) => {
 			fxNow = (now - start) / 1000;
@@ -262,19 +300,21 @@
 	const bannerPose = $derived.by(() => {
 		const rest = { scale: 1, sx: 1, sy: 1, rot: 0, dx: 0, dy: 0 };
 		if (fxNow < 0) return rest;
-		const t = fxNow - 0.12;
+		const t = BANNER_THEME === 'gallery' ? fxNow - (landS - WIN_PLATE_FALL_S) : fxNow - 0.12;
 		if (t < 0) return { ...rest, scale: 0 };
 		const since = tierAt >= 0 ? fxNow - tierAt : 9;
 		const breath = 1 + 0.012 * Math.sin(t * 3.2);
 		const H = textBlock.plateH;
 		if (BANNER_THEME === 'gallery') {
-			// lowered on its top edge: drops in from above, then a damped swing about the nail
-			const drop = t < 0.32 ? (1 - (1 - t / 0.32) ** 3) : 1;
-			const swingT = since < 1.6 ? since : t - 0.32;
-			const amp = since < 1.6 ? 0.07 : 0.11;
-			const r = swingT > 0 ? amp * Math.exp(-2.6 * swingT) * Math.sin(swingT * 7.5) : 0;
+			// a painting dropped onto its nail: 12-25 it falls (it used to ease in), is caught on the slam's beat, the
+			// wire gives a little and takes it back up, and it swings out. A tier step jolts it on the nail again.
+			const u = Math.min(1, t / WIN_PLATE_FALL_S);
+			const swingT = since < 1.6 ? since : t - WIN_PLATE_FALL_S;
+			const first = since >= 1.6;
+			const r = swingT > 0 ? (first ? 0.11 : 0.085) * Math.exp(-2.6 * swingT) * Math.sin(swingT * 7.5) : 0;
+			const give = swingT > 0 ? (first ? 0.16 : 0.09) * Math.exp(-9 * swingT) * Math.sin(swingT * 26) : 0;
 			const py = -H / 2;
-			return { scale: breath, sx: 1, sy: 1, rot: r, dx: py * Math.sin(r), dy: -(1 - drop) * H * 2.2 + py * (1 - Math.cos(r)) };
+			return { scale: breath, sx: 1, sy: 1, rot: r, dx: py * Math.sin(r), dy: -(1 - u * u) * H * 3.2 + give * H + py * (1 - Math.cos(r)) };
 		}
 		if (BANNER_THEME === 'fjord') {
 			// falls (ease-in), lands with a squash and a little rebound, rigid
@@ -303,6 +343,8 @@
 		},
 		winHide: () => {
 			show = false;
+			counting = false;
+			bannerRun += 1;
 			stateGame.winCelebrationShow = false;
 			stopBannerFx();
 		},
@@ -312,29 +354,40 @@
 			winLevelData = emitterEvent.winLevelData;
 			climb = planClimb(emitterEvent.winLevelData);
 			tierAt = -1;
+			slamAt = emitterEvent.slamAt ?? performance.now();
 			if (emitterEvent.winLevelData.type === 'big') {
-				startShake();
-				startImpact();
-				startBannerFx();
-				// 11-28: the plate lands with its game's sound (Lumina: a sticker's slap / a hung frame's creak / the anvil)
-				context.eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_theme_banner', delay: BANNER_THEME === 'fjord' ? 0.36 : BANNER_THEME === 'gallery' ? 0.14 : 0.28 });
+				const lead = Math.max(0, (slamAt - performance.now()) / 1000);
+				startBannerFx(lead);
+				const run = ++bannerRun;
+				void moment(slamAt).then((left) => {
+					if (run !== bannerRun || !show) return;
+					burstShown = true;
+					startShake();
+					startImpact();
+					context.eventEmitter.broadcast({ type: 'soundOnce', name: winLevelMap[2].sound?.sfx as SoundEffectName, delay: left });
+					// 11-28: the plate lands with its game's sound (Lumina: a sticker's slap / a hung frame's creak / the anvil)
+					context.eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_theme_banner', delay: left + (BANNER_THEME === 'fjord' ? 0.36 : BANNER_THEME === 'gallery' ? 0 : 0.28) });
+					counting = true;
+					leadOn(0);
+				});
 			}
 			await waitForResolve((resolve) => (oncomplete = resolve));
 		},
 	});
 </script>
 
-<FadeContainer {show}>
+<!-- in by the slam: it opens WIN_PLATE_FALL_S before it -->
+<FadeContainer {show} duration={show ? 260 : 400}>
 	{#if winLevelData}
 		{@const isBigWin = winLevelData.type === 'big'}
 		{@const duration = isBigWin ? climb.duration : winLevelData.presentDuration}
-		<WinCountUpProvider {amount} {duration} oncomplete={() => {context.eventEmitter.broadcast({type:"soundCountUpEnd",skipped:countWasSkipped});onCountUpComplete();}}>
+		<WinCountUpProvider {amount} {duration} oncomplete={() => {counting=false;context.eventEmitter.broadcast({type:"soundCountUpEnd",skipped:countWasSkipped,land:isBigWin&&!climb.toMax});onCountUpComplete();}}>
 			{#snippet children({ countUpAmount, startCountUp, finishCountUp, countUpCompleted })}
 				<OnMount
 					onmount={async () => {
 						// impact hold: freeze a few frames under the white flash before
 						// the numbers start rolling
-						if (isBigWin) await waitForTimeout(90);
+						if (isBigWin) await moment(slamAt + HOLD_MS);
 						await startCountUp();
 						// the 10x rung counts (duration > 0) and lands on a pop
 						const isCountUp = !isBigWin && duration > 0;
@@ -416,7 +469,14 @@
 				<PressToContinue
 					showLabel={false}
 					position="betweenBoardAndBottom"
-					onpress={() => {if(countUpCompleted)oncomplete();else{countWasSkipped=true;finishCountUp();}}}
+					onpress={() => {
+						// a press while the plate is still falling has no count to finish yet
+						if (countUpCompleted) oncomplete();
+						else if (!isBigWin || performance.now() > slamAt + HOLD_MS + 20) {
+							countWasSkipped = true;
+							finishCountUp();
+						}
+					}}
 				/>
 			{/snippet}
 		</WinCountUpProvider>

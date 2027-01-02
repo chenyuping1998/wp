@@ -1,8 +1,12 @@
-import { flashScene } from './boardKick.svelte';
+import { flashScene, kickLand } from './boardKick.svelte';
 import { waveBoard } from './boardWave.svelte';
 import { pulseCell } from './symbolPulse.svelte';
 import { sceneCue } from './sceneEvents';
-import { musicClock } from './musicClock';
+import { BPM, moment, musicClock } from './musicClock';
+import symbolManifest from './artBriefSymbols.json';
+import { reelRhythm } from './reelRhythm';
+import { lastBefore, neighbour } from './bookPlace';
+import { startSpraySpinPush } from 'utils-slots';
 import { armWinFly, disarmWinFly, flyProbes } from './winFly.svelte';
 import _ from 'lodash';
 
@@ -16,8 +20,8 @@ import { winLevelMap, withMaxWin, type WinLevel, type WinLevelData } from './win
 import { stateGame, stateGameDerived, type CastCue } from './stateGame.svelte';
 import type { BookEvent, BookEventOfType, BookEventContext, RevealBar } from './typesBookEvent';
 import type { Position, RawSymbol } from './types';
-import { BOARD_DIMENSIONS, INITIAL_BOARD, SYMBOL_SIZE } from './constants';
-import { REF_TIMING } from './refTiming';
+import { BOARD_DIMENSIONS, INITIAL_BOARD, SCATTER_LAND_SOUND_MAP, SYMBOL_SIZE } from './constants';
+import { LINE_LEAD, REF_TIMING, WINDUP_S, WIN_PLATE_FALL_S } from './refTiming';
 import { boardSeed, seededRandom } from './seeded';
 import { planMerge } from './mergePath';
 import { featureScaled } from './timeScale';
@@ -54,6 +58,26 @@ const cue = (kind: CastCue) => {
 	stateGame.castReaction = { kind, seq: stateGame.castReaction.seq + 1 };
 };
 
+/**
+ * 12-25 (user: the rhythm tighter on the beat): what follows the reels comes in on the music. The last reel now
+ * lands on a beat (reelRhythm.ts), and the pay used to start after two fixed pauses, 1.8 s later and anywhere in the
+ * bar; now its first line is the first beat after the board has settled — the very next one at normal speed — so
+ * landing and pay are one phrase. Turbo takes the half beats.
+ */
+const afterReels = () => (stateBet.isTurbo ? { min: 0.36, beats: 0.5 } : { min: 0.55, beats: 1 });
+/** seconds to the beat the next act of the round comes in on: straight from the reels, or after a conversion or the ladder */
+const untilNextAct = (fromReels: boolean) => {
+	const { min, beats } = afterReels();
+	return fromReels ? reelRhythm.untilBeatAfterLastHit(min, beats) : 0.25 + musicClock.untilNextAfter(0.25, beats);
+};
+/** the board alone on screen before the round goes on, when nothing on it pays or converts (s) */
+const quietBoard = () => (stateBet.isTurbo ? 0.12 : 0.26);
+
+/** the free-game trigger's phrase, in beats of the base tune from its bell; flourish: when the figure's gesture peaks (s into its clip) */
+const TRIGGER = { answers: 5, burst: 3, curtain: 2, flourish: 1.98 };
+/** what starts before the big win's slam (s): the figure's cheer up to its peak, the plate's fall */
+const WIN_RUN_UP = { cheer: 0.4, plate: WIN_PLATE_FALL_S };
+
 // The win lines of the round's last winInfo, kept so the board can keep showing
 // them while it sits idle waiting for the next spin. playBet owns the replay.
 export type WinLineDatum = {
@@ -70,10 +94,10 @@ export const clearLastWinLines = () => {
 	lastWinLines = [];
 };
 
-const winLevelSoundsPlay = ({ winLevelData }: { winLevelData: WinLevelData }) => {
+const winLevelSoundsPlay = ({ winLevelData, delay = 0 }: { winLevelData: WinLevelData; delay?: number }) => {
 	if (winLevelData?.alias === 'max') eventEmitter.broadcastAsync({ type: 'uiHide' });
 	if (winLevelData?.sound?.sfx) {
-		eventEmitter.broadcast({ type: 'soundOnce', name: winLevelData.sound.sfx });
+		eventEmitter.broadcast({ type: 'soundOnce', name: winLevelData.sound.sfx, delay });
 	}
 	if (winLevelData?.type === 'big' || (winLevelData?.presentDuration ?? 0) > 0) {
 		eventEmitter.broadcast({ type: 'soundLoop', name: 'sfx_bigwin_coinloop' });
@@ -135,12 +159,6 @@ const animateSymbols = async ({ positions }: { positions: Position[] }) => {
 	});
 };
 
-/** The reveal this event belongs to: the nearest one before it in the book. */
-const revealBefore = (bookEvents: BookEvent[], index: number) =>
-	_.findLast(bookEvents.slice(0, index), (event) => event.type === 'reveal') as
-		| BookEventOfType<'reveal'>
-		| undefined;
-
 export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContext> = {
 	reveal: async (bookEvent: BookEventOfType<'reveal'>, { bookEvents }: BookEventContext) => {
 		const isBonusGame = checkIsMultipleRevealEvents({ bookEvents });
@@ -161,7 +179,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 
 		// One event ahead: does this spin convert? (SPEC §2.3 — the forecast IS
 		// the promise of a WILD, so it can only be shown when one is coming.)
-		const next = bookEvents[bookEvent.index + 1];
+		const next = neighbour(bookEvents, bookEvent, 1);
 		const transfer = next && next.type === 'wildTransfer' ? next.positions : null;
 		stateGame.pendingTransfer = transfer;
 
@@ -171,7 +189,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 					forecastFired = true;
 					cue('transIn');
 					eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_anticipation' });
-				}, scaled(sec(REF_TIMING.transStart)))
+				}, scaled(sec(stateBet.isTurbo ? 0.1 : REF_TIMING.transStart)))
 			: undefined;
 
 		// Blocks merge DURING the spin (SPEC §2.2): the path is seeded by the
@@ -200,6 +218,12 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		// of the board) and looks back up once they have all landed
 		const watch = flyProbes.board?.((BOARD_DIMENSIONS.x * SYMBOL_SIZE) / 2, BOARD_DIMENSIONS.y * SYMBOL_SIZE * 0.6).p ?? null;
 		if (watch) stateGame.castFocus = watch;
+		// 12-25: a free spin starts like a press does — the push and the whoosh with its reels' own wind-up
+		// (stateGame COLD_START). They used to be at full speed in one frame, without a sound.
+		if (isBonusGame && bookEvent.gameType === 'freegame') {
+			startSpraySpinPush(stateBet.isTurbo);
+			eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_btn_spin', gain: 0.8 });
+		}
 		await stateGameDerived.enhancedBoard.spin({
 			revealEvent: {
 				...bookEvent,
@@ -233,22 +257,37 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			bars: transfer ? preTransferBars(bookEvent.bars, bookEvent.board) : barsWithFrom(bookEvent.bars, bookEvent.board),
 		});
 		eventEmitter.broadcast({ type: 'soundScatterCounterClear' });
-		await pause(sec(REF_TIMING.showBoard));
+		// a win or a conversion waits for its own beat (winInfo / wildTransfer below)
+		if (next?.type !== 'winInfo' && next?.type !== 'wildTransfer') await pause(sec(quietBoard()));
 	},
 
 	wildTransfer: async (bookEvent: BookEventOfType<'wildTransfer'>, { bookEvents }: BookEventContext) => {
 		if (bookEvent.positions.length === 0) return;
 		// Reels stopped: the character leaps and dissolves into the swarm, the
 		// swarm covers every person cell from a (seeded) random one outward.
+		// 12-25: timed backwards from the beat it lands on. The light needs 0.36-0.56 s to the board; what is left over
+		// goes into the wind-up (CastAlchemy draws it out), never into a pause after the throw.
+		const throwS = REF_TIMING.transOutDissolve;
+		const quickest = throwS + 0.36;
+		let impact = quickest + (musicClock.running() ? musicClock.untilNextAfter(quickest, stateBet.isTurbo ? 0.5 : 1) : 0.1);
+		if (impact > 1.2) impact = quickest + musicClock.untilNextAfter(quickest, 0.5);
+		const release = Math.max(throwS, impact - 0.56);
+		const thrownAt = performance.now();
+		stateGame.castThrow = { at: thrownAt, release };
 		cue('transOut');
-		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_scatter_win_v2' });
+		// 12-25: it opened with a bang while the figure was still winding up. A swell now, ending where the light leaves
+		// the lamp; the bang is the light striking the board, on the beat (CastStream).
+		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_windup', delay: Math.max(0, release - WINDUP_S) });
 		// round 28: the cards about to be touched pop once together as the figure casts, so the player
 		// sees which ones the magic is for before the cover lands on them (symbolPulse)
 		for (const p of bookEvent.positions)
 			for (let i = 0; i < p.size; i++)
 				for (let j = 0; j < p.size; j++)
 					if (p.row + j >= 0 && p.row + j < BOARD_DIMENSIONS.y) pulseCell(p.reel + i, p.row + j);
-		await pause(sec(REF_TIMING.transOutDissolve));
+		await waitForTimeout(release * 1000);
+		// the light leaves from where the lamp really is: wait for the figure's own release (a frame or two)
+		for (let n = 0; n < 5 && !(stateGame.castRelease && stateGame.castRelease.at >= thrownAt); n++) await waitForTimeout(12);
+		const flight = Math.max(0.2, impact - (performance.now() - thrownAt) / 1000);
 
 		// 11-29 (user: the cast should not hit just one of the cards — it hits the board's centre, and the
 		// conversions start from there one by one): the cast lands mid-board and leaves its hub there (CastStream);
@@ -256,33 +295,30 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		const centre = { reel: (BOARD_DIMENSIONS.x - 1) / 2, row: (BOARD_DIMENSIONS.y - 1) / 2 };
 		// the swarm flies from the prop to that cell first, and only then spreads:
 		// the player sees the character cause the conversion (11-23)
-		await eventEmitter.broadcastAsync({ type: 'wildTransferCast', centre });
+		await eventEmitter.broadcastAsync({ type: 'wildTransferCast', centre, flight });
 
 		await eventEmitter.broadcastAsync({ type: 'wildTransferCover', positions: bookEvent.positions, centre });
 
 		// Everything is hidden: put the real (converted) board under the fog.
-		const reveal = revealBefore(bookEvents, bookEvent.index);
+		const reveal = lastBefore(bookEvents, bookEvent as BookEvent, 'reveal');
 		if (reveal) {
 			stateGameDerived.enhancedBoard.settle(reveal.board);
 			eventEmitter.broadcast({ type: 'blocksSwap', bars: barsWithFrom(reveal.bars, reveal.board) });
 		}
 		await eventEmitter.broadcastAsync({ type: 'wildTransferReveal' });
-		cue('transBack');
-		// the figure answers the outcome (CastAlchemy queues it behind trans_back). A beat
-		// later, not in this tick: two cues in one tick collapse into the last one.
+		// the figure answers the outcome at once, out of its conducting stance (CastAlchemy)
 		// round 24: the answer scales with the haul — three or more WILDs and the nod runs on into the cheer
 		const wilds = bookEvent.positions.filter((p) => p.success).length;
 		const outcome: CastCue = wilds >= 3 ? 'convertGreat' : wilds > 0 ? 'convertYes' : 'convertNo';
 		// a big haul stirs the whole room too (sceneEvents.sceneCue, round 25)
 		if (wilds >= 3) sceneCue();
-		setTimeout(() => cue(outcome), 120);
+		cue(outcome);
 		stateGame.pendingTransfer = null;
 		await pause(sec(REF_TIMING.wildOut[stateGame.gameType === 'freegame' ? 'freegame' : 'basegame']));
 	},
 
 	bloodPoints: async (bookEvent: BookEventOfType<'bloodPoints'>) => {
 		stateGame.ladder.points = bookEvent.points;
-		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_multiplier_landing' });
 		await eventEmitter.broadcastAsync({
 			type: 'pointsFly',
 			positions: bookEvent.positions,
@@ -298,14 +334,12 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		// giant "xN" rises (SPEC §2.5).
 		if (!stateGame.featureStarted) return;
 		cue('ladder');
-		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_winlevel_nice' });
 		await eventEmitter.broadcastAsync({ type: 'ladderStep', mult: bookEvent.globalMult });
 	},
 
 	freeSpinRetrigger: async (bookEvent: BookEventOfType<'freeSpinRetrigger'>) => {
 		// +3 spins from the ladder, never from scatters: "+3 FREE SPINS" over the
 		// board, the fireball hits the ladder, the vial resets (SPEC §2.5).
-		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_superfreespin' });
 		await eventEmitter.broadcastAsync({ type: 'ladderPlus', totalFs: bookEvent.totalFs });
 		eventEmitter.broadcast({
 			type: 'freeSpinCounterUpdate',
@@ -315,7 +349,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		stateUi.freeSpinCounterTotal = bookEvent.totalFs;
 	},
 
-	winInfo: async (bookEvent: BookEventOfType<'winInfo'>) => {
+	winInfo: async (bookEvent: BookEventOfType<'winInfo'>, { bookEvents }: BookEventContext) => {
 		// the line values fly into the WIN meter, never past what these lines pay (game/winFly.svelte.ts)
 		armWinFly(bookEvent.wins.reduce((sum, win) => sum + (win.win ?? 0), 0));
 		stateGame.currentWinTotal = bookEvent.totalWin;
@@ -332,7 +366,10 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		else if (odds <= 15) reaction = random() < 0.5 ? 'win025' : 'win02';
 		else if (odds < 25) reaction = random() < 0.5 ? 'win025' : 'win03';
 
-		await pause(sec(REF_TIMING.scoreDelay));
+		const beat = untilNextAct(neighbour(bookEvents, bookEvent, -1)?.type === 'reveal');
+		// the first line's light needs its run-up before that beat (WinLines)
+		const lead = (LINE_LEAD * (musicClock.beat() ?? REF_TIMING.scoreShowDuration)) / (stateBet.isTurbo && stateBet.turboLevel !== 2 ? 2 : 1);
+		await pause(sec(Math.max(0, beat - lead)));
 		if (reaction) cue(reaction);
 		else if (odds < 2) stateGame.castImpulse = { kind: 'nod', seq: stateGame.castImpulse.seq + 1 };
 
@@ -355,23 +392,51 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		stateBet.winBookEventAmount = bookEvent.amount;
 	},
 
-	freeSpinTrigger: async (bookEvent: BookEventOfType<'freeSpinTrigger'>) => {
-		cue('trigger');
+	freeSpinTrigger: async (bookEvent: BookEventOfType<'freeSpinTrigger'>, { bookEvents }: BookEventContext) => {
 		lastWinLines = [];
-		eventEmitter.broadcast({ type: 'soundStop', name: 'bgm_main' });
-		eventEmitter.broadcast({ type: 'soundFreeGameBell' });
+		// 12-25 (user: tighter on the beat, stronger): the trigger is one phrase in the music's own time, as long as before.
+		// On a beat the tune stops dead, the hall's bell is struck and the rest of the board steps back. The Scatters
+		// answer one after another on the half beats, each a step higher and harder than the last. Three beats after the
+		// bell they all go off together, on the peak of the figure's flourish; two beats later the curtain.
+		const beat = 1000 * (musicClock.beat() ?? 60 / (BPM[symbolManifest.theme] ?? BPM.gallery).base);
+		const bellAt = performance.now() + 1000 * untilNextAct(neighbour(bookEvents, bookEvent, -1)?.type === 'reveal');
+		const burstAt = bellAt + TRIGGER.burst * beat;
+		const scatters = bookEvent.positions
+			.filter((p) => p.row >= 0 && p.row < BOARD_DIMENSIONS.y)
+			.sort((a, b) => a.reel - b.reel || a.row - b.row);
 
-		// SPEC §2.6, relative to the last castle landing: frames light at 1.5 s
-		// and burn, the drip falls at 4.0 s and the screen darkens.
-		await featurePause(sec(REF_TIMING.enterFeature.frameIn));
-		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_scatter_win_v2' });
-		eventEmitter.broadcast({ type: 'scatterBurst', positions: bookEvent.positions });
+		const toBell = await moment(bellAt);
+		eventEmitter.broadcast({ type: 'soundStop', name: 'bgm_main' });
+		eventEmitter.broadcast({ type: 'soundFreeGameBell', delay: toBell });
+		stateGame.spotCells = scatters.map(({ reel, row }) => ({ reel, row }));
+		void moment(burstAt - TRIGGER.flourish * 1000).then(() => cue('trigger'));
+
+		const steps = Math.min(TRIGGER.answers, scatters.length);
+		for (let k = 0; k < steps; k++) {
+			const left = await moment(burstAt - ((steps - k) * beat) / 2);
+			eventEmitter.broadcast({ type: 'soundOnce', name: SCATTER_LAND_SOUND_MAP[(TRIGGER.answers - steps + k + 1) as 1 | 2 | 3 | 4 | 5], delay: left });
+			eventEmitter.broadcast({ type: 'boardFrameImpact', strength: 0.1 + 0.05 * k });
+			scatters.forEach(({ reel, row }, i) => {
+				if (Math.floor((i * steps) / scatters.length) !== k) return;
+				// its own landing act once more (SymbolSprite), a pop, and the cards beside it feel it
+				const card = stateGame.board[reel]?.reelState.symbols[row];
+				if (card?.symbolState === 'static') card.symbolState = 'land';
+				pulseCell(reel, row);
+				kickLand(reel, row, 1, 0.3 + 0.08 * k);
+			});
+		}
+
+		const toBurst = await moment(burstAt);
+		stateGame.spotCells = [];
+		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_tier_hit', delay: toBurst });
+		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_scatter_win_v2', delay: toBurst });
+		eventEmitter.broadcast({ type: 'scatterBurst', positions: scatters });
+		eventEmitter.broadcast({ type: 'boardFrameImpact', strength: 0.8 });
 		// the room lights with the trigger (round 20)
 		flashScene(1.5);
 		waveBoard(1);
-		await animateSymbols({ positions: bookEvent.positions });
-		await featurePause(sec(1.0));
-		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_superfreespin' });
+		const [, toCurtain] = await Promise.all([animateSymbols({ positions: scatters }), moment(burstAt + TRIGGER.curtain * beat)]);
+		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_superfreespin', delay: toCurtain });
 		await eventEmitter.broadcastAsync({ type: 'uiHide' });
 		// Returns at FULL BLACK (Transition.svelte): the scene becomes the feature
 		// where the player cannot see it.
@@ -432,11 +497,13 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		stateGameDerived.enhancedBoard.settle(stateGameDerived.boardRaw());
 		eventEmitter.broadcast({ type: 'boardShow' });
 		await eventEmitter.broadcastAsync({ type: 'uiHide' });
+		// the panel comes in on a beat, and its count ends on one (FreeSpinOutro)
+		const delay = await moment(musicClock.nextAt(1));
 		eventEmitter.broadcast({ type: 'boardFrameGlowHide' });
 		eventEmitter.broadcast({ type: 'ladderHide' });
 		eventEmitter.broadcast({ type: 'freeSpinOutroShow' });
-		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_youwon_panel' });
-		winLevelSoundsPlay({ winLevelData });
+		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_youwon_panel', delay });
+		winLevelSoundsPlay({ winLevelData, delay });
 		await eventEmitter.broadcastAsync({
 			type: 'freeSpinOutroCountUp',
 			amount: bookEvent.amount,
@@ -466,22 +533,28 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		const winLevelData = withMaxWin(winLevelMap[bookEvent.winLevel as WinLevel], bookEvent.amount);
 		// Nothing under BIG gets a banner or a count-up (SPEC §2.7).
 		if (winLevelData.type !== 'big') return;
-		// the figure cheers with the banner (it used to stand still through it)
-		cue('winBig');
 		// Bring the whole board back up before the banner goes over it.
 		stateGame.winningCells = [];
-		// the banner slams in on the music's half-beat grid and climbs from BIG (Win.svelte)
-		const toGrid = musicClock.untilNext(0.5);
-		if (toGrid > 0) await waitForTimeout(toGrid * 1000);
+		// 12-25 (user: tighter on the beat): the slam is a beat of the music (a half beat in turbo), and everything runs
+		// up to it: the figure is already on its way into the cheer that peaks there, and the plate is on its way down
+		// and lands there. It used to start falling on the beat and hang there a third of a second later. Then it climbs
+		// from BIG, two beats a tier (Win.svelte).
+		const slamAt = musicClock.nextAt(stateBet.isTurbo ? 0.5 : 1, WIN_RUN_UP.cheer);
+		await moment(slamAt - WIN_RUN_UP.cheer * 1000);
+		cue('winBig');
+		await moment(slamAt - WIN_RUN_UP.plate * 1000);
+		if (winLevelData.alias === 'max') void eventEmitter.broadcastAsync({ type: 'uiHide' });
 		eventEmitter.broadcast({ type: 'winShow' });
-		winLevelSoundsPlay({ winLevelData: { ...winLevelData, sound: winLevelMap[2 as WinLevel].sound } as WinLevelData });
 		await eventEmitter.broadcastAsync({
 			type: 'winUpdate',
 			amount: bookEvent.amount,
 			winLevelData,
+			slamAt,
 		});
 		winLevelSoundsStop();
 		eventEmitter.broadcast({ type: 'winHide' });
+		// 12-25: the plate takes 0.4 s to fade; in the free games and on autoplay the next reels were already turning behind it
+		await waitForTimeout(240);
 	},
 
 	finalWin: async () => {
@@ -514,6 +587,10 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		if (lastFreeSpinTriggerEvent) await playBookEvent(lastFreeSpinTriggerEvent, { bookEvents });
 		if (lastUpdateFreeSpinEvent) playBookEvent(lastUpdateFreeSpinEvent, { bookEvents });
 		if (lastSetTotalWinEvent) playBookEvent(lastSetTotalWinEvent, { bookEvents });
+
+		// A replay (and a round resumed in the base game) starts before any free spin: no ladder and no flask yet. They used
+		// to come up over the base game (12-25), and the feature counted as already running when its trigger came.
+		if (!lastFreeSpinTriggerEvent) return;
 
 		// Rebuild the ladder a resumed round left off at.
 		const mult = lastGlobalMult?.globalMult ?? 1;

@@ -119,6 +119,7 @@
 	class={props.class}
 	width={size.w}
 	height={size.h}
+	style:--drawn={size.w}
 	style:aspect-ratio={`${size.w} / ${size.h}`}
 	style:transform={props.flip ? 'scaleX(-1)' : undefined}
 	role={props.label ? 'img' : undefined}

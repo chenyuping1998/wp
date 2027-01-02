@@ -1,0 +1,21 @@
+/** How far a plate's corners reach, across and down, in dots. Written by design/build_ui_kit.py. */
+export const KIT_PLATES = {
+	pl_panel: [24, 24],
+	pl_card: [16, 16],
+	pl_card_lit: [16, 16],
+	pl_well: [8, 8],
+	pl_well_lit: [8, 8],
+	pl_gold: [10, 9],
+	pl_gold_lit: [10, 9],
+	pl_gold_down: [10, 9],
+	pl_stone: [10, 9],
+	pl_stone_lit: [10, 9],
+	pl_stone_down: [10, 9],
+	pl_off: [10, 9],
+	pl_paper: [20, 20],
+	pl_ribbon: [26, 0],
+	pl_console: [44, 18],
+	pl_tag: [12, 12],
+	pl_track: [4, 4],
+	pl_track_fill: [2, 2],
+} as const;

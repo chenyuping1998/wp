@@ -125,6 +125,16 @@ export class CastActFx {
 				}
 			}
 		}
+		// 12-25: the lamp drinks the light in from the raise until the throw, breathing with the beat (the loop runs a
+		// beat a second), and flares with every stroke while the cards are turned
+		if (clip?.startsWith('trans_loop') || clip?.startsWith('trans_in')) {
+			const full = clip.startsWith('trans_loop') ? 1 : clamp01(time / Math.max(0.1, dur));
+			gathering = 0.65 * full;
+			env = full * (0.35 + 0.2 * (1 - (time % 1)) ** 2);
+		} else if (clip?.startsWith('trans_out') && spec && time < spec.release) {
+			gathering = 0.65 + 0.35 * clamp01(time / spec.release);
+			env = 0.35 + 0.65 * clamp01(time / spec.release) ** 2;
+		} else if (clip?.startsWith('trans_released')) env = 0.8 * this.figure.spark;
 		const idle = 0.14 + 0.05 * Math.sin(this.clock * 2.1);
 		// the core: brighter as it gathers, and tighter (the energy pulled in), wide again after the snap
 		this.core.position.set(tip.x, tip.y);

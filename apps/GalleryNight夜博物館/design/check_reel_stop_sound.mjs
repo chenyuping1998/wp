@@ -20,11 +20,16 @@ if (!/sfx_reel_stop: \{ name: 'reel_stop', volume: [0-9.]+, rate: 1 \}/.test(sou
 // design/generate_wild_alchemy_audio.py) instead of the stop pitched up 1.18x.
 // It still goes through the same 72ms audio-clock queue as the reel stops.
 if (!/sfx_reel_stop_tease: \{ name: 'reel_stop_block', volume: [0-9.]+, rate: 1 \}/.test(sound)) failures.push('block stop is not routed to reel_stop_block');
-if (!sound.includes('playReelStop(mapped.name, mapped.volume ?? 1, mapped.rate ?? 1)')) failures.push('block stop bypasses the reel-stop queue');
+if (!sound.includes('playReelStop(mapped.name, mapped.volume ?? 1, mapped.rate ?? 1, wait)')) failures.push('block stop bypasses the reel-stop queue');
+// 2026-12-25: the stops are placed on the music (game/reelRhythm.ts). What is left to a stop's beat travels with the
+// event and is spent on the audio clock, and the last reel has a stop of its own.
+if (!/const hit = reelRhythm\.hit\(reelIndex\);[\s\S]{0,900}delay: hit\.delay,/.test(callback)) failures.push('the stop does not carry its delay to the beat');
+if (!/if \(stop\?\.last\) playReelStop\('theme_stop_last', [0-9.]+, 1, wait\);/.test(sound)) failures.push('the last reel has no stop of its own');
+if (!/const when = Math\.max\(ctx\.currentTime \+ delay, nextReelStopTime\);/.test(sound)) failures.push('the delay is not spent on the audio clock');
 
 if (failures.length) {
 	console.error('FAIL: reel-stop sound contract');
 	failures.forEach((failure) => console.error(`  - ${failure}`));
 	process.exit(1);
 }
-console.log('OK: unified reel stops, one block-landing sound per merged block; 72ms collision spacing');
+console.log('OK: reel stops on the music, the last one its own, one block-landing sound per merged block; 72ms collision spacing');

@@ -1,0 +1,17 @@
+Use case: precise character re-pose, isolated game character cutout. Reference 1 is the approved knight: keep him exactly the same person and costume. Reference 2 is only for how his cape and gauntlets are drawn; ignore its background, emblems and lettering.
+
+KEEP: adult man, brown curled moustache, stubble, thick eyebrows, brown hair showing behind the helmet; silver-lavender plate armor with small brass rivets; open visor with four slots and a round brass hinge; swept teal plume in a brass collar; teal half-cape with a round brass clasp; navy cloth under the armor; brown leather belt with a square brass buckle; short broad sword with a brass guard and round pommel; pointed heater shield with a brass rim, deep teal field and one ivory four-point star. Same stout heroic proportions, same head size relative to the body.
+
+NEW POSE: he is SURFING HIS OWN SHIELD through the air, launched off a jump and flying toward the viewer and slightly toward screen left. The shield is under his boots like a sled, its pointed tip leading and tilted up toward the camera, so we clearly see its outer face: brass rim, teal field and the whole ivory star. The shield is strongly foreshortened and is the largest, nearest shape at the bottom of the picture. Above it he crouches low, knees bent wide and leaning into the ride, both boots standing on the hidden back side of the shield, toes just showing over its edge. His sword arm, on screen left, is thrown high above his head, sword pointing up and out to the upper left in triumph. His other hand, on screen right, grips a short brown leather strap fixed to the shield, pulled tight like a rein. Torso twisted, one shoulder toward the viewer, one clear diagonal from the shield tip up to the sword tip.
+
+FACE: head in three-quarter view toward screen left, eyes looking straight at the viewer. Huge delighted open-mouth grin with a clean single band of upper teeth, one eyebrow raised high, moustache tips blown back. Brave, cheeky and having the time of his life. Face fully visible: sword, arm, visor and plume never cover it.
+
+MOTION: plume, hair and cape all stream back toward the upper right in big simple S-shaped folds. The cape makes one large bold shape behind him, with open gaps between cape, raised arm and body so the outline reads instantly.
+
+STYLE: match reference 1. Premium 16-bit pixel-art illustration, large deliberate pixel clusters, hard stepped edges, dark navy-black outline, warm key light from the upper left, 2 to 3 values per material, bright clean colors. Must still read when shrunk to 150 px tall.
+
+OUTPUT: one character only, portrait canvas in the same proportions as reference 1, centered, whole figure and all props inside the canvas with clear margin on every side. Genuinely transparent background with clean hard outer edges.
+
+DO NOT ADD: scenery, ground, cast shadow, dust, water, sparks, speed lines, glow, second shield, second sword, extra arms or fingers, other people, frame, text or logo.
+
+Exact delivery aspect ratio is 1049:1500, or tightly equivalent, with at least 4% fully transparent margin all around. Keep clean opaque pixel clusters, with no semitransparent halo. Make the strap visibly connect the closed left gauntlet to the shield rim, and show both separate armored toes above the rim so the shield acts unmistakably as a board. One portrait image only.

@@ -4,13 +4,25 @@
 	export type EmitterEventSound =
 		| { type: 'soundMusic'; name: MusicName }
 		// delay: seconds on the audio clock (musicClock.untilNext, so it lands on the beat)
-		| { type: 'soundOnce'; name: SoundEffectName; forcePlay?: boolean; delay?: number }
-		| { type: 'soundLoop'; name: SoundEffectName }
+		// gain: this one play's own level; stop: a reel landing's place in the board's run (game/reelRhythm.ts)
+		| {
+				type: 'soundOnce';
+				name: SoundEffectName;
+				forcePlay?: boolean;
+				delay?: number;
+				gain?: number;
+				/** playback rate of this one play: a note of the sample's own, up or down */
+				rate?: number;
+				stop?: { accent: 'beat' | 'half' | 'pickup'; climb: number; last: boolean; size: number };
+		  }
+		| { type: 'soundLoop'; name: SoundEffectName; gain?: number }
 		| { type: 'soundStop'; name: SoundName }
 		| { type: 'soundFade'; name: SoundName; from: number; to: number; duration: number }
-		| { type: 'soundFreeGameBell' }
-		| { type: 'soundPayline'; phase: 'hit' | 'multiplier' | 'collect' }
-        | { type: 'soundCountUpEnd'; skipped:boolean }
+		| { type: 'soundFreeGameBell'; delay?: number }
+		// delay: seconds on the audio clock; line: which line of the volley; pace: lines per beat (WinLines)
+		| { type: 'soundPayline'; phase: 'hit' | 'multiplier' | 'collect'; delay?: number; line?: number; pace?: number }
+		// land: the total gets its own last hit (not when a MAX WIN banner lands with it)
+        | { type: 'soundCountUpEnd'; skipped:boolean; land?: boolean }
 		| { type: 'soundBigWinBlast' }
 		| { type: 'soundFrameBigLand' }
 		// The transition sweep. Was 'soundGrenadeBlast' — GoBananas' name for it;
@@ -98,7 +110,17 @@
 		| 'theme_link'
 		// 12-11（使用者：WILD 轉換先給布幕闔上的音效）：真的布料聲（Kenney CC0 cloth＋吊環，design/build_drape_audio.py）
 		| 'theme_drape_close'
-		| 'theme_drape_open';
+		| 'theme_drape_open'
+		// 12-25: the last reel's own stop, the drum under a merged block, and a block's beats while it spins on
+		| 'theme_stop_last'
+		| 'theme_stop_slam'
+		| 'theme_merge_beat'
+		// 12-25: the rest of the cues that carry the beat (design/build_beat_audio.py; sound.ts says what each is for)
+		| 'theme_windup'
+		| 'theme_ladder_hit'
+		| 'theme_plus3'
+		| 'theme_tier_hit'
+		| 'theme_count_end';
 
 	const CN_SFX_FILES: Record<CnSfxName, string> = {
 		btn: 'wild_alchemy/sfx/btn.wav',
@@ -121,7 +143,7 @@
 		theme_pay_multiplier: 'wild_alchemy/sfx/theme_pay_multiplier.wav',
 		theme_pay_collect: 'wild_alchemy/sfx/theme_pay_collect.wav',
 		theme_pay_stop: 'wild_alchemy/sfx/theme_pay_stop.wav',
-		feature_bell: 'wild_alchemy/sfx/feature_bell.m4a',
+		feature_bell: 'wild_alchemy/sfx/feature_bell.wav',
 		transition: 'wild_alchemy/sfx/transition.m4a',
 		fs_intro: 'wild_alchemy/sfx/fs_intro.m4a',
 		fs_outro: 'wild_alchemy/sfx/fs_outro.m4a',
@@ -149,6 +171,14 @@
 		theme_link: 'wild_alchemy/sfx/theme_link.wav',
 		theme_drape_close: 'wild_alchemy/sfx/theme_drape_close.wav',
 		theme_drape_open: 'wild_alchemy/sfx/theme_drape_open.wav',
+		theme_stop_last: 'wild_alchemy/sfx/theme_stop_last.wav',
+		theme_stop_slam: 'wild_alchemy/sfx/theme_stop_slam.wav',
+		theme_merge_beat: 'wild_alchemy/sfx/theme_merge_beat.wav',
+		theme_windup: 'wild_alchemy/sfx/theme_windup.wav',
+		theme_ladder_hit: 'wild_alchemy/sfx/theme_ladder_hit.wav',
+		theme_plus3: 'wild_alchemy/sfx/theme_plus3.wav',
+		theme_tier_hit: 'wild_alchemy/sfx/theme_tier_hit.wav',
+		theme_count_end: 'wild_alchemy/sfx/theme_count_end.wav',
 	};
 
 	// Broadcast names → this set.
@@ -168,14 +198,24 @@
 		// 2026-11-28 Lumina cues: the figure's cast leaving the prop, the way back from the free games, the big-win plate landing, the hearth roaring
 		sfx_theme_cast: { name: 'theme_cast', volume: 0.7 },
 		// 11-29: each card linked from the centre hub (WildTransfer → CastStream)
-		sfx_theme_link: { name: 'theme_link', volume: 0.55 },
+		// 12-25: well under the golds: it falls between them, and at the old level the beat could not be told from the off-beat
+		sfx_theme_link: { name: 'theme_link', volume: 0.34 },
 		sfx_theme_exit: { name: 'theme_exit', volume: 0.8 },
+		sfx_merge_beat: { name: 'theme_merge_beat', volume: 0.95 },
 		sfx_theme_banner: { name: 'theme_banner', volume: 0.85 },
 		sfx_theme_big: { name: 'theme_big', volume: 0.6 },
 		sfx_btn_general: { name: 'btn', volume: 0.9 },
-		sfx_btn_spin: { name: 'spin', volume: 1 },
-		sfx_reel_stop: { name: 'reel_stop', volume: 0.9, rate: 1 },
+		sfx_btn_spin: { name: 'spin', volume: 1.25 },
+		// 12-25: measured on the game's own mix, the light stops were 2 dB UNDER the tune and the last one level with it
+		sfx_reel_stop: { name: 'reel_stop', volume: 1.15, rate: 1 },
 		sfx_reel_stop_tease: { name: 'reel_stop_block', volume: 0.95, rate: 1 },
+		sfx_windup: { name: 'theme_windup', volume: 0.85 },
+		sfx_ladder_hit: { name: 'theme_ladder_hit', volume: 0.95 },
+		sfx_plus_three: { name: 'theme_plus3', volume: 0.9 },
+		sfx_tier_hit: { name: 'theme_tier_hit', volume: 1.2 },
+		sfx_count_pickup: { name: 'theme_pay_hit_b', volume: 0.34 },
+		sfx_count_end: { name: 'theme_count_end', volume: 0.95 },
+		sfx_points_land: { name: 'theme_pay_collect', volume: 0.85 },
 		sfx_scatter_stop_1: { name: 'scatter_1' },
 		sfx_scatter_stop_2: { name: 'scatter_2' },
 		sfx_scatter_stop_3: { name: 'scatter_3' },
@@ -214,12 +254,13 @@
 		sfx_symbols_landing: { name: 'reel_stop', volume: 0.6 },
 		sfx_royals_landing: { name: 'reel_stop', volume: 0.6 },
 		sfx_cast_release: { name: 'cast_release', volume: 1 },
-		sfx_cast_impact: { name: 'cast_impact', volume: 1 },
-		sfx_convert_charge: { name: 'convert_charge', volume: 0.85 },
+		// 12-25: these are made louder in the file now, with the hit at its very start (design/build_beat_audio.py)
+		sfx_cast_impact: { name: 'cast_impact', volume: 1.25 },
+		sfx_convert_charge: { name: 'convert_charge', volume: 0.5 },
 		sfx_convert_gold: { name: 'convert_gold', volume: 1 },
-		sfx_convert_seal: { name: 'convert_seal', volume: 1 },
-		// a new WILD settling: the merged-block stop a fourth lower, under the gold chime (no new file)
-		sfx_wild_land: { name: 'reel_stop_block', volume: 0.6, rate: 0.7491 },
+		sfx_convert_seal: { name: 'convert_seal', volume: 0.7 },
+		// a new WILD settling: the drum that sits under a merged block, light, under the gold chime
+		sfx_wild_land: { name: 'theme_stop_slam', volume: 0.5, rate: 1.0595 },
 		// the curtains (no new files: the package is at its 10 MB ceiling). cast_release here is a
 		// lifting whoosh over the cloth swish with a small tick, which reads as velvet on a rod:
 		// drawn shut softer and a step higher per ring; swept open quick and bright; parted slow and low
@@ -399,7 +440,7 @@
 	function playCnSfx(name: CnSfxName, volumeScale = 1, rate = 1, delaySeconds = 0) {
         if(disposed)return;
 		const ctx = ensureAudioContext();
-		if (REELSTOP_DEBUG && (name === 'reel_stop' || name === 'reel_stop_block' || name === 'theme_pay_stop') && ctx) {
+		if (REELSTOP_DEBUG && (name === 'reel_stop' || name === 'reel_stop_block' || name === 'theme_pay_stop' || name === 'theme_stop_last') && ctx) {
 			reelStopLog.push({ ctxTime: ctx.currentTime + delaySeconds, rate });
             console.info('Theme reel stop',name,'rate',rate,'at',ctx.currentTime+delaySeconds);
 		}
@@ -423,15 +464,19 @@
 	let nextReelStopTime = 0;
 	// `name` is reel_stop for an ordinary reel or reel_stop_block for a merged
 	// block; both share the one queue so a block never lands on top of a reel.
-	function playReelStop(name: CnSfxName, volume: number, rate: number) {
+	//
+	// 12-25: `delay` is what is left to the stop's exact place in the music (reelRhythm.hit): the picture lands
+	// a few ms early, the audio clock puts the sound on the beat. Returns the delay really used, for a layer.
+	function playReelStop(name: CnSfxName, volume: number, rate: number, delay = 0): number {
 		const ctx = ensureAudioContext();
 		if (!ctx) {
-			playCnSfx(name, volume, rate);
-			return;
+			playCnSfx(name, volume, rate, delay);
+			return delay;
 		}
-		const when = Math.max(ctx.currentTime, nextReelStopTime);
+		const when = Math.max(ctx.currentTime + delay, nextReelStopTime);
 		nextReelStopTime = when + REEL_STOP_MIN_GAP;
 		playCnSfx(name, volume, rate, when - ctx.currentTime);
+		return when - ctx.currentTime;
 	}
 
 	// `rate` mirrors playCnSfx: playbackRate, which on a sustained drone reads as
@@ -443,7 +488,9 @@
 	// Retunes rather than restarts when the loop is already playing: a tease
 	// climbs across reels, and starting a new source on every step would chop the
 	// drone into pieces instead of bending it upward.
-	function playCnLoop(name: CnSfxName, volumeScale = 1, rate = 1) {
+	//
+	// `phase` (0..1): where in the loop to come in, for one that runs in time with the music.
+	function playCnLoop(name: CnSfxName, volumeScale = 1, rate = 1, phase = 0) {
 		const ctx = ensureAudioContext();
 		const buffer = sfxBuffers[name];
 		if (ctx && buffer) {
@@ -464,7 +511,7 @@
 			if(loopWindows[name]){source.loopStart=loopWindows[name].start;source.loopEnd=loopWindows[name].end;}
 			source.playbackRate.value = rate;
 			source.connect(gain);
-			source.start();
+			source.start(0, phase * (loopWindows[name]?.end ?? buffer.duration));
 			sfxLoops[name] = { source, gain, scale: volumeScale };
             refreshMusicMix();
 			return;
@@ -711,17 +758,35 @@
 		}
 	});
 
-	let alternatePaylineHit = false;
-	let alternateReelStop = false;
+	/** is the moment `delay` seconds from now between two beats of the music? */
+	const offBeat = (delay: number) => {
+		const beats = musicClock.beats();
+		if (beats === null) return false;
+		const into = (beats + delay / (musicClock.beat() ?? 1)) % 1;
+		return into > 0.25 && into < 0.75;
+	};
+	/**
+	 * 12-25: the drum under each step of the big win: heavier (louder, lower) the higher it goes. There is a bell in it,
+	 * so it goes down the tune's own notes: D, C, B, A, G.
+	 */
+	const TIER_HIT: Partial<Record<SoundEffectName, { volume: number; rate: number }>> = {
+		sfx_winlevel_big: { volume: 1.2, rate: 1 },
+		sfx_winlevel_superwin: { volume: 1.3, rate: 0.891 },
+		sfx_winlevel_mega: { volume: 1.4, rate: 0.841 },
+		sfx_winlevel_epic: { volume: 1.5, rate: 0.749 },
+		sfx_winlevel_max: { volume: 1.6, rate: 0.667 },
+	};
 	context.eventEmitter.subscribeOnMount({
-		soundPayline: ({ phase }) => {
+		// 12-25: every line is struck on its beat (WinLines gives the exact delay), always the same note. The first one
+		// opens the volley, the rest follow a little lighter, and when a long volley takes two lines a beat the ones
+		// between the beats are lighter still, so it swings instead of hammering.
+		soundPayline: ({ phase, delay = 0, line = 0 }) => {
 			if (phase === 'hit') {
-				playCnSfx(alternatePaylineHit ? 'theme_pay_hit_b' : 'theme_pay_hit_a', 0.82);
-				alternatePaylineHit = !alternatePaylineHit;
+				playCnSfx(line % 2 ? 'theme_pay_hit_b' : 'theme_pay_hit_a', line === 0 ? 0.8 : offBeat(delay) ? 0.5 : 0.66, 1, delay);
 			} else if (phase === 'multiplier') {
-				playCnSfx('theme_pay_multiplier', 0.8);
+				playCnSfx('theme_pay_multiplier', 0.7, 1, delay);
 			} else {
-				playCnSfx('theme_pay_collect', 0.76);
+				playCnSfx('theme_pay_collect', 0.85, 1, delay);
 			}
 		},
 		// ui
@@ -753,33 +818,54 @@
 				sound.players.music.play({ name });
 			}
 		},
-		soundLoop: ({ name }) => {
+		soundLoop: ({ name, gain }) => {
 			if (name === 'sfx_bigwin_coinloop') {
-				playCnLoop('coin_shimmer', 0.8);
+				// 12-25: the count runs in the music's own bar: the loop is one bar of the base tune, so it plays at the
+				// tempo of the track that is on and comes in where that track is. Broadcast again it only gets louder.
+				const beat = musicClock.beat();
+				const beats = musicClock.beats();
+				playCnLoop('coin_shimmer', 0.8 * (gain ?? 1), beat ? loopWindows.coin_shimmer.end / (3 * beat) : 1, beats === null ? 0 : (beats % 3) / 3);
 			} else if (name === 'sfx_anticipation') {
 				// covered by the reel_tension tremolo loop (soundReelTensionStart)
 			} else {
 				sound.players.loop.play({ name });
 			}
 		},
-		soundOnce: ({ name, forcePlay, delay }) => {
+		soundOnce: ({ name, forcePlay, delay, gain, rate: note, stop }) => {
 			const mapped = SPRITE_TO_CN[name];
 			if (mapped) {
+				const wait = Math.max(0, delay ?? 0);
 				if (name === 'sfx_reel_stop') {
-					playReelStop(alternateReelStop ? 'theme_pay_stop' : mapped.name, mapped.volume ?? 1, 1);
-					alternateReelStop = !alternateReelStop;
+					// 12-25: the board's stops are a figure on the music, not six equal clicks (they used to
+					// alternate two samples whatever the beat). In thirds of a beat they fall da-da-DUM da-da-DUM:
+					// the light brass click swells through the pickups, a stop that falls on a beat has the fuller
+					// one, and the last reel its own heavy stop.
+					if (stop?.last) playReelStop('theme_stop_last', 1.35, 1, wait);
+					else if (stop?.accent === 'beat') playReelStop('theme_pay_stop', 1.2, 1, wait);
+					else playReelStop(mapped.name, (mapped.volume ?? 1) * (0.72 + 0.28 * (stop?.climb ?? 1)), mapped.rate ?? 1, wait);
 				} else if (name === 'sfx_reel_stop_tease') {
-					playReelStop(mapped.name, mapped.volume ?? 1, mapped.rate ?? 1);
+					// a merged block: its frame's stop through the same queue, and a drum under it, deeper and
+					// louder the bigger the block (2x2 … 6x6)
+					const at = playReelStop(mapped.name, mapped.volume ?? 1, mapped.rate ?? 1, wait);
+					const big = Math.max(0, Math.min(1, ((stop?.size ?? 2) - 2) / 4));
+					playCnSfx('theme_stop_slam', 0.62 + 0.4 * big, 1.06 - 0.16 * big, at);
 				} else {
 					const rate = name === 'sfx_winlevel_small' && stateBet.isTurbo && stateBet.turboLevel === 1 ? 1.65 : mapped.rate ?? 1;
-					playCnSfx(mapped.name, mapped.volume ?? 1, rate, Math.max(0, delay ?? 0));
+					playCnSfx(mapped.name, (mapped.volume ?? 1) * (gain ?? 1), rate * (note ?? 1), wait);
+					const tier = TIER_HIT[name];
+					if (tier) playCnSfx('theme_tier_hit', tier.volume, tier.rate, wait);
 				}
 			} else {
 				sound.players.once.play({ name, forcePlay });
 			}
 		},
-		soundCountUpEnd:({skipped})=>stopCnSfx('coin_shimmer',COUNTER_RELEASE_SECONDS,skipped),
-        soundFreeGameBell: () => playCnSfx('feature_bell'),
+		soundCountUpEnd:({skipped,land=true})=>{
+			stopCnSfx('coin_shimmer',COUNTER_RELEASE_SECONDS,skipped);
+			// the notes still to come for steps the player has just skipped
+			if(skipped)voicePool.stop('theme_pay_hit_b',.03);
+			if(land)playCnSfx('theme_count_end',SPRITE_TO_CN.sfx_count_end?.volume??1);
+		},
+        soundFreeGameBell: ({ delay }) => playCnSfx('feature_bell', 1, 1, delay),
 		// never broadcast today; kept on the nearest sound of this set
 		soundBigWinBlast: () => playCnSfx('win_tier_big'),
 		soundFrameBigLand: () => playCnSfx('reel_stop_block'),

@@ -357,7 +357,9 @@
 	// 2026-11-12). The rows take the span of balance + bet box.
 	const replaySummary = $derived(replay ? stateReplay.summary : []);
 	const hasSummary = $derived(replaySummary.length > 0);
-	const SUM_X0 = $derived(BAL_X);
+	// 12-22: BAL_X stands right of the CHANGE HERO tile, which a replay does not draw. Starting there left room for
+	// five of the six rows, and TOTAL WIN fell to a second row over the console's rim (seen at 1024x576).
+	const SUM_X0 = $derived(portrait ? BAL_X : 330);
 	const SUM_X1 = $derived(CHEV_X + 48);
 	// Pop-out S puts every row but the mode on side panels (sideSummary, below),
 	// so the console keeps only the mode, drawn large.
@@ -367,11 +369,19 @@
 	);
 	const sumRows = $derived(Math.max(1, Math.ceil(consoleRows.length / sumCols)));
 	const sumCellW = $derived((SUM_X1 - SUM_X0) / sumCols);
+	/** one landscape row: captions wrap (Total / Bet Cost) instead of shrinking to a few px */
+	const sumWrap = $derived.by(() => !portrait && !sideSummary && sumRows === 1);
 	let sumCaptionW = $state<number[]>([]);
+	let sumCaptionH = $state<number[]>([]);
 	let sumValueW = $state<number[]>([]);
 	// one caption size for the whole row: the one the longest caption needs
 	const sumCaptionScale = $derived(
-		Math.min(1, ...sumCaptionW.filter((w) => w > 0).map((w) => (sumCellW - 16) / w)),
+		Math.min(
+			1,
+			...sumCaptionW.filter((w) => w > 0).map((w) => (sumCellW - 16) / w),
+			// the captions' share of the console's height (two lines; a third shrinks them all)
+			...(sumWrap ? sumCaptionH.filter((h) => h > 0).map((h) => 62 / h) : []),
+		),
 	);
 	const sumValueScale = (i: number) => Math.min(1, (sumCellW - 16) / Math.max(1, sumValueW[i] ?? 0));
 	const sumCell = (i: number) => {
@@ -383,7 +393,7 @@
 		return {
 			x: SUM_X0 + sumCellW * (col + 0.5),
 			captionY: sumRows === 1 ? cy - 26 : cy - 19,
-			valueY: sumRows === 1 ? cy + 12 : cy + 15,
+			valueY: sumRows === 1 ? cy + 34 : cy + 15,
 		};
 	};
 
@@ -1119,8 +1129,8 @@
 						g.clear();
 						for (let c = 1; c < sumCols; c++) {
 							const x = SUM_X0 + sumCellW * c;
-							g.moveTo(x, MID - (sumRows === 1 ? 40 : 84));
-							g.lineTo(x, MID + (sumRows === 1 ? 40 : 84));
+							g.moveTo(x, MID - (sumRows === 1 ? 52 : 84));
+							g.lineTo(x, MID + (sumRows === 1 ? 52 : 84));
 						}
 						g.stroke({ width: 2, color: RULE, alpha: 0.6 });
 					}}
@@ -1133,9 +1143,13 @@
 						anchor={0.5}
 						scale={sumCaptionScale}
 						text={say(row.label)}
-						style={rtext(sideSummary ? 34 : sumRows === 1 ? 22 : 24, CAPTION)}
-						onresize={({ width }) => {
+						style={{
+							...rtext(sideSummary ? 34 : 24, CAPTION),
+							...(sumWrap ? { wordWrap: true, wordWrapWidth: sumCellW - 16, align: 'center' as const } : {}),
+						}}
+						onresize={({ width, height }) => {
 							sumCaptionW[i] = width;
+							sumCaptionH[i] = height;
 						}}
 					/>
 					<Text

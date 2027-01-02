@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Sprite } from 'pixi-svelte';
+	import { Container, Sprite } from 'pixi-svelte';
 	import { stateUi } from 'state-shared';
 
 	import { getContext } from '../game/context';
@@ -26,6 +26,9 @@
 	});
 </script>
 
-{#if box}
-	<Sprite key="bbLogo" anchor={0.5} x={box.x} y={box.y} width={box.width} height={box.height} />
-{/if}
+<!-- it comes back after the free games under the transition's cover: the container keeps it from coming out on top -->
+<Container>
+	{#if box}
+		<Sprite key="bbLogo" anchor={0.5} x={box.x} y={box.y} width={box.width} height={box.height} />
+	{/if}
+</Container>

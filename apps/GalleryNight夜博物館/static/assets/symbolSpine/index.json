@@ -1,5 +1,5 @@
 {
- "built": "2026-11-23",
+ "built": "2026-12-25",
  "theme": "gallery",
  "symbols": {
   "h1": {
@@ -8,11 +8,8 @@
    "clips": {
     "win": 0.97,
     "idle": 1.2,
-    "land": 0.24
-   },
-   "soft": [
-    "h1_prop.png"
-   ]
+    "land": 0.6
+   }
   },
   "l1": {
    "file": "l1.json",
@@ -20,9 +17,8 @@
    "clips": {
     "win": 0.97,
     "idle": 1.2,
-    "land": 0.24
-   },
-   "soft": []
+    "land": 0.6
+   }
   },
   "w_h1": {
    "file": "w_h1.json",
@@ -30,9 +26,8 @@
    "clips": {
     "win": 0.97,
     "idle": 1.2,
-    "land": 0.24
-   },
-   "soft": []
+    "land": 0.6
+   }
   },
   "h2": {
    "file": "h2.json",
@@ -40,9 +35,8 @@
    "clips": {
     "win": 0.97,
     "idle": 1.2,
-    "land": 0.24
-   },
-   "soft": []
+    "land": 0.6
+   }
   },
   "l2": {
    "file": "l2.json",
@@ -50,9 +44,8 @@
    "clips": {
     "win": 0.97,
     "idle": 1.2,
-    "land": 0.24
-   },
-   "soft": []
+    "land": 0.6
+   }
   },
   "w_h2": {
    "file": "w_h2.json",
@@ -60,9 +53,8 @@
    "clips": {
     "win": 0.97,
     "idle": 1.2,
-    "land": 0.24
-   },
-   "soft": []
+    "land": 0.6
+   }
   },
   "h3": {
    "file": "h3.json",
@@ -70,9 +62,8 @@
    "clips": {
     "win": 0.97,
     "idle": 1.2,
-    "land": 0.24
-   },
-   "soft": []
+    "land": 0.6
+   }
   },
   "l3": {
    "file": "l3.json",
@@ -80,9 +71,8 @@
    "clips": {
     "win": 0.97,
     "idle": 1.2,
-    "land": 0.24
-   },
-   "soft": []
+    "land": 0.6
+   }
   },
   "w_h3": {
    "file": "w_h3.json",
@@ -90,9 +80,8 @@
    "clips": {
     "win": 0.97,
     "idle": 1.2,
-    "land": 0.24
-   },
-   "soft": []
+    "land": 0.6
+   }
   },
   "h4": {
    "file": "h4.json",
@@ -100,11 +89,8 @@
    "clips": {
     "win": 0.97,
     "idle": 1.2,
-    "land": 0.24
-   },
-   "soft": [
-    "h4_prop.png"
-   ]
+    "land": 0.6
+   }
   },
   "l4": {
    "file": "l4.json",
@@ -112,9 +98,8 @@
    "clips": {
     "win": 0.97,
     "idle": 1.2,
-    "land": 0.24
-   },
-   "soft": []
+    "land": 0.6
+   }
   },
   "w_h4": {
    "file": "w_h4.json",
@@ -122,9 +107,8 @@
    "clips": {
     "win": 0.97,
     "idle": 1.2,
-    "land": 0.24
-   },
-   "soft": []
+    "land": 0.6
+   }
   },
   "s": {
    "file": "s.json",
@@ -132,9 +116,8 @@
    "clips": {
     "win": 0.97,
     "idle": 1.2,
-    "land": 0.24
-   },
-   "soft": []
+    "land": 0.6
+   }
   }
  }
 }

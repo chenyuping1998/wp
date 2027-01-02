@@ -1,0 +1,16 @@
+h2@0.5x.webp
+size:640,516
+filter:Linear,Linear
+pma:false
+base
+bounds:2,2,366,360
+hot
+bounds:372,2,127,290
+blades
+bounds:2,366,148,148
+blur
+bounds:154,366,148,148
+rest
+bounds:306,366,128,148
+glow
+bounds:438,366,128,128

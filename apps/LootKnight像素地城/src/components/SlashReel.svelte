@@ -4,54 +4,41 @@
 	import { stateBet } from 'state-shared';
 
 	import { getContext } from '../game/context';
-	import { UI_COLORS } from '../game/palette';
-	import { reelCenterX, BOARD_SIZES, SYMBOL_HEIGHT, SYMBOL_WIDTH } from '../game/constants';
+	import { GOLD_LIGHT, UI_COLORS } from '../game/palette';
+	import { reelCenterX, BOARD_ART_DOT, BOARD_SIZES, SYMBOL_HEIGHT, SYMBOL_WIDTH } from '../game/constants';
 	import { SLASH_TIME, SLASH_TURBO_RATE, SLASH_PEOPLE, slashPeopleOn } from '../game/slashTimeline';
 	import { CAST_BIG, CAST_BIG_FPS, castBigSequence, castBigHolds, castBigDrawingAt } from '../game/castBigTimeline';
 	import { CAR_SHEET, CAR_STAGE, carLaunchStepAt, carDriveDrawingAt } from '../game/carTimeline';
 	import {
+		cellRect,
 		createStage,
 		growRect,
 		reelRect,
 		clamp01,
 		smooth,
 		punch,
+		makeMultiplierPlate,
 		multiplierGrade,
-		plateNumberStyle,
-		fitPlate,
-		wildWordOffset,
-		PLATE_MAX_CELL,
-		PLATE_SINGLE_Y,
-		WILD_WORD,
+		onDot,
 	} from '../game/featureStage';
-	import { makePennant, playPennant, updatePennant, pennantTextures } from '../game/wildPennant';
 
 	/**
-	 * EXTRA SPIN reel (duelReel KILL, expanded; brief 1123D §2): a car crosses the chequered finish line.
-	 * The reel is paved with the road (fx/road_tile.png, one tile per cell), the finish line
-	 * (finish/line.png) lies across it about a third of the way down (0.36), the banner (finish/banner.png) spans the
-	 * top. The car is this scene's driver: the red car in the base game, the blue rival in the free games
-	 * (the extra spin only happens in the super free games, so in practice it is always blue).
-	 * Every beat, sound cue and the ondone call keep slashTimeline.ts's times (the chain of reels,
-	 * slashStartAt, depends on them). t = 0 when the KILL cell starts to grow (`lead` after the reels stop for
-	 * the first KILL of the board); turbo runs this clock at SLASH_TURBO_RATE (1.4x):
+	 * CHEST SPIN reel (duelReel KILL, expanded): the boss breaks the chest open and the reel is paved with gold.
+	 * Every beat, sound cue and the ondone call keep slashTimeline.ts's times (the chain of reels, slashStartAt, depends on
+	 * them). t = 0 when the KILL cell starts to grow (`lead` after the reels stop for the first KILL of the board); turbo
+	 * runs this clock at SLASH_TURBO_RATE (1.4x):
 	 *
-	 *   0      the cell grows into the whole reel: road, line, banner; the car stands at the top, its tail under the banner
-	 *   0.45   (`doorsOpen`) the launch: *_timeline.json steps 0-8 (drawings 0 1 2 3 2 3 4 5 6), burnout off
-	 *          the tail; from step 6 (+0.6 s) the car accelerates down the road on one constant push, then
-	 *          the drive loop
-	 *   1.55   (`cut`) the car's nose (its ground anchor) crosses the line, exactly: white flash, a gold sweep
-	 *          along the line, shake, the flag waves (FlagWave, over the housing), streamers and confetti
-	 *          burst off both ends of the line
-	 *   ~2.3   the car is out under the reel's bottom edge
-	 *   2.42   (`multiplier`) WILD lettering on every cell, the multiplier plate slams onto the middle cell's
-	 *          lower third (that cell's WILD goes up), the banner lifts away
+	 *   0      the cell grows into the whole reel, a niche (finish/line.png); the chest that landed goes up to the second
+	 *          cell, who opens it comes up under it: the boss in the free games (where this spin is), the knight elsewhere
+	 *   0.45   (`doorsOpen`) the lock swings
+	 *   1.55   (`cut`) the blow, the peak of the hand-drawn reaction: flash, shake, the chest goes down under it and
+	 *          springs open (its own drawings, symbolFrames), coins leap out over the reel's edges
+	 *   2.2    who struck fades, the niche turns to gold cell by cell from the chest outwards
+	 *   2.42   (`multiplier`) the plate slams onto the middle cell, under the open chest
 	 *   +0.56  done: the next KILL starts
-	 */
-	/*
-	 * 12-02 (SLASH_PEOPLE, slashTimeline.ts; Stone 問答「混合」): the car gives way to the scene's driver over the
-	 * whole reel (the rival in the free games), her hand-drawn flag wave timed so its peak is the cut; she fades
-	 * before the plate. `?lap=car` (dev) plays the car.
+	 *
+	 * 12-25: the niche was one picture with a shut chest in its middle, hung where the source game had its finish line: it
+	 * covered four of the five WILD cells to the end, and the chest never opened. `?lap=car` (dev) still plays the car.
 	 */
 	type Props = { reel: number; row: number; multiplier: number; lead: number; ondone: () => void };
 	const props: Props = $props();
@@ -68,14 +55,13 @@
 	const cx = reelCenterX(props.reel);
 	const RH = BOARD_SIZES.height;
 	const RW = reel.width;
-	/** the finish line's centre: about a third of the way down the reel (0.36: far enough under the standing
-	 *  car that it has a run at the line, near enough that it is out under the reel before the plate) */
-	const LINE_Y = RH * 0.36;
+	/** where the chest stands, and the blow falls: the middle of the second cell, over the head of who strikes it */
+	const LINE_Y = onDot(H * 1.5);
 
 	const stage = new PIXI.Container();
 	const clip = new PIXI.Graphics();
 	stage.mask = clip;
-	// the road: one tile per cell, top to bottom (the tile repeats seamlessly), WILD lettering from the result
+	// the road: one gold tile per cell, top to bottom (no lettering, as on the knight's road: CarRun.svelte)
 	const rows = Math.ceil(RH / H);
 	const tiles = Array.from({ length: rows }, (_, i) => {
 		const c = new PIXI.Container();
@@ -84,26 +70,34 @@
 		tile.anchor.set(0.5);
 		tile.width = SYMBOL_WIDTH;
 		tile.height = H;
-		const word = new PIXI.Sprite(tex('hhWildWordmark'));
-		word.anchor.set(0.5);
-		word.width = SYMBOL_WIDTH * WILD_WORD.width;
-		word.scale.y = word.scale.x;
-		word.alpha = 0;
-		c.addChild(tile, word);
-		return { c, word };
+		c.addChild(tile);
+		return { c };
 	});
-	// 12-02 the WILD act: each cell's pennant pops (top to bottom) as its WILD lettering comes up
-	const ptex = pennantTextures(assets);
-	const pennants = tiles.map((tl) => ({ word: tl.word, p: makePennant(tl.c, tl.word), played: false }));
-	const line = new PIXI.Sprite(tex('hhFinishLine'));
-	line.anchor.set(0.5);
-	line.width = RW;
-	line.scale.y = line.scale.x;
-	line.position.set(cx, LINE_Y);
-	const banner = new PIXI.Sprite(tex('hhFinishBanner'));
-	banner.anchor.set(0.5, 0);
-	banner.width = RW;
-	banner.scale.y = banner.scale.x;
+	// the niche the chest stands in, over the road; it goes cell by cell when the chest is open
+	const alcove = tex('hhFinishLine');
+	const niche = tiles.map((_, i) => {
+		const { x, y, width, height } = alcove.frame;
+		// (a dot over into the next cells: no hairline where they meet)
+		const top = Math.max(0, (i * height) / rows - 1);
+		const bottom = Math.min(height, ((i + 1) * height) / rows + 1);
+		const s = new PIXI.Sprite(new PIXI.Texture({ source: alcove.source, frame: new PIXI.Rectangle(x, y + top, width, bottom - top) }));
+		s.scale.set(BOARD_ART_DOT);
+		s.position.set(reel.x, top * BOARD_ART_DOT);
+		return s;
+	});
+	// the chest that landed here, its own drawings (symbolFrames): the lock swings, the blow, open and full
+	const chestCels = Array.from({ length: 9 }, (_, i) => tex(`hhKILLa0${i}`));
+	const lockCels = Array.from({ length: 10 }, (_, i) => tex(`hhKILLi${String(i + 1).padStart(2, '0')}`));
+	const chest = new PIXI.Sprite(chestCels[0]);
+	chest.anchor.set(0.5);
+	chest.scale.set(BOARD_ART_DOT);
+	const landedY = cellRect(props.reel, props.row).y + H / 2;
+	const blowCels = Array.from({ length: 9 }, (_, i) => tex(`lkCut${context.stateGame.gameType === 'freegame' ? 'B' : 'K'}S0${i}`));
+	const blow = new PIXI.Sprite(blowCels[0]);
+	blow.anchor.set(0.5);
+	blow.scale.set(BOARD_ART_DOT);
+	blow.position.set(cx, LINE_Y);
+	blow.visible = false;
 
 	// the car: this scene's driver, CarRun's size and anchors (one scale, each drawing on its ground point)
 	const blue = context.stateGame.gameType === 'freegame';
@@ -127,7 +121,7 @@
 	const groundAt = (t: number) => (t < moveAt ? startY : startY + 0.5 * accel * (t - moveAt) ** 2);
 	const launchEnd = S.doorsOpen + CAR_SHEET.holds.reduce((a, b) => a + b, 0) / 60;
 
-	// burnout plumes off the tail (fx/burnout_*), streamers + confetti off the line's ends
+	// burnout plumes off the tail (fx/burnout_*), coins out of the chest
 	const burnTex = Array.from({ length: 8 }, (_, i) => tex(`bbFlame${i}`));
 	const burn = [-1, 1].map(() => {
 		const s = new PIXI.Sprite(burnTex[0]);
@@ -135,42 +129,30 @@
 		s.visible = false;
 		return s;
 	});
-	const PARTY_KEYS = ['hhStreamer0', 'hhConfetti0', 'hhStreamer1', 'hhConfetti1', 'hhStreamer2', 'hhConfetti2'];
-	const party = Array.from({ length: 14 }, (_, i) => {
-		const s = new PIXI.Sprite(tex(PARTY_KEYS[i % PARTY_KEYS.length]));
+	// the coins of the win lines (fx/line/line_cut), eight drawings to the turn, on the board's dots
+	const coins = Array.from({ length: 8 }, (_, i) => tex(`lkCutg${i}`));
+	const party = Array.from({ length: 16 }, (_, i) => {
+		const s = new PIXI.Sprite(coins[0]);
 		s.anchor.set(0.5);
+		s.scale.set(BOARD_ART_DOT);
 		s.visible = false;
-		const fromLeft = i % 2 === 0;
 		// seeded by index: each reel throws the same, mirrored on odd reels
 		const a = ((i * 37) % 11) / 11;
 		const b = ((i * 53) % 13) / 13;
-		return {
-			s,
-			x0: cx + (fromLeft ? -1 : 1) * RW * 0.46,
-			vx: (fromLeft ? 1 : -1) * (40 + 140 * a) * (props.reel % 2 ? -1 : 1) * (fromLeft === (props.reel % 2 === 1) ? -1 : 1),
-			vy: -(380 + 260 * b),
-			spin: (a - 0.5) * 9,
-			delay: (i % 4) * 0.03,
-			size: (i % 2 ? 0.3 : 0.36) * (0.8 + 0.4 * b),
-		};
+		const side = (i % 2 ? 1 : -1) * (props.reel % 2 ? -1 : 1);
+		return { s, x0: cx + side * RW * 0.16 * a, vx: side * (30 + 230 * a), vy: -(330 + 330 * b), turn: i, spin: side * (11 + 8 * a), delay: (i % 4) * 0.03 };
 	});
 	const partyLayer = new PIXI.Container();
 	partyLayer.addChild(...party.map((p) => p.s));
 
 	const fx = new PIXI.Graphics();
+	/** the flash of a cell turning to gold, behind the chest */
+	const paving = new PIXI.Graphics();
 	const frame = new PIXI.Graphics();
 	const grade = multiplierGrade(props.multiplier);
-	const plate = new PIXI.Container();
-	const plateBack = new PIXI.Sprite(tex(`hhMultPlate${Math.min(2, grade)}`));
-	plateBack.anchor.set(0.5);
-	const mult = new PIXI.Text({ text: `×${props.multiplier}`, style: plateNumberStyle(props.multiplier, CAR_STAGE.plate.fontSize[grade]) });
-	mult.anchor.set(0.5);
-	plate.addChild(plateBack, mult);
-	plate.visible = false;
-	const plateSize = fitPlate(plateBack, mult, H * CAR_STAGE.plate.artHeight[grade], SYMBOL_WIDTH * PLATE_MAX_CELL);
-	const midRow = Math.floor(rows / 2);
-	plate.position.set(cx, midRow * H + H / 2 + H * PLATE_SINGLE_Y);
-	tiles.forEach((tile) => (tile.word.y = wildWordOffset(plate.y - tile.c.y, H, plateSize.height)));
+	const { plate } = makeMultiplierPlate(props.multiplier, [0, 1, 2].map((i) => tex(`hhMultPlate${i}`)));
+	// in the panel of the middle cell, under the open chest
+	plate.position.set(cx, onDot((Math.floor(rows / 2) + 0.5) * H));
 	// ── 12-02 the person over the reel ──
 	const PEOPLE = slashPeopleOn();
 	const who = blue ? 'rival' : 'driver';
@@ -186,9 +168,17 @@
 	figShadow.visible = fig.visible = false;
 	if (PEOPLE) for (const s of [carShadow, carEdge, car]) s.renderable = false;
 
-	// the burnout is drawn over the car and the banner (as CarRun draws its smoke over the car): the car's tail
-	// stands under the banner, so under them the plume was hidden (1123D stepped capture)
-	stage.addChild(...tiles.map((t) => t.c), line, carShadow, carEdge, car, banner, figShadow, fig, ...burn, fx);
+	stage.addChild(...tiles.map((t) => t.c), ...niche, paving, chest, carShadow, carEdge, car, figShadow, fig, ...burn, fx, blow);
+
+	/** the opening from the blow on: drawing, frames at 60 fps; the last one stays */
+	const OPENING = [[2, 5], [1, 3], [4, 4], [5, 3], [6, 3], [7, 4], [8, 1]] as const;
+	const drawingAt = (steps: readonly (readonly [number, number])[], at: number) => {
+		let left = at;
+		for (const [drawing, frames] of steps) if ((left -= frames) < 0) return drawing;
+		return steps[steps.length - 1][0];
+	};
+	/** the ten drawings of the swinging lock, once between the reel's growth and the blow */
+	const LOCK_FPS = 10 / (S.cut - S.doorsOpen);
 
 	let finished = false;
 	let cutSound = false;
@@ -285,27 +275,35 @@
 			s.alpha = 1 - bo * bo;
 		});
 
-		// flash, then a gold sweep along the line (red is reserved, palette.ts)
+		// the chest: comes up from its cell as the reel grows, its lock swings while the blow is raised, then it
+		// goes down under it, up, and stays open
+		chest.position.set(cx, onDot(landedY + (LINE_Y - landedY) * smooth(clamp01(t / S.expand))));
+		if (k >= 0) chest.texture = chestCels[drawingAt(OPENING, k * 60)];
+		else if (t >= S.doorsOpen) chest.texture = lockCels[Math.floor((t - S.doorsOpen) * LOCK_FPS) % lockCels.length];
+		const hit = Math.floor((k * 60) / 2);
+		blow.visible = hit >= 0 && hit < blowCels.length;
+		if (blow.visible) blow.texture = blowCels[hit];
+
+		// a flash on the blow
 		fx.clear();
 		let fl = 0;
 		if (k >= -S.flashIn && k < S.flashOut) fl = k < 0 ? 1 + k / S.flashIn : 1 - k / S.flashOut;
 		if (fl > 0) fx.rect(reel.x, 0, RW, RH).fill({ color: 0xffffff, alpha: clamp01(fl) * 0.8 });
-		if (k >= 0 && k < S.slashArc * 2) {
-			const p = clamp01(k / S.slashArc);
-			const fade = 1 - clamp01((k - S.slashArc) / S.slashArc);
-			fx.moveTo(reel.x, LINE_Y).lineTo(reel.x + RW * p, LINE_Y).stroke({ width: 12, color: UI_COLORS.gold, alpha: fade });
-			fx.moveTo(reel.x, LINE_Y).lineTo(reel.x + RW * p, LINE_Y).stroke({ width: 5, color: UI_COLORS.paper, alpha: fade });
-		}
+		// the niche turns to gold from the chest outwards, a cell every 4 frames, each with a flash of its own
+		paving.clear();
+		niche.forEach((piece, i) => {
+			const since = (t - S.multiplier) * 60 + 14 - 4 * Math.abs(i - 1);
+			piece.visible = since < 0;
+			if (since >= 0 && since < 5) paving.rect(reel.x, i * H, RW, H).fill({ color: GOLD_LIGHT, alpha: since < 2 ? 1 : 0.5 });
+		});
 
-		// streamers + confetti off the line's two ends (out of the reel's clip: they fly over its edge)
+		// coins leap out of the chest (out of the reel's clip: they fly over its edge) and are gone before the plate
 		party.forEach((p) => {
 			const u = k - p.delay;
-			if (u < 0 || u > 1.2) return void (p.s.visible = false);
-			p.s.visible = true;
-			p.s.position.set(p.x0 + p.vx * u, LINE_Y + p.vy * u + 0.5 * 900 * u * u);
-			p.s.rotation = p.spin * u;
-			p.s.scale.set(p.size);
-			p.s.alpha = 1 - clamp01((u - 0.8) / 0.4);
+			p.s.visible = u >= 0 && u < 0.85;
+			if (!p.s.visible) return;
+			p.s.texture = coins[(((p.turn + Math.floor(p.spin * u)) % 8) + 8) % 8];
+			p.s.position.set(onDot(p.x0 + p.vx * u), onDot(LINE_Y + p.vy * u + 0.5 * 1500 * u * u));
 		});
 
 		// reel frame
@@ -313,19 +311,7 @@
 		frame.rect(r.x + 3, r.y + 3, r.width - 6, r.height - 6).stroke({ width: 6, color: UI_COLORS.ink });
 		frame.rect(r.x + 7, r.y + 7, r.width - 14, r.height - 14).stroke({ width: 3, color: UI_COLORS.gold });
 
-		// result: WILD on every cell, the banner lifts away, the plate slams onto the middle cell
-		const res = clamp01((t - (S.multiplier - 0.1)) / 0.15);
-		tiles.forEach((tile, i) => {
-			tile.word.alpha = res;
-			const pn = pennants[i];
-			if (!pn.played && res > 0.6) {
-				pn.played = true;
-				playPennant(pn.p, t + 0.06 * i);
-			}
-			updatePennant(pn.p, t, tile.word, ptex);
-		});
-		banner.position.set(cx, 4 - smooth((t - S.multiplier + 0.1) / 0.25) * 80);
-		banner.alpha = 1 - smooth((t - S.multiplier + 0.1) / 0.25);
+		// result: the plate slams onto the middle cell
 		const pm = punch(t - S.multiplier, S.multiplierFlip);
 		plate.visible = pm > 0;
 		plate.scale.set(Math.max(0.01, pm));

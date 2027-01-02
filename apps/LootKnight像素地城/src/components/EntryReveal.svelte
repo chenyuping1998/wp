@@ -5,7 +5,8 @@
 	import { CanvasSizeRectangle, MainContainer } from 'components-layout';
 
 	import { getContext } from '../game/context';
-	import { SYMBOL_SIZE, BOARD_DIMENSIONS } from '../game/constants';
+	import { castCue } from '../game/stateGame.svelte';
+	import { SYMBOL_WIDTH, BOARD_DIMENSIONS } from '../game/constants';
 	import FxBurst from './FxBurst.svelte';
 
 	// Entry reveal, played once when the loading screen hands over: a quick
@@ -23,8 +24,10 @@
 	let t = $state(0);
 
 	onMount(() => {
-		// the board appears: the side character steps in (CastSpine.svelte)
-		context.stateGame.castReaction = { kind: 'enter', seq: context.stateGame.castReaction.seq + 1 };
+		// the board appears: the side character steps in (Cast.svelte)
+		castCue('enter');
+		// (after the board's own burst)
+		context.eventEmitter.broadcast({ type: 'soundVoice', cue: 'enter', delay: 900 });
 		let raf = 0;
 		let start = 0;
 		const tick = (now: number) => {
@@ -41,14 +44,15 @@
 
 	const drawCovers = (g: PixiGraphics) => {
 		const board = context.stateGameDerived.boardLayout();
-		const left = board.x - board.width * 0.5;
-		const top = board.y - board.height * 0.5;
+		const left = board.x - board.width * board.scale * 0.5;
+		const top = board.y - board.height * board.scale * 0.5;
+		const column = SYMBOL_WIDTH * board.scale;
 		g.clear();
-		for (let column = 0; column < BOARD_DIMENSIONS.x; column++) {
-			const begin = FIRST_COLUMN_AT + column * COLUMN_DELAY;
+		for (let reel = 0; reel < BOARD_DIMENSIONS.x; reel++) {
+			const begin = FIRST_COLUMN_AT + reel * COLUMN_DELAY;
 			const alpha = 0.6 * (1 - Math.min(1, Math.max(0, (t - begin) / COLUMN_FADE)));
 			if (alpha <= 0.01) continue;
-			g.rect(left + column * SYMBOL_SIZE, top, SYMBOL_SIZE, board.height);
+			g.rect(left + reel * column, top, column, board.height * board.scale);
 			g.fill({ color: 0x0a1508, alpha: alpha });
 		}
 	};
@@ -62,7 +66,6 @@
 				x={context.stateGameDerived.boardLayout().x}
 				y={context.stateGameDerived.boardLayout().y}
 				scale={1.4}
-				flavour="neon"
 			/>
 		{/if}
 	</MainContainer>

@@ -75,7 +75,13 @@ def fit(image, canvas, box, *, bottom=None):
     return result
 
 
+#: made by scripts of their own since (gem_art.py, build_board.py, build_loot_knight_logo.py, build_ui_kit.py): this one leaves them alone
+ELSEWHERE = re.compile(r'symbols/L\d\.png|cards(_dark)?/card_(H\d|L|SP)\.png|cards_dark/.*|hud/(board_|logo).*|ui/.*')
+
+
 def emit(image, relative, size=None):
+    if ELSEWHERE.fullmatch(relative):
+        return
     target = OUTPUT / relative
     target.parent.mkdir(parents=True, exist_ok=True)
     if size:
@@ -583,6 +589,11 @@ def flame(index):
     return image
 
 
+def alcove():
+    """The niche of the CHEST SPIN reel, five cells high; the chest in it is the symbol's own drawings (SlashReel.svelte)."""
+    return plate((64, 210), PLUM, BRONZE)
+
+
 def effects(loot):
     for index in range(2, 8):
         emit(flame(index), f'symbolFrames/wild_pennant_{index}.webp')
@@ -607,11 +618,11 @@ def effects(loot):
                 draw.polygon([(2+index, 8), (27-index, 5), (22-index, 8), (30-index, 9), (9+index, 11)], fill=color(GOLD if index < 3 else 10))
                 draw.line((12, 8, 24-index, 7), fill=color(IVORY))
             emit(image, f'fx/{name}_{index}.png')
-    for name, size in (('line', (64, 210)), ('banner', (64, 30)), ('grid_slot', (64, 42))):
-        image = plate(size, PLUM, BRONZE)
-        chest = ImageOps.contain(loot, (min(42, size[0]-6), min(42, size[1]-5)), PX)
-        image.alpha_composite(chest, ((size[0]-chest.width)//2, (size[1]-chest.height)//2))
-        emit(image, f'finish/{name}.png')
+    emit(alcove(), 'finish/line.png')
+    slot = plate((64, 42), PLUM, BRONZE)
+    chest = ImageOps.contain(loot, (42, 37), PX)
+    slot.alpha_composite(chest, ((64-chest.width)//2, (42-chest.height)//2))
+    emit(slot, 'finish/grid_slot.png')
     atlas('flag/flag_wave.json', loot, '', figure=False)
 
 

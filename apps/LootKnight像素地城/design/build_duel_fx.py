@@ -2,6 +2,8 @@
 
 Renders are made with the library's own tool, then this script packs them for pixi:
   cd wp/library/pixelfx && node tools/render.mjs <ids> --sheet --no-actor --out D:/AI-work/temp/lk-motion/pfx
+  (holy/sunburst and holy/divine-shield with --opts '{"glint":false}': no star sparkles, 12-25)
+  python design/build_duel_fx.py [render folder] [--only win_knight,...]
 Every second frame (30 -> 15 fps, the game's pixel beat), trimmed to the frames' common box, one sheet
 per effect (<= 2048 wide), pixi hash JSON with the effect's pivot as each frame's anchor.
 Played by components/DuelReel.svelte (DUEL_FX in game/duelTimeline.ts) at the figures' art-pixel scale.
@@ -14,7 +16,11 @@ from PIL import Image
 
 APP = Path(__file__).resolve().parents[1]
 OUT = APP / 'static/assets/sprites/lootKnight/fx/duel'
-SRC = Path(sys.argv[1] if len(sys.argv) > 1 else 'D:/AI-work/temp/lk-motion/pfx')
+ARGS = sys.argv[1:]
+ONLY = ARGS.pop(ARGS.index('--only') + 1).split(',') if '--only' in ARGS else None
+if ONLY:
+    ARGS.remove('--only')
+SRC = Path(ARGS[0] if ARGS else 'D:/AI-work/temp/lk-motion/pfx')
 # game name: (pixelfx id, last source frame kept[, source step, default 2])
 EFFECTS = {
     'aura_knight': ('holy/divine-shield', 71),
@@ -29,6 +35,8 @@ EFFECTS = {
 }
 
 for name, (fx_id, last, *rest) in EFFECTS.items():
+    if ONLY and name not in ONLY:
+        continue
     step = rest[0] if rest else 2
     folder = SRC / fx_id
     stem = fx_id.split('/')[1]

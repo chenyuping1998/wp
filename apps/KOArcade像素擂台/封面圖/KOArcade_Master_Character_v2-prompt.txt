@@ -1,0 +1,19 @@
+Use case: precise character re-pose, isolated game character cutout. Reference 1 is the approved fighter: keep him exactly the same person, outfit and pixel-art style. Reference 2 is only for light color and brightness; do not draw its background, sign or cat.
+
+KEEP: elderly kung fu showman, shiny bald head, oversized snowy white eyebrows, swept white moustache and huge pointed white beard, warm skin, muscular stout old-school arcade build with a big head; vivid orange sleeveless vest with deep plum piping and two plum frog fasteners; red rope sash with tassels; baggy charcoal-plum trousers gathered at the ankle; bare feet; one orange double-bulb gourd with a red cord and tassel.
+
+NEW POSE: THE LAZIEST FLYING KICK EVER. He floats in mid-air lying on his side, as relaxed as if he were on his sofa at home, while one leg delivers a huge kick straight at the viewer. Head at the upper right, body running diagonally down to the lower left. The arm nearest the bottom, on screen right, is bent with the elbow pointing down and his cheek resting comfortably on that fist. The kicking leg is thrust toward the viewer at the lower left: the bare sole is the nearest and largest shape in the picture, strongly foreshortened, five toes spread wide. The other leg is bent, knee up, foot tucked behind the kicking leg, casual. His other arm is raised at the upper left with one index finger pointing up, and the gourd spins balanced upright on that fingertip like a basketball. The gourd's cord and tassel swing outward from the spin.
+
+FACE: turned to the viewer, fully visible, not covered by the foot, knee, arm, gourd or beard. One eye winking, the other bright and looking straight at us, one huge eyebrow raised, a big cheeky open-mouth grin. Completely unbothered and very pleased with himself.
+
+MOTION: beard, sash ends and trouser cloth all sweep back toward the upper right, away from the kick, in big simple shapes. Keep open gaps between raised arm, head, body and legs so the outline reads instantly.
+
+STYLE: match reference 1. Premium 1990s arcade-fighter 16-bit pixel-art illustration, crisp chunky square pixel clusters, bold deep plum outline, warm key light from the upper left, neon magenta rim on the left edges and cyan rim on the right edges, both drawn as hard pixel bands inside the outline. Bright and saturated. Must still read when shrunk to 150 px tall.
+
+OUTPUT: one character, full body, square canvas, centered, every toe, finger, tassel and the gourd inside the canvas with clear margin on every side. Exactly two arms, two legs, five fingers on each hand, five toes on each foot, one gourd. Genuinely transparent background, also in the gaps between limbs, with clean hard outer edges.
+
+DO NOT ADD: sofa, ring rope, ground, cast shadow, scenery, impact star, speed lines, sparks, liquid, glow, second gourd, boxing gloves, shoes, other people, blood, frame, text or logo.
+
+Exact output framing: square transparent PNG, at least 1254 px per side and leave at least 5%, preferably 8%, of transparent border on every side. One asset only. Keep the pose unmistakably reclining, cheek actually resting on the bent supporting fist, and the gourd's base visibly balanced on the single extended fingertip. Show exactly five toes on the foreground foot.
+
+Reference 3 is the exact desired action and framing direction. Reproduce that successful drawing, but zoom way out so the ENTIRE character, gourd, cord, silhouette, sash, and especially the complete leftmost little toe and its dark stepped outline are inside the CENTER 78% of the square; 11% negative space on each side. The full five-toe kick stays the closest/biggest element but is drawn completely inside that center region. Do not simply copy the cut edge from reference 3. Keep proportions, expression, colors and pose. Full real transparent alpha.

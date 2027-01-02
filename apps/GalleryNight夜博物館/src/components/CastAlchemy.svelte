@@ -19,11 +19,13 @@
 	import { AlphaFilter, Graphics, type Texture } from 'pixi.js';
 	import { getContextApp } from 'pixi-svelte';
 	import { featureTimeScale } from '../game/timeScale';
+	import { REF_TIMING } from '../game/refTiming';
 	import { reelLand } from '../game/reelLand.svelte';
 
 	import { getContext } from '../game/context';
 	import { CastSpine43 } from '../game/castSpine43';
 	import { CastActFx } from '../game/castActFx';
+	import { castLamp } from '../game/castLamp';
 	import { barFootprint } from '../game/barFootprint.svelte';
 	import { scenePlateLayout, SCENE_FLOOR } from '../game/sceneFloor';
 	import symbolManifest from '../game/artBriefSymbols.json';
@@ -72,6 +74,26 @@
 	// Quiet board: a variation every 3–6 s, drawn from a shuffled bag so the same
 	// one never runs twice in a row; the signature is one draw in four.
 	const quietGap = () => 3.5 + Math.random() * 2.5;
+	// 12-25: when each gesture's accent falls (s into its clip, design/qa_cast/act_cast_v10.mjs)
+	const ACCENT: Record<string, number> = { trans_in: 0.62, trans_in_02: 0.64, react_small: 0.36, win_01: 0.38, win_02: 0.4, win_025: 0.74, win_03: 0.4, cheer: 0.38, convert_yes: 0.37, tease: 0.56, signature: 1.98 };
+	/** play it so that the accent falls on the half beat: the run-up is drawn out or hurried a little to meet it */
+	const playOnBeat = (clip: string, then: string[]) => {
+		if (!figure) return;
+		const accent = ACCENT[clip];
+		const beat = musicClock.beat();
+		if (!accent || !beat || !musicClock.running()) return figure.play(clip, then);
+		let shift = musicClock.untilNextAfter(accent, 0.5, 0);
+		if (shift > 0.22 && shift - beat / 2 > -0.3 * accent) shift -= beat / 2;
+		figure.playAccent(clip, then, accent, shift);
+	};
+	/** the stances of the conversion run on the music: a second of clip is a beat, held in step with it */
+	const stancePace = (at: number, period: number) => {
+		const pace = 1 / (musicClock.beat() ?? 60 / 84);
+		const beats = musicClock.beats();
+		if (beats === null || period <= 0) return pace;
+		const off = ((((beats - at) % period) + 1.5 * period) % period) - period / 2;
+		return pace * (1 + Math.max(-0.35, Math.min(0.5, off * 0.8)));
+	};
 	let idleBag: string[] = [];
 	const nextIdleAct = (have: Set<string>) => {
 		if (!idleBag.length) {
@@ -122,8 +144,11 @@
 			const clip = mounted.current() ?? '';
 			const speed = frozen ? 0 : RESTING_CLIPS.includes(clip) ? 1 : featureTimeScale();
 			const cue = stateGame.castCell;
-			const conducting = !!cue && !frozen && clip.startsWith('trans_released');
-			mounted.state.timeScale = conducting ? 0 : speed;
+			// 12-25: the stance used to be frozen (timeScale 0) while the cards were turned; it lives on now, on the beat
+			const conducting = !frozen && (clip.startsWith('trans_released') || clip.startsWith('trans_out'));
+			const track = mounted.state.getTrack(0);
+			const stance = !frozen && (clip.startsWith('trans_released') || clip.startsWith('trans_loop'));
+			mounted.state.timeScale = stance && track ? stancePace(track.trackTime, track.animation?.duration ?? 0) : speed;
 			mounted.conductConversion(conducting ? cue : null, stateGame.castResult, now);
 			// the board it watches, and its reactions to the reveal (castSpine43 lookAt / react)
 			const focus = stateGame.castFocus;
@@ -148,6 +173,13 @@
 				if (kind === 'payoff' ? payoffWeight > 0 : resting && !frozen) mounted.react(kind);
 			}
 			mounted.update(now);
+			const lamp = mounted.pointOn('prop', 150);
+			if (lamp) {
+				const g = mounted.view.toGlobal(lamp);
+				castLamp.x = g.x;
+				castLamp.y = g.y;
+				castLamp.at = now;
+			}
 			// the prop's light by phase (game/castActFx.ts)
 			actFx?.update(dt * speed);
 			if(conductAt&&performance.now()>=conductAt){conductAt=0;if(context.stateXstateDerived.isIdle()&&!stateGame.winCelebrationShow)waveBoard(0.45);}
@@ -239,33 +271,39 @@
 				secondSet = stateGame.gameType === 'freegame' && has('trans_in_02') && stateGame.spinRandom() < 0.5;
 				const s = secondSet ? '_02' : '';
 				targetAlpha = 1;
-				figure.play(`trans_in${s}`, [`trans_loop${s}`]);
+				playOnBeat(`trans_in${s}`, [`trans_loop${s}`]);
 				break;
 			}
-			case 'transOut':
-				figure.play(`trans_out${set}`, KEEP_ON_CAST ? [`trans_released${set}`] : []);
+			case 'transOut': {
+				const then = KEEP_ON_CAST ? [`trans_released${set}`] : [];
+				const thrown = stateGame.castThrow;
+				if (thrown) figure.playAccent(`trans_out${set}`, then, REF_TIMING.transOutDissolve, thrown.release - REF_TIMING.transOutDissolve, thrown.at);
+				else figure.play(`trans_out${set}`, then);
 				break;
+			}
 			case 'transBack':
 				targetAlpha = 1;
 				figure.play('trans_back', ['idle_refined'], false, !KEEP_ON_CAST);
 				break;
 			case 'winSmall':
-				if (atRest()) figure.play(firstOf('react_small', 'win_01') ?? 'idle_refined', ['idle_refined']);
+				if (atRest()) playOnBeat(firstOf('react_small', 'win_01') ?? 'idle_refined', ['idle_refined']);
 				break;
 			case 'tease':
-				if (atRest() && has('tease')) figure.play('tease', ['idle_refined']);
+				if (atRest() && has('tease')) playOnBeat('tease', ['idle_refined']);
 				break;
 			case 'winBig': {
 				// the banner outranks a nod or an idle variation, never a conversion in progress
 				const now = figure.current() ?? '';
 				if (now.startsWith('trans_') || targetAlpha !== 1) break;
-				figure.play(firstOf('cheer', 'win_02', 'win_01') ?? 'idle_refined', ['idle_refined']);
+				playOnBeat(firstOf('cheer', 'win_02', 'win_01') ?? 'idle_refined', ['idle_refined']);
 				break;
 			}
 			case 'ladder': {
 				const now = figure.current() ?? '';
 				if (now.startsWith('trans_') || targetAlpha !== 1) break;
-				figure.play(firstOf('signature', 'cheer', 'win_02') ?? 'idle_refined', ['idle_refined']);
+				// 12-25: its long flourish peaked two seconds later, after everything was over. The cheer peaks on the
+				// next beat, where the new multiplier is struck (LadderHud).
+				playOnBeat(firstOf('cheer', 'signature', 'win_02') ?? 'idle_refined', ['idle_refined']);
 				break;
 			}
 			case 'convertYes':
@@ -278,8 +316,8 @@
 				// a big haul: the nod runs on into the cheer before the idle (round 24)
 				const chain = kind === 'convertGreat' && has('cheer') ? [clip, 'cheer', 'idle_refined'] : [clip, 'idle_refined'];
 				const now = figure.current() ?? '';
-				if (now === 'trans_back') figure.queue(chain);
-				else if (atRest() && targetAlpha === 1) figure.play(chain[0], chain.slice(1));
+				// 12-25: straight out of the conducting stance, no walk back to rest first
+				if (now.startsWith('trans_') || (atRest() && targetAlpha === 1)) playOnBeat(chain[0], chain.slice(1));
 				break;
 			}
 			case 'win01':
@@ -294,7 +332,7 @@
 					: kind === 'win025' ? firstOf('win_025', 'win_02')
 					: firstOf('win_03', 'win_02');
 				targetAlpha = 1;
-				if (clip) figure.play(clip, ['idle_refined']);
+				if (clip) playOnBeat(clip, ['idle_refined']);
 				break;
 			}
 			default:

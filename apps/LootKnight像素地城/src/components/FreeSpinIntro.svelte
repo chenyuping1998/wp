@@ -6,15 +6,16 @@
 </script>
 
 <script lang="ts">
-	import { UI_COLORS } from '../game/palette';
 	import { onDestroy } from 'svelte';
-	import { TITLE_FONT, TITLE_FONT_WEIGHT, DISPLAY_FONT, DISPLAY_FONT_WEIGHT } from '../game/fonts';
+	import { displaySize } from '../game/displayText';
+	import { BOARD_ART_DOT } from '../game/constants';
 	import { featureTimeScale } from '../game/timeScale';
 	import { CanvasSizeRectangle } from 'components-layout';
 	import { FadeContainer } from 'components-pixi';
 	import { waitForResolve } from 'utils-shared/wait';
-	import { Container, Sprite } from 'pixi-svelte';
-	import Petals from './Petals.svelte';
+	import type { Texture } from 'pixi.js';
+	import { BaseSprite, Container } from 'pixi-svelte';
+	import Embers from './Embers.svelte';
 
 	import { getContext } from '../game/context';
 	import { canvasLine, gameText } from '../game/i18nText';
@@ -25,10 +26,12 @@
 	import { shouldAutoAdvance } from '../game/autoAdvance';
 	import FreeSpinAnimation, { SIGN_DROP_MS } from './FreeSpinAnimation.svelte';
 	import FxBurst from './FxBurst.svelte';
-	import GoldText from './GoldText.svelte';
+	import DisplayText from './DisplayText.svelte';
+	import DisplaySlam from './DisplaySlam.svelte';
 	import CardCast from './CardCast.svelte';
 	import type { CardAct } from '../game/cardCast';
-	import { CAST_BIG } from '../game/castBigTimeline';
+	import { jumpLeadMs } from '../game/castActs';
+	import { musicClock } from '../game/musicClock';
 
 	const context = getContext();
 
@@ -41,48 +44,14 @@
 	// the plaque, and re-explaining the rules on a retrigger is noise in the middle
 	// of a feature the player is already inside.
 	let isEntry = $state(true);
-	// The reference's entry card is the plain CONGRATULATIONS / YOU HAVE WON N
-	// FREE SPINS / START panel (SPEC §2.6): no tier, no rules panel. The plaque
-	// below carries the count for entry and retrigger alike until the themed
-	// panel art exists.
-	
-	const showPanel = false;
-
-	// "FREE SPINS" and "AWARDED", both translated. On the entry card they compose
-	// the header strip's one line — "AWARDED 10 FREE SPINS" — which is where the
-	// reference puts its count; on a retrigger they stay the plaque's two labels.
-	// SPEC §3.3: CONGRATULATIONS / YOU HAVE WON / N / FREE SPINS, hint START
-	// SPEC §2.6: the feature's name, then "10 FREE SPINS", waiting for START
 	let bonusType = $state<'FG' | 'SFG'>('FG');
 	const title = $derived(bonusType === 'SFG' ? FEATURE_NAMES.sfg : FEATURE_NAMES.fg);
-	const lead = canvasLine(gameText('youHaveWon'));
+	/** the name a word to a line, as large as the card allows */
+	const names = $derived(title.split(' '));
 	const subtitle = canvasLine(gameText('freeSpins'));
 
-	// ── the entry card's geometry, from the reference ─────────────────────────
-	//
-	// Measured off the WE SPLIT screenshot the user supplied (1421x808):
-	// title at 0.136 of the height, one panel from 0.208 to 0.780 spanning
-	// 0.32..0.70 of the width, character down the left edge at full height, click
-	// prompt at 0.968. See FeatureSplashPanel for the rest.
-	//
-	// The PLAQUE does not appear on entry any more. It is the retrigger's card
-	// now: the reference's entry has no plaque, and with one the announcement was
-	// two objects — a wooden sign saying FREE SPINS floating above a panel saying
-	// what the feature is — where the reference has one. The plaque's drop, slam
-	// and burst are untouched and still play on every "+N".
 	const layout = $derived(context.stateLayoutDerived.mainLayout());
-	const titleY = $derived(layout.height * 0.145);
-	// Centred, not top-weighted. It was at 0.24 of the height with the card hanging
-	// off that point; the user's read was that it sat too high, and it did — the
-	// title above it plus a top-anchored card left the whole lower half empty.
-	const panelCenterY = $derived(layout.height * 0.54);
-	const portraitEntry = $derived(context.stateLayoutDerived.canvasSizes().width < context.stateLayoutDerived.canvasSizes().height);
-	const panelWidth = $derived(Math.min(layout.width * (portraitEntry ? 0.88 : 0.4), portraitEntry ? 960 : 620));
-	// Content-driven, with a floor. The reference's card is tall because its copy
-	// runs to seven lines; ours runs to four, and forcing the same proportion left
-	// a third of the card empty under the last line.
-	const panelMinHeight = $derived(layout.height * 0.26);
-
+	const portraitEntry = $derived(layout.width < layout.height);
 
 	// The character: the rival, drawn on the NEAR side of the scrim so the dimming does not touch her.
 	// The side-strip rival stands down while an entry card is up: freeSpinIntroUpdate sets
@@ -101,7 +70,12 @@
 	// On the entry card there is no plaque any more, but the same three constants
 	// drive the header strip's arrival, so the count still lands rather than
 	// appearing.
-	const LEAD_S = (SIGN_DROP_MS * 0.6) / 1000;
+	// 12-25: the lead is stretched so that the number hits on a beat of the free games' music, and the figure beside the
+	// card comes up with her staff on the same one.
+	const LEAD_MIN_S = (SIGN_DROP_MS * 0.6) / 1000;
+	let leadS = $state(LEAD_MIN_S);
+	/** performance.now() of the hit; the figure starts winding up for it when it is known */
+	let hitAt = $state(0);
 	const SLAM_S = 0.3;
 	const SETTLE_S = 0.35;
 
@@ -129,15 +103,21 @@
 			last = now;
 			raf = requestAnimationFrame(tick);
 			if (animT < 0) {
-				if (immediate || !stateGame.sceneCovered) animT = 0;
+				if (immediate || !stateGame.sceneCovered) {
+					animT = 0;
+					const scale = featureTimeScale();
+					hitAt = musicClock.next(Math.max(((LEAD_MIN_S + SLAM_S) * 1000) / scale, immediate ? 0 : jumpLeadMs('rival', scale > 1) * 0.85));
+					leadS = ((hitAt - now) / 1000) * scale - SLAM_S;
+					if (isEntry) context.eventEmitter.broadcast({ type: 'soundVoice', cue: bonusType === 'SFG' ? 'greetLair' : 'greetDeep', who: 'rival', at: hitAt, delay: 420 });
+				}
 				return;
 			}
 			animT += dt;
-			if (!impactFired && animT >= LEAD_S + SLAM_S) {
+			if (!impactFired && animT >= leadS + SLAM_S) {
 				impactFired = true;
 				burstShown = true;
 				shake = 1;
-				context.eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_multiplier_landing' });
+				context.eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_multiplier_landing', at: hitAt });
 			}
 			if (shake > 0) shake = Math.max(0, shake - dt * 3.2);
 		};
@@ -154,83 +134,58 @@
 	const numberPose = $derived.by(() => {
 		// -1 is "never started" — hold the resting pose so a stray render before
 		// freeSpinIntroUpdate never shows a 3x number.
-		if (animT < 0) return { scale: 3, rotation: 0, glow: 0, alpha: 0 };
+		if (animT < 0) return { scale: 3, alpha: 0 };
 		// lead: sign still dropping, number withheld entirely
-		if (animT < LEAD_S) return { scale: 3, rotation: 0, glow: 0, alpha: 0 };
-		if (animT < LEAD_S + SLAM_S) {
+		if (animT < leadS) return { scale: 3, alpha: 0 };
+		if (animT < leadS + SLAM_S) {
 			// accelerating drop from 3x: the fall, not an ease-in-out settle
-			const p = (animT - LEAD_S) / SLAM_S;
-			return { scale: 3 - 2 * p * p, rotation: 0, glow: 0.18, alpha: 1 };
+			const p = (animT - leadS) / SLAM_S;
+			return { scale: 3 - 2 * p * p, alpha: 1 };
 		}
-		const t = animT - LEAD_S - SLAM_S;
+		const t = animT - leadS - SLAM_S;
 		const settle = t < SETTLE_S ? 1 - 0.14 * Math.sin((t / SETTLE_S) * Math.PI) : 1;
-		// a heartbeat every 1.6 s so the waiting card is never still
+		// a heartbeat every 1.6 s so the waiting card is never still; between two it stands, and can be read
 		const beat = Math.max(0, Math.sin(((t % 1.6) / 1.6) * Math.PI * 2)) ** 6;
-		return {
-			scale: settle * (1 + 0.035 * Math.sin(t * 2.1) + 0.08 * beat),
-			rotation: 0.04 * Math.sin(t * 1.7),
-			glow: 0.45 + 0.22 * Math.sin(t * 2.6) + 0.4 * beat,
-			alpha: 1,
-		};
+		return { scale: settle * (1 + 0.1 * beat), alpha: 1 };
 	});
 
-	// ── the card's size (same formula as FreeSpinAnimation) and the posters ──
+	// ── the card and who stands beside it ──
 	const board = $derived(context.stateGameDerived.boardLayout());
-	const cardW = $derived(Math.min(board.width * board.scale * 0.8, layout.width * 0.94));
-	const cardH = $derived((cardW * 607) / 1318);
+	const dot = $derived(BOARD_ART_DOT * board.scale);
+	/** in dots of the board: the name's two lines, the count, what it counts */
+	const card = $derived(isEntry ? { width: Math.min(236, Math.floor(layout.width / dot) - 10), height: 216 } : { width: 190, height: 134 });
 	/**
-	 * The rival driver jumps in beside the card: FG and SFG alike (SFG larger). `w` is the slot's width as
-	 * before; the figure keeps the slot's height (w × 900/710). 1126J: she is her Spine rig (CardCast), drawn
-	 * exactly where and as tall as the still people/rival.png was (402×1024, crown to soles); the still is the
-	 * fallback for a showing whose rig is missing or not yet loaded.
+	 * The dungeon's boss comes in beside the card: FG and SFG alike (SFG larger), all of him to be seen, from the floor to the
+	 * horns (12-26: half of him was behind the card). Portrait: he stands on the card's top edge.
 	 */
-	const PERSON_ASPECT = 402 / 1024;
-	/** posterPose: each figure is thrown in from this card time (s) and lands POSTER_FLY later */
-	const POSTER_START = 0.25;
-	const POSTER_FLY = 0.28;
-	/**
-	 * Her beat on the card's clock: she flies in in her rest pose, and her win_big starts so that its `pump`
-	 * (keyed in the rig, read here) falls on the count's slam (LEAD_S + SLAM_S): the wind-up as she lands,
-	 * the fist on the impact, then idle while the card waits for START. A rig without the event pumps from
-	 * the landing.
-	 */
-	const pumpTime = () => CAST_BIG.rival?.peakS ?? null;
-	const introAct = $derived.by<CardAct>(() => {
-		const pump = pumpTime();
-		const start = pump === null ? POSTER_START + POSTER_FLY : Math.max(POSTER_START, LEAD_S + SLAM_S - pump);
-		return animT >= start ? { clip: 'win_big', seq: 1 } : { clip: 'idle', seq: 0 };
-	});
-	const posters = $derived.by(() => {
-		const portrait = portraitEntry;
-		if (portrait) {
-			const w = cardW * (bonusType === 'SFG' ? 0.42 : 0.36);
-			const y = -cardH * 0.5 - w * 0.62;
-			// above the card's centre: no side to turn to, she keeps the still's facing
-			return [{ key: 'hhRival', x: 0, y, rot: -0.03, w, from: -1, facing: 'left' as const }];
+	const boss = $derived.by(() => {
+		const grand = bonusType === 'SFG' ? 1.08 : 1;
+		if (portraitEntry) {
+			const high = Math.min(layout.height * 0.3, board.y - (card.height * dot) / 2 - 20) * grand;
+			return { x: layout.width / 2, y: board.y - (card.height / 2 - 4) * dot, high, cardX: layout.width / 2 - board.x };
 		}
-		const w = cardH * (bonusType === 'SFG' ? 1.12 : 0.98);
-		// left of the card: mirrored to look at it (1126L; the still looked away). The lean keeps its sign:
-		// flipped, it swung her hat toward the card edge (the card is drawn over her)
-		return [{ key: 'hhRival', x: -cardW * 0.5 - w * 0.12, y: -cardH * 0.04, rot: -0.04, w, from: -1, facing: 'right' as const }];
+		const high = layout.height * 0.76 * grand;
+		const wide = high * 0.74;
+		const all = wide + card.width * dot;
+		const left = (layout.width - all) / 2;
+		return { x: left + wide / 2 - 4 * dot, y: layout.height * 0.9, high, cardX: left + wide + (card.width * dot) / 2 - board.x };
 	});
-	/** each figure is thrown in 0.16 s after the last, overshoots and lands (a star pops at the feet) */
-	const posterPose = (i: number) => {
-		const start = POSTER_START + i * 0.16;
-		if (animT < start) return { alpha: 0, dx: 0, dy: 0, drot: 0, scale: 1, flash: 0 };
-		const k = Math.min(1, (animT - start) / POSTER_FLY);
-		const e = 1 - (1 - k) ** 3;
-		const from = posters[i]?.from ?? -1;
-		const after = Math.max(0, animT - start - POSTER_FLY);
-		const wobble = 0.05 * Math.exp(-5 * after) * Math.sin(after * 22) + 0.008 * Math.sin(animT * 1.3 + i * 2);
-		return {
-			alpha: Math.min(1, k * 3),
-			dx: from * 900 * (1 - e),
-			dy: -260 * (1 - e),
-			drot: from * 0.5 * (1 - e) + wobble * 0.4,
-			scale: 1.25 - 0.25 * e,
-			flash: after < 0.35 ? 1 - after / 0.35 : 0,
-		};
-	};
+	/** he is thrown in from this card time (s) and lands BOSS_FLY later */
+	const BOSS_START = 0.2;
+	const BOSS_FLY = 0.3;
+	/** he winds up as he flies in, his staff is up on the count's hit, then again while the card waits */
+	const introAct = $derived<CardAct>(
+		animT >= 0 ? { clip: 'win_big', seq: 1, at: [hitAt], quick: featureTimeScale() > 1 } : { clip: 'idle', seq: 0 },
+	);
+	const bossPose = $derived.by(() => {
+		if (animT < BOSS_START) return { alpha: 0, dx: 0, dy: 0, down: false };
+		const k = Math.min(1, (animT - BOSS_START) / BOSS_FLY);
+		return { alpha: 1, dx: -760 * (1 - k), dy: -900 * k * (1 - k) - 260 * (1 - k), down: k >= 1 };
+	});
+	const dust = $derived.by(() => {
+		const drawings = (context.stateApp.loadedAssets?.lkCastSlam ?? []) as Texture[];
+		return drawings[Math.floor((animT - BOSS_START - BOSS_FLY) * 24)];
+	});
 	const shakeX = $derived(shake > 0 ? Math.sin(animT * 90) * 14 * shake : 0);
 	const shakeY = $derived(shake > 0 ? Math.cos(animT * 77) * 10 * shake : 0);
 
@@ -293,119 +248,54 @@
 </script>
 
 <FadeContainer {show}>
-	<CanvasSizeRectangle backgroundColor={0x000000} backgroundAlpha={showPanel ? 0.74 : 0.55} />
+	<CanvasSizeRectangle backgroundColor={0x000000} backgroundAlpha={0.6} />
 
-	<!--
-		Review 2026-11-18: the entry is the feature's key moment. Beside the card
-		the rival driver jumps in and lands (a star pops at her feet), a warm glow
-		breathes behind the card, and confetti drifts across the whole screen.
-		1126J: she is her rig and pumps her fist on the count's slam (introAct).
-	-->
-	{#if isEntry}
-		<MainContainer>
-			<Container x={board.x} y={board.y}>
-				<Sprite
-					key="fxGlow"
-					anchor={0.5}
-					width={cardW * 1.9}
-					height={cardW * 1.2}
-					tint={0xf3c86a}
-					alpha={animT < 0 ? 0 : Math.min(1, animT / 0.6) * (0.32 + 0.1 * Math.sin(animT * 2.2))}
-					blendMode="add"
-				/>
-				{#each posters as poster, i (poster.key)}
-					{@const p = posterPose(i)}
-					{#if p.alpha > 0}
-						<Container x={poster.x + p.dx} y={poster.y + p.dy} rotation={poster.rot + p.drot} scale={p.scale}>
-							{#if p.flash > 0}
-								<Sprite key="hhStar1" anchor={0.5} y={poster.w * (900 / 710) * 0.46} width={poster.w * 0.6 * (1 + (1 - p.flash))} height={poster.w * 0.6 * (1 + (1 - p.flash)) * (189 / 168)} alpha={p.flash} />
-							{/if}
-							<!-- 1126J: the rival's rig, feet on the still's bottom edge, the still's height -->
-							<CardCast who="rival" y={(poster.w * (900 / 710)) / 2} height={poster.w * (900 / 710)} act={introAct} rate={featureTimeScale()} facing={poster.facing} again={1.4}>
-								{#snippet fallback()}
-									<!-- mirrored by a container: pixi's width setter keeps the scale's current sign, so a negative
-									     width would flip back on the next sync -->
-									<Container scale={{ x: poster.facing === 'right' ? -1 : 1, y: 1 }}>
-										<Sprite key={poster.key} anchor={0.5} width={poster.w * (900 / 710) * PERSON_ASPECT} height={poster.w * (900 / 710)} />
-									</Container>
-								{/snippet}
-							</CardCast>
-						</Container>
-					{/if}
-				{/each}
-			</Container>
-		</MainContainer>
-	{/if}
+	<!-- the boss leaps in beside the card and lands in a cloud of dust -->
+	<MainContainer>
+		<Container alpha={isEntry ? bossPose.alpha : 0} x={boss.x + bossPose.dx} y={boss.y + bossPose.dy}>
+			{#if isEntry}
+				<CardCast who="rival" height={boss.high} act={introAct} facing={portraitEntry ? 'left' : 'right'} again={1.4}>
+					{#snippet fallback()}{/snippet}
+				</CardCast>
+			{/if}
+		</Container>
+		<Container x={boss.x} y={boss.y}>
+			{#if isEntry && dust}
+				<BaseSprite texture={dust} anchor={dust.defaultAnchor ?? { x: 0.5, y: 1 }} scale={dot * 1.3} />
+			{/if}
+		</Container>
+	</MainContainer>
 
-	<!-- petals drift BEHIND the card: they never cross the count -->
-	{#if isEntry}
-		<Petals active={show} />
-	{/if}
+	<!-- behind the card: they never cross the count -->
+	<Container>
+		{#if isEntry}
+			<Embers active={show} />
+		{/if}
+	</Container>
 
-	<!-- the parchment card; runtime owns every word on it (sepia ink on cream) -->
-	<!-- 12-02: the pit board (chalk on slate): cream lettering, the count in gold -->
-	<FreeSpinAnimation immediate={!isEntry} art="pitboard">
-		{#snippet children({ sizes })}
-			<Container x={shakeX} y={shakeY}>
-				<GoldText
-					variant="gold"
-					fill={UI_COLORS.paper}
-					y={-sizes.height * 0.34}
-					text={title}
-					fontSize={Math.min(sizes.height * 0.14, (sizes.width * 1.4) / title.length)}
-					maxWidth={sizes.width * 0.94}
-					letterSpacing={4}
-					fontFamily={TITLE_FONT}
-					fontWeight={TITLE_FONT_WEIGHT}
-				/>
-				<GoldText
-					variant="gold"
-					fill={UI_COLORS.paper}
-					y={-sizes.height * 0.16}
-					text={lead}
-					fontSize={Math.min(sizes.height * 0.075, (sizes.width * 1.1) / lead.length)}
-					maxWidth={sizes.width * 0.9}
-					letterSpacing={3}
-					fontFamily={TITLE_FONT}
-					fontWeight={TITLE_FONT_WEIGHT}
-				/>
-				<Container y={sizes.height * 0.06}>
-					<Sprite
-						key="fxGlow"
-						anchor={0.5}
-						width={sizes.height * 0.72}
-						height={sizes.height * 0.5}
-						tint={UI_COLORS.gold}
-						alpha={numberPose.alpha * numberPose.glow * 0.55}
-						blendMode="add"
-					/>
-					<Container scale={numberPose.scale} rotation={numberPose.rotation} alpha={numberPose.alpha}>
-						<GoldText
-							variant="gold"
-							text={freeSpinsFromEvent}
-							fontSize={sizes.height * 0.3}
-							fontFamily={DISPLAY_FONT}
-							fontWeight={DISPLAY_FONT_WEIGHT}
-						/>
-					</Container>
-				</Container>
-				{#if burstShown}
-					<FxBurst y={sizes.height * 0.06} scale={1.5} oncomplete={() => (burstShown = false)} />
+	<!-- the card: the feature's name, and how many free spins it gives as large as it can say it -->
+	<FreeSpinAnimation immediate={!isEntry} width={card.width} height={card.height} dx={isEntry ? boss.cardX : 0}>
+		{#snippet children({ dot, t })}
+			{@const face = card.width - 30}
+			{@const count = isEntry ? String(freeSpinsFromEvent) : `+${freeSpinsFromEvent}`}
+			{@const top = -card.height / 2}
+			{@const numberY = isEntry ? top + 136 : top + 62}
+			<Container x={Math.round(shakeX / dot) * dot} y={Math.round(shakeY / dot) * dot}>
+				{#if isEntry}
+					{#each names as name, i (i)}
+						<DisplaySlam text={name} {dot} size={displaySize(name, face, 2)} metal={bonusType === 'SFG' ? 'ruby' : 'gold'} y={(top + 30 + i * 33) * dot} t={t - 0.34 - i * 0.2} maxWidth={face * dot} />
+					{/each}
 				{/if}
-				<GoldText
-					variant="gold"
-					fill={UI_COLORS.paper}
-					y={sizes.height * 0.3}
-					text={subtitle}
-					fontSize={Math.min(sizes.height * 0.09, (sizes.width * 1.1) / subtitle.length)}
-					maxWidth={sizes.width * 0.9}
-					letterSpacing={3}
-					fontFamily={TITLE_FONT}
-					fontWeight={TITLE_FONT_WEIGHT}
-				/>
+				<Container y={numberY * dot} scale={numberPose.scale} alpha={numberPose.alpha}>
+					<DisplayText text={count} {dot} size={6} metal="ember" />
+				</Container>
+				<DisplayText text={subtitle} {dot} size={1} metal="bone" y={(card.height / 2 - 22) * dot} maxWidth={face * dot} />
+				{#if burstShown}
+					<FxBurst y={numberY * dot} scale={1.5} oncomplete={() => (burstShown = false)} />
+				{/if}
 			</Container>
 		{/snippet}
 	</FreeSpinAnimation>
 
-	<PressToContinue showLabel={isEntry} tone="light" label={gameText('start')} onpress={() => oncomplete()} />
+	<PressToContinue showLabel={isEntry} label={gameText('start')} dx={isEntry ? boss.cardX + board.x - layout.width / 2 : 0} onpress={() => oncomplete()} />
 </FadeContainer>

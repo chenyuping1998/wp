@@ -1,0 +1,8 @@
+IMAGE EDIT of the attached input sheet, keep the image size.
+
+The sheet is a grid of 3 rows x 4 columns on a flat background, read left to right, top row first. Every cell shows the same finished pixel-art drawing, the resting frame of a short looping idle, with empty room around it. Each art pixel is exactly 8x8 image pixels: keep that grid and the palette.
+Redraw each cell as one frame of the idle, like neighbouring frames of a hand-drawn pixel animation: the drawing MOVES as described, by whole art pixels. Same design in every cell: same parts, same size, same outline, same colours. Parts a cell does not mention stay exactly as in the input, pixel for pixel.
+Cell 1: unchanged. Cell 2: the right page corner lifts 1 pixel. Cell 3: the right page corner lifts 3 pixels. Cell 4: the right page corner lifts 4 pixels and curls. Cell 5: the corner falls back 2 pixels. Cell 6: the page flat. Cell 7: the house 1 pixel taller. Cell 8: the house 2 pixels taller, its door open a crack. Cell 9: the house 1 pixel taller, door shut. Cell 10: the left page corner lifts 1 pixel. Cell 11: the left page corner lifts 2 pixels. Cell 12: almost unchanged, the left corner 1 pixel up.
+No new parts, no sparkles, stars, glow, rays, motion lines or trails, no text, borders or shadows. Nothing leaves its cell. The background stays flat pure magenta #ff00ff.
+
+Object: an open pop-up storybook with thick dark red covers, cream pages and a little paper house with a red roof standing up from the middle fold.

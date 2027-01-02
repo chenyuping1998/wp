@@ -88,7 +88,14 @@ SHAPES = {
         "naturalFg": (1, lambda b: trig(b) == "FG" and b["criteria"] == "freegame" and len(kos(b)) >= 2),
         "wincap": (1, lambda b: b["criteria"] == "wincap"),
     },
-    "buy_super": {"buySuper": (2, lambda b: P(b) > 0)},
+    "super_move": {
+        "buySuper": (2, lambda b: b["criteria"] == "x1" and P(b) > 0),
+        "powerX3": (1, lambda b: b["criteria"] == "x3"),
+        "powerX25": (1, lambda b: b["criteria"] == "x25"),
+        "powerCap": (1, lambda b: P(b) == 500000),
+    },
+    "super_every": {"readyX2": (1, lambda b: b["criteria"] == "x2"), "readyCap": (1, lambda b: P(b) == 100000)},
+    "double_super": {"doubleX10": (1, lambda b: b["criteria"] == "x10"), "doubleCap": (1, lambda b: P(b) == 250000)},
     "bonus": {
         "bonusNoKo": (1, lambda b: not kos(b)),
         "bonus": (2, lambda b: 1 <= len(kos(b)) <= 3),
@@ -102,7 +109,8 @@ SHAPES = {
     },
 }
 ORDER = ["baseNoWin", "baseWin", "baseScatter2", "superColumn", "superRow", "superTwo", "superThree", "superDry",
-         "midWin", "bigWin", "superWin", "megaWin", "buySuper", "bonusNoKo", "bonus", "bonusDoubleKo", "bonusBoss",
+         "midWin", "bigWin", "superWin", "megaWin", "buySuper", "powerX3", "powerX25", "powerCap", "readyX2", "readyCap", "doubleX10", "doubleCap",
+         "bonusNoKo", "bonus", "bonusDoubleKo", "bonusBoss",
          "bonusChallenger", "superBonus", "superBonusBoss", "naturalFg", "wincap"]
 
 

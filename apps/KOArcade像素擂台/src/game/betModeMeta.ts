@@ -3,7 +3,7 @@ import { stateBet, stateUrlDerived } from 'state-shared';
 import { numberToCurrencyString } from 'utils-shared/amount';
 
 import config from './config';
-import { FEATURE_NAMES, featureTextVars } from './featureRules';
+import { FEATURE_NAMES, featureTextVars, formatNumberIn } from './featureRules';
 import { gameText, gameTextEn } from './i18nText';
 import { rulesLang } from './rulesCommon';
 import { gameRulesText } from './rulesText';
@@ -39,11 +39,11 @@ const pct = (lang: string, value: number) =>
 
 const idleTicker = () => pick('PLACE YOUR BET', 'READY TO PLAY');
 
-export type FeatureBuyKey = 'buy_super' | 'bonus' | 'super_bonus' | 'ultra_bonus';
+export type FeatureBuyKey = 'super_move' | 'bonus' | 'super_bonus' | 'ultra_bonus';
 
 export type FeatureBuy = {
 	key: FeatureBuyKey;
-	mode: 'BUY_SUPER' | 'BONUS' | 'SUPER_BONUS' | 'ULTRA_BONUS';
+	mode: 'SUPER_MOVE' | 'BONUS' | 'SUPER_BONUS' | 'ULTRA_BONUS';
 	/** product name, English in every language */
 	title: string;
 	/** one-sentence summary in the player's language: the feature card's own line (rulesText `tiers`) */
@@ -59,7 +59,7 @@ const tier = (index: 0 | 1 | 2 | 3) => () =>
  * come from config (costs, RTP, max win) and FEATURE_RULES (featureTextVars).
  */
 export const FEATURE_BUYS: FeatureBuy[] = [
-	{ key: 'buy_super', mode: 'BUY_SUPER', title: FEATURE_NAMES.car, summary: tier(2) },
+	{ key: 'super_move', mode: 'SUPER_MOVE', title: FEATURE_NAMES.car, summary: tier(2) },
 	{ key: 'bonus', mode: 'BONUS', title: FEATURE_NAMES.fg, summary: tier(0) },
 	{ key: 'super_bonus', mode: 'SUPER_BONUS', title: FEATURE_NAMES.sfg, summary: tier(1) },
 	// 12-18 (user: 高倍數的買入 300x、500x): the same fight from x8
@@ -93,7 +93,10 @@ export const activeSummary = (a: ActiveMode) => {
 	const social = stateUrlDerived.social();
 	const vars = { ...featureTextVars(social ? 'en' : lang), n: a.sum === 'activeSumChance' ? featureTextVars(lang).feverX : 2 };
 	const t = social ? gameTextEn : gameText;
-	return a.noScatter ? `${t(a.sum, vars)} ${t('activeNoScatter', vars)}` : t(a.sum, vars);
+	if (!a.noScatter) return t(a.sum, vars);
+	// the two super modes: their punches, the multiplier the move can carry (12-21), no Scatter
+	const { power } = gameRulesText(rulesLang(), getSocialTerms(), social);
+	return `${t(a.sum, vars)} ${power} ${t('activeNoScatter', vars)}`;
 };
 
 const buildActive = (a: ActiveMode): BetModeData => {
@@ -141,9 +144,10 @@ const buildActive = (a: ActiveMode): BetModeData => {
  * Built from figures, the feature's own translated line and the translated max-win label, so it
  * reads in the player's language without a sentence frame of its own.
  */
-const buyDialog = (buy: FeatureBuy, cost: number, rtp: number) => {
+const buyDialog = (buy: FeatureBuy, cost: number, rtp: number, maxWin: number) => {
 	const lang = stateUrlDerived.lang();
-	const vars = featureTextVars(lang);
+	// each mode has its own cap (12-21: super_move 5,000x)
+	const vars = { ...featureTextVars(lang), max: formatNumberIn(lang, maxWin) };
 	const money = numberToCurrencyString(stateBet.betAmount * cost);
 	const amount = lang === 'ar' ? `\u2066${money}\u2069` : money;
 	return `${buy.title} ${cost}× = ${amount}. RTP ${pct(lang, rtp)}. ${buy.summary()} ${gameText('introMaxWin', vars)}.`;
@@ -163,7 +167,7 @@ const buildBuy = (buy: FeatureBuy): BetModeData => {
 		text: {
 			title: buy.title,
 			get dialog() {
-				return buyDialog(buy, cost, mode.rtp);
+				return buyDialog(buy, cost, mode.rtp, mode.max_win);
 			},
 			// only the shared BonusCards reads this; this game's own ModalBuyBonus does not
 			get description() {

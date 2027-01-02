@@ -1,0 +1,597 @@
+[
+ {
+  "output_filename": "BDrumNew_hit_v5_rr1_Sum.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios",
+  "license": "CC0-1.0",
+  "sha256": "642aaf3375eaff1307973f7de3ccbf74d18e71fb3cf9412e021b08fc3bf1981c"
+ },
+ {
+  "output_filename": "BKCtbss_Pizz_A1_v1_rr1.wav",
+  "source_url": "https://github.com/sgossner/VSCO-2-CE",
+  "author": "Versilian Studios",
+  "license": "CC0-1.0",
+  "sha256": "c88e632ac4f716d4e85112d6ea5bbe2d27d67019296787c25d27178a9e5f18ac"
+ },
+ {
+  "output_filename": "Clap_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios",
+  "license": "CC0-1.0",
+  "sha256": "4c9f3fe4a34733b9be6ed9ce5e5aad48b19c1029ae9c6dd1b96294a847539e3f"
+ },
+ {
+  "output_filename": "Darbuka_1_hit_vl2_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios",
+  "license": "CC0-1.0",
+  "sha256": "9775c01e17a2713c239c552b63c3b6e9068f782c70128737390f8508f14cffb0"
+ },
+ {
+  "output_filename": "Darbuka_2_hit_vl2_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios",
+  "license": "CC0-1.0",
+  "sha256": "86aab33549dc1225ab3d2158675b0abfa76279274e453602bb80c3b88640558b"
+ },
+ {
+  "output_filename": "Darbuka_3_hit_vl2_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios",
+  "license": "CC0-1.0",
+  "sha256": "ba755558fc30e112808a57543c8ae5d25bc09b1db3244d789fa898ff1eda0cb5"
+ },
+ {
+  "output_filename": "Darbuka_4_hit_vl2_rr1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios",
+  "license": "CC0-1.0",
+  "sha256": "6d6c6cb0898490532dadba6ec4a7f2440f8de6c94192f77af53a86878f0c562c"
+ },
+ {
+  "output_filename": "FMPiano_C3_vl2.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios",
+  "license": "CC0-1.0",
+  "sha256": "6f11eda294358ac5931225e3cf2400dadf0730a1fe092a75457f6e097148fdec"
+ },
+ {
+  "output_filename": "FMPiano_C4_vl3.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios",
+  "license": "CC0-1.0",
+  "sha256": "c6c48556e88f4e153eb957efc999b7be4a7e8078f4869368b6164a65b6486d4e"
+ },
+ {
+  "output_filename": "HiHat_HitC_v3_rr1_Mid.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios",
+  "license": "CC0-1.0",
+  "sha256": "b65ca06ea4f8b5209fc8d98912094be1212911f21e01bd949cc9960db049d37c"
+ },
+ {
+  "output_filename": "act_driver__1.ogg",
+  "source_url": "https://freesound.org/people/Vendarro/sounds/399540/",
+  "author": "Vendarro",
+  "license": "Lumina sound license; source: CC0-1.0",
+  "sha256": "06cdb9f09853db3e4a0d39a6a8b5e394b42c378969566f9ab3db450b39545989"
+ },
+ {
+  "output_filename": "act_driver__2.ogg",
+  "source_url": "https://freesound.org/people/Vendarro/sounds/399540/",
+  "author": "Vendarro",
+  "license": "Lumina sound license; source: CC0-1.0",
+  "sha256": "b812892ae8ae01deaeda888fdfc138a7af14c2549610ca07907f00b62263bd03"
+ },
+ {
+  "output_filename": "act_h1__1.ogg",
+  "source_url": "https://freesound.org/people/DuranBurrus/sounds/547667/",
+  "author": "DuranBurrus",
+  "license": "Lumina sound license; source: CC0-1.0",
+  "sha256": "130d4995681e0bc9a866b03fefc9b7099d073bfa63e4aef33644a804b49e3071"
+ },
+ {
+  "output_filename": "act_h3__2.ogg",
+  "source_url": "https://kenney.nl/assets",
+  "author": "Kenney",
+  "license": "CC0-1.0",
+  "sha256": "81b2e98bc161983119e569b78580629faf173aab68a5f7895e2a19d0646bca7f"
+ },
+ {
+  "output_filename": "amb_bed__1.ogg",
+  "source_url": "https://freesound.org/people/Sassaby/sounds/771981/",
+  "author": "Sassaby",
+  "license": "Lumina sound license; source: CC0-1.0",
+  "sha256": "585a835ff0b2b49100b2299a0986702d4b66b36c8d74f60b24978fa7c81271f4"
+ },
+ {
+  "output_filename": "amb_bed__2.ogg",
+  "source_url": "https://freesound.org/people/richwise/sounds/796396/",
+  "author": "richwise",
+  "license": "Lumina sound license; source: CC0-1.0",
+  "sha256": "66945119767adaaed10fda58d8b63e11385f991870d875a08bc6cb0cea79b814"
+ },
+ {
+  "output_filename": "amb_car__1.ogg",
+  "source_url": "https://freesound.org/people/florianreichelt/sounds/457560/",
+  "author": "florianreichelt",
+  "license": "Lumina sound license; source: CC0-1.0",
+  "sha256": "915e43f3923b42077ca034a050e52c3d61c8f19009ae034292cd3fc0190cb1f1"
+ },
+ {
+  "output_filename": "amb_chain__1.ogg",
+  "source_url": "https://freesound.org/people/loganzsound/sounds/874471/",
+  "author": "loganzsound",
+  "license": "Lumina sound license; source: CC0-1.0",
+  "sha256": "eb1362475425c9d03dcc5a764f44ac6dcf2d57d5c95486394fe3f8c7c95878a6"
+ },
+ {
+  "output_filename": "amb_drip__1.ogg",
+  "source_url": "",
+  "author": "Lumina",
+  "license": "Lumina sound license; source: synthesised",
+  "sha256": "d3434346450f6c6151d65bee5ecdb0cab05db001d5710717ea3424a993a4fe8a"
+ },
+ {
+  "output_filename": "amb_radio_static__1.ogg",
+  "source_url": "https://freesound.org/people/FillSoko/sounds/257958/",
+  "author": "FillSoko",
+  "license": "Lumina sound license; source: CC0-1.0",
+  "sha256": "73e0363355cf87def62398310ebe8626eeb0ed6983690d9a37679ee95ce85863"
+ },
+ {
+  "output_filename": "amb_steam__1.ogg",
+  "source_url": "https://freesound.org/people/rabbydaw/sounds/504865/",
+  "author": "rabbydaw",
+  "license": "Lumina sound license; source: CC0-1.0",
+  "sha256": "50025fa471fe63c694c364daf3e4aa18dcfe89898ee56c95c526cf5dfa660159"
+ },
+ {
+  "output_filename": "beltHandle1.ogg",
+  "source_url": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney",
+  "license": "CC0-1.0",
+  "sha256": "2ef665bd8b65dbe669f4560be38a6d8f04a162e618b15a49e3e71b58e558aab0"
+ },
+ {
+  "output_filename": "beltHandle2.ogg",
+  "source_url": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney",
+  "license": "CC0-1.0",
+  "sha256": "f3b692d5c83263c25bce779805b212dbab515d18a603c695fc6a1e8650cf5366"
+ },
+ {
+  "output_filename": "bigwin_hit__1.ogg",
+  "source_url": "https://freesound.org/people/qubodup/sounds/218890/",
+  "author": "qubodup",
+  "license": "Lumina sound license; source: CC0-1.0",
+  "sha256": "62c5ff858365cfb8d122bf4361d432cc667c0dacbc20a13b7892f5bad0e31c39"
+ },
+ {
+  "output_filename": "bigwin_hit__2.ogg",
+  "source_url": "https://freesound.org/people/unfa/sounds/609588/",
+  "author": "unfa",
+  "license": "Lumina sound license; source: CC0-1.0",
+  "sha256": "2394584a41d1611cd36865e5cc5c48f5f72f37ea690a6ccd2da8f35b6ab89de3"
+ },
+ {
+  "output_filename": "btn__1.ogg",
+  "source_url": "https://freesound.org/people/qubodup/sounds/183994/",
+  "author": "qubodup",
+  "license": "Lumina sound license; source: CC0-1.0",
+  "sha256": "54252817020dd80b8c4a4514872a4320058707d936f182dccda81d32b0d79285"
+ },
+ {
+  "output_filename": "burn_run__1.ogg",
+  "source_url": "https://freesound.org/people/therisingorder/sounds/271337/",
+  "author": "therisingorder",
+  "license": "Lumina sound license; source: CC0-1.0",
+  "sha256": "de1c879477994b604e4fccbeee30a5afa57aee0d3a7e6cfed5ddede47a430899"
+ },
+ {
+  "output_filename": "burn_run__2.ogg",
+  "source_url": "https://freesound.org/people/therisingorder/sounds/271337/",
+  "author": "therisingorder",
+  "license": "Lumina sound license; source: CC0-1.0",
+  "sha256": "0dbce2e68e4794ecf0b26f6b09eea71e5c82d402c5ff6283de0ebd1010d4fbe1"
+ },
+ {
+  "output_filename": "burn_spread__1.ogg",
+  "source_url": "https://freesound.org/people/surrey_film/sounds/86342/",
+  "author": "surrey_film",
+  "license": "Lumina sound license; source: CC0-1.0",
+  "sha256": "8b607bd91fa1ab7f06cc5c809f118adef5682f87ce535d4d8a11b76d0f54c183"
+ },
+ {
+  "output_filename": "burn_wild__1.ogg",
+  "source_url": "https://freesound.org/people/CHallSmith/sounds/870746/",
+  "author": "CHallSmith",
+  "license": "Lumina sound license; source: CC0-1.0",
+  "sha256": "d2701af90fde32a406659dc51eada6e0551a1fd84ece82268a40b5eaf648a6ed"
+ },
+ {
+  "output_filename": "cloth3.ogg",
+  "source_url": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney",
+  "license": "CC0-1.0",
+  "sha256": "a48632d17a4f1416541d261a32a31612e01267144c407fa3ecab3ff410f0085b"
+ },
+ {
+  "output_filename": "clothBelt.ogg",
+  "source_url": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney",
+  "license": "CC0-1.0",
+  "sha256": "f29560a2aea95bbfeb643e1e8f56ec2b6f7e32f32ce4e140645a36db81de3253"
+ },
+ {
+  "output_filename": "clothBelt2.ogg",
+  "source_url": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney",
+  "license": "CC0-1.0",
+  "sha256": "d545b1d9f20e6188140aaf551a96f1e82fe0d15f7ca066fac8b065e1231e0038"
+ },
+ {
+  "output_filename": "coin_shimmer__1.ogg",
+  "source_url": "https://freesound.org/people/GryffDavid/sounds/318964/",
+  "author": "GryffDavid",
+  "license": "Lumina sound license; source: CC0-1.0",
+  "sha256": "a08d9d2684363d651d423c6dac9fa37d337f12965c77918509f30a575f10a8dd"
+ },
+ {
+  "output_filename": "coin_shimmer__2.ogg",
+  "source_url": "https://freesound.org/people/magnuswaker/sounds/530074/",
+  "author": "magnuswaker",
+  "license": "Lumina sound license; source: CC0-1.0",
+  "sha256": "2f5a5087a3abbf436fc4206a9d7f7ae443807cae0a7d14005de4f188e8bd314b"
+ },
+ {
+  "output_filename": "fg_trigger__1.ogg",
+  "source_url": "https://freesound.org/people/qubodup/sounds/183994/",
+  "author": "qubodup",
+  "license": "Lumina sound license; source: CC0-1.0",
+  "sha256": "da6c50676ed45c724f095bc777599f1757b0d32d3dfc9224c3087c364bd69ae0"
+ },
+ {
+  "output_filename": "fg_trigger__2.ogg",
+  "source_url": "https://freesound.org/people/therisingorder/sounds/271337/",
+  "author": "therisingorder",
+  "license": "Lumina sound license; source: CC0-1.0",
+  "sha256": "ee7876dd94d2cdd596ed07aa13b814ee9c4d064bdd2c03d58656ff68bb742a91"
+ },
+ {
+  "output_filename": "full_burn__1.ogg",
+  "source_url": "https://freesound.org/people/tbsounddesigns/sounds/405322/",
+  "author": "tbsounddesigns",
+  "license": "Lumina sound license; source: CC0-1.0",
+  "sha256": "6b18574c72de73e15b39044a4405ed4cc205af01c4cb758d6bcf29849a3be6f6"
+ },
+ {
+  "output_filename": "full_burn__2.ogg",
+  "source_url": "https://freesound.org/people/surrey_film/sounds/86342/",
+  "author": "surrey_film",
+  "license": "Lumina sound license; source: CC0-1.0",
+  "sha256": "182ab36b2b55ac6514b6194f5a108ebfdb147c3132a60b2e154526ce2fbebd09"
+ },
+ {
+  "output_filename": "handleSmallLeather.ogg",
+  "source_url": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney",
+  "license": "CC0-1.0",
+  "sha256": "ae3cbf695aa0a8b98b5a80a835be5a3ccbd5446a24db2235cd4c3cd6fc92ed96"
+ },
+ {
+  "output_filename": "handleSmallLeather2.ogg",
+  "source_url": "https://kenney.nl/assets/rpg-audio",
+  "author": "Kenney",
+  "license": "CC0-1.0",
+  "sha256": "a66f6db5918ad016c28a9f2768f127a7f39b5fa04481e5a3b4e78ebe2a1c282d"
+ },
+ {
+  "output_filename": "impactMetal_heavy_000.ogg",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney",
+  "license": "CC0-1.0",
+  "sha256": "e07045693e4a2b3d165c424e3dab4c781d9ff8880a386880ac89a51315d7f831"
+ },
+ {
+  "output_filename": "impactMetal_heavy_001.ogg",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney",
+  "license": "CC0-1.0",
+  "sha256": "83554049f81f4db9209379e103c30bfa63f65c42189a03f300b045c2c82e23ae"
+ },
+ {
+  "output_filename": "impactMetal_heavy_002.ogg",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney",
+  "license": "CC0-1.0",
+  "sha256": "b914c8f1eb7c0f34bb165d7c77f4be0351f6be0660c13c53e65424e262e2c093"
+ },
+ {
+  "output_filename": "impactMetal_heavy_003.ogg",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney",
+  "license": "CC0-1.0",
+  "sha256": "b0f2ba4dabde9a87eb9c188a19d31e0c2300fd321adeba08d3b9b8aa011d7037"
+ },
+ {
+  "output_filename": "impactMetal_heavy_004.ogg",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney",
+  "license": "CC0-1.0",
+  "sha256": "6d65b463c0555dd5be16b8db6d2cbe23a94e07a4637779b8ad17d0db3e500a87"
+ },
+ {
+  "output_filename": "impactMetal_light_001.ogg",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney",
+  "license": "CC0-1.0",
+  "sha256": "fba69c467ddd85da7b1d82e259f936b876d9ba6a3d6f1b24bdd10468e46bfe08"
+ },
+ {
+  "output_filename": "impactMetal_light_002.ogg",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney",
+  "license": "CC0-1.0",
+  "sha256": "25a96f90a9a1f88a531e824e126f0519504625e5635e65a72e4f31611428db29"
+ },
+ {
+  "output_filename": "impactMetal_light_003.ogg",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney",
+  "license": "CC0-1.0",
+  "sha256": "92d5db6bfc672d9dc1b4f390b2900504f013187fa36335472554fafefa9050b1"
+ },
+ {
+  "output_filename": "impactMetal_light_004.ogg",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney",
+  "license": "CC0-1.0",
+  "sha256": "9b1c35820fba507081261f19ab5f461f69a5e2627a7d91acdb73ca3cfc997979"
+ },
+ {
+  "output_filename": "impactMetal_medium_000.ogg",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney",
+  "license": "CC0-1.0",
+  "sha256": "a96f879fec0864a8938e0c745b6996a6c5679c16a234ce31a01cc995e8401003"
+ },
+ {
+  "output_filename": "impactMetal_medium_001.ogg",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney",
+  "license": "CC0-1.0",
+  "sha256": "e8a9eaba7c4d27422e4eeb3e6c7100d5d7dc0f83e005efc98c960adcc5265337"
+ },
+ {
+  "output_filename": "impactMetal_medium_002.ogg",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney",
+  "license": "CC0-1.0",
+  "sha256": "7e89ce2ca0dbda95ea2b78d4b50791cab35c10d20e9f5ccd45dd0b00e99ff548"
+ },
+ {
+  "output_filename": "impactMetal_medium_003.ogg",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney",
+  "license": "CC0-1.0",
+  "sha256": "2a185e2e57211d02c1bdd33b872d6b6a2fe83e6c14f4e56f426a95e717acf08e"
+ },
+ {
+  "output_filename": "impactMetal_medium_004.ogg",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney",
+  "license": "CC0-1.0",
+  "sha256": "03e10f800199c7166208e41c11cf4acfac6cc265467f02357da71972bc967295"
+ },
+ {
+  "output_filename": "impactPlank_medium_000.ogg",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney",
+  "license": "CC0-1.0",
+  "sha256": "8403cd7a043f0391574c88c55dd205743725b5363d2407f6de145f201690b68f"
+ },
+ {
+  "output_filename": "impactPlank_medium_001.ogg",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney",
+  "license": "CC0-1.0",
+  "sha256": "d7c304319f8beac616231b62041fa8da74045b62d7155965516efb9b19303df4"
+ },
+ {
+  "output_filename": "impactPlank_medium_002.ogg",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney",
+  "license": "CC0-1.0",
+  "sha256": "f6a14da45994229676b4f29e6a35f504b5c2ec2b8166fb1a3b1aa004bc6911ef"
+ },
+ {
+  "output_filename": "impactPlank_medium_003.ogg",
+  "source_url": "https://kenney.nl/assets/impact-sounds",
+  "author": "Kenney",
+  "license": "CC0-1.0",
+  "sha256": "0602a7b3eab5f53484f10fe775ee4204e7a2ba9703c886b302e012f7f6fab8de"
+ },
+ {
+  "output_filename": "line_lights__1.ogg",
+  "source_url": "https://freesound.org/people/pogre/sounds/777522/",
+  "author": "pogre",
+  "license": "Lumina sound license; source: CC0-1.0",
+  "sha256": "bb9daadc79d861818ea4b0f5a39d9d6ea0dacdeae136e259b794eafaa25725bc"
+ },
+ {
+  "output_filename": "music-44s-0f158fb35120.wav",
+  "source_url": "design/driver-voices/music-44s-0f158fb35120.wav",
+  "author": "HOT LAP / OpenAI Sound",
+  "license": "Original generated dialogue",
+  "sha256": "be06fcaad42d0de7885ab5b565fb4399af6459daec2e0d91700078c232466766"
+ },
+ {
+  "output_filename": "music-44s-492205569426.wav",
+  "source_url": "design/driver-voices/music-44s-492205569426.wav",
+  "author": "HOT LAP / OpenAI Sound",
+  "license": "Original generated dialogue",
+  "sha256": "ab57c5199cebff70475d4f8073d143019b581533dde416b3fd2caf81dcbc9d5d"
+ },
+ {
+  "output_filename": "music-44s-6a2243b2f031.wav",
+  "source_url": "design/driver-voices/music-44s-6a2243b2f031.wav",
+  "author": "HOT LAP / OpenAI Sound",
+  "license": "Original generated dialogue",
+  "sha256": "44f553e339162ce9b90b0c873a046fafb209ab37bd8e272ed1d8c886255d6803"
+ },
+ {
+  "output_filename": "music-44s-8115e5ed4a5d.wav",
+  "source_url": "design/driver-voices/music-44s-8115e5ed4a5d.wav",
+  "author": "HOT LAP / OpenAI Sound",
+  "license": "Original generated dialogue",
+  "sha256": "95737d2d71619b8ab1d485ea00ddc7259be3f554dcd3b49a92881093755c22d9"
+ },
+ {
+  "output_filename": "nitro_hit__1.ogg",
+  "source_url": "https://freesound.org/people/nuckan/sounds/212941/",
+  "author": "nuckan",
+  "license": "Lumina sound license; source: CC0-1.0",
+  "sha256": "972af00ba6480ac177647624d59fbbd115c1ffc568c43bee8b13ca0a501dd3ff"
+ },
+ {
+  "output_filename": "nitro_hit__2.ogg",
+  "source_url": "https://freesound.org/people/nuckan/sounds/212941/",
+  "author": "nuckan",
+  "license": "Lumina sound license; source: CC0-1.0",
+  "sha256": "55a6d946dd4b8519babb9cc505de0638eb131eb4e654d3972e8bcbe3efbd9f34"
+ },
+ {
+  "output_filename": "nitro_hit__3.ogg",
+  "source_url": "https://freesound.org/people/rabbydaw/sounds/504865/",
+  "author": "rabbydaw",
+  "license": "Lumina sound license; source: CC0-1.0",
+  "sha256": "6edc74f6cbda3daace067295bf681e146ad25a662bf55ef86e7f65374fcec9fa"
+ },
+ {
+  "output_filename": "nitro_stack__1.ogg",
+  "source_url": "",
+  "author": "Lumina",
+  "license": "Lumina sound license; source: synthesised",
+  "sha256": "a61c14f93498d9fe6ffd0a6d0afc5e3d31291f2db2158abf6a7fa4bddc0492fd"
+ },
+ {
+  "output_filename": "nitro_throw__1.ogg",
+  "source_url": "",
+  "author": "Lumina",
+  "license": "Lumina sound license; source: synthesised",
+  "sha256": "1b5e562a21d53b5c5f1136589f0d18dfe0498a5c195b57fd6d3282969c143bc5"
+ },
+ {
+  "output_filename": "nitro_win__1.ogg",
+  "source_url": "https://freesound.org/people/wesleywestmusic/sounds/680686/",
+  "author": "wesleywestmusic",
+  "license": "Lumina sound license; source: CC0-1.0",
+  "sha256": "05cf7f8d7b63dda331d8ddb5d0d8ffca710f891241fbe185e6c5c4e78c796c85"
+ },
+ {
+  "output_filename": "red_lock__1.ogg",
+  "source_url": "https://freesound.org/people/qubodup/sounds/832414/",
+  "author": "qubodup",
+  "license": "Lumina sound license; source: CC0-1.0",
+  "sha256": "9f5c1a5cad56affca3aadd66c44a504433cd587bdfad4bd8d1e0e10905f2705d"
+ },
+ {
+  "output_filename": "red_respin__1.ogg",
+  "source_url": "https://freesound.org/people/qubodup/sounds/183994/",
+  "author": "qubodup",
+  "license": "Lumina sound license; source: CC0-1.0",
+  "sha256": "e8ccc34c12a069f17574ee0119025beaf2cda0b12557ea2da76260eb00a07855"
+ },
+ {
+  "output_filename": "reel_stop__1.ogg",
+  "source_url": "https://freesound.org/people/Rudmer_Rotteveel/sounds/591529/",
+  "author": "Rudmer_Rotteveel",
+  "license": "Lumina sound license; source: CC0-1.0",
+  "sha256": "0fdfc84f9e27e27afdb81556b5ad696902c29d62480602cc2af7c6bef668d0ef"
+ },
+ {
+  "output_filename": "reel_tension__1.ogg",
+  "source_url": "https://freesound.org/people/evsecrets/sounds/324119/",
+  "author": "evsecrets",
+  "license": "Lumina sound license; source: CC0-1.0",
+  "sha256": "7f49883a1651df6e718828ed525e7a8abfbc7d68fb5c29c4bda7707f8aaf50d3"
+ },
+ {
+  "output_filename": "reel_tension__2.ogg",
+  "source_url": "https://freesound.org/people/FFKoenigsegg20012017/sounds/339137/",
+  "author": "FFKoenigsegg20012017",
+  "license": "Lumina sound license; source: CC0-1.0",
+  "sha256": "6595325bbd42b715003a9dcd0c7b783fe18c1fa4dd3b47e6364034f5e0076ab5"
+ },
+ {
+  "output_filename": "snare_f1.wav",
+  "source_url": "https://github.com/sgossner/VCSL",
+  "author": "Versilian Studios",
+  "license": "CC0-1.0",
+  "sha256": "c332f9548c64202a6740d6ee327b17f87e1fd13fee034a9ad58fc8b4c07a80f2"
+ },
+ {
+  "output_filename": "spin__2.ogg",
+  "source_url": "",
+  "author": "Lumina",
+  "license": "Lumina sound license; source: synthesised",
+  "sha256": "c429e028124ceb2bdf02609dd411e99a97be3eaa93aa223683937ca87edaeb52"
+ },
+ {
+  "output_filename": "sticky_lock__1.ogg",
+  "source_url": "https://freesound.org/people/magnuswaker/sounds/530074/",
+  "author": "magnuswaker",
+  "license": "Lumina sound license; source: CC0-1.0",
+  "sha256": "73bee779272061121f3f81879ba0ee24f01f8081eedc234db9b728220d559c21"
+ },
+ {
+  "output_filename": "transition__1.ogg",
+  "source_url": "https://freesound.org/people/nsdhhdw/sounds/838716/",
+  "author": "nsdhhdw",
+  "license": "Lumina sound license; source: CC0-1.0",
+  "sha256": "171823b0647d2201d2cbed2e3276fb7d8c6e1007d4da9c933987bf09e89a8b0b"
+ },
+ {
+  "output_filename": "transition__2.ogg",
+  "source_url": "https://freesound.org/people/nsdhhdw/sounds/838716/",
+  "author": "nsdhhdw",
+  "license": "Lumina sound license; source: CC0-1.0",
+  "sha256": "0db61d71e8e55af289bd44653677c6523f7ed88983fc689918b8f26aa9cf5219"
+ },
+ {
+  "output_filename": "ui_buy__1.ogg",
+  "source_url": "https://freesound.org/people/metrostock99/sounds/345064/",
+  "author": "metrostock99",
+  "license": "Lumina sound license; source: CC0-1.0",
+  "sha256": "77de2032c4d70b15eb9e97b5702d5907dfdc67bc497b6ccf5fac830e51f92e96"
+ },
+ {
+  "output_filename": "ui_buy__2.ogg",
+  "source_url": "https://freesound.org/people/tbsounddesigns/sounds/405322/",
+  "author": "tbsounddesigns",
+  "license": "Lumina sound license; source: CC0-1.0",
+  "sha256": "49b44d461ff71713293880ff2d7f549b0135e9be270cbd6f17da7fdf34f58bd9"
+ },
+ {
+  "output_filename": "ui_chip__1.ogg",
+  "source_url": "https://freesound.org/people/Rudmer_Rotteveel/sounds/591529/",
+  "author": "Rudmer_Rotteveel",
+  "license": "Lumina sound license; source: CC0-1.0",
+  "sha256": "9dba5cb4693cb35b5259683bb5b170361e47311369632112d61eca3981cd3a60"
+ },
+ {
+  "output_filename": "win_big_to_max__3.ogg",
+  "source_url": "https://freesound.org/people/tbsounddesigns/sounds/405322/",
+  "author": "tbsounddesigns",
+  "license": "Lumina sound license; source: CC0-1.0",
+  "sha256": "a919314b8074ac59abd91bc2ac4e27ab7a4e33ecaab24987d1d0bb4828437de8"
+ },
+ {
+  "output_filename": "win_rollup__1.ogg",
+  "source_url": "https://freesound.org/people/stib/sounds/494328/",
+  "author": "stib",
+  "license": "Lumina sound license; source: CC0-1.0",
+  "sha256": "de367e7c03fc54dee0208c892dc3d1b13a85f122e9235c384de892917aa311a9"
+ }
+]

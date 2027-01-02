@@ -1,6 +1,6 @@
 import config from './config';
 import { FEATURE_NAMES, featureTextVars, multiplierList } from './featureRules';
-import { CHALLENGER_HP, FIGHTER_NAME, KO_SPINS, LADDER, OPP_HP, SFG_START_MULT, SUPER_BUY_HITS, SUPER_MAX_HITS, UFG_START_MULT } from './fightRules';
+import { CHALLENGER_HP, FIGHTER_NAME, KO_SPINS, LADDER, OPP_HP, SFG_START_MULT, SUPER_BUY_HITS, SUPER_MAX_HITS, SUPER_POWERS, UFG_START_MULT } from './fightRules';
 import type { getSocialTerms } from './socialTerms';
 import type { RulesLang } from './rulesCommon';
 type Terms = ReturnType<typeof getSocialTerms>;
@@ -28,6 +28,8 @@ export type GameText = {
 	/** one line per feature card: SURVIVAL, SUPER SURVIVAL, SUPER MOVE spin */
 	/** [3] ULTRA SURVIVAL (12-18, the 500x buy) */
 	tiers: readonly [string, string, string, string];
+	/** the one-spin super modes' multiplier, one short line (their cards) */
+	power: string;
 	/** how many spins each feature can add (replaces the shared "no limit" sentence) */
 	limits: string;
 	/** short pay-table lines of the special symbols that have no payout of their own */
@@ -86,7 +88,8 @@ const SYMBOL_NAMES: Record<RulesLang, Record<SymbolKey, string>> = {
  *  4 Scatter             5 the fight: opponents, damage, overflow
  *  6 knockouts: spins and the multiplier ladder, when it applies      7 challengers after the boss
  *  8 no Scatter in free spins, no limit on added spins              9 {sfg}
- * 10 buy_super card     11 pay-table foot        12 {fg} card line    13 {sfg} card line
+ * 10 super_move card     11 pay-table foot        12 {fg} card line    13 {sfg} card line
+ * 14 {ufg}  15 {ufg} card line  16 the multiplier of the one-spin super modes (12-21)  17 the same, short, on their cards
  * Figures come from featureTextVars / fightRules.ts (mirrors math-sdk/games/KOArcade像素擂台/game_config.py).
  * The pick is front end only (heroPick.svelte.ts), never in a book: results, odds and RTP are the same for all three.
  * English avoids the social restricted words (design/check_social_words.mjs rule 6).
@@ -109,6 +112,8 @@ const COPY: Record<RulesLang, readonly string[]> = {
 		"{fs} free spins against the same opponents, with the multiplier from ×{sfgMult}.",
 		"Plays like {fg}, against the same opponents, but the multiplier starts at ×{ufgMult}.",
 		"{fs} free spins against the same opponents, with the multiplier from ×{ufgMult}.",
+		"A {car} played from the {car} entry, {ready} or {double} can also carry a multiplier: {powers}. It multiplies the total win of that spin, and a spin with a multiplier always wins. A {car} in the base game or in free spins carries none.",
+		"It can carry a multiplier of up to ×{powerMax}.",
 	],
 	zh: [
 		"WILD 可代替 Scatter 以外的所有符號。WILD 不會從轉輪轉出，只由 {car} 鋪出。一條線 5 個 WILD 獎勵 {w5} 倍。",
@@ -127,6 +132,8 @@ const COPY: Record<RulesLang, readonly string[]> = {
 		"{fs} 局免費遊戲，對手相同，倍數從 ×{sfgMult} 開始。",
 		"玩法同 {fg}，對手相同，但倍數從 ×{ufgMult} 開始。",
 		"{fs} 局免費遊戲，對手相同，倍數從 ×{ufgMult} 開始。",
+		"從 {car} 直接進入、{ready} 或 {double} 打出的 {car}，還可能帶有倍數：{powers}。倍數乘在該轉的總獎金上，帶倍數的那一轉一定中獎。主遊戲與免費遊戲中的 {car} 沒有這個倍數。",
+		"可能帶有最高 ×{powerMax} 的倍數。",
 	],
 	de: [
 		"WILD ersetzt alle Symbole außer Scatter. WILD landet nicht von den Walzen: nur ein {car} legt es. Fünf WILD auf einer Linie bringen {w5}×.",
@@ -145,6 +152,8 @@ const COPY: Record<RulesLang, readonly string[]> = {
 		"{fs} Freispiele gegen dieselben Gegner, Multiplikator ab ×{sfgMult}.",
 		"Wie {fg}, gegen dieselben Gegner, aber der Multiplikator beginnt bei ×{ufgMult}.",
 		"{fs} Freispiele gegen dieselben Gegner, Multiplikator ab ×{ufgMult}.",
+		"Ein {car} über den direkten {car}-Einstieg, {ready} oder {double} kann zusätzlich einen Multiplikator tragen: {powers}. Er gilt für den Gesamtgewinn dieser Drehung, und eine Drehung mit Multiplikator gewinnt immer. Im Basisspiel und in Freispielen trägt der {car} keinen.",
+		"Er kann einen Multiplikator bis ×{powerMax} tragen.",
 	],
 	fr: [
 		"Le WILD remplace tous les symboles sauf le Scatter. Le WILD ne tombe pas des rouleaux : seul un {car} le pose. Cinq WILD sur une ligne rapportent {w5}×.",
@@ -163,6 +172,8 @@ const COPY: Record<RulesLang, readonly string[]> = {
 		"{fs} tours gratuits contre les mêmes adversaires, multiplicateur dès ×{sfgMult}.",
 		"Comme {fg}, contre les mêmes adversaires, mais le multiplicateur commence à ×{ufgMult}.",
 		"{fs} tours gratuits contre les mêmes adversaires, multiplicateur dès ×{ufgMult}.",
+		"Un {car} lancé par l’accès direct {car}, {ready} ou {double} peut aussi porter un multiplicateur : {powers}. Il s’applique au gain total de ce tour, et un tour avec multiplicateur est toujours gagnant. Dans le jeu de base et les tours gratuits, le {car} n’en porte pas.",
+		"Il peut porter un multiplicateur jusqu’à ×{powerMax}.",
 	],
 	es: [
 		"El WILD sustituye a todos los símbolos excepto al Scatter. El WILD no cae de los rodillos: solo un {car} lo coloca. Cinco WILD en una línea otorgan {w5}×.",
@@ -181,6 +192,8 @@ const COPY: Record<RulesLang, readonly string[]> = {
 		"{fs} giros gratis contra los mismos rivales, multiplicador desde ×{sfgMult}.",
 		"Como {fg}, contra los mismos rivales, pero el multiplicador empieza en ×{ufgMult}.",
 		"{fs} giros gratis contra los mismos rivales, multiplicador desde ×{ufgMult}.",
+		"Un {car} lanzado desde la entrada directa {car}, {ready} o {double} también puede llevar un multiplicador: {powers}. Se aplica al premio total de ese giro, y un giro con multiplicador siempre tiene premio. En el juego base y en los giros gratis, el {car} no lleva ninguno.",
+		"Puede llevar un multiplicador de hasta ×{powerMax}.",
 	],
 	pt: [
 		"O WILD substitui todos os símbolos exceto o Scatter. O WILD não cai dos rolos: só um {car} o coloca. Cinco WILD numa linha dão {w5}×.",
@@ -199,6 +212,8 @@ const COPY: Record<RulesLang, readonly string[]> = {
 		"{fs} giros grátis contra os mesmos adversários, multiplicador a partir de ×{sfgMult}.",
 		"Como {fg}, contra os mesmos adversários, mas o multiplicador começa em ×{ufgMult}.",
 		"{fs} giros grátis contra os mesmos adversários, multiplicador a partir de ×{ufgMult}.",
+		"Um {car} lançado pela entrada direta {car}, {ready} ou {double} também pode trazer um multiplicador: {powers}. Ele se aplica ao prêmio total desse giro, e um giro com multiplicador sempre premia. No jogo base e nos giros grátis, o {car} não traz nenhum.",
+		"Pode trazer um multiplicador de até ×{powerMax}.",
 	],
 	ja: [
 		"WILD は Scatter 以外のすべてのシンボルの代わりになります。WILD はリールから出ず、{car} だけが置きます。1 ラインに WILD 5 つで {w5} 倍。",
@@ -217,6 +232,8 @@ const COPY: Record<RulesLang, readonly string[]> = {
 		"フリースピン {fs} 回、同じ相手、倍率 ×{sfgMult} から。",
 		"{fg} と同じ相手と戦いますが、倍率は ×{ufgMult} から始まります。",
 		"フリースピン {fs} 回、同じ相手、倍率 ×{ufgMult} から。",
+		"直接入場の {car}、{ready}、{double} で出る {car} には倍率が付くことがあります：{powers}。倍率はそのスピンの合計配当にかかり、倍率付きのスピンは必ず当たります。ベースゲームとフリースピンの {car} には付きません。",
+		"最大 ×{powerMax} の倍率が付くことがあります。",
 	],
 	ko: [
 		"WILD는 Scatter를 제외한 모든 심볼을 대신합니다. WILD는 릴에서 나오지 않고 {car}만 깔 수 있습니다. 한 라인에 WILD 5개면 {w5}배.",
@@ -235,6 +252,8 @@ const COPY: Record<RulesLang, readonly string[]> = {
 		"프리 스핀 {fs}회, 같은 상대, 배수 ×{sfgMult}부터.",
 		"{fg}와 같은 상대와 싸우지만 배수가 ×{ufgMult}부터 시작합니다.",
 		"프리 스핀 {fs}회, 같은 상대, 배수 ×{ufgMult}부터.",
+		"{car} 직접 입장, {ready}, {double}에서 나오는 {car}에는 배수가 붙을 수 있습니다: {powers}. 배수는 그 스핀의 총 당첨금에 곱해지며, 배수가 붙은 스핀은 항상 당첨됩니다. 베이스 게임과 프리 스핀의 {car}에는 붙지 않습니다.",
+		"최대 ×{powerMax} 배수가 붙을 수 있습니다.",
 	],
 	id: [
 		"WILD menggantikan semua simbol kecuali Scatter. WILD tidak jatuh dari gulungan: hanya {car} yang memasangnya. Lima WILD dalam satu garis memberi {w5}×.",
@@ -253,6 +272,8 @@ const COPY: Record<RulesLang, readonly string[]> = {
 		"{fs} putaran gratis melawan lawan yang sama, pengganda mulai ×{sfgMult}.",
 		"Seperti {fg}, melawan lawan yang sama, tetapi pengganda dimulai dari ×{ufgMult}.",
 		"{fs} putaran gratis melawan lawan yang sama, pengganda mulai ×{ufgMult}.",
+		"{car} dari akses langsung {car}, {ready}, atau {double} juga bisa membawa pengganda: {powers}. Pengganda dikalikan pada total kemenangan putaran itu, dan putaran dengan pengganda selalu menang. {car} di permainan dasar dan putaran gratis tidak membawa pengganda.",
+		"Bisa membawa pengganda hingga ×{powerMax}.",
 	],
 	vi: [
 		"WILD thay thế mọi biểu tượng trừ Scatter. WILD không rơi từ cuộn: chỉ {car} mới đặt nó. Năm WILD trên một đường thưởng {w5}×.",
@@ -271,6 +292,8 @@ const COPY: Record<RulesLang, readonly string[]> = {
 		"{fs} lượt miễn phí, cùng đối thủ, hệ số nhân từ ×{sfgMult}.",
 		"Giống {fg}, cùng các đối thủ, nhưng hệ số nhân bắt đầu từ ×{ufgMult}.",
 		"{fs} lượt miễn phí, cùng đối thủ, hệ số nhân từ ×{ufgMult}.",
+		"{car} từ lối vào trực tiếp {car}, {ready} hoặc {double} còn có thể mang hệ số nhân: {powers}. Hệ số áp dụng cho tổng thưởng của lượt đó, và lượt có hệ số nhân luôn thắng. {car} trong trò chơi cơ bản và lượt quay miễn phí không có hệ số này.",
+		"Có thể mang hệ số nhân tới ×{powerMax}.",
 	],
 	tr: [
 		"WILD, Scatter dışındaki tüm sembollerin yerine geçer. WILD makaralardan düşmez: onu yalnızca {car} yerleştirir. Bir hatta beş WILD {w5}× kazandırır.",
@@ -289,6 +312,8 @@ const COPY: Record<RulesLang, readonly string[]> = {
 		"Aynı rakiplere karşı {fs} bedava dönüş, çarpan ×{sfgMult} ile başlar.",
 		"{fg} gibi, aynı rakiplere karşı, ama çarpan ×{ufgMult} ile başlar.",
 		"Aynı rakiplere karşı {fs} bedava dönüş, çarpan ×{ufgMult} ile başlar.",
+		"Doğrudan {car} girişi, {ready} veya {double} ile gelen {car} ayrıca bir çarpan taşıyabilir: {powers}. Çarpan o dönüşün toplam kazancına uygulanır ve çarpanlı dönüş her zaman kazandırır. Ana oyundaki ve bedava dönüşlerdeki {car} çarpan taşımaz.",
+		"×{powerMax} değerine kadar çarpan taşıyabilir.",
 	],
 	ru: [
 		"WILD заменяет все символы, кроме Scatter. WILD не выпадает на барабанах: его выкладывает только {car}. Пять WILD на линии дают {w5}×.",
@@ -307,6 +332,8 @@ const COPY: Record<RulesLang, readonly string[]> = {
 		"{fs} бесплатных вращений против тех же соперников, множитель от ×{sfgMult}.",
 		"Как {fg}, против тех же соперников, но множитель начинается с ×{ufgMult}.",
 		"{fs} бесплатных вращений против тех же соперников, множитель от ×{ufgMult}.",
+		"{car} при прямом входе {car}, {ready} или {double} может нести множитель: {powers}. Он применяется к общему выигрышу этого вращения, и вращение с множителем всегда выигрышное. В основной игре и бесплатных вращениях {car} множителя не несёт.",
+		"Может нести множитель до ×{powerMax}.",
 	],
 	pl: [
 		"WILD zastępuje wszystkie symbole oprócz Scatter. WILD nie spada z bębnów: kładzie go tylko {car}. Pięć WILD na linii daje {w5}×.",
@@ -325,6 +352,8 @@ const COPY: Record<RulesLang, readonly string[]> = {
 		"{fs} darmowych spinów przeciw tym samym rywalom, mnożnik od ×{sfgMult}.",
 		"Jak {fg}, przeciw tym samym rywalom, ale mnożnik zaczyna od ×{ufgMult}.",
 		"{fs} darmowych spinów przeciw tym samym rywalom, mnożnik od ×{ufgMult}.",
+		"{car} z bezpośredniego wejścia {car}, {ready} lub {double} może też nieść mnożnik: {powers}. Dotyczy on łącznej wygranej tego spinu, a spin z mnożnikiem zawsze wygrywa. W grze podstawowej i w darmowych spinach {car} go nie ma.",
+		"Może nieść mnożnik do ×{powerMax}.",
 	],
 	fi: [
 		"WILD korvaa kaikki symbolit paitsi Scatterin. WILD ei putoa rullilta: sen asettaa vain {car}. Viisi WILDia linjalla antaa {w5}×.",
@@ -343,6 +372,8 @@ const COPY: Record<RulesLang, readonly string[]> = {
 		"{fs} ilmaiskierrosta samoja vastustajia vastaan, kerroin alkaen ×{sfgMult}.",
 		"Kuten {fg}, samoja vastustajia vastaan, mutta kerroin alkaa ×{ufgMult}.",
 		"{fs} ilmaiskierrosta samoja vastustajia vastaan, kerroin alkaen ×{ufgMult}.",
+		"Kun {car} tulee suoran {car}-sisäänpääsyn, {ready}- tai {double}-tilan kautta, sillä voi olla myös kerroin: {powers}. Se koskee kyseisen pyöräytyksen kokonaisvoittoa, ja kertoimellinen pyöräytys voittaa aina. Peruspelissä ja ilmaiskierroksilla {car} ei tuo kerrointa.",
+		"Siinä voi olla jopa ×{powerMax} kerroin.",
 	],
 	hi: [
 		"WILD, Scatter को छोड़कर हर सिंबल की जगह लेता है। WILD रील से नहीं गिरता: उसे सिर्फ़ {car} बिछाता है। एक लाइन पर पाँच WILD {w5}× देते हैं।",
@@ -361,6 +392,8 @@ const COPY: Record<RulesLang, readonly string[]> = {
 		"उन्हीं विरोधियों के ख़िलाफ़ {fs} मुफ़्त स्पिन, गुणक ×{sfgMult} से।",
 		"{fg} की तरह, उन्हीं विरोधियों के ख़िलाफ़, लेकिन गुणक ×{ufgMult} से शुरू होता है।",
 		"उन्हीं विरोधियों के ख़िलाफ़ {fs} मुफ़्त स्पिन, गुणक ×{ufgMult} से।",
+		"सीधे {car} प्रवेश, {ready} या {double} से चलने वाला {car} गुणक भी ला सकता है: {powers}। यह उस स्पिन की कुल जीत पर लगता है, और गुणक वाला स्पिन हमेशा जीतता है। बेस गेम और मुफ़्त स्पिन में {car} के साथ यह गुणक नहीं आता।",
+		"इसमें ×{powerMax} तक का गुणक हो सकता है।",
 	],
 	ar: [
 		"يحل WILD محل كل الرموز ما عدا Scatter. لا يسقط WILD من البكرات: وحدها {car} تضعه. خمسة WILD على خط تمنح {w5}×.",
@@ -379,6 +412,8 @@ const COPY: Record<RulesLang, readonly string[]> = {
 		"{fs} دورات مجانية ضد الخصوم أنفسهم، والمضاعف من ×{sfgMult}.",
 		"مثل {fg} وضد الخصوم أنفسهم، لكن المضاعف يبدأ من ×{ufgMult}.",
 		"{fs} دورات مجانية ضد الخصوم أنفسهم، والمضاعف من ×{ufgMult}.",
+		"قد تحمل {car} القادمة من الدخول المباشر {car} أو {ready} أو {double} مضاعفًا أيضًا: {powers}. يُطبَّق على إجمالي ربح تلك الدورة، والدورة التي تحمل مضاعفًا رابحة دائمًا. لا تحمل {car} في اللعبة الأساسية والدورات المجانية أي مضاعف.",
+		"قد تحمل مضاعفًا يصل إلى ×{powerMax}.",
 	],
 };
 
@@ -402,6 +437,10 @@ export const gameRulesText = (lang: RulesLang, T: Terms, social: boolean): GameT
 		hpList: list(OPP_HP),
 		koSpins: KO_SPINS,
 		ladder: multiplierList(key, LADDER),
+		powers: multiplierList(key, SUPER_POWERS),
+		powerMax: SUPER_POWERS[SUPER_POWERS.length - 1],
+		ready: FEATURE_NAMES.ready,
+		double: FEATURE_NAMES.double,
 		ladderMax: LADDER[LADDER.length - 1],
 		chHp: CHALLENGER_HP,
 		sfgMult: SFG_START_MULT,
@@ -416,14 +455,15 @@ export const gameRulesText = (lang: RulesLang, T: Terms, social: boolean): GameT
 	return {
 		wild: t[0],
 		sections: [
-			{ title: N.car, body: [t[1]] },
+			{ title: N.car, body: [t[1], t[16]] },
 			{ title: t[3], body: [t[2]] },
 			{ title: N.fg, body: [t[4], t[5], t[6], t[7], t[8]] },
 			{ title: N.sfg, body: [t[9]] },
 			{ title: N.ufg, body: [t[14]] },
 		],
 		scatter: () => t[4],
-		tiers: [t[12], t[13], t[10], t[15]],
+		tiers: [t[12], t[13], `${t[10]} ${t[17]}`, t[15]],
+		power: t[17],
 		limits: t[8],
 		special: { HERO: t[1] },
 		symbols: {

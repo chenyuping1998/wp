@@ -26,6 +26,9 @@ export const fight = $state({
 	enterSeq: 0,
 	/** a KO! / PERFECT! / CHALLENGER! / ROUND word on screen */
 	word: null as null | { text: string; seq: number },
+	/** the SUPER MOVE's multiplier in the one-spin super modes (12-21): slams over the board, then sits on the frame
+	 * until the next reveal */
+	power: null as null | { mult: number; docked: boolean },
 });
 
 export const fightStart = (opponent: number, hp: number, mult: number) => {

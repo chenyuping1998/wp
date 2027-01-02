@@ -8,7 +8,7 @@ import { createPrimaryMachines, createIntermediateMachines, createGameActor } fr
 
 import type { Bet } from './typesBookEvent';
 import { playBet, convertTorResumableBet, stopWinLineReplay } from './utils';
-import { stateGame, stateGameDerived } from './stateGame.svelte';
+import { castCue, stateGame, stateGameDerived } from './stateGame.svelte';
 import { eventEmitter } from './eventEmitter';
 import config from './config';
 import { landActsRemainingMs } from './symbolFrameAct';
@@ -66,7 +66,10 @@ const primaryMachines = createPrimaryMachines<Bet>({
 			isTurboBeforeAllOverride: forceNormalPreSpin ? false : undefined,
 		});
 	},
-	onNewGameError: () => stateGameDerived.enhancedBoard.settle(),
+	onNewGameError: () => {
+		castCue('watchEnd');
+		stateGameDerived.enhancedBoard.settle();
+	},
 	onPlayGame: async (bet) => {
 		await playBet(bet);
 	},

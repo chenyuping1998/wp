@@ -1,11 +1,10 @@
 /**
- * The framed cards as Spine 4.3 skeletons (2026-11-23): design/qa_symbols/
- * build_symbol_spine.mjs writes static/assets/symbolSpine/<id>.json (weighted
- * body mesh on itemBase / itemMid / itemTop / look, soft props on bone chains
- * with physics, clips win / idle / land) and index.json. The textures are the
- * cut parts already in static/assets/artBriefSymbols, one per attachment name.
- * ArtBriefSymbol plays these when the card has one and falls back to its pixi
- * part stack when it does not. Parsed once per card; one skeleton per cell.
+ * The framed cards as Spine 4.3 skeletons (2026-11-23, acts rewritten 2026-12-25): design/qa_symbols/
+ * build_gallery_symbols.mjs writes static/assets/symbolSpine/<id>.json (weighted meshes on itemBase / itemMid /
+ * itemTop / look and on each card's own loose parts, clips win / idle / land, every frame keyed: no physics) and
+ * index.json. The textures are the cut parts already in static/assets/artBriefSymbols, one per attachment path.
+ * ArtBriefSymbol plays these when the card has one and falls back to its pixi part stack when it does not. Parsed
+ * once per card; one skeleton per cell that is acting.
  */
 import { Assets, type Texture } from 'pixi.js';
 import { CastSpine43, readCastData, type CastRig } from './castSpine43';
@@ -49,4 +48,29 @@ export function loadSymbolSpine(id: string): Promise<Entry | null> {
 	return p;
 }
 
-export const makeSymbolPlayer = (e: Entry, label: string) => new CastSpine43(e.json, e.data, (n) => e.textures.get(n), label);
+// 2026-12-25: every stop puts up to 36 cards on stage for 0.6 s, and each of them used to be built (a skeleton and
+// 8 to 20 meshes with their buffers) and thrown away again. They are kept and lent out; the shelf holds a few of each
+// card, the rest of a crowded board is built as before.
+const SHELF = 6;
+const shelf = new Map<string, CastSpine43[]>();
+/** card px (512) the window opens above its frame's top edge in a win: a quarter of a card over the card itself */
+const RISE = 230;
+
+/** `polygon` = the frame's window in card px (512), empty for a card without one */
+export const borrowSymbolActor = (id: string, entry: Entry, polygon: number[]): CastSpine43 => {
+	const kept = shelf.get(id)?.pop();
+	if (kept) return kept;
+	const player = new CastSpine43(entry.json, entry.data, (n) => entry.textures.get(n), `sym-spine-${id}`);
+	// the skeleton's origin is the card's centre
+	player.view.position.set(256, 256);
+	const still = entry.json.wildAlchemy.still ?? ['plate', 'frame'];
+	if (polygon.length) player.clipAllBut(still, polygon.map((v) => v - 256), still.includes('frameTop') ? RISE : 0);
+	return player;
+};
+export const returnSymbolActor = (id: string, player: CastSpine43) => {
+	const row = shelf.get(id) ?? [];
+	shelf.set(id, row);
+	if (row.length >= SHELF) return player.destroy();
+	player.rest();
+	row.push(player);
+};

@@ -1,0 +1,8 @@
+IMAGE EDIT, keep the image size. The image is three equal panels side by side. The left and right panels are the two key frames of one pixel-art animation; do not change a single pixel of them. Draw ONLY the empty middle panel: the in-between pose exactly halfway from the first key to the last key.
+
+First key: small nod.
+Last key: lifts one fist to waist height.
+
+Character: a powerfully built woman in her forties with short dark curly hair, brown skin and a confident half smile, a thick enamel-red flight jacket with a flared hem, ivory trousers, steel knee pads, heavy brown boots and oversized ivory work gloves. Three-quarter side view facing LEFT.
+
+Same design, same scale, same pixel grid as the keys (every art pixel is a 5x5 block of image pixels), the same colours only, the same dark outline. An in-between sits between its two neighbouring keys, never beyond either of them. Every part and prop that is in both keys is also in the in-between, exactly once. Feet on the same ground line as the keys unless the keys leave the ground. Let the hem of her jacket and her big collar trail a little behind the body. No motion lines, no blur, no glow, no sparkles, no effects, no text. The background stays flat pure green #00ff00.

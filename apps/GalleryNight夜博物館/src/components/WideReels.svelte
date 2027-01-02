@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	import { blockLandPose } from '../game/reelLand.svelte';
+	import { blockLandAct, blockLandPose } from '../game/reelLand.svelte';
 	import type { MergePlan } from '../game/mergePath';
 	import type { RevealBar } from '../game/typesBookEvent';
 
@@ -10,6 +10,11 @@
 		 * wide strip can spin into exactly what Blocks.svelte draws afterwards
 		 */
 		| { type: 'mergeShow'; plan: MergePlan; bars: RevealBar[] }
+		/**
+		 * 12-25: the slides have started, and this is when each block really lands and which beats of the music pass
+		 * while it spins on (reelRhythm.plan, performance.now() ms)
+		 */
+		| { type: 'mergeTiming'; stops: { reel: number; size: number; at: number; beatsAt: number[] }[] }
 		| { type: 'mergeHide' };
 </script>
 
@@ -22,11 +27,13 @@
 	import BoardMask from './BoardMask.svelte';
 	import { getContext } from '../game/context';
 	import { SYMBOL_SIZE, BOARD_DIMENSIONS, symbolInfoOf } from '../game/constants';
-	import { featureScaled } from '../game/timeScale';
+	import { musicClock } from '../game/musicClock';
+	import { REF_TIMING } from '../game/refTiming';
 	import { createSprayReelBlur } from 'utils-slots';
 	import type { RawSymbol } from '../game/types';
 	import { createWideStrip, stepWideStrip, type StripCell, type WideStrip } from '../game/wideStrip';
 	import NineSlice from './NineSlice.svelte';
+	import SymbolArt from './SymbolArt.svelte';
 
 	// block frame art (773 px square): ink 4 px in, the band 39 px wide; drawn
 	// with a 7-unit band round a strip of 96-unit cells
@@ -38,13 +45,14 @@
 	const context = getContext();
 	const app = getContextApp();
 
-	type Frame = { key: string; start: number; width: number; size: number; lit: boolean };
+	/** a merged block's lit frame: every beat strikes it again (`struck` performance.now, `force` 0..1); `out` = the landing, it goes dark */
+	type Frame = { key: string; start: number; width: number; struck: number; force: number; out: number };
 	type Panel = { key: string; start: number; width: number };
 
 	let frames = $state<Frame[]>([]);
 	let panels = $state<Panel[]>([]);
 	let timers: ReturnType<typeof setTimeout>[] = [];
-	let pulse = $state(0);
+	let clock = $state(0);
 	let raf = 0;
 
 	// ── the wide strip ─────────────────────────────────────────────────────────
@@ -118,15 +126,28 @@
 		panels = [];
 		strips = [];
 	};
-	const later = (seconds: number, fn: () => void) => {
-		timers.push(setTimeout(fn, featureScaled(seconds * 1000)));
+	/** at a wall-clock moment (performance.now); `fn` gets the seconds still left to it, for the sound's own delay */
+	const AHEAD_MS = 14;
+	const at = (when: number, fn: (left: number) => void) => {
+		timers.push(setTimeout(() => fn(Math.max(0, when - performance.now()) / 1000), Math.max(0, when - AHEAD_MS - performance.now())));
 	};
 
+	// runs only while a frame is lit
 	const tick = (now: number) => {
-		pulse = 0.5 + 0.5 * Math.sin(now / 90);
-		raf = requestAnimationFrame(tick);
+		clock = now;
+		raf = frames.length ? requestAnimationFrame(tick) : 0;
 	};
-	raf = requestAnimationFrame(tick);
+	const strike = (panel: { reel: number; size: number }, force: number) => {
+		const key = `frame-${panel.reel}`;
+		frames = [
+			...frames.filter((f) => f.key !== key),
+			{ key, start: panel.reel, width: panel.size, struck: performance.now(), force, out: Infinity },
+		];
+		if (!raf) raf = requestAnimationFrame(tick);
+	};
+	/** 0..1: the beat's own light, struck and dying away before the next */
+	const glowOf = (frame: Frame) => frame.force * Math.exp(-Math.max(0, clock - frame.struck) / 170);
+	const fadeOf = (frame: Frame) => (clock < frame.out ? 1 : Math.max(0, 1 - (clock - frame.out) / 260));
 	onDestroy(() => {
 		cancelAnimationFrame(raf);
 		clear();
@@ -146,24 +167,35 @@
 				// partial merges would be drawn over a reel that is already whole.
 				if (bar) strips = [...strips.filter((s) => s.reel !== bar.reel), createWideStrip(bar, g * 7 + bar.reel, ROWS, H)];
 				panels = [...panels.filter((p) => p.key !== panelKey), { key: panelKey, start: group.reel, width: group.size }];
-				// the stop sound comes from the reel engine when the block really
-				// lands (stateGame onSpinFinishing), not from this schedule
-				later(group.end, () => {
-					panels = panels.filter((p) => p.key !== panelKey);
-					frames = frames.filter((f) => !f.key.startsWith(`frame-${g}-`));
-				});
-				group.frames.forEach((frame, k) => {
-					if (frame.size !== group.size) return;
-					const key = `frame-${g}-${k}`;
-					later(frame.at, () => {
-						frames = [...frames.filter((f) => f.key !== key), { key, start: frame.cols[0], width: frame.cols[1], size: frame.size, lit: true }];
-						context.eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_multiplier_landing' });
-					});
-					later(frame.until, () => {
-						frames = frames.map((f) => (f.key === key ? { ...f, lit: false } : f));
-					});
-				});
 			});
+		},
+		// 12-25 (user: a stronger rhythm in the reels): the frame used to light on a fixed clock from the press and
+		// shimmer on a fast sine until another fixed moment, neither of them where the block landed. Now it is
+		// struck on every beat of the music the block spins through — a drum with it, harder and brighter each
+		// time — and the landing is the next beat after them: the wait is counted out, and the hit arrives on time.
+		mergeTiming: ({ stops }) => {
+			for (const t of timers) clearTimeout(t);
+			timers = [];
+			for (const stop of stops) {
+				const framed = stop.size >= REF_TIMING.mergeFrameMinSize;
+				// a block that lands on the very first beat still gets its one warning, half a beat ahead
+				const beats = stop.beatsAt.length || !framed ? stop.beatsAt : [stop.at - 1000 * (musicClock.beat() ?? 0.7) * 0.5];
+				beats.forEach((when, k) => {
+					if (!framed || when < performance.now()) return;
+					const force = 0.55 + 0.45 * ((k + 1) / beats.length);
+					at(when, (left) => {
+						strike(stop, force);
+						context.eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_merge_beat', delay: left, gain: 0.6 + 0.4 * force });
+						context.eventEmitter.broadcast({ type: 'boardFrameImpact', strength: 0.07 + 0.09 * force });
+					});
+				});
+				// the stop's own sound comes from the reel engine when the block really lands (stateGame.onReelStopping)
+				at(stop.at, () => {
+					panels = panels.filter((p) => p.start !== stop.reel);
+					const now = performance.now();
+					frames = frames.map((f) => (f.start === stop.reel ? { ...f, struck: now, force: 1, out: now + 90 } : f));
+				});
+			}
 		},
 		// the whole board has stopped; Blocks.svelte draws the same blocks from here
 		mergeHide: () => clear(),
@@ -181,14 +213,23 @@
 					<Rectangle width={span} height={span} backgroundColor={0x2a2430} />
 					<!-- 11-28: Spray Monkey's big cards land heavier the bigger they are (reelLand.blockLandPose) -->
 					{@const bl = blockLandPose(view.reel, view.size)}
-					<Sprite
-						key={assetKeyOf(cell.symbol)}
-						anchor={0.5}
-						x={span * 0.5 + bl.x}
-						y={span * 0.5 + bl.y}
-						width={span * fitOf(cell.symbol) * bl.sx}
-						height={span * fitOf(cell.symbol) * bl.sy}
-					/>
+					{@const act = cell.final ? blockLandAct(view.reel) : -1}
+					{#if act >= 0}
+						<!-- 12-25: the big card's picture lands with it, like the small ones' (Blocks.svelte carries on from here) -->
+						<Container x={span * 0.5 + bl.x} y={span * 0.5 + bl.y} scale={{ x: bl.sx, y: bl.sy }} rotation={bl.r}>
+							<SymbolArt symbolInfo={symbolInfoOf(cell.symbol).static} symbolName={(cell.symbol as { name: string }).name} squareSize={span * fitOf(cell.symbol)} mode="land" t={act} />
+						</Container>
+					{:else}
+						<Sprite
+							key={assetKeyOf(cell.symbol)}
+							anchor={0.5}
+							x={span * 0.5 + bl.x}
+							y={span * 0.5 + bl.y}
+							rotation={bl.r}
+							width={span * fitOf(cell.symbol) * bl.sx}
+							height={span * fitOf(cell.symbol) * bl.sy}
+						/>
+					{/if}
 				</Container>
 			{/each}
 		{/each}
@@ -208,32 +249,34 @@
 		/>
 	{/each}
 	{#each frames as frame (frame.key)}
-		{#if frame.lit}
-			<!-- the merge frame (the reference's 60-frame sequence): the jade block
-			     frame art (frames/block_frame_merge_jade.png), with an additive copy
-			     pulsing over it so it reads as lit -->
-			<Container x={frame.start * H} y={0}>
+		{@const glow = glowOf(frame)}
+		{@const fade = fadeOf(frame)}
+		{#if fade > 0}
+			<!-- the merge frame (frames/block_frame_merge_jade.png), with an additive copy that each beat strikes:
+			     the frame jumps out a few px on the beat and closes back on the block -->
+			{@const grow = 4 + 7 * glow}
+			<Container x={frame.start * H} y={0} alpha={fade}>
 				<NineSlice
 					key="waBlockFrameMerge"
-					x={-4}
-					y={-4}
-					width={frame.width * H + 8}
-					height={ROWS * H + 8}
+					x={-grow}
+					y={-grow}
+					width={frame.width * H + 2 * grow}
+					height={ROWS * H + 2 * grow}
 					slice={BLOCK_ART.slice}
 					margin={BLOCK_ART.margin}
-					k={BLOCK_K}
+					k={BLOCK_K * (1 + 0.35 * glow)}
 				/>
 				<NineSlice
 					key="waBlockFrameMerge"
-					x={-4}
-					y={-4}
-					width={frame.width * H + 8}
-					height={ROWS * H + 8}
+					x={-grow}
+					y={-grow}
+					width={frame.width * H + 2 * grow}
+					height={ROWS * H + 2 * grow}
 					slice={BLOCK_ART.slice}
 					margin={BLOCK_ART.margin}
-					k={BLOCK_K}
+					k={BLOCK_K * (1 + 0.35 * glow)}
 					blendMode="add"
-					alpha={0.15 + 0.45 * pulse}
+					alpha={0.08 + 0.72 * glow}
 				/>
 			</Container>
 		{/if}

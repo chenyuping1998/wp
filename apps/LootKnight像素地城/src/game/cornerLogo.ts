@@ -15,7 +15,7 @@ import { FRAME_INK_W, FRAME_INK_H } from './constants';
  */
 
 /** BoardFrame draws the frame art at this multiple of the board (all three games). */
-// BoardFrame.svelte: the frame art's ink edge (hud/board_frame_v2.png,
+// BoardFrame.svelte: the frame art's ink edge (hud/board_frame_mg.png,
 // stateGame FRAME_INK_W / FRAME_INK_H); FRAME_SCALE x FRAME_INK is that edge.
 const FRAME_SCALE = FRAME_INK_H;
 /** Cast.svelte: the frame's ink edge, and the side band below which no figure is drawn. */
@@ -122,8 +122,9 @@ export const nameHitsHousing = (context: Context, nameRight: number) => {
  *  Was 110; 100 = stateGame.svelte.ts PORTRAIT_BAND_MIN, which the portrait
  *  board fit keeps free above the housing (320x568 had no strip at all). */
 const MIN_PORTRAIT_BAND = 100;
-/** The logo art: hud/logo.png, 1368x885 (ink fills the canvas). */
-const LOGO_ASPECT = 1368 / 885;
+/** The logo art: hud/logo.png, in dots (design/build_loot_knight_logo.py; ink fills the canvas). */
+export const LOGO_ART = { width: 124, height: 82 };
+const LOGO_ASPECT = LOGO_ART.width / LOGO_ART.height;
 
 export type PortraitBand = { top: number; bottom: number; width: number };
 /** The logo's ink as fractions of its canvas (measured off the PNG). */
@@ -198,14 +199,14 @@ export const canvasToMain = (context: Context, x: number, y: number) => {
 };
 
 /**
- * The landscape corner logo (CornerLogo.svelte, hud/logo.png 1368x885) in
+ * The landscape corner logo (CornerLogo.svelte, hud/logo.png) in
  * canvas px: top left under the clock line, as wide as the band left of the
  * board allows (it may reach over the frame's wooden border), at most 15 % of
  * the screen; null when it would be under 90 px wide. Also read by the bar's
  * replay side panel (MummyBar), which stands under it.
  */
 export const landscapeLogoBox = (context: Context) => {
-	const ASPECT = 1368 / 885;
+	const ASPECT = LOGO_ASPECT;
 	const CLOCK_LINE = 36;
 	const MIN_WIDTH = 90;
 	const housing = housingRect(context);

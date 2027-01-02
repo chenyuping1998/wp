@@ -12,6 +12,8 @@ import type { Bet, BookEventOfType } from './typesBookEvent';
 import { bookEventHandlerMap, getLastWinLines, getLastWinTotal, clearLastWinLines } from './bookEventHandlerMap';
 import { stateXstateDerived } from './stateXstate';
 import { REF_TIMING } from './refTiming';
+import { musicClock, until } from './musicClock';
+import { landActsRemainingMs } from './symbolFrameAct';
 import type { RawSymbol, SymbolState } from './types';
 
 // general utils
@@ -135,7 +137,9 @@ export const playBet = async (bet: Bet) => {
 	if (stateXstateDerived.isAutoBetting()) {
 		const delay = REF_TIMING.roundDelay[stateBet.winBookEventAmount > 0 ? 'hasWin' : 'noWin'];
 		const seconds = stateBet.isTurbo ? delay.turbo : delay.normal;
-		if (seconds > 0) await waitForTimeout(seconds * 1000);
+		// 12-25: the next round starts on a beat (an eighth in turbo), after the last landing act (actor.ts waits for
+		// the same act, which would put it off the beat again)
+		await until(musicClock.next(Math.max(seconds * 1000, landActsRemainingMs()), stateBet.isTurbo ? 2 : 1));
 	}
 	eventEmitter.broadcast({ type: 'stopButtonEnable' });
 	// detached: the spin button must become live now, not after the first pass

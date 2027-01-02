@@ -1,0 +1,10 @@
+h1.png
+size:992,364
+filter:Linear,Linear
+pma:false
+plate
+bounds:2,2,363,360
+flower
+bounds:367,2,365,324
+glow
+bounds:734,2,256,256

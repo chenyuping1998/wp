@@ -1,3 +1,7 @@
+// SUPERSEDED for this game (2026-12-25): the symbols' skeletons in static/assets/symbolSpine/ come from
+// build_gallery_symbols.mjs now (cut parts, their own acts; check with audit_symbol_meshes.py). Running this file writes
+// over them with the 11-23 versions. pop_caps.json / measure_pop_caps.mjs belong to this file and are not needed either.
+//
 // Framed symbols as real Spine 4.3 skeletons (2026-11-23, "做出 2D Spine 的那種效果").
 //
 //   node --experimental-strip-types design/qa_symbols/build_symbol_spine.mjs [appDir]

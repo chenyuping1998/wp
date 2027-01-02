@@ -19,6 +19,7 @@
 	import { stateUi } from 'state-shared';
 	import { canvasLine, gameText } from '../game/i18nText';
 	import { REF_TIMING } from '../game/refTiming';
+	import { musicClock } from '../game/musicClock';
 	import { featureTimeScale } from '../game/timeScale';
 	import FreeSpinAnimation from './FreeSpinAnimation.svelte';
 	import PressToContinue from './PressToContinue.svelte';
@@ -30,6 +31,8 @@
 	let show = $state(true);
 	let amount = $state(0);
 	let winLevelData = $state<WinLevelData>();
+	/** how long the total counts: drawn out to the next beat of the music, so it stops on one */
+	let countMs = $state(0);
 	let oncomplete = $state(() => {});
 
 	// Silence the coin loop the moment the total stops counting.
@@ -46,7 +49,8 @@
 	// finished the panel holds one loop and then continues. A tap still skips.
 	let autoContinue: ReturnType<typeof setTimeout> | undefined;
 	const onCountUpComplete = () => {
-		context.eventEmitter.broadcast({ type: 'soundStop', name: 'sfx_bigwin_coinloop' });
+		// 12-25: the total stands with its own last hit, on a beat (countMs below)
+		context.eventEmitter.broadcast({ type: 'soundCountUpEnd', skipped: false, land: (winLevelData?.presentDuration ?? 0) > 0 });
 		clearTimeout(autoContinue);
 		autoContinue = setTimeout(() => oncomplete(), (REF_TIMING.fgPanel.loop * 1000) / featureTimeScale());
 	};
@@ -67,6 +71,8 @@
 		},
 		freeSpinOutroCountUp: async (emitterEvent) => {
 			amount = emitterEvent.amount;
+			const planned = emitterEvent.winLevelData.presentDuration / 1000;
+			countMs = planned ? 1000 * (planned + musicClock.untilNextAfter(planned, 1)) : 0;
 			winLevelData = emitterEvent.winLevelData;
 			await waitForResolve((resolve) => (oncomplete = resolve));
 			clearTimeout(autoContinue);
@@ -76,7 +82,7 @@
 
 <FadeContainer {show}>
 	{#if winLevelData}
-		{@const duration = winLevelData.presentDuration}
+		{@const duration = countMs}
 		<WinCountUpProvider {amount} {duration} oncomplete={() => onCountUpComplete()}>
 			{#snippet children({ countUpAmount, startCountUp, finishCountUp, countUpCompleted })}
 				<OnMount onmount={() => startCountUp()} />

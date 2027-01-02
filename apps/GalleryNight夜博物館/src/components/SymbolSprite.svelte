@@ -7,9 +7,10 @@
 	import { framedIdleProgress, symbolIdleFrame } from '../game/symbolIdleMotion';
 
 	import { getSymbolInfo } from '../game/utils';
-	import { stateGame } from '../game/stateGame.svelte';
+	import { isWideReel, stateGame } from '../game/stateGame.svelte';
 	import { BOARD_DIMENSIONS, SYMBOL_SIZE } from '../game/constants';
 	import { getSymbolLandMotion, LAND_MS } from '../game/symbolLandMotion';
+	import { CARD_LAND_MS, landLag, landRate, reelLand } from '../game/reelLand.svelte';
 	import { idlePhase, idleScale } from '../game/idleBreathe';
 	import { idleClock, useIdleClock } from '../game/idleClock.svelte';
 
@@ -142,8 +143,11 @@
 			: 1,
 	);
 
+	// 12-25: a cell under a merged block has nothing to act for, the block does it (Blocks, WideReels)
+	const underBlock = $derived(!!props.cell && isWideReel(props.cell.reel));
+
 	// Stagger the portraits and reliefs across the full six-by-six board.
-	const partIdling = $derived(framedArt && !props.landing && blur <= 0.01 && !props.dim && dimAmount < 0.01 && !props.focus && !!props.cell && !conversionPending);
+	const partIdling = $derived(framedArt && !underBlock && !props.landing && blur <= 0.01 && !props.dim && dimAmount < 0.01 && !props.focus && !!props.cell && !conversionPending);
 	const partAct = $derived(
 		partIdling && props.cell
 			? framedIdleProgress(idleClock.t, props.cell.reel, props.cell.row, BOARD_DIMENSIONS.x, BOARD_DIMENSIONS.y)
@@ -192,13 +196,24 @@
 	// need real frames to read as beats rather than as one blurred wobble.
 	// `landT` is measured from a start timestamp, not accumulated, so a dropped
 	// frame shifts nothing.
+	//
+	// 12-25: a framed card plays its skeleton's own `land` clip instead of the table — 600 ms, in step with the drop
+	// the whole card makes (reelLand.landPose, which runs down the column). Nothing waits for it: a win or the next
+	// spin takes the symbol over whenever it comes.
 	let raf = 0;
 	const runLanding = () => {
 		cancelAnimationFrame(raf);
 		const started = performance.now();
+		const rate = framedArt ? landRate() : 1;
+		// the run down the column belongs to a reel's stop; a card that answers on its own (the free-game trigger) starts at once
+		// (untracked: this runs inside the landing effect, which must not start over when the next reel lands)
+		const cell = props.cell;
+		const stopping = !!cell && started - untrack(() => reelLand.at[cell.reel] ?? -Infinity) < 120;
+		const lag = framedArt && stopping ? landLag(props.cell?.row ?? 0) : 0;
+		const length = framedArt ? CARD_LAND_MS : LAND_MS;
 		const tick = (now: number) => {
-			const t = now - started;
-			if (t >= LAND_MS) {
+			const t = (now - started - lag) * rate;
+			if (t >= length) {
 				// Land exactly on rest before reporting done: ReelSymbol flips the
 				// symbol to 'static' on this callback, and any residual transform
 				// would snap away in the following frame.
@@ -207,7 +222,7 @@
 				props.oncomplete?.();
 				return;
 			}
-			landT = t;
+			landT = Math.max(0, t);
 			raf = requestAnimationFrame(tick);
 		};
 		raf = requestAnimationFrame(tick);
@@ -215,7 +230,7 @@
 
 	$effect(() => {
 		props.symbolInfo;
-		if (props.landing) {
+		if (props.landing && !(framedArt && underBlock)) {
 			runLanding();
 		} else {
 			// Not landing (spinning, static): make sure nothing is left mid-motion
@@ -241,6 +256,8 @@
 		x={(props.x ?? 0) + landing.dx * SYMBOL_SIZE * weight}
 		y={(props.y ?? 0) + landing.dy * SYMBOL_SIZE * weight}
 		rotation={landing.rotation * weight}
+		alpha={dimAlpha}
+		tint={dimTint}
 	>
 		<!-- dust, shockwave, converging stars: drawn behind the symbol -->
 		{#each landing.overlays.filter((o) => o.behind) as overlay, i (i)}

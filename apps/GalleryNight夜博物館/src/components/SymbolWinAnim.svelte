@@ -113,6 +113,12 @@
 	});
 	/** the cell marker's arrival, 0 → 1 over its first 0.26 s */
 	const markIn = $derived(Math.min(1, elapsed / 260));
+	// 12-25 (gallery): the gilt frame is the card's own edge, so it goes up, turns and comes down with it. It used to
+	// stay on the cell while the card rose, and its top line ran across the figure's forehead. A figure comes out of its
+	// painting at the top (ArtBriefSymbol, the frame behind the head): there the line stays open between the corners.
+	const marksCard = THEME === 'gallery';
+	const comesOut = $derived(/^[HW]/.test(props.symbolName));
+	const markOut = $derived(Math.min(1, Math.max(0, (HOLD_MS - elapsed) / 140)));
 	const PAINT = [0xff4f8b, 0x2ec4e6, 0xffd23f];
 	/** spray: drops flicked off the card's top on the first pop (u≈0.24) */
 	const drops = Array.from({ length: 5 }, (_, i) => ({ vx: (i - 2) * 0.55 + (Math.random() - 0.5) * 0.4, vy: -1.6 - Math.random() * 0.8, r: 0.022 + Math.random() * 0.022, c: PAINT[i % 3] }));
@@ -318,10 +324,14 @@
 	-->
 	<!-- 11-26: the card's shadow on the board as it leaves it (depth: the jump reads higher), and a soft
 	     backlight in the theme's warm (rune-cold) colour that swells on the two beats. Soft fx_glow only. -->
-	{#if framedArt && card.k > 0.02}
-		<Sprite key="fxGlow" anchor={0.5} x={0} y={SYMBOL_SIZE * 0.46} width={SYMBOL_SIZE * (1.05 - 0.25 * card.k)} height={SYMBOL_SIZE * 0.3 * (1 - 0.3 * card.k)} tint={0x000000} alpha={0.42 * card.k} />
-		<Sprite key="fxGlow" anchor={0.5} x={0} y={card.lift} width={SYMBOL_SIZE * (1.9 + 0.5 * card.k)} height={SYMBOL_SIZE * (1.9 + 0.5 * card.k)} tint={BACKLIGHT} blendMode="add" alpha={0.5 * card.k} />
-	{/if}
+	<!-- 12-25: always mounted. As a bare {#if} the two were added when the card left the board, which put them on top of
+	     everything here: the backlight shone over the painting and washed its colours out instead of glowing round it. -->
+	<Container>
+		{#if framedArt && card.k > 0.02}
+			<Sprite key="fxGlow" anchor={0.5} x={0} y={SYMBOL_SIZE * 0.46} width={SYMBOL_SIZE * (1.05 - 0.25 * card.k)} height={SYMBOL_SIZE * 0.3 * (1 - 0.3 * card.k)} tint={0x000000} alpha={0.42 * card.k} />
+			<Sprite key="fxGlow" anchor={0.5} x={0} y={card.lift} width={SYMBOL_SIZE * (1.9 + 0.5 * card.k)} height={SYMBOL_SIZE * (1.9 + 0.5 * card.k)} tint={BACKLIGHT} blendMode="add" alpha={0.5 * card.k} />
+		{/if}
+	</Container>
 	{#each frame.overlays.filter((o) => o.behind) as overlay, i (i)}
 		<Sprite
 			anchor={0.5}
@@ -457,6 +467,9 @@
 		game and counting pixels: zero behind the sprite, visible in front.
 	-->
 	<Graphics
+		x={marksCard ? card.x : 0}
+		y={marksCard ? card.lift : 0}
+		scale={marksCard ? { x: card.sx, y: card.sy } : { x: 1, y: 1 }}
 		draw={(g) => {
 			g.clear();
 			// Pixi 8 API. `lineStyle` is the v7 call and only sets state — in v8 a
@@ -485,10 +498,15 @@
 			}
 			if (THEME === 'gallery') {
 				// a gilt double frame closing in from outside, small lozenges on the corners
-				const e = 1 - (1 - markIn) ** 3;
-				const H1 = HALF * (1.16 - 0.16 * e);
-				g.rect(-H1, -H1, H1 * 2, H1 * 2).stroke({ width: 2.5, color: MARK, alpha: (0.6 + 0.35 * pulse) * e });
-				g.rect(-H1 + 4, -H1 + 4, H1 * 2 - 8, H1 * 2 - 8).stroke({ width: 1, color: 0xfff1c4, alpha: (0.45 + 0.4 * pulse) * e });
+				const e = (1 - (1 - markIn) ** 3) * markOut;
+				const H1 = HALF * (1.16 - 0.16 * (1 - (1 - markIn) ** 3));
+				const edge = (h: number) => {
+					if (!comesOut) return g.rect(-h, -h, h * 2, h * 2);
+					const a = h * 0.36;
+					return g.moveTo(-h + a, -h).lineTo(-h, -h).lineTo(-h, h).lineTo(h, h).lineTo(h, -h).lineTo(h - a, -h);
+				};
+				edge(H1).stroke({ width: 2.5, color: MARK, alpha: (0.6 + 0.35 * pulse) * e });
+				edge(H1 - 4).stroke({ width: 1, color: 0xfff1c4, alpha: (0.45 + 0.4 * pulse) * e });
 				const L = 4.5;
 				for (const [sx, sy] of corners) {
 					const cx = sx * H1;

@@ -88,7 +88,7 @@
 			// long, and a break inside one read as "TITLE / CHASE 200×" (1123E)
 			body: (
 				[
-					[FEATURE_NAMES.car, 'buy_super'],
+					[FEATURE_NAMES.car, 'super_move'],
 					[FEATURE_NAMES.fg, 'bonus'],
 					[FEATURE_NAMES.sfg, 'super_bonus'],
 					[FEATURE_NAMES.ufg, 'ultra_bonus'],

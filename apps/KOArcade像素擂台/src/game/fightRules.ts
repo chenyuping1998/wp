@@ -15,12 +15,17 @@ export const UFG_START_MULT = LADDER[4];
 /** active mode fight_chance: the free game 4x as often as in the base game (game_config ACTIVE) */
 export const FIGHT_CHANCE_FACTOR = 4;
 export const BOSS_INDEX = OPP_HP.length - 1;
-/** a SUPER MOVE throws 1..SUPER_MAX_HITS punches; buy_super always SUPER_BUY_HITS (game_config.features) */
+/** a SUPER MOVE throws 1..SUPER_MAX_HITS punches; super_move always SUPER_BUY_HITS (game_config.features) */
 export const SUPER_MAX_HITS = 3;
 export const SUPER_BUY_HITS = 3;
 /** active modes super_every / double_super: every spin a SUPER MOVE of this many punches */
 export const SUPER_ONE_HITS = 1;
 export const SUPER_TWO_HITS = 2;
+/**
+ * 12-21: the multipliers a SUPER MOVE can carry in the one-spin super modes (super_move, super_every,
+ * double_super; game_config.SUPER_MULT). It multiplies the whole spin; the base game and the free games have none.
+ */
+export const SUPER_POWERS = [2, 3, 5, 10, 25, 50, 100] as const;
 
 /** full hp of opponent `index` (0-based; past the boss every challenger has CHALLENGER_HP) */
 export const hpOf = (index: number) => (index < OPP_HP.length ? OPP_HP[index] : CHALLENGER_HP);

@@ -30,7 +30,7 @@ import { Container, Graphics, Mesh, MeshGeometry, Texture } from 'pixi.js';
  * flips y, so (0, 0) of the view is the point between the feet.
  */
 
-export type CastRig = { skeleton: { spine: string }; wildAlchemy: { prefix: string } };
+export type CastRig = { skeleton: { spine: string }; wildAlchemy: { prefix: string; /** a card's slots its frame window does not cut */ still?: string[]; v10?: { measure: { left: number; right: number; top: number } } } };
 /** a box in skeleton units, y UP */
 export type CastBox = { minX: number; maxX: number; minY: number; maxY: number };
 
@@ -127,16 +127,27 @@ const regionAttachments = (skeleton: Skeleton) => {
 	return out;
 };
 
-export type CastCellAct = { gesture: number; at: number; duration: number };
+export type CastCellAct = { gesture: number; at: number; duration: number; /** performance.now() of its outcome */ hit: number; last: boolean };
 
-// Chest and wrist angles, lamp and free-hand offsets in root-space IK.
-const GALLERY_GESTURES = [
-	[6, -13, -115, -47, 18, -28],   // Aim the lantern at an exhibit.
-	[-4, 19, -20, 83, 39, 16],     // Raise it to gather the light.
-	[7, -4, 24, -29, -126, 93],    // Guide the light with the free hand.
+/**
+ * 12-25 (user: the conversion acting was stiff, the joints had to be better): how the figure conducts the cards, on top
+ * of a stance that stays alive (trans_released). One stroke per card: it draws back while the card gathers and lands on
+ * the outcome, which is on the beat. Each row: hand angle round its shoulder (deg), reach (share of the arm), lean of the
+ * lamp (deg), chest (deg), hip x, hip y.
+ */
+const STROKES = [
+	{ back: [-24, -0.06, -18, -5, 8, -7], hit: [18, 0.12, 26, 6, -9, 3] }, // over the top
+	{ back: [-40, -0.12, -20, -3, 5, -12], hit: [8, 0.16, 14, 4, -6, 8] }, // a scoop from below
+	{ back: [14, -0.14, 16, 3, -6, -3], hit: [-12, 0.14, -10, -2, 6, 6] }, // round the head
 ];
-const GALLERY_SUCCESS = [-4, -6, -51, 80, -68, 52];
-const GALLERY_FAILURE = [-5, 12, 64, -54, 50, 18];
+/** the last card lost: the arm sinks with the shoulders */
+const LOST = [-30, -0.16, 18, 5, 4, -16];
+/** speed and damping of each channel: the body leads, the lamp trails and swings through */
+const CONDUCT_SPRINGS = [[15, 0.62], [15, 0.7], [12, 0.45], [12, 0.75], [11, 0.8], [11, 0.8]];
+const smoothstep = (x: number) => {
+	const u = Math.max(0, Math.min(1, x));
+	return u * u * (3 - 2 * u);
+};
 
 export class CastSpine43 {
 	readonly view = new Container();
@@ -168,6 +179,8 @@ export class CastSpine43 {
 	private clock = 0;
 	private readonly slotLayers: Container[] = [];
 	private lastMs: number | null = null;
+	/** the cast; a card's skeleton has no chest to look or breathe with */
+	private readonly figure: boolean;
 
 	constructor(json: CastRig, data: SkeletonData, texture: (name: string) => Texture | undefined, label: string) {
 		this.view.label = label;
@@ -217,6 +230,17 @@ export class CastSpine43 {
 			mix(`trans_out${set}`, 'trans_back', 0.4);
 		}
 		mix('convert_no', 'convert_yes', 0.28);
+		// 12-25: raise, sway and throw run into each other, and the answer comes straight out of the conducting stance
+		for (const set of ['', '_02']) {
+			mix(`trans_in${set}`, `trans_loop${set}`, 0.3);
+			mix(`trans_in${set}`, `trans_out${set}`, 0.22);
+			mix(`trans_loop${set}`, `trans_out${set}`, 0.2);
+			for (const from of [`trans_released${set}`, `trans_out${set}`]) {
+				mix(from, 'convert_yes', 0.32);
+				mix(from, 'convert_no', 0.45);
+				mix(from, 'idle_refined', 0.45);
+			}
+		}
 		this.state = new AnimationState(stateData);
 		// round 21 (11-27, smoother motion): every crossfade eases in and out (smoothstep) instead of a
 		// linear blend — the outgoing pose lets go gently and the new one settles in, no visible kink at
@@ -274,6 +298,7 @@ export class CastSpine43 {
 			this.parts.set(attachment, { attachment, mesh, positions, add });
 		}
 		this.shown = this.skeleton.slots.map(() => null);
+		this.figure = !!this.skeleton.findBone('chest');
 		this.skeleton.setupPose();
 		this.state.setAnimation(0, 'idle', true);
 		this.update(0);
@@ -283,14 +308,17 @@ export class CastSpine43 {
 	update(timeMs: number) {
 		const delta = this.lastMs === null ? 0 : Math.max(0, Math.min(0.1, (timeMs - this.lastMs) / 1000));
 		this.lastMs = timeMs;
-		this.state.update(delta);
+		// a card is posed by its own clock (drive), not by how many frames were drawn since: after a late frame it is
+		// where it should be, and it is back at rest when the still card takes over
+		const driven = this.driven ? this.state.getTrack(0) : null;
+		this.state.update(driven && this.driven ? Math.max(0, this.driven.at - driven.trackTime) : this.warped(delta, timeMs));
 		this.state.apply(this.skeleton);
-		const unlook = this.applyLook(delta);
-		const unlife = this.applyLife(delta);
+		const unlook = this.figure ? this.applyLook(delta) : null;
+		const unlife = this.figure ? this.applyLife(delta) : null;
 		this.skeleton.update(delta);
 		this.skeleton.updateWorldTransform(Physics.update);
-		unlife();
-		unlook();
+		unlife?.();
+		unlook?.();
 		const slots = this.skeleton.slots;
 		this.clock += delta;
 		for (let i = 0; i < slots.length; i++) {
@@ -339,6 +367,13 @@ export class CastSpine43 {
 				}
 			}
 			if (!part) continue;
+			// what is not lit is not worked out: a card keeps its closed eyes, its pages, its petals and its light in
+			// slots of their own, and up to 36 cards take the stop together
+			if (pose.color.a < 0.004) {
+				part.mesh.visible = false;
+				continue;
+			}
+			part.mesh.visible = true;
 			if (part.attachment instanceof MeshAttachment) {
 				part.attachment.computeWorldVertices(this.skeleton, slot, 0, part.positions.length, part.positions, 0, 2);
 			} else {
@@ -460,27 +495,79 @@ export class CastSpine43 {
 		};
 	}
 
-	private conversionFace: 'focus' | 'idle' | 'blink' | null = null;
-	private conversionPose = [0, 0, 0, 0, 0, 0];
-	private conversionTarget = [0, 0, 0, 0, 0, 0];
+	private conversionFace: 'blink' | null = null;
+	private strokes: { hit: number; kind: number; lead: number; last: boolean; won: boolean | null }[] = [];
+	private readonly conducted = CONDUCT_SPRINGS.map(() => ({ x: 0, v: 0 }));
+	private readonly conductTarget = CONDUCT_SPRINGS.map(() => 0);
+	/** 0..1 as a stroke lands: the lamp flares with it (castActFx) */
+	spark = 0;
 
 	conductConversion(cue: CastCellAct | null, result: { success: boolean; at: number } | null, now: number) {
-		const age = cue ? Math.max(0, (now - cue.at) / cue.duration) : 1;
-		const responseAge = result && cue ? Math.max(0, (now - result.at) / 290) : 1;
-		const ease = (a: number, peak: number) => {
-			const u = Math.max(0, a < peak ? a / peak : (1 - a) / (1 - peak));
-			return u * u * (3 - 2 * u);
-		};
-		const charge = cue ? GALLERY_GESTURES[cue.gesture] : null;
-		const reaction = result?.success ? GALLERY_SUCCESS : GALLERY_FAILURE;
-		const build = ease(age, 0.34);
-		const hit = ease(responseAge, 0.25);
-		this.conversionFace = !cue ? null : responseAge < 0.82
-			? result?.success ? 'idle' : responseAge < 0.33 ? 'blink' : 'focus'
-			: 'focus';
-		for (let i = 0; i < this.conversionTarget.length; i++) {
-			this.conversionTarget[i] = (charge?.[i] ?? 0) * build * (1 - hit * 0.45) + reaction[i] * hit;
+		if (cue && this.strokes[this.strokes.length - 1]?.hit !== cue.hit)
+			this.strokes.push({ hit: cue.hit, kind: cue.gesture % STROKES.length, lead: cue.duration / 1000, last: cue.last, won: null });
+		const answered = result ? this.strokes.find((s) => s.won === null && Math.abs(s.hit - result.at) < 90) : undefined;
+		if (answered && result) answered.won = result.success;
+		this.strokes = this.strokes.filter((s) => now - s.hit < 1400);
+		this.conversionFace = result && !result.success && now - result.at < 130 ? 'blink' : null;
+		this.conductTarget.fill(0);
+		this.spark = 0;
+		for (const s of this.strokes) {
+			const u = (now - s.hit) / 1000;
+			const lead = Math.max(0.16, Math.min(s.lead, s.last ? 0.85 : 0.34));
+			const size = (s.last ? 1.35 : 1) * Math.max(0.5, Math.min(1, s.lead / 0.34));
+			const back = u < -0.1 ? smoothstep((u + lead) / (lead - 0.1)) : 1 - smoothstep((u + 0.1) / 0.12);
+			const land = smoothstep((u + 0.08) / 0.12) * (1 - smoothstep((u - 0.06) / (s.last ? 0.9 : 0.34)));
+			const lost = s.won === false;
+			const stroke = STROKES[s.kind];
+			const to = lost && s.last ? LOST : stroke.hit;
+			const weight = lost && !s.last ? 0.45 : 1;
+			for (let i = 0; i < this.conductTarget.length; i++) this.conductTarget[i] += size * (stroke.back[i] * back + to[i] * land * weight);
+			if (!lost) this.spark = Math.max(this.spark, land * (s.last ? 1 : 0.7));
 		}
+	}
+
+	/** the lamp hand moved round its own shoulder: the offset of its IK target, and how far the forearm turns with it (deg) */
+	private swingArm(angle: number, reach: number) {
+		const shoulder = this.skeleton.findBone('upperArmF');
+		const elbow = this.skeleton.findBone('foreArmF');
+		const fist = this.skeleton.findBone('ik-fist-front');
+		if (!shoulder || !elbow || !fist || (Math.abs(angle) < 0.05 && Math.abs(reach) < 1e-3)) return { x: 0, y: 0, turn: 0 };
+		const sx = shoulder.appliedPose.worldX, sy = shoulder.appliedPose.worldY;
+		const upper = shoulder.data.length, lower = elbow.data.length, full = upper + lower;
+		const d0 = Math.max(1, Math.hypot(fist.pose.x - sx, fist.pose.y - sy));
+		const a0 = Math.atan2(fist.pose.y - sy, fist.pose.x - sx);
+		const d1 = Math.max(0.3 * full, Math.min(0.965 * full, d0 + reach * full));
+		const a1 = a0 + (angle * Math.PI) / 180;
+		const fore = (d: number, a: number) => {
+			const e = a - Math.acos(Math.max(-1, Math.min(1, (upper * upper + d * d - lower * lower) / (2 * upper * d))));
+			return Math.atan2(d * Math.sin(a) - upper * Math.sin(e), d * Math.cos(a) - upper * Math.cos(e));
+		};
+		const turn = ((fore(d1, a1) - fore(d0, a0)) * 180) / Math.PI;
+		return { x: sx + d1 * Math.cos(a1) - fist.pose.x, y: sy + d1 * Math.sin(a1) - fist.pose.y, turn: ((turn + 540) % 360) - 180 };
+	}
+
+	// 12-25: a clip whose accent has to fall on the beat. The run-up is drawn out (or hurried) where the figure is
+	// coiled, at full speed at both ends; from the accent on it runs as keyed.
+	private warp: { name: string; from: number; accent: number; stretch: number } | null = null;
+	playAccent(name: string, then: string[], accent: number, stretch: number, from = performance.now()) {
+		this.play(name, then);
+		this.warp = { name, from, accent, stretch };
+	}
+	private warped(delta: number, timeMs: number) {
+		const w = this.warp;
+		const track = w ? this.state.getTrack(0) : null;
+		if (!w || !track || track.animation?.name !== w.name) {
+			this.warp = null;
+			return delta;
+		}
+		const e = Math.max(0, (timeMs - w.from) / 1000);
+		const span = Math.max(0.05, w.accent + w.stretch);
+		let t = e - w.stretch;
+		if (e < span) {
+			const u = e / span, u2 = u * u, u3 = u2 * u;
+			t = (u3 - 2 * u2 + u) * span + (3 * u2 - 2 * u3) * w.accent + (u3 - u2) * span;
+		} else this.warp = null;
+		return Math.max(0, t - track.trackTime);
 	}
 
 	private applyLook(dt: number) {
@@ -521,22 +608,21 @@ export class CastSpine43 {
 		const bow = beat(0, 0.37, 0.33);
 		const present = beat(0.10, 0.55, 0.31);
 		const wrist = beat(0.17, 0.42, 0.33);
-		const blend = 1 - Math.exp(-dt * 30);
-		for (let i = 0; i < this.conversionPose.length; i++) {
-			this.conversionPose[i] += (this.conversionTarget[i] - this.conversionPose[i]) * blend;
-		}
-		const [conduct, wristTurn, lampX, lampY, freeX, freeY] = this.conversionPose;
+		this.conducted.forEach((s, i) => step(s, this.conductTarget[i], CONDUCT_SPRINGS[i][0], CONDUCT_SPRINGS[i][1]));
+		const [swing, reach, tip, conduct, hipX, hipY] = this.conducted.map((s) => s.x);
+		const arm = this.swingArm(swing, reach);
 		const offsets: [name: string, rotation: number, x?: number, y?: number][] = [
+			['hip', 0, hipX, hipY],
 			['chest', this.springs.chest.x + this.recoil.x + lean * (feature ? 4 : 6) - settle * 2 + 8 * bow - 7 * present + conduct],
-			['neck', this.springs.neck.x + this.recoil.x * 0.5 + lean * (feature ? -7 : 2) + 5 * bow + 4 * present],
-			['head', this.springs.head.x + this.nod.x + shake + lean * (feature ? 3 : 5) + settle * (feature ? -7 : 8) + (feature ? 7 : 12) * bow - 9 * present],
+			['neck', this.springs.neck.x + this.recoil.x * 0.5 + lean * (feature ? -7 : 2) + 5 * bow + 4 * present - 0.3 * conduct],
+			['head', this.springs.head.x + this.nod.x + shake + lean * (feature ? 3 : 5) + settle * (feature ? -7 : 8) + (feature ? 7 : 12) * bow - 9 * present - 0.3 * conduct],
 			['upperArmF', lean * (feature ? -8 : 5) + settle * (feature ? 5 : -2)],
 			['foreArmF', lean * (feature ? -5 : 3) - settle * (feature ? 7 : 4)],
 			['upperArmB', -lean * 2 + settle * (feature ? 3 : 2)],
 			['foreArmB', settle * (feature ? -3 : 2)],
-			['ik-fist-front', 0, -(feature ? 83 : 51) * present + lampX, -23 * bow + (feature ? 78 : 104) * present + lampY],
-			['ik-fist-back', 0, 45 * bow - 34 * present + freeX, 35 * bow + 24 * present + freeY],
-			['handF', (feature ? -12 : -18) * wrist + wristTurn],
+			['ik-fist-front', 0, -(feature ? 83 : 51) * present + arm.x + hipX, -23 * bow + (feature ? 78 : 104) * present + arm.y + hipY],
+			['ik-fist-back', 0, 45 * bow - 34 * present + hipX, 35 * bow + 24 * present + hipY],
+			['handF', (feature ? -12 : -18) * wrist + tip - arm.turn],
 		];
 		// Move the IK targets with the gesture so the elbows keep tracking the wrists.
 		const undo: [pose: { rotation: number; x: number; y: number }, rotation: number, x: number, y: number][] = [];
@@ -592,27 +678,47 @@ export class CastSpine43 {
 		this.driven = { name, at: seconds };
 		this.update(seconds * 1000);
 	}
+	/** a card's player goes back on the shelf (symbolSpine.ts): the next act starts it from its first frame */
+	rest() {
+		this.driven = null;
+		this.lastMs = null;
+		this.openTop(0);
+		this.view.removeFromParent();
+	}
 
 	/**
 	 * Clip every slot but `keep` to a polygon in this view's space (y down): a
 	 * symbol's picture inside its frame window, the way the pixi part stack masked
 	 * it. The clipped slots must be contiguous in draw order (plate first, frame last).
+	 *
+	 * `rise` (px) lets openTop() raise the top of the window. That is a plain slab which waits inside the window and
+	 * slides up out of it: a window stretched to the same height kept the frame's own outline along its top, and the
+	 * carved leaf in the middle of a WILD frame bit a piece out of every hat that came past it.
 	 */
-	clipAllBut(keep: string[], points: number[]): Graphics | undefined {
+	clipAllBut(keep: string[], points: number[], rise = 0) {
 		const layers = this.skeleton.drawOrder.appliedPose.filter((s) => !keep.includes(s.data.name)).map((s) => this.slotLayers[s.data.index]);
 		if (!layers.length || points.length < 6) return;
 		const clip = new Container({ label: 'clip' });
 		this.view.addChildAt(clip, this.view.getChildIndex(layers[0]));
 		for (const l of layers) clip.addChild(l);
-		const mask = new Graphics().poly(points).fill(0xffffff);
+		const mask = new Container();
+		mask.addChild(new Graphics().poly(points).fill(0xffffff));
 		clip.addChild(mask);
 		clip.mask = mask;
-		// scaled about its bottom edge by the caller: a taller window lets the figure rise out of the frame
-		let bottom = -Infinity;
-		for (let i = 1; i < points.length; i += 2) bottom = Math.max(bottom, points[i]);
-		mask.pivot.y = bottom;
-		mask.position.y = bottom;
-		return mask;
+		if (!rise) return;
+		const xs = points.filter((_, i) => i % 2 === 0);
+		const left = Math.min(...xs);
+		// the lowest point of the window's top edge: from there down its sides are straight
+		const top = Math.max(...points.filter((v, i) => i % 2 === 1 && v < 0));
+		const slab = new Graphics().rect(left, 0, Math.max(...xs) - left, rise).fill(0xffffff);
+		slab.y = top;
+		mask.addChild(slab);
+		this.lid = { slab, top, rise };
+	}
+	private lid: { slab: Graphics; top: number; rise: number } | null = null;
+	/** 0 = the frame's own window, 1 = open at the top: the figure comes right out of the painting */
+	openTop(k: number) {
+		if (this.lid) this.lid.slab.y = this.lid.top - this.lid.rise * k;
 	}
 
 	/** tint every part and draw it additively or not (a symbol's impact-flash / bloom copy) */

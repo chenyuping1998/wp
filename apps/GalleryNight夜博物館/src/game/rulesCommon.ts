@@ -236,7 +236,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'Bonus kaufen',
-				'Die Pergamentkachel am linken Ende der Leiste mit dem Kolben. Öffnet das Feature-Menü, in dem jedes der beiden Freispiel-Features direkt zum angegebenen Vielfachen Ihres Einsatzes gekauft werden kann; der Preis wird vor der Bestätigung angezeigt, und der Einsatz lässt sich oben im Menü noch ändern. Während einer Runde ist sie abgeblendet, in Freispielen ausgeblendet.',
+				'Die goldene Kachel unten links mit dem Museumsschlüssel. Öffnet das Feature-Menü, in dem jedes der beiden Freispiel-Features direkt zum angegebenen Vielfachen Ihres Einsatzes gekauft werden kann; der Preis wird vor der Bestätigung angezeigt, und der Einsatz lässt sich oben im Menü noch ändern. Während einer Runde ist sie abgeblendet, in Freispielen ausgeblendet.',
 			],
 			menu: [
 				'Menü',
@@ -320,7 +320,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'Comprar bono',
-				'La ficha de pergamino del extremo izquierdo de la barra, con un matraz. Abre el menú de funciones, donde cualquiera de las dos funciones de giros gratis puede comprarse directamente por el múltiplo indicado de tu apuesta; el coste se muestra antes de confirmar y la apuesta aún puede cambiarse en la parte superior de ese menú. Se atenúa mientras se juega una ronda y se oculta durante los giros gratis.',
+				'La ficha dorada de la parte inferior izquierda, con una llave de museo. Abre el menú de funciones, donde cualquiera de las dos funciones de giros gratis puede comprarse directamente por el múltiplo indicado de tu apuesta; el coste se muestra antes de confirmar y la apuesta aún puede cambiarse en la parte superior de ese menú. Se atenúa mientras se juega una ronda y se oculta durante los giros gratis.',
 			],
 			menu: [
 				'Menú',
@@ -404,7 +404,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'Acheter bonus',
-				'La tuile de parchemin à l\'extrémité gauche de la barre, marquée d\'un flacon. Ouvre le menu des fonctions, où l\'une ou l\'autre des deux fonctions de tours gratuits peut être achetée directement pour le multiple indiqué de votre mise ; le coût s\'affiche avant de confirmer, et la mise peut encore être modifiée en haut de ce menu. Elle est atténuée pendant une partie et masquée pendant les tours gratuits.',
+				'La tuile dorée en bas à gauche, marquée d\'une clé de musée. Ouvre le menu des fonctions, où l\'une ou l\'autre des deux fonctions de tours gratuits peut être achetée directement pour le multiple indiqué de votre mise ; le coût s\'affiche avant de confirmer, et la mise peut encore être modifiée en haut de ce menu. Elle est atténuée pendant une partie et masquée pendant les tours gratuits.',
 			],
 			menu: [
 				'Menu',
@@ -488,7 +488,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'Comprar bônus',
-				'O bloco de pergaminho na ponta esquerda da barra, com um frasco. Abre o menu de recursos, onde qualquer um dos dois recursos de rodadas grátis pode ser comprado diretamente pelo múltiplo indicado da sua aposta; o custo aparece antes de confirmar, e a aposta ainda pode ser alterada no topo desse menu. Fica esmaecido durante uma rodada e oculto durante as rodadas grátis.',
+				'O bloco dourado no canto inferior esquerdo, com uma chave de museu. Abre o menu de recursos, onde qualquer um dos dois recursos de rodadas grátis pode ser comprado diretamente pelo múltiplo indicado da sua aposta; o custo aparece antes de confirmar, e a aposta ainda pode ser alterada no topo desse menu. Fica esmaecido durante uma rodada e oculto durante as rodadas grátis.',
 			],
 			menu: [
 				'Menu',
@@ -572,7 +572,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'Kup bonus',
-				'Pergaminowy kafelek na lewym końcu paska, z kolbą. Otwiera menu funkcji, w którym każdą z dwóch funkcji darmowych obrotów można kupić bezpośrednio za podaną wielokrotność zakładu; koszt jest widoczny przed potwierdzeniem, a zakład można jeszcze zmienić u góry tego menu. Podczas rundy jest przyciemniony, a w darmowych obrotach ukryty.',
+				'Złoty kafelek w lewym dolnym rogu, z kluczem muzealnym. Otwiera menu funkcji, w którym każdą z dwóch funkcji darmowych obrotów można kupić bezpośrednio za podaną wielokrotność zakładu; koszt jest widoczny przed potwierdzeniem, a zakład można jeszcze zmienić u góry tego menu. Podczas rundy jest przyciemniony, a w darmowych obrotach ukryty.',
 			],
 			menu: [
 				'Menu',
@@ -657,7 +657,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'Купить бонус',
-				'Пергаментная плитка на левом конце панели, с колбой. Открывает меню функций, где любую из двух функций бесплатных вращений можно купить сразу за указанный множитель ставки; стоимость показывается до подтверждения, а ставку ещё можно изменить вверху этого меню. Во время раунда плитка приглушена, во время бесплатных вращений скрыта.',
+				'Золотая плитка внизу слева, с музейным ключом. Открывает меню функций, где любую из двух функций бесплатных вращений можно купить сразу за указанный множитель ставки; стоимость показывается до подтверждения, а ставку ещё можно изменить вверху этого меню. Во время раунда плитка приглушена, во время бесплатных вращений скрыта.',
 			],
 			menu: [
 				'Меню',
@@ -741,7 +741,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'Bonus satın al',
-				'Çubuğun sol ucundaki, üzerinde bir şişe olan parşömen karo. Özellik menüsünü açar; iki ücretsiz dönüş özelliğinden herhangi biri bahsinizin belirtilen katı karşılığında doğrudan satın alınabilir. Tutar onaylamadan önce gösterilir ve bahis o menünün üstünden hâlâ değiştirilebilir. Tur oynanırken soluklaşır, ücretsiz dönüşlerde gizlenir.',
+				'Sol alttaki, üzerinde müze anahtarı olan altın karo. Özellik menüsünü açar; iki ücretsiz dönüş özelliğinden herhangi biri bahsinizin belirtilen katı karşılığında doğrudan satın alınabilir. Tutar onaylamadan önce gösterilir ve bahis o menünün üstünden hâlâ değiştirilebilir. Tur oynanırken soluklaşır, ücretsiz dönüşlerde gizlenir.',
 			],
 			menu: [
 				'Menü',
@@ -821,7 +821,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'Osta bonus',
-				'Palkin vasemmassa päässä oleva pergamenttilaatta, jossa on pullo. Avaa ominaisuusvalikon, josta kumman tahansa kahdesta ilmaiskierrosominaisuudesta voi ostaa suoraan ilmoitetulla panoksen kerrannaisella; hinta näytetään ennen vahvistusta, ja panosta voi yhä muuttaa valikon yläosassa. Laatta himmenee kierroksen ajaksi ja piiloutuu ilmaiskierroksilla.',
+				'Vasemmassa alakulmassa oleva kultainen laatta, jossa on museon avain. Avaa ominaisuusvalikon, josta kumman tahansa kahdesta ilmaiskierrosominaisuudesta voi ostaa suoraan ilmoitetulla panoksen kerrannaisella; hinta näytetään ennen vahvistusta, ja panosta voi yhä muuttaa valikon yläosassa. Laatta himmenee kierroksen ajaksi ja piiloutuu ilmaiskierroksilla.',
 			],
 			menu: [
 				'Valikko',
@@ -904,7 +904,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'Beli bonus',
-				'Ubin perkamen di ujung kiri bilah, bergambar labu kaca. Membuka menu fitur, tempat salah satu dari dua fitur putaran gratis dapat dibeli langsung seharga kelipatan taruhan yang tertera; biayanya ditampilkan sebelum Anda mengonfirmasi, dan taruhan masih bisa diubah di bagian atas menu itu. Ubin ini meredup selama ronde berjalan dan disembunyikan selama putaran gratis.',
+				'Ubin emas di kiri bawah, bergambar kunci museum. Membuka menu fitur, tempat salah satu dari dua fitur putaran gratis dapat dibeli langsung seharga kelipatan taruhan yang tertera; biayanya ditampilkan sebelum Anda mengonfirmasi, dan taruhan masih bisa diubah di bagian atas menu itu. Ubin ini meredup selama ronde berjalan dan disembunyikan selama putaran gratis.',
 			],
 			menu: [
 				'Menu',
@@ -987,7 +987,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'Mua thưởng',
-				'Ô giấy da ở đầu trái thanh điều khiển, có hình bình thủy tinh. Mở menu tính năng, nơi có thể mua ngay một trong hai tính năng vòng quay miễn phí với bội số tiền cược đã ghi; chi phí hiện trước khi bạn xác nhận, và vẫn có thể đổi mức cược ở đầu menu đó. Ô này mờ đi khi đang chơi một ván và ẩn đi trong vòng quay miễn phí.',
+				'Ô vàng ở góc dưới bên trái, có hình chìa khóa bảo tàng. Mở menu tính năng, nơi có thể mua ngay một trong hai tính năng vòng quay miễn phí với bội số tiền cược đã ghi; chi phí hiện trước khi bạn xác nhận, và vẫn có thể đổi mức cược ở đầu menu đó. Ô này mờ đi khi đang chơi một ván và ẩn đi trong vòng quay miễn phí.',
 			],
 			menu: [
 				'Menu',
@@ -1070,7 +1070,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'ボーナス購入',
-				'バーの左端にある、フラスコの描かれた羊皮紙のタイル。フィーチャーメニューを開き、2種類のフリースピン機能のどちらでも、表示されたベット倍率で直接購入できます。確定前に費用が表示され、メニュー上部でベット額を変更することもできます。ラウンド中は薄く表示され、フリースピン中は非表示になります。',
+				'左下にある、博物館の鍵が描かれた金色のタイル。フィーチャーメニューを開き、2種類のフリースピン機能のどちらでも、表示されたベット倍率で直接購入できます。確定前に費用が表示され、メニュー上部でベット額を変更することもできます。ラウンド中は薄く表示され、フリースピン中は非表示になります。',
 			],
 			menu: [
 				'メニュー',
@@ -1147,7 +1147,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'보너스 구매',
-				'바 왼쪽 끝에 있는 플라스크가 그려진 양피지 타일. 기능 메뉴를 열며, 두 가지 무료 스핀 기능 중 하나를 표시된 베팅 배수로 바로 구매할 수 있습니다. 확인 전에 비용이 표시되며, 메뉴 상단에서 베팅액을 바꿀 수도 있습니다. 라운드 진행 중에는 흐리게, 무료 스핀 중에는 숨겨집니다.',
+				'왼쪽 아래에 있는, 박물관 열쇠가 그려진 금색 타일. 기능 메뉴를 열며, 두 가지 무료 스핀 기능 중 하나를 표시된 베팅 배수로 바로 구매할 수 있습니다. 확인 전에 비용이 표시되며, 메뉴 상단에서 베팅액을 바꿀 수도 있습니다. 라운드 진행 중에는 흐리게, 무료 스핀 중에는 숨겨집니다.',
 			],
 			menu: [
 				'메뉴',
@@ -1298,7 +1298,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'شراء المكافأة',
-				'البلاطة الرَّقّية في الطرف الأيسر من الشريط، وعليها دورق. تفتح قائمة الميزات، حيث يمكن شراء أيٍّ من ميزتَي الدورات المجانية مباشرة بالمضاعف المحدد من رهانك؛ تظهر التكلفة قبل التأكيد، ويمكن تغيير الرهان من أعلى تلك القائمة. تَبهت أثناء الجولة وتُخفى أثناء الدورات المجانية.',
+				'البلاطة الذهبية في أسفل اليسار، وعليها مفتاح المتحف. تفتح قائمة الميزات، حيث يمكن شراء أيٍّ من ميزتَي الدورات المجانية مباشرة بالمضاعف المحدد من رهانك؛ تظهر التكلفة قبل التأكيد، ويمكن تغيير الرهان من أعلى تلك القائمة. تَبهت أثناء الجولة وتُخفى أثناء الدورات المجانية.',
 			],
 			menu: [
 				'القائمة',
@@ -1375,7 +1375,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'बोनस खरीदें',
-				'बार के बाएँ सिरे पर फ्लास्क वाली चर्मपत्र टाइल। फ़ीचर मेनू खोलती है, जहाँ दोनों फ्री स्पिन फ़ीचर में से कोई भी आपके दांव के बताए गए गुणक पर सीधे खरीदा जा सकता है; पुष्टि से पहले कीमत दिखती है, और उस मेनू के ऊपर से दांव अब भी बदला जा सकता है। राउंड चलते समय यह धुंधली रहती है और फ्री स्पिन के दौरान छिपी रहती है।',
+				'नीचे बाईं ओर संग्रहालय की चाबी वाली सुनहरी टाइल। फ़ीचर मेनू खोलती है, जहाँ दोनों फ्री स्पिन फ़ीचर में से कोई भी आपके दांव के बताए गए गुणक पर सीधे खरीदा जा सकता है; पुष्टि से पहले कीमत दिखती है, और उस मेनू के ऊपर से दांव अब भी बदला जा सकता है। राउंड चलते समय यह धुंधली रहती है और फ्री स्पिन के दौरान छिपी रहती है।',
 			],
 			menu: [
 				'मेनू',

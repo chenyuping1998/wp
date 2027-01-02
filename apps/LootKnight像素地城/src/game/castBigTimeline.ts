@@ -10,6 +10,7 @@
  * frame's `anchor` on the point between the feet on the ground line, and add an entry here. Drawing 0
  * must be the rig's rest drawing; after the last drawing the rig comes back at idle t = 0.
  */
+import { IDLE_CELS } from './castActs';
 import type { CastWho } from './castRig43';
 
 export const CAST_BIG_FPS = 60;
@@ -113,16 +114,12 @@ export const CAST_BIG: Partial<Record<CastWho, CastBigSheet>> = {
  * then a blink. Brief §0-7: small and slow.
  */
 export const CAST_IDLE_4 = { sequence: [0, 1, 0, 2, 0, 1, 0, 2, 0, 3], holds: [20, 24, 16, 24, 20, 24, 16, 24, 40, 6] } as const;
-/**
- * Round 2 (12-12), people/<who>_idle with 14 drawings: 0..5 the cape / plume (hair) swaying in a draft on the rest
- * pixels, 6..11 the same breathing in (+1 px above the belt), 12 half shut, 13 shut. Two sway loops (one breathing
- * out, one in), a blink between them.
- */
+/** 12-26, people/<who>_idle with 27 drawings (design/build_cast_idle.py): the loop castActs.ts stands the figures on */
 export const CAST_IDLE = {
-	sequence: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0, 1, 2, 3, 4, 5, 12, 13, 12, 6, 7, 8, 9, 10, 11],
-	holds: [10, 8, 8, 10, 8, 8, 10, 8, 8, 10, 8, 8, 10, 8, 8, 10, 8, 8, 4, 6, 4, 10, 8, 8, 10, 8, 8],
-} as const;
-export const castIdle = (drawings: number) => (drawings >= 14 ? CAST_IDLE : CAST_IDLE_4);
+	sequence: IDLE_CELS.map((cel) => Number(/\d+/.exec(cel)![0])),
+	holds: IDLE_CELS.map((cel) => Number(cel.split(':')[1])),
+};
+export const castIdle = (drawings: number) => (drawings >= 27 ? CAST_IDLE : CAST_IDLE_4);
 
 /** round 2 idle flourish (castbig/<who>_flourish, 15 drawings, keys on the even ones): once every `every` idle cycles */
 export const CAST_FLOURISH = {

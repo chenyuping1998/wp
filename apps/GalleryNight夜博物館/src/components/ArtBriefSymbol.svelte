@@ -9,11 +9,10 @@
  import bodies from '../game/symbolBodies.json';
  import {bodyGrid,bodyPointMove,bodyWeights,deformBody,isRestBody,type BodySpec} from '../game/symbolBody';
  // 2026-11-23 (2D Spine): cards with a Spine 4.3 skeleton play it (game/symbolSpine.ts); the part stack below is the fallback
- import {loadSymbolSpine,makeSymbolPlayer} from '../game/symbolSpine';
- import type {CastSpine43} from '../game/castSpine43';
+ import {borrowSymbolActor,loadSymbolSpine,returnSymbolActor} from '../game/symbolSpine';
  type Part={file:string;pivot:number[];motion:string};
  type Rig={parts:Part[];mask:string|null;polygon:number[];frame:string|null;plate:string;kind:string};
- /** phase: 'win' t = ms into the win; 'idle' t = 0..1 of a settled-board act; 'land' t = ms into the 240 ms landing */
+ /** phase: 'win' t = ms into the win; 'idle' t = 0..1 of a settled-board act; 'land' t = ms into the 600 ms landing */
  type Phase = 'win' | 'idle' | 'land';
  type Props={id:string;width:number;height:number;t:number;phase?:Phase|'none';tint?:number;alpha?:number;overlay?:boolean;onready:(v:boolean)=>void};
  const props:Props=$props();
@@ -31,7 +30,7 @@
  const bodySpecs=bodies.bodies as Record<string,BodySpec&{part:string}>;
  $effect(()=>{root.position.set(-props.width/2,-props.height/2);root.scale.set(props.width/512,props.height/512);root.alpha=props.alpha??1;});
  $effect(()=>{
-  const id=rigId;const rig=rigs[id];let disposed=false;let player:CastSpine43|null=null;const holder=new Container();root.addChild(holder);untrack(()=>props.onready(false));
+  const id=rigId;const rig=rigs[id];let disposed=false;let actor:ReturnType<typeof borrowSymbolActor>|null=null;const holder=new Container();root.addChild(holder);untrack(()=>props.onready(false));
   if(!rig)return()=>holder.destroy({children:true});
   const prefix=`${import.meta.env.BASE_URL}assets/artBriefSymbols/`;
   (async()=>{
@@ -39,17 +38,17 @@
    await warmSymbolRig(id);
    const spine=await loadSymbolSpine(id);if(disposed)return;
    if(spine){
-    // the skeleton's origin is the card's centre; the act's clock picks the frame (win/land: ms, idle: 0..1 of the clip)
-    const p=makeSymbolPlayer(spine,`sym-spine-${id}`);p.setLook(props.tint??0xffffff,!!props.overlay);p.view.position.set(256,256);holder.addChild(p.view);player=p;
-    // the picture stays inside the frame's window (the scatter's round medallion above all), as the part stack's mask did
-    const windowMask=rig.polygon.length?p.clipAllBut(['plate','frame'],rig.polygon.map((v,k)=>v-256)):undefined;
-    // 2026-11-26 破框: through the win the window reaches up past the frame, so the figure's head rises out of
-    // the card (behind the frame's top border, in front of the board above); back to the window by the end
-    const winLen=spine.clips.win??0.97;
-    const BREAK=[[0,0],[0.1,0],[0.3,1],[0.48,0.45],[0.66,0.8],[0.84,0.1],[1,0]];
-    const breakAt=(u:number)=>{if(u<=0||u>=1)return 0;for(let i=1;i<BREAK.length;i++){const [a,x]=BREAK[i-1],[b,y]=BREAK[i];if(u<=b){const v=(u-a)/(b-a);return x+(y-x)*v*v*(3-2*v);}}return 0;};
-    const idleLen=spine.clips.idle??1.2;
-    drawPose=(t,ph)=>{p.drive(ph,ph==='idle'?t*idleLen:t/1000);if(windowMask)windowMask.scale.y=ph==='win'?1+0.3*breakAt(t/1000/winLen):1;};
+    // the act's clock picks the frame (win/land: ms, idle: 0..1 of the clip); the picture stays inside the frame's
+    // window (the scatter's round medallion above all), as the part stack's mask did
+    const p=borrowSymbolActor(id,spine,rig.polygon);actor=p;
+    p.setLook(props.tint??0xffffff,!!props.overlay);holder.addChild(p.view);
+    // 2026-11-26 破框, 12-25 further: through a person's win the window is open at the top, and the skeleton has put
+    // the upper half of the frame behind them (slot frameTop), so the head comes right out of the painting: open while
+    // they are out, shut before they are back.
+    const winLen=spine.clips.win??0.97;const idleLen=spine.clips.idle??1.2;
+    const ease=(x:number)=>{const v=x<0?0:x>1?1:x;return v*v*(3-2*v);};
+    const openAt=(u:number)=>ease((u-0.06)/0.1)*ease((0.96-u)/0.1);
+    drawPose=(t,ph)=>{p.drive(ph,ph==='idle'?t*idleLen:t/1000);p.openTop(ph==='win'?openAt(t/1000/winLen):0);};
     update();untrack(()=>props.onready(true));
     return;
    }
@@ -74,7 +73,7 @@
 
    };update();untrack(()=>props.onready(true));
   })().catch(e=>{if(!disposed)console.error('Symbol layers failed',e);});
-  return()=>{disposed=true;root.visible=false;drawPose=null;untrack(()=>props.onready(false));player?.destroy();player=null;holder.destroy({children:true});};
+  return()=>{disposed=true;root.visible=false;drawPose=null;untrack(()=>props.onready(false));if(actor)returnSymbolActor(id,actor);actor=null;holder.destroy({children:true});};
  });
  $effect(update);
  import { onDestroy } from 'svelte';

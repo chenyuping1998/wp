@@ -1,0 +1,16 @@
+h1.png
+size:512,395
+filter:Linear,Linear
+pma:false
+body
+bounds:2,2,382,207
+wheels
+bounds:388,2,118,131
+glow
+bounds:2,213,128,128
+spin
+bounds:134,213,106,106
+well
+bounds:244,213,119,101
+lamps
+bounds:2,345,255,48

@@ -31,7 +31,7 @@
 	import { BOARD_DIMENSIONS, BOARD_SIZES, SYMBOL_SIZE } from '../game/constants';
 	import { getContext } from '../game/context';
 	import { musicClock } from '../game/musicClock';
-	import { REF_TIMING } from '../game/refTiming';
+	import { LINE_LEAD, REF_TIMING } from '../game/refTiming';
 	import { stateGame } from '../game/stateGame.svelte';
 	import { pulseCell, pulseClear } from '../game/symbolPulse.svelte';
 	import { getSymbolX, getSymbolY } from '../game/utils';
@@ -50,11 +50,16 @@
 
 	const context = getContext();
 	const PLATE = { w: 112, h: 36 };
-	const FIRST_HIT = 0.08;
+	// 12-25 (user: tighter on the beat): a line's beat is its FIRST card. The light sets off LINE_LEAD of a line's time
+	// before it (winInfo leaves it that much room), so the card is struck on the beat and not 57 ms behind it.
+	const FIRST_HIT = LINE_LEAD;
 	const LAST_HIT = 0.41;
 	const BASE_SCORE = 0.43;
 	const MULTIPLIER = 0.59;
 	const FINAL_SCORE = 0.75;
+	/** a long volley gathers pace: from its fifth line on, two lines a beat */
+	const LONG_VOLLEY = 8;
+	const SLOW_LINES = 4;
 
 	let pass = $state.raw<Pass | null>(null);
 	let progress = $state(0);
@@ -65,12 +70,19 @@
 	let periodMs = $state(0);
 	let celebrate = false;
 	let animatedCells = new Set<number>();
+	/** its value has left for the meter: the plate has nothing more to show */
+	let paidOut = $state(false);
 	let focus: Point | null = null;
 	let announcedWin = false;
 	let castPresented = false;
 	let announcedMultiplier = false;
 
 	const cellKey = ({ reel, row }: Position) => reel * BOARD_DIMENSIONS.y + row;
+	/** the card a cell shows: every cell of a merged block is the same one */
+	const cardKey = (cell: Position) => {
+		const bar = stateGame.bars.find((b) => b.size > 1 && cell.reel >= b.reel && cell.reel < b.reel + b.size);
+		return bar ? `${bar.reel}/${Math.floor((cell.row + bar.offset) / bar.size)}` : `${cell.reel},${cell.row}`;
+	};
 	const isOnBoard = ({ reel, row }: Position) =>
 		Number.isInteger(reel) && Number.isInteger(row) &&
 		reel >= 0 && reel < BOARD_DIMENSIONS.x && row >= 0 && row < BOARD_DIMENSIONS.y;
@@ -142,7 +154,6 @@
 			}
 			if (celebrate && !announcedWin) {
 				announcedWin = true;
-				context.eventEmitter.broadcast({ type: 'soundPayline', phase: 'hit' });
 				stateGame.castImpulse = { kind: 'nod', seq: stateGame.castImpulse.seq + 1 };
 			}
 			// One target per sweep step, even when Turbo 2 lights several rows.
@@ -185,9 +196,8 @@
 			announcedMultiplier = false;
 
 			const together = stateBet.isTurbo && stateBet.turboLevel === 2;
-			const pace = stateBet.isTurbo && !together ? 2 : 1;
 			const beat = together ? null : musicClock.beat();
-			periodMs = 1000 * (beat ?? REF_TIMING.scoreShowDuration) / pace;
+			const paceOf = (i: number) => (together ? 1 : stateBet.isTurbo || (lines.length > LONG_VOLLEY && i >= SLOW_LINES) ? 2 : 1);
 
 			// Turbo 2 keeps one sweep and one score while honoring every paying line.
 			const passes = together ? (() => {
@@ -202,31 +212,56 @@
 			));
 
 			context.eventEmitter.broadcast({ type: 'boardShow' });
+			// 12-25: hit on the beat, count on the off-beat. A line's value stays on its plate for the rest of its beat, leaves
+			// as the next line sets off and is in the meter half a beat after that line's hit; the last one goes a little
+			// earlier and closes the volley on the next beat. (They used to leave at 0.61 of the line and land anywhere, with
+			// the number still standing on the plate behind them.)
+			const pay = (from: Pass, seconds: number, final: boolean) => {
+				const flying = launchWinFly(from.plate.x, from.plate.y, from.win, seconds, final);
+				if (flying && final) context.eventEmitter.broadcast({ type: 'soundPayline', phase: 'collect', delay: seconds });
+				return flying;
+			};
 			for (let i = 0; i < passes.length; i++) {
 				const next = passes[i];
-				const onGrid = beat ? musicClock.untilNext(0.5) : 0;
+				const pace = paceOf(i);
+				const period = 1000 * (beat ?? REF_TIMING.scoreShowDuration) / pace;
+				const lead = period * FIRST_HIT;
+				const onGrid = beat ? musicClock.untilNextAfter(lead / 1000, 0.5) : 0;
 				if (onGrid > 0) await waitForTimeout(onGrid * 1000);
 				if (token !== generation) return;
 
 				cancelAnimationFrame(frame);
-				stateGame.winningCells = [];
+				if (pass) {
+					advance(performance.now());
+					pay(pass, (lead + period / 2) / 1000, false);
+				}
+				// the rest of the board stays back between two lines, and a card both of them pay stays lit
+				const cards = new Set(next.steps.flatMap((s) => s.cells.map(cardKey)));
+				const lit = stateGame.winningCells.filter((cell) => cards.has(cardKey(cell)));
+				stateGame.winningCells = i === 0 ? [] : lit.length ? lit : next.steps[0].cells;
+				periodMs = period;
+				paidOut = false;
 				progress = 0;
 				hitStep = 0;
 				startedAt = performance.now();
 				pass = next;
 				pointCastAt(next.hits[0].to);
+				if (celebrate) context.eventEmitter.broadcast({ type: 'soundPayline', phase: 'hit', delay: lead / 1000, line: i, pace });
 				frame = requestAnimationFrame(tick);
 
-				const flightAt = periodMs * (next.multiplier > 1 ? FINAL_SCORE : 0.61);
-				await waitForTimeout(flightAt);
+				if (i < passes.length - 1) {
+					await waitForTimeout(period - (beat ? 60 / pace : 0));
+					if (token !== generation) return;
+					continue;
+				}
+				// a multiplied total has only just come up by then: it stays, and lands half a beat later
+				const late = next.multiplier > 1;
+				const flight = late ? lead + period / 2 : Math.max(200, period * 0.35);
+				await waitForTimeout(late ? period : Math.max(period * (BASE_SCORE + 0.1), period + lead - flight));
 				if (token !== generation) return;
 				advance(performance.now());
-
-				const flightSeconds = Math.max(0.24, periodMs / 1000 * 0.65);
-				const flying = launchWinFly(next.plate.x, next.plate.y, next.win, flightSeconds, i === passes.length - 1);
-				const last = i === passes.length - 1;
-				const left = periodMs - flightAt - (beat && !last ? 60 / pace : 0);
-				await waitForTimeout(last && flying ? Math.max(left, flightSeconds * 1000 + 34) : left);
+				paidOut = pay(next, flight / 1000, true);
+				await waitForTimeout(paidOut ? flight + 34 : Math.max(0, startedAt + period - performance.now()));
 				if (token !== generation) return;
 			}
 		},
@@ -260,7 +295,7 @@
 	};
 
 	const score = $derived.by(() => {
-		if (!pass || !pass.win || progress < BASE_SCORE) return null;
+		if (!pass || !pass.win || paidOut || progress < BASE_SCORE) return null;
 		const multiplied = pass.multiplier > 1;
 		const phase = !multiplied || progress >= FINAL_SCORE ? 'total' : progress >= MULTIPLIER ? 'mult' : 'base';
 		const entered = phase === 'mult' ? MULTIPLIER : phase === 'total' && multiplied ? FINAL_SCORE : BASE_SCORE;

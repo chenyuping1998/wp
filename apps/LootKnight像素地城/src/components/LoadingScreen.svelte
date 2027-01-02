@@ -45,8 +45,8 @@
 	const portrait = $derived(H > W);
 
 	// hud/logo.png's own proportions
-	const LOGO_W = 1368;
-	const LOGO_H = 885;
+	const LOGO_W = 124;
+	const LOGO_H = 82;
 	const logoWidth = $derived(portrait ? W * 0.7 : Math.min(W * 0.34, H * 0.52));
 	const logoH = $derived(logoWidth * (LOGO_H / LOGO_W));
 	const logoY = $derived(H * (portrait ? 0.2 : 0.27));
@@ -176,12 +176,14 @@
 		/>
 
 		<!-- the boss and the knight either side of the logo, facing each other -->
-		{#if boss}
-			<BaseSprite texture={boss} roundPixels x={Math.round(W - figX)} y={Math.round(figFeet)} anchor={boss.defaultAnchor ?? { x: 0.5, y: 1 }} scale={{ x: art, y: art }} />
-		{/if}
-		{#if knight}
-			<BaseSprite texture={knight} roundPixels x={Math.round(figX)} y={Math.round(figFeet)} anchor={knight.defaultAnchor ?? { x: 0.5, y: 1 }} scale={{ x: -art, y: art }} />
-		{/if}
+		<Container>
+			{#if boss}
+				<BaseSprite texture={boss} roundPixels x={Math.round(W - figX)} y={Math.round(figFeet)} anchor={boss.defaultAnchor ?? { x: 0.5, y: 1 }} scale={{ x: art, y: art }} />
+			{/if}
+			{#if knight}
+				<BaseSprite texture={knight} roundPixels x={Math.round(figX)} y={Math.round(figFeet)} anchor={knight.defaultAnchor ?? { x: 0.5, y: 1 }} scale={{ x: -art, y: art }} />
+			{/if}
+		</Container>
 
 		<Sprite key="bbLogo" anchor={0.5} x={W * 0.5} y={logoY + logoDrop} width={logoWidth} height={logoH} />
 
@@ -214,32 +216,38 @@
 				}}
 			/>
 			<!-- the chest at the end of the track -->
-			{#if chest}
-				<Sprite key="bbKILL" anchor={{ x: 0.5, y: 1 }} x={Math.round(barWidth / 2 + runnerH * 0.2)} y={-4 - chestHop} width={runnerH * 1.15} height={runnerH * 1.15} />
-			{/if}
-			{#each coins as c, i (i)}
-				<Graphics
-					x={Math.round(barWidth / 2 + runnerH * 0.2 + c.x)}
-					y={Math.round(-runnerH * 0.7 + c.y)}
-					alpha={c.a}
-					draw={(g) => {
-						g.clear();
-						g.rect(-3, -3, 6, 6).fill({ color: GOLD_DARK });
-						g.rect(-3, -3, 3, 3).fill({ color: 0xfff0d2 });
-					}}
-				/>
-			{/each}
+			<Container>
+				{#if chest}
+					<Sprite key="bbKILL" anchor={{ x: 0.5, y: 1 }} x={Math.round(barWidth / 2 + runnerH * 0.2)} y={-4 - chestHop} width={runnerH * 1.15} height={runnerH * 1.15} />
+				{/if}
+			</Container>
+			<Container>
+				{#each coins as c, i (i)}
+					<Graphics
+						x={Math.round(barWidth / 2 + runnerH * 0.2 + c.x)}
+						y={Math.round(-runnerH * 0.7 + c.y)}
+						alpha={c.a}
+						draw={(g) => {
+							g.clear();
+							g.rect(-3, -3, 6, 6).fill({ color: GOLD_DARK });
+							g.rect(-3, -3, 3, 3).fill({ color: 0xfff0d2 });
+						}}
+					/>
+				{/each}
+			</Container>
 			<!-- the knight running along it -->
-			{#if run}
-				<BaseSprite
-					texture={run}
-					roundPixels
-					x={Math.round(-barWidth / 2 + (barWidth - runnerH * 0.6) * (animatedProgress / 100))}
-					y={-5}
-					anchor={run.defaultAnchor ?? { x: 0.5, y: 1 }}
-					scale={{ x: -runnerH / 290, y: runnerH / 290 }}
-				/>
-			{/if}
+			<Container>
+				{#if run}
+					<BaseSprite
+						texture={run}
+						roundPixels
+						x={Math.round(-barWidth / 2 + (barWidth - runnerH * 0.6) * (animatedProgress / 100))}
+						y={-5}
+						anchor={run.defaultAnchor ?? { x: 0.5, y: 1 }}
+						scale={{ x: -runnerH / 290, y: runnerH / 290 }}
+					/>
+				{/if}
+			</Container>
 
 			{#if !context.stateApp.loaded}
 				<Text
@@ -270,7 +278,7 @@
 </FadeContainer>
 
 <FadeContainer show={loadingType === 'start' && context.stateApp.loaded}>
-	<PressToContinue label={gameTextEn('pressToContinue')} tone="light" onpress={() => (loadingType = 'transition')} />
+	<PressToContinue label={gameTextEn('pressToContinue')} onpress={() => (loadingType = 'transition')} />
 </FadeContainer>
 
 <FadeContainer show={loadingType === 'transition'}>

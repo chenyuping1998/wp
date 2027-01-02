@@ -63,7 +63,7 @@
 	const G = $derived(gameRulesText(rulesLang(), T, stateUrlDerived.social()));
 	// rulesText tiers: [0] SURVIVAL, [1] SUPER SURVIVAL, [2] SUPER MOVE spin, [3] ULTRA SURVIVAL
 	const TIER_ART = $derived<Record<string, TierArt>>({
-		BUY_SUPER: { icon: src(FIGHTER_ART[FIGHTER_OF_PICK[koPick.hero]]), scene: src('bbSceneMg'), crop: '10% 65%', accent: CLASS_ACCENT[heroPick.hero] ?? '#fca912', symbol: true, summary: G.tiers[2], rank: 1 },
+		SUPER_MOVE: { icon: src(FIGHTER_ART[FIGHTER_OF_PICK[koPick.hero]]), scene: src('bbSceneMg'), crop: '10% 65%', accent: CLASS_ACCENT[heroPick.hero] ?? '#fca912', symbol: true, summary: G.tiers[2], rank: 1 },
 		BONUS: { icon: src('koBuyBell'), scene: src('bbSceneFg'), crop: '6% 55%', accent: '#35f4f5', symbol: false, summary: G.tiers[0], rank: 1 },
 		SUPER_BONUS: { icon: src('bbBuyIconSfg'), corner: src('koBuyBell'), scene: src('bbSceneSfg'), crop: '92% 70%', accent: '#f965c5', symbol: false, summary: G.tiers[1], rank: 2 },
 		// 12-18: the 500x buy, the fight from x8: the gold card

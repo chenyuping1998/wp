@@ -15,8 +15,8 @@
   },
   "coin_shimmer": {
     "start": 0,
-    "end": 2.0,
-    "frames": 88200,
+    "end": 2.142857142857143,
+    "frames": 94500,
     "sample_rate": 44100,
     "postroll": 0.12
   },

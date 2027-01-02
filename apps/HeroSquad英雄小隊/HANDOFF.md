@@ -399,3 +399,36 @@ build:upload 通過，守門腳本全過。**沒有 iPhone 可以重現，未上
 - 未修的小項：總音量靜音後再開回到 50 而非原值；規則 Controls 的 Buy 圖示是寶箱、實際按鈕是傳送石；下注選單 9 檔幾乎都看得到仍顯示 SCROLL FOR MORE。
 - megaWin 大獎跳過：瀏覽器面板在背景時 rAF 停住，這次沒測到，留待上機。
 - 12-19 再修三小項：總音量等設定 OFF→ON 回到原值（ModalSettingsSound lastOn）；規則 Controls 的 Buy 圖示改用 bar 實際的 buy_plate＋傳送石 S.png（拿掉寶箱 BUY_ICON 引用）；下注選單 SCROLL FOR MORE 改成跟著捲動、剩不到 16px 就不顯示。本機 mock 驗過，build 通過，未上機。
+
+## 12-21 Engine 審查：模式名稱含限制詞
+
+- 模式 `buy_hero` 改名 `hero_strike`（同畫面上的 HERO STRIKE）：math-sdk 的 game_config／run／reweight／check_books／measure、library 全部檔名與索引、前端 config／betModeMeta／重播、SPEC。books 與 lookup 只改檔名，雜湊不變，沒有重跑模擬。`full.log` 是舊執行紀錄，保留原名。
+- 重新上架時數學包（library/publish_files）和前端 build 要一起換，只換一邊 30× 模式會對不上。舊的 `mode=buy_hero` 重播連結在新版無效。
+- 12-18 故意留的 "cost" 已改回正式句，`check_social_words.mjs` 的 DECOY 已清空。
+- `check_social_words.mjs` 新增規則 7：檢查 config.ts 與 index.json 的模式名（含檔名）有沒有限制詞、兩邊是否一致；用 buy_hero 反向測過會擋。
+- 驗證：check_math_bundle 四模式一致、check_books hero_strike 0 問題、本機 mock social=true 各面板與重播頁無限制詞、build:upload 通過；未上機。備份在 `D:\AI-work\temp\hs-sync\mode-rename`。
+
+## 12-22 數學重跑：滿倍局與強制觸發盤改用正式轉輪條
+
+- 原本 `trigger`（8 個 S）、`hot`（H1 很多）、`sfg` 三條特製轉輪條已移除，只剩發布的 `base`、`fg`。滿倍局停點完全隨機，只有英雄出現率與倍數偏高。check_books 新增逐本核對轉輪條，0 問題；反向測舊包會擋。
+- 本數（使用者更正後）：base 100,800、三個購買模式各 20,160；發布包約 100 MB。
+- 規則、賠率、RTP 96.00%、頂倍 10,000× 不變；觸頂機率 base 1/667 萬、hero_strike 1/33 萬、bonus 1/10 萬、super_bonus 1/5 萬（原 1/1.4 萬，舊的有一本自然封頂）。
+- 前端設定內容相同，不用重 build，只要重傳數學包。舊的重播編號會對到不同的本。未在 Engine 上驗證。
+- `src/dev/devBooks.json` 沒重抽（舊本，只供本機 mock）。備份：原始 `D:\AI-work\temp\hero-50k\before`。
+
+## 12-22 自審（不加限制詞；三項已修）
+
+測法：build/ ＋真數學書的假 RGS，用背景 Chrome 實點（1024×576、400×225、425×812）。未上真機、未上 Engine。
+
+發現（修法見最後）：
+1. **換英雄後畫面可能整個停住**（按 Spin 仍會送 play）。自審中發生一次，錯誤 `Cannot read properties of null (reading '_resourceId')`。
+   原因：`HeroBodySheets.svelte` 8 秒後 `Assets.unload` 舊英雄；pixi 8.8.1 的 BindGroup 快取把已銷毀的貼圖留成 null，之後
+   TextureGC（約 3600 幀沒用到就清）對同一組的另一張貼圖 `unload()` 就丟錯。以兩張貼圖的最小程式重現相同錯誤；完整遊戲重試數次沒再遇到。
+   建議修法（最小程式驗過）：在 renderBudget.ts 覆寫 `BindGroup.prototype._updateKey`，null 資源當 0。
+2. **1024×576 重播操作列**：`MummyBar.svelte` sumCols 用 140 切寬度，只排得下 5 欄，第 6 欄 TOTAL WIN 掉到第二排壓到下框，標籤壓上框且太小。
+3. **沒有記憶體守門腳本**（`check_memory_budget.mjs` 沒接進 build）。解析度上限 2 有、只載選中英雄有。
+
+已修：
+1. `src/game/renderBudget.ts` 覆寫 `BindGroup.prototype._updateKey`，空位當 0（只影響這款）。
+2. `MummyBar.svelte` 重播列從 x=330 起（重播不畫 CHANGE HERO），六欄一排；標籤 24 級、可換行，高度上限 62。
+3. `design/check_memory_budget.mjs` 接在 `build`、`build:upload` 最後：2x 上限、只載選中英雄、用真 pixi 重現第 1 項並驗保護、打包後常駐圖片 138 MB（預算 150）。

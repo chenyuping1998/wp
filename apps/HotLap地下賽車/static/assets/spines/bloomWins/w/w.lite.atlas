@@ -1,0 +1,14 @@
+w@0.5x.webp
+size:1024,712
+filter:Linear,Linear
+pma:false
+base
+bounds:2,2,369,374
+edge
+bounds:375,2,369,371
+ring
+bounds:2,380,323,330
+figure
+bounds:329,380,270,237
+flash
+bounds:603,380,270,237
