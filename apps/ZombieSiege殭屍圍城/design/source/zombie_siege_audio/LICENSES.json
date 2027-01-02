@@ -1,0 +1,573 @@
+{
+  "note": "Every output file is a new mix: recordings are resampled, filtered and layered with synthesised parts. Voices: VOICE_SOURCES.json and dialogue/ (OpenAI Sound, original takes).",
+  "sources": [
+    {
+      "kind": "L_barrel",
+      "source": "Lumina SFX recipe render zs-barrel",
+      "license": "Lumina SFX licence (single shipped renders)",
+      "credits": [
+        {
+          "title": "Two close range shots.wav",
+          "author": "moosegravy",
+          "url": "https://freesound.org/people/moosegravy/sounds/435405/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Rifle Gun Shot AK47. close recording in a shooting range.",
+          "author": "felix.blume",
+          "url": "https://freesound.org/people/felix.blume/sounds/136399/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "kind": "L_box",
+      "source": "Lumina SFX recipe render zs-box",
+      "license": "Lumina SFX licence (single shipped renders)",
+      "credits": [
+        {
+          "title": "Smack",
+          "author": "Joecrazy3193",
+          "url": "https://freesound.org/people/Joecrazy3193/sounds/458648/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "kind": "L_cannon",
+      "source": "Lumina SFX recipe render zs-cannon",
+      "license": "Lumina SFX licence (single shipped renders)",
+      "credits": [
+        {
+          "title": "Firecracker Explosion",
+          "author": "unfa",
+          "url": "https://freesound.org/people/unfa/sounds/609588/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Scrap metal dropping / crashing",
+          "author": "SamsterBirdies",
+          "url": "https://freesound.org/people/SamsterBirdies/sounds/587443/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "kind": "L_chop",
+      "source": "Lumina SFX recipe render zs-helichop",
+      "license": "Lumina SFX licence (single shipped renders)",
+      "credits": [
+        {
+          "title": "Helicopter Flyby",
+          "author": "m_cel",
+          "url": "https://freesound.org/people/m_cel/sounds/534855/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "kind": "L_cork",
+      "source": "Lumina SFX recipe render zs-cork",
+      "license": "Lumina SFX licence (single shipped renders)",
+      "credits": [
+        {
+          "title": "Squeaky cork pull",
+          "author": "Kinoton",
+          "url": "https://freesound.org/people/Kinoton/sounds/347353/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "kind": "L_diesel",
+      "source": "Lumina SFX recipe render zs-diesel",
+      "license": "Lumina SFX licence (single shipped renders)",
+      "credits": [
+        {
+          "title": "FORD LTL 9000_engine start and idle.wav",
+          "author": "YellowJacketStudios",
+          "url": "https://freesound.org/people/YellowJacketStudios/sounds/435656/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "kind": "L_gear",
+      "source": "Lumina SFX recipe render zs-sprocket",
+      "license": "Lumina SFX licence (single shipped renders)",
+      "credits": [
+        {
+          "title": "Tank Tread",
+          "author": "77Pacer",
+          "url": "https://freesound.org/people/77Pacer/sounds/425271/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Big Metal Chain",
+          "author": "qubodup",
+          "url": "https://freesound.org/people/qubodup/sounds/199282/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "kind": "L_heart",
+      "source": "Lumina SFX recipe render zs-heart",
+      "license": "Lumina SFX licence (single shipped renders)",
+      "credits": []
+    },
+    {
+      "kind": "L_heli",
+      "source": "Lumina SFX recipe render zs-heliin",
+      "license": "Lumina SFX licence (single shipped renders)",
+      "credits": [
+        {
+          "title": "Helicopter Flyby",
+          "author": "m_cel",
+          "url": "https://freesound.org/people/m_cel/sounds/534855/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "kind": "L_horn",
+      "source": "Lumina SFX recipe render zs-horn",
+      "license": "Lumina SFX licence (single shipped renders)",
+      "credits": [
+        {
+          "title": "Car Horn.wav",
+          "author": "DuranBurrus",
+          "url": "https://freesound.org/people/DuranBurrus/sounds/547667/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "kind": "L_latch",
+      "source": "Lumina SFX recipe render zs-latch",
+      "license": "Lumina SFX licence (single shipped renders)",
+      "credits": [
+        {
+          "title": "mechanism.mp3",
+          "author": "Rhulk",
+          "url": "https://freesound.org/people/Rhulk/sounds/245462/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "kind": "L_moped",
+      "source": "Lumina SFX recipe render zs-moped",
+      "license": "Lumina SFX licence (single shipped renders)",
+      "credits": [
+        {
+          "title": "Gilera Runner 2007 revs backfire cold idle",
+          "author": "lovretta",
+          "url": "https://freesound.org/people/lovretta/sounds/140384/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "kind": "L_peel",
+      "source": "Lumina SFX recipe render zs-peel",
+      "license": "Lumina SFX licence (single shipped renders)",
+      "credits": [
+        {
+          "title": "Plants or Straw hay - dried cereals",
+          "author": "Vrymaa",
+          "url": "https://freesound.org/people/Vrymaa/sounds/734643/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "kind": "L_pump",
+      "source": "Lumina SFX recipe render zs-pump",
+      "license": "Lumina SFX licence (single shipped renders)",
+      "credits": []
+    },
+    {
+      "kind": "L_revolver",
+      "source": "Lumina SFX recipe render zs-revolver",
+      "license": "Lumina SFX licence (single shipped renders)",
+      "credits": [
+        {
+          "title": "Rifle Gun Shot AK47. close recording in a shooting range.",
+          "author": "felix.blume",
+          "url": "https://freesound.org/people/felix.blume/sounds/136399/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Explosion in a can",
+          "author": "SamsterBirdies",
+          "url": "https://freesound.org/people/SamsterBirdies/sounds/587887/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Bouncing Shell Casings (Various Sizes)",
+          "author": "GryffDavid",
+          "url": "https://freesound.org/people/GryffDavid/sounds/318964/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "kind": "L_rocket",
+      "source": "Lumina SFX recipe render zs-rocket",
+      "license": "Lumina SFX licence (single shipped renders)",
+      "credits": [
+        {
+          "title": "F16 fighter jet start up.aif",
+          "author": "ikbenraar",
+          "url": "https://freesound.org/people/ikbenraar/sounds/322178/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "kind": "L_rooster",
+      "source": "Lumina SFX recipe render zs-rooster",
+      "license": "Lumina SFX licence (single shipped renders)",
+      "credits": [
+        {
+          "title": "191009 Rooster Close.aiff",
+          "author": "ToJohnPaul",
+          "url": "https://freesound.org/people/ToJohnPaul/sounds/443695/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "kind": "L_scatter",
+      "source": "Lumina SFX recipe render zs-scatter",
+      "license": "Lumina SFX licence (single shipped renders)",
+      "credits": [
+        {
+          "title": "Firecracker Explosion",
+          "author": "unfa",
+          "url": "https://freesound.org/people/unfa/sounds/609588/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Rifle Gun Shot AK47. close recording in a shooting range.",
+          "author": "felix.blume",
+          "url": "https://freesound.org/people/felix.blume/sounds/136399/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        },
+        {
+          "title": "Tank Tread",
+          "author": "77Pacer",
+          "url": "https://freesound.org/people/77Pacer/sounds/425271/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "kind": "L_sparks",
+      "source": "Lumina SFX recipe render zs-sparks",
+      "license": "Lumina SFX licence (single shipped renders)",
+      "credits": []
+    },
+    {
+      "kind": "L_squelch",
+      "source": "Lumina SFX recipe render zs-squelch",
+      "license": "Lumina SFX licence (single shipped renders)",
+      "credits": [
+        {
+          "title": "Mud Footsteps",
+          "author": "Ultra-Edward",
+          "url": "https://freesound.org/people/Ultra-Edward/sounds/840086/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "kind": "L_tread",
+      "source": "Lumina SFX recipe render zs-tread",
+      "license": "Lumina SFX licence (single shipped renders)",
+      "credits": [
+        {
+          "title": "tracked vehicle.wav",
+          "author": "cognito%20perceptu",
+          "url": "https://freesound.org/people/cognito%20perceptu/sounds/121531/",
+          "license": "CC0-1.0",
+          "verifiedOn": "2026-11-21"
+        }
+      ]
+    },
+    {
+      "kind": "bell",
+      "license": "CC0-1.0",
+      "sha256": "9df61e3ae9a83dc65e5a1fd3ed19d480876f3b22b963a1b9ef6fa293592dcec4",
+      "source_url": "https://kenney.nl/assets/impact-sounds",
+      "file": "impactBell_heavy_001.ogg",
+      "author": "Kenney (kenney.nl)"
+    },
+    {
+      "kind": "board",
+      "license": "CC0-1.0",
+      "sha256": "635c37cfcd854b187d643d450ff0397798dcc29ae94da32192b814fae6bd854c",
+      "source_url": "https://kenney.nl/assets/impact-sounds",
+      "file": "impactWood_medium_003.ogg",
+      "author": "Kenney (kenney.nl)"
+    },
+    {
+      "kind": "can",
+      "license": "CC0-1.0",
+      "sha256": "fd53e24efec3d5c1cee5a46fee70f97efd4bd01e53ac5d9b5f3b6719dfe9f5aa",
+      "source_url": "https://kenney.nl/assets/impact-sounds",
+      "file": "impactTin_medium_004.ogg",
+      "author": "Kenney (kenney.nl)"
+    },
+    {
+      "kind": "chip",
+      "license": "CC0-1.0",
+      "sha256": "8ca8b2d450741c04ed7b4ba51ed3f73c2400c8b3dbe83b974be4fe4774a76712",
+      "source_url": "https://kenney.nl/assets/casino-audio",
+      "file": "chip-lay-2.ogg",
+      "author": "Kenney (kenney.nl)"
+    },
+    {
+      "kind": "clap",
+      "license": "CC0-1.0",
+      "sha256": "5ae64e838b76d0658cc541f07c3c7dcfd4b08815a915f32843a8279bf2c33b9a",
+      "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Claps/Clap_rr2.wav",
+      "author": "Versilian Studios LLC / VCSL contributors"
+    },
+    {
+      "kind": "coat",
+      "license": "CC0-1.0",
+      "sha256": "e7ab9a6c4466dea874196c61f59bf1da05cfe58748f42fadd695d441a154a99b",
+      "source_url": "https://kenney.nl/assets/rpg-audio",
+      "file": "cloth4.ogg",
+      "author": "Kenney (kenney.nl)"
+    },
+    {
+      "kind": "coins",
+      "license": "CC0-1.0",
+      "sha256": "8a91f969e932df709df80ee124d86a51389eed9b67f22e5e716bc2bbf60d8dab",
+      "source_url": "https://kenney.nl/assets/rpg-audio",
+      "file": "handleCoins.ogg",
+      "author": "Kenney (kenney.nl)"
+    },
+    {
+      "kind": "creak",
+      "license": "CC0-1.0",
+      "sha256": "8a990afdc03aebb91d528f5385e2f95582dbfa8e2c12c71098ab01be9142294a",
+      "source_url": "https://kenney.nl/assets/rpg-audio",
+      "file": "creak2.ogg",
+      "author": "Kenney (kenney.nl)"
+    },
+    {
+      "kind": "crunch",
+      "license": "CC0-1.0",
+      "sha256": "9c3a1c73cadf0de5d5a578b31a264f20b1ac7cb6ec9bbd34a203f58402ea5390",
+      "source_url": "https://kenney.nl/assets/sci-fi-sounds",
+      "file": "explosionCrunch_004.ogg",
+      "author": "Kenney (kenney.nl)"
+    },
+    {
+      "kind": "cymbal",
+      "license": "CC0-1.0",
+      "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32",
+      "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav",
+      "author": "Versilian Studios LLC / VCSL contributors"
+    },
+    {
+      "kind": "flap",
+      "license": "CC0-1.0",
+      "sha256": "399520d483a1466fcaa850b9c407b4edbd5c7f0cbdf17e84dea12e9636326d0d",
+      "source_url": "https://kenney.nl/assets/casino-audio",
+      "file": "card-shove-3.ogg",
+      "author": "Kenney (kenney.nl)"
+    },
+    {
+      "kind": "glass",
+      "license": "CC0-1.0",
+      "sha256": "765290ce32fa108c939a0dbd6fbacbcd05abde622b57b708eb8a64058ef4225a",
+      "source_url": "https://kenney.nl/assets/impact-sounds",
+      "file": "impactGlass_light_003.ogg",
+      "author": "Kenney (kenney.nl)"
+    },
+    {
+      "kind": "goo",
+      "license": "CC0-1.0",
+      "sha256": "480ee82b690136ea9db6966a3c3033356b8274752795c4e37afd6b6defcfacff",
+      "source_url": "https://kenney.nl/assets/sci-fi-sounds",
+      "file": "slime_000.ogg",
+      "author": "Kenney (kenney.nl)"
+    },
+    {
+      "kind": "hat",
+      "license": "CC0-1.0",
+      "sha256": "b65ca06ea4f8b5209fc8d98912094be1212911f21e01bd949cc9960db049d37c",
+      "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Hi-Hat%20Cymbal/HiHat_HitC_v3_rr1_Mid.wav",
+      "author": "Versilian Studios LLC / VCSL contributors"
+    },
+    {
+      "kind": "kick",
+      "license": "CC0-1.0",
+      "sha256": "642aaf3375eaff1307973f7de3ccbf74d18e71fb3cf9412e021b08fc3bf1981c",
+      "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Bass%20Drum%201/BDrumNew_hit_v5_rr1_Sum.wav",
+      "author": "Versilian Studios LLC / VCSL contributors"
+    },
+    {
+      "kind": "paper",
+      "license": "CC0-1.0",
+      "sha256": "1214059fdfbf1c396c0702244fc833739cc346d326a71e450b731f456e54d6fb",
+      "source_url": "https://kenney.nl/assets/casino-audio",
+      "file": "cards-pack-open-1.ogg",
+      "author": "Kenney (kenney.nl)"
+    },
+    {
+      "kind": "plank",
+      "license": "CC0-1.0",
+      "sha256": "f6a14da45994229676b4f29e6a35f504b5c2ec2b8166fb1a3b1aa004bc6911ef",
+      "source_url": "https://kenney.nl/assets/impact-sounds",
+      "file": "impactPlank_medium_002.ogg",
+      "author": "Kenney (kenney.nl)"
+    },
+    {
+      "kind": "plate",
+      "license": "CC0-1.0",
+      "sha256": "964c5fcfb91e7710e2af25c2243c8b7160756b223b0984bacc9eb25bfeea057b",
+      "source_url": "https://kenney.nl/assets/impact-sounds",
+      "file": "impactPlate_medium_003.ogg",
+      "author": "Kenney (kenney.nl)"
+    },
+    {
+      "kind": "pop",
+      "license": "CC0-1.0",
+      "sha256": "43d086d50f90493a98cd2e09aa6dbf150d164f1578e1ec768d21cb185571ad87",
+      "source_url": "https://kenney.nl/assets/interface-sounds",
+      "file": "drop_003.ogg",
+      "author": "Kenney (kenney.nl)"
+    },
+    {
+      "kind": "pouch",
+      "license": "CC0-1.0",
+      "sha256": "4b857968d64f9ac9336a10ffac6694d7547e1f01566ad6857b30bc8db3ee6c32",
+      "source_url": "https://kenney.nl/assets/rpg-audio",
+      "file": "handleCoins2.ogg",
+      "author": "Kenney (kenney.nl)"
+    },
+    {
+      "kind": "punch",
+      "license": "CC0-1.0",
+      "sha256": "2d7c719c05999e0532f4384e1018e04cd916db715140bf16dee2dff3f820e908",
+      "source_url": "https://kenney.nl/assets/impact-sounds",
+      "file": "impactPunch_medium_003.ogg",
+      "author": "Kenney (kenney.nl)"
+    },
+    {
+      "kind": "rack",
+      "license": "CC0-1.0",
+      "sha256": "03e10f800199c7166208e41c11cf4acfac6cc265467f02357da71972bc967295",
+      "source_url": "https://kenney.nl/assets/impact-sounds",
+      "file": "impactMetal_medium_004.ogg",
+      "author": "Kenney (kenney.nl)"
+    },
+    {
+      "kind": "sack",
+      "license": "CC0-1.0",
+      "sha256": "d130ae541951243d3f6ed963d0057450a445ffe117fbf9a084d34eb1635cb563",
+      "source_url": "https://kenney.nl/assets/impact-sounds",
+      "file": "impactSoft_heavy_002.ogg",
+      "author": "Kenney (kenney.nl)"
+    },
+    {
+      "kind": "shutter",
+      "license": "CC0-1.0",
+      "sha256": "d0a2540e5e1639bc2fbeef34e76f28e9f9cb8a151736a0ac4c13859994328d0e",
+      "source_url": "https://kenney.nl/assets/rpg-audio",
+      "file": "doorClose_3.ogg",
+      "author": "Kenney (kenney.nl)"
+    },
+    {
+      "kind": "snare",
+      "license": "CC0-1.0",
+      "sha256": "c332f9548c64202a6740d6ee327b17f87e1fd13fee034a9ad58fc8b4c07a80f2",
+      "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Legacy%20Snares/OldSnare/snare_f1.wav",
+      "author": "Versilian Studios LLC / VCSL contributors"
+    },
+    {
+      "kind": "step",
+      "license": "CC0-1.0",
+      "sha256": "24dd8db2413e5b81ad181e1205c12a1c7801da5f85715d471b92a4b2f632e45e",
+      "source_url": "https://kenney.nl/assets/impact-sounds",
+      "file": "footstep_concrete_004.ogg",
+      "author": "Kenney (kenney.nl)"
+    },
+    {
+      "kind": "strap",
+      "license": "CC0-1.0",
+      "sha256": "2ef665bd8b65dbe669f4560be38a6d8f04a162e618b15a49e3e71b58e558aab0",
+      "source_url": "https://kenney.nl/assets/rpg-audio",
+      "file": "beltHandle1.ogg",
+      "author": "Kenney (kenney.nl)"
+    },
+    {
+      "kind": "switch",
+      "license": "CC0-1.0",
+      "sha256": "2676ddc4e341ee557b4d1dc8767ef8655540d66fb3ded6a1614080dbc4dc6f18",
+      "source_url": "https://kenney.nl/assets/interface-sounds",
+      "file": "switch_006.ogg",
+      "author": "Kenney (kenney.nl)"
+    },
+    {
+      "kind": "tamb",
+      "license": "CC0-1.0",
+      "sha256": "885ebf1d70f8e888f576682e4e4112b92b69649162f392c83b3379c91a09cf41",
+      "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Tambourine%201/Tamb1_Hit_v2_rr1_Mid.wav",
+      "author": "Versilian Studios LLC / VCSL contributors"
+    },
+    {
+      "kind": "tom",
+      "license": "CC0-1.0",
+      "sha256": "09721cec12ab8d2336cddd60953a2505ea1c8c8324d0b4ed245b9c5ea4561c33",
+      "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Frame%20Drum/HDrumS_Hit_v3_rr1_Sum.wav",
+      "author": "Versilian Studios LLC / VCSL contributors"
+    },
+    {
+      "kind": "trolley",
+      "license": "CC0-1.0",
+      "sha256": "fba69c467ddd85da7b1d82e259f936b876d9ba6a3d6f1b24bdd10468e46bfe08",
+      "source_url": "https://kenney.nl/assets/impact-sounds",
+      "file": "impactMetal_light_001.ogg",
+      "author": "Kenney (kenney.nl)"
+    },
+    {
+      "kind": "trolley2",
+      "license": "CC0-1.0",
+      "sha256": "9b1c35820fba507081261f19ab5f461f69a5e2627a7d91acdb73ca3cfc997979",
+      "source_url": "https://kenney.nl/assets/impact-sounds",
+      "file": "impactMetal_light_004.ogg",
+      "author": "Kenney (kenney.nl)"
+    }
+  ]
+}

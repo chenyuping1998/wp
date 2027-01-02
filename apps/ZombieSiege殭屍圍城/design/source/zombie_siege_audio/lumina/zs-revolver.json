@@ -1,0 +1,31 @@
+{
+ "pass": true,
+ "id": "zs-revolver",
+ "format": "wav",
+ "masterSha256": "d602b285cc0ebff01463ecb7f624adf835199b513b08405821d957b53ef2952d",
+ "sha256": "d602b285cc0ebff01463ecb7f624adf835199b513b08405821d957b53ef2952d",
+ "variants": 4,
+ "credits": [
+  {
+   "title": "Rifle Gun Shot AK47. close recording in a shooting range.",
+   "author": "felix.blume",
+   "url": "https://freesound.org/people/felix.blume/sounds/136399/",
+   "license": "CC0-1.0",
+   "verifiedOn": "2026-11-21"
+  },
+  {
+   "title": "Explosion in a can",
+   "author": "SamsterBirdies",
+   "url": "https://freesound.org/people/SamsterBirdies/sounds/587887/",
+   "license": "CC0-1.0",
+   "verifiedOn": "2026-11-21"
+  },
+  {
+   "title": "Bouncing Shell Casings (Various Sizes)",
+   "author": "GryffDavid",
+   "url": "https://freesound.org/people/GryffDavid/sounds/318964/",
+   "license": "CC0-1.0",
+   "verifiedOn": "2026-11-21"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "pass": true,
+ "id": "zs-latch",
+ "format": "wav",
+ "masterSha256": "085fe57dd94866d3f25ba7f8557f0a3fad469ad5c5d0c6b9f3be400d9704fcbc",
+ "sha256": "085fe57dd94866d3f25ba7f8557f0a3fad469ad5c5d0c6b9f3be400d9704fcbc",
+ "variants": 4,
+ "credits": [
+  {
+   "title": "mechanism.mp3",
+   "author": "Rhulk",
+   "url": "https://freesound.org/people/Rhulk/sounds/245462/",
+   "license": "CC0-1.0",
+   "verifiedOn": "2026-11-21"
+  }
+ ]
+}

@@ -7,7 +7,7 @@
 	import { stateGame } from '../game/stateGame.svelte';
 
 	/**
-	 * The game logo (hud/logo.png, 1368x885) in the corner, canvas px.
+	 * The game logo (ui/logo.png) in the corner, canvas px.
 	 *
 	 * Landscape: top left, under the clock line, in the band left of the board;
 	 * it may reach over the frame's own wooden border (as in the approved style
@@ -19,7 +19,7 @@
 	// placement and minimum width: cornerLogo.landscapeLogoBox (shared with the bar's replay panel)
 
 	const box = $derived.by(() => {
-		if (stateUi.freeSpinCounterShow || stateGame.gameType === 'freegame') return null;
+		if (stateGame.gameType === 'freegame') return null;
 		const band = portraitBand(context);
 		if (band) return portraitLogoBox(band, { left: 0, top: 0, right: 1, bottom: 1 });
 		return landscapeLogoBox(context);
@@ -27,5 +27,5 @@
 </script>
 
 {#if box}
-	<Sprite key="bbLogo" anchor={0.5} x={box.x} y={box.y} width={box.width} height={box.height} />
+	<Sprite key="zsLogo" anchor={0.5} x={Math.round(box.x)} y={Math.round(box.y)} width={box.width} height={box.height} />
 {/if}

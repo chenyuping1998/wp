@@ -1,0 +1,17 @@
+{
+ "pass": true,
+ "id": "zs-tread",
+ "format": "wav",
+ "masterSha256": "fcb443cf80633c5543ce74465e74a27661ce200f376977b74107ccdfadc585a1",
+ "sha256": "fcb443cf80633c5543ce74465e74a27661ce200f376977b74107ccdfadc585a1",
+ "variants": 4,
+ "credits": [
+  {
+   "title": "tracked vehicle.wav",
+   "author": "cognito%20perceptu",
+   "url": "https://freesound.org/people/cognito%20perceptu/sounds/121531/",
+   "license": "CC0-1.0",
+   "verifiedOn": "2026-11-21"
+  }
+ ]
+}

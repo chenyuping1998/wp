@@ -1,91 +1,75 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { BaseSprite, Graphics, getContextApp } from 'pixi-svelte';
-	import { Texture, type Graphics as PixiGraphics } from 'pixi.js';
-	import { stateGame } from '../game/stateGame.svelte';
+	import { Graphics } from 'pixi-svelte';
+	import type { Graphics as PixiGraphics } from 'pixi.js';
 	import { getContext } from '../game/context';
 	import { featureScaled } from '../game/timeScale';
+	import { outputLagMs } from '../game/audioClock';
 	import { TRANSITION_MS } from '../game/transitionFlag';
-	import { UI_COLORS } from '../game/palette';
 
+	/**
+	 * The shop's roller shutter: it rattles down over the screen, slat by slat, bounces once on the ground, and is hauled
+	 * up again. Everything steps on one pixel grid. `onblack` when it is down, `onclear` as it starts to go up.
+	 */
 	const props: { onblack?: () => void; onclear?: () => void; oncomplete: () => void } = $props();
 	const context = getContext();
-	// the free-game gate needs room to open (2.2x the wash's rise)
-	const enter = featureScaled(TRANSITION_MS.in) * (stateGame.gameType !== 'freegame' ? 2.2 : 1);
-	const hold = featureScaled(TRANSITION_MS.hold);
-	const exit = featureScaled(TRANSITION_MS.out);
-	const clear = enter + hold;
-	const end = clear + exit;
-	const bayer = [
-		[0, 8, 2, 10],
-		[12, 4, 14, 6],
-		[3, 11, 1, 9],
-		[15, 7, 13, 5],
-	];
-	let phase = $state(0);
-
-	// 12-11 into the free games (animation brief 進 FG): the portal stone's gate opens in the middle of the screen,
-	// swirls up until it fills the view, then the light dissolves the screen into bone white (the same 4x4 dither),
-	// and the reveal dithers back out of the white. Back to the base game keeps the dark wash.
-	const portalIn = stateGame.gameType !== 'freegame';
-	const app = getContextApp();
-	const portalFrames = ((app.stateApp.loadedAssets ?? {}) as Record<string, unknown>)['hsfx_portal'] as Texture[] | undefined;
-	const usePortal = portalIn && !!portalFrames?.length;
-	const COVER = usePortal ? 0xfcf4e6 : UI_COLORS.inkDeep;
-	/** share of `enter` the gate takes to grow before the white dither starts */
-	const GATE = 0.55;
-	let elapsedMs = $state(0);
-	const gate = $derived.by(() => {
-		if (!usePortal) return null;
-		const { width, height } = context.stateLayoutDerived.canvasSizes();
-		const u = Math.min(1, elapsedMs / (enter * GATE));
-		const frame = portalFrames![Math.floor(elapsedMs / (1000 / 20)) % portalFrames!.length];
-		// whole-number art pixels: the gate grows in steps of one art pixel scale (crisp pixels all the way)
-		const full = (Math.max(width, height) * 1.5) / Math.max(1, frame.height);
-		const k = Math.max(1, Math.round(2 + (full - 2) * u ** 2.2));
-		return { frame, x: width / 2, y: height / 2, k, alpha: elapsedMs < clear ? 1 : 0 };
-	});
+	const enter = featureScaled(TRANSITION_MS.in);
+	const clear = enter + featureScaled(TRANSITION_MS.hold);
+	const end = clear + featureScaled(TRANSITION_MS.out);
+	let ms = $state(0);
 
 	const paint = (g: PixiGraphics) => {
 		const { width, height } = context.stateLayoutDerived.canvasSizes();
 		g.clear();
-		if (phase === 0) return;
-		if (phase >= 16) {
-			g.rect(0, 0, width, height).fill(COVER);
-			return;
+		const k = Math.max(2, Math.round(Math.max(width, height) / 512));
+		const wide = Math.ceil(width / k);
+		const tall = Math.ceil(height / k);
+		// down: gathering, then a bounce of three px; up: hauled in even pulls
+		const shut = ms < enter ? (ms / enter) ** 2 : ms < clear ? 1 : 1 - Math.min(1, Math.floor(((ms - clear) / (end - clear)) * 14) / 14);
+		const knock = ms >= enter && ms < enter + 45 ? 3 : ms >= enter + 45 && ms < enter + 90 ? 1 : 0;
+		const bottom = Math.round(tall * shut) - knock;
+		if (bottom <= 0) return;
+		const box = (x: number, y: number, w: number, h: number, color: number) => {
+			const top = Math.max(0, y);
+			const end = Math.min(tall + 4, y + h);
+			if (end > top) g.rect(x * k, top * k, w * k, (end - top) * k).fill(color);
+		};
+		if (knock) box(0, bottom, wide, knock, 0x1c0618);
+		// slats, counted from the bottom rail so they ride with it
+		for (let y = bottom - 14; y > -12; y -= 12) {
+			box(0, y, wide, 12, 0x4a4556);
+			box(0, y, wide, 2, 0x596b83);
+			box(0, y + 9, wide, 2, 0x2e2436);
+			box(0, y + 11, wide, 1, 0x1c0618);
 		}
-		const tile = Math.max(8, Math.round(width / 64));
-		for (let y = 0, row = 0; y < height; y += tile, row++) {
-			for (let x = 0, col = 0; x < width; x += tile, col++) {
-				if (bayer[row % 4][col % 4] < phase) g.rect(x, y, tile, tile);
-			}
-		}
-		g.fill(COVER);
+		// the painted warning band, and the bottom rail
+		for (let x = -12; x < wide; x += 24) for (let i = 0; i < 12; i++) box(x + i, bottom - 26 + i, 12, 1, 0xfdcb25);
+		box(0, bottom - 27, wide, 1, 0x1c0618);
+		box(0, bottom - 14, wide, 1, 0x1c0618);
+		box(0, bottom - 13, wide, 13, 0x596b83);
+		box(0, bottom - 13, wide, 2, 0xa3b0cd);
+		box(0, bottom - 1, wide, 1, 0x1c0618);
+		for (let x = Math.round(wide / 2) - 12; x < Math.round(wide / 2) + 12; x++) box(x, bottom - 8, 1, 4, 0x1c0618);
 	};
 
 	onMount(() => {
 		let black = false;
 		let clearSent = false;
 		let raf = 0;
+		// that much quicker, and the slam is heard as the shutter is down
+		context.eventEmitter.broadcast({ type: 'soundNeonZap', rate: TRANSITION_MS.in / Math.max(enter * 0.7, enter - outputLagMs()) });
 		const start = performance.now();
 		const tick = (now: number) => {
-			// A callback queued during a frame can receive a timestamp earlier than mount.
-			const elapsed = Math.max(0, now - start);
-			elapsedMs = elapsed;
-			// with the gate, the white only starts once the gate has grown (GATE of `enter`)
-			const inU = usePortal ? Math.max(0, (elapsed - enter * GATE) / (enter * (1 - GATE))) : elapsed / enter;
-			phase = elapsed < enter ? Math.min(15, Math.floor(16 * inU))
-				: elapsed < clear ? 16 : Math.max(0, 16 - Math.ceil(16 * (elapsed - clear) / exit));
-			if (!black && elapsed >= enter) {
+			ms = Math.max(0, now - start);
+			if (!black && ms >= enter) {
 				black = true;
-				phase = 16;
 				props.onblack?.();
 			}
-			if (!clearSent && elapsed >= clear) {
+			if (!clearSent && ms >= clear) {
 				clearSent = true;
 				props.onclear?.();
 			}
-			if (elapsed >= end) props.oncomplete();
+			if (ms >= end) props.oncomplete();
 			else raf = requestAnimationFrame(tick);
 		};
 		raf = requestAnimationFrame(tick);
@@ -93,7 +77,4 @@
 	});
 </script>
 
-{#if gate}
-	<BaseSprite zIndex={99} texture={gate.frame} x={gate.x} y={gate.y} anchor={0.5} scale={gate.k} alpha={gate.alpha} roundPixels />
-{/if}
 <Graphics zIndex={100} draw={paint} />

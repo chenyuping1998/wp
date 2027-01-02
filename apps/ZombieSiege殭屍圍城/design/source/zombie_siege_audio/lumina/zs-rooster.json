@@ -1,0 +1,17 @@
+{
+ "pass": true,
+ "id": "zs-rooster",
+ "format": "wav",
+ "masterSha256": "a50350101710c23c17c5812ac77bae009c90e9084710238e5e8350710cf6c244",
+ "sha256": "a50350101710c23c17c5812ac77bae009c90e9084710238e5e8350710cf6c244",
+ "variants": 4,
+ "credits": [
+  {
+   "title": "191009 Rooster Close.aiff",
+   "author": "ToJohnPaul",
+   "url": "https://freesound.org/people/ToJohnPaul/sounds/443695/",
+   "license": "CC0-1.0",
+   "verifiedOn": "2026-11-21"
+  }
+ ]
+}

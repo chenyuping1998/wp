@@ -1,0 +1,30 @@
+/** Written by design/build_siege_fx.mjs: drawings and running time of each effect (textures zsFx_<name><n>, anchored on its point) */
+export const SIEGE_FX = {
+	mzSheriff: { frames: 16, seconds: 0.72 },
+	mzShotgun: { frames: 16, seconds: 0.62 },
+	mzCheer: { frames: 17, seconds: 0.7 },
+	mzCourier: { frames: 12, seconds: 0.5 },
+	hitSheriff: { frames: 11, seconds: 0.34 },
+	hitCheer: { frames: 15, seconds: 0.51 },
+	hitCourier: { frames: 14, seconds: 0.62 },
+	goo: { frames: 13, seconds: 0.48 },
+	lift: { frames: 11, seconds: 0.39 },
+	pow: { frames: 20, seconds: 0.77 },
+	wham: { frames: 20, seconds: 0.77 },
+	kaboom: { frames: 20, seconds: 0.77 },
+	land: { frames: 14, seconds: 0.65 },
+	shell: { frames: 20, seconds: 1.08 },
+	flare: { frames: 40, seconds: 2.4 },
+	rocketGold: { frames: 24, seconds: 1.13 },
+	rocketPink: { frames: 24, seconds: 1.13 },
+	blast: { frames: 24, seconds: 2.18 },
+	hearts: { frames: 20, seconds: 1.1 },
+	soup: { frames: 14, seconds: 0.56 },
+	call: { frames: 22, seconds: 1.17 },
+	fizz: { frames: 22, seconds: 1.31 },
+	cereal: { frames: 18, seconds: 0.85 },
+	zap: { frames: 18, seconds: 0.7 },
+	ching: { frames: 15, seconds: 0.6 },
+	pillar: { frames: 24, seconds: 1.47 }
+} as const;
+export type SiegeFx = keyof typeof SIEGE_FX;

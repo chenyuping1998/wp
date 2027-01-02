@@ -9,19 +9,19 @@
 
 	import assets from '../../game/assets';
 	import { popupGhost } from './popupGhost';
-	import BetStepper from './BetStepper.svelte';
+	import BuyMenuBetPill from './BuyMenuBetPill.svelte';
+	import { GLASS_BAR } from '../../game/glassBar';
 	import { rulesLang } from '../../game/rulesCommon';
 	import { stateUrlDerived } from 'state-shared';
 	import { getSocialTerms } from '../../game/socialTerms';
 	import { gameText, gameTextEn } from '../../game/i18nText';
-	import { i18nDerived } from 'components-ui-pixi';
 	import { ACTIVE_MODES, activeSummary, buySummary } from '../../game/betModeMeta';
 
 	/**
-	 * The feature menu, overriding the shared one (Zombie Siege; KO Arcade's one-page menu, 12-18 user:
+	 * The feature menu, overriding the shared one (one page, 12-18 user:
 	 * 一頁式、不要有滾輪上下). ONE page, never a scrollbar. Top: the active modes (type 'activate', kept on
 	 * spin after spin) as slim switches; middle: the buys in one row of cards, cheapest first; bottom:
-	 * balance and the bet stepper. When the window is too short the page is zoomed down to fit, down to
+	 * the bar's bet pill (BuyMenuBetPill). When the window is too short the page is zoomed down to fit, down to
 	 * ZOOM_FLOOR; a window smaller than that (phone, shrunken browser) scrolls instead.
 	 */
 	const { eventEmitter } = getContextEventEmitter<EmitterEventModal>();
@@ -46,20 +46,19 @@
 	/** cheapest first */
 	const entries = $derived([...buyList].sort((a, b) => a.costMultiplier - b.costMultiplier));
 	const actives = $derived([...activeList].sort((a, b) => a.costMultiplier - b.costMultiplier));
-	const balanceLabel = $derived(i18nDerived.balance());
 
 	/** Per-mode art, keyed by the maths mode so it cannot drift from betModeMeta. */
 	type TierArt = { icon: string; corner?: string; scene: string; crop: string; accent: string; symbol: boolean; summary: string; rank: number };
-	// Zombie Siege: price-ordered buys; colour from the bar palette, the window shows the scene the buy opens
+	// price-ordered buys, the window shows the scene the buy opens. One accent, the bar's (glassBar.ts)
 	const TIER_ART = $derived<Record<string, TierArt>>({
-		BONUS: { icon: src('bbBuyIconFg'), scene: src('bbSceneFg'), crop: '6% 55%', accent: '#8be04a', symbol: false, summary: buySummary('BONUS'), rank: 1 },
-		SUPER_BONUS: { icon: src('bbBuyIconSfg'), corner: src('bbBuyIconFg'), scene: src('bbSceneSfg'), crop: '92% 70%', accent: '#ff8a3a', symbol: false, summary: buySummary('SUPER_BONUS'), rank: 2 },
-		MEGA_BONUS: { icon: src('bbBuyIconSfg'), corner: src('bbBuyIconSfg'), scene: src('bbSceneSfg'), crop: '50% 60%', accent: '#fca912', symbol: false, summary: buySummary('MEGA_BONUS'), rank: 3 },
+		BONUS: { icon: src('zsBuyBonus'), scene: src('zsSceneFg'), crop: '96% 40%', accent: GLASS_BAR.accent, symbol: false, summary: buySummary('BONUS'), rank: 1 },
+		SUPER_BONUS: { icon: src('zsBuySuper'), scene: src('zsSceneSfg'), crop: '96% 40%', accent: GLASS_BAR.accent, symbol: false, summary: buySummary('SUPER_BONUS'), rank: 2 },
+		MEGA_BONUS: { icon: src('zsBuyMega'), scene: src('zsSceneSfg'), crop: '4% 60%', accent: GLASS_BAR.accent, symbol: false, summary: buySummary('MEGA_BONUS'), rank: 3 },
 	});
-	/** the active modes' icons (placeholders until the art lands: Scatter flare, survivor) */
+	/** the active modes' icons */
 	const ACTIVE_ART: Record<string, { icons: string[]; accent: string }> = $derived({
-		ALARM: { icons: [src('bbBuyIconFg')], accent: '#ff4a3a' },
-		RESCUE: { icons: [src('bbBuyIconSfg'), src('bbBuyIconSfg')], accent: '#8be04a' },
+		ALARM: { icons: [src('zsBuyAlarm')], accent: GLASS_BAR.accent },
+		RESCUE: { icons: [src('zsBuyRescue')], accent: GLASS_BAR.accent },
 	});
 	const activeOf = (mode: string) => ACTIVE_MODES.find((a) => a.mode === mode);
 	const isOn = (mode: string) => `${stateBet.activeBetModeKey ?? ''}`.toUpperCase() === mode;
@@ -117,12 +116,13 @@
 			dir={rtl}
 			bind:this={root}
 			class:scroll
-			style:--panel={`url("${src('lkFramePanel')}")`}
-			style:--card={`url("${src('lkFrameCard')}")`}
-			style:--card-top={`url("${src('lkFrameCardTop')}")`}
-			style:--card-lit={`url("${src('lkFrameCardLit')}")`}
-			style:--btn={`url("${src('lkBtnGold')}")`}
-			style:--btn-lit={`url("${src('lkBtnGoldLit')}")`}
+			style:--zs-bar-accent={GLASS_BAR.accent}
+			style:--panel={`url("${src('zsFramePanel')}")`}
+			style:--card={`url("${src('zsFrameCard')}")`}
+			style:--card-top={`url("${src('zsFrameCardTop')}")`}
+			style:--card-lit={`url("${src('zsFrameCardLit')}")`}
+			style:--btn={`url("${src('zsBtnMain')}")`}
+			style:--btn-lit={`url("${src('zsBtnMainLit')}")`}
 		>
 			<div class="fit" bind:this={fit} style:zoom={zoom === 1 ? undefined : zoom}>
 			<header>
@@ -204,25 +204,24 @@
 				<p class="short">{L.short}</p>
 			{/if}
 
-			<footer>
-				<div class="balance"><span>{balanceLabel}</span><b>{numberToCurrencyString(stateBet.balanceAmount)}</b></div>
-				<div class="amount"><BetStepper /></div>
-			</footer>
 			</div>
 		</div>
+		<BuyMenuBetPill />
 	</Popup>
 {/if}
 
 <style lang="scss">
 	/* 12-18 一頁式（使用者：不要有滾輪上下）：上排兩個激活開關（細長條）、中排三張買入卡（100×～500×，
 	   便宜在左）、底部餘額與押注。內容放不下時整頁 zoom 縮到剛好，永遠不出捲軸。
-	   框仍是像素石框（英雄小隊的像素框，待換本款 UI），顏色只用 bar 色票，--accent 只用在倍數牌、窗框與開關。 */
+	   框仍是像素石框，顏色只用 bar 色票，--accent 只用在倍數牌、窗框與開關。 */
 	.hm-buy {
 		/* above Popup's click-to-close layer; position: relative is load-bearing for z-index */
 		position: relative;
 		z-index: 100;
 		width: min(97vw, 66rem);
-		max-height: 94vh;
+		/* the bet pill stands under it (BuyMenuBetPill) */
+		max-height: calc(100vh - 92px);
+		margin-bottom: 72px;
 		overflow: hidden;
 
 		/* only a small window: past the zoom floor the panel scrolls instead of shrinking */
@@ -235,7 +234,7 @@
 		border: 24px solid transparent;
 		border-image: var(--panel) 32 fill / 24px stretch;
 		image-rendering: pixelated;
-		color: var(--hs-ui-bone);
+		color: var(--zs-ui-bone);
 		font-family: var(--gb-body-font);
 	}
 
@@ -247,16 +246,16 @@
 			display: inline-block;
 			margin: 0 0 0.3rem;
 			padding: 0.1rem 1.2rem;
-			font-family: var(--hs-type-title-font);
+			font-family: var(--zs-type-title-font);
 			font-weight: 700;
 			font-size: 1.7rem;
 			letter-spacing: 0.08em;
-			color: var(--hs-ui-gold-light);
-			text-shadow: 3px 3px 0 var(--hs-ui-ink-deep);
-			background: var(--hs-ui-ink-deep);
+			color: var(--zs-bar-accent);
+			text-shadow: 3px 3px 0 var(--zs-ui-ink-deep);
+			background: var(--zs-ui-ink-deep);
 			box-shadow:
-				inset 0 0 0 3px var(--hs-ui-gold-dark),
-				inset 0 0 0 6px var(--hs-ui-ink-deep),
+				inset 0 0 0 3px var(--zs-bar-accent),
+				inset 0 0 0 6px var(--zs-ui-ink-deep),
 				0 4px 0 #000;
 		}
 
@@ -265,7 +264,7 @@
 			max-width: 40rem;
 			font-size: 0.8rem;
 			line-height: 1.3;
-			color: var(--hs-ui-parchment);
+			color: var(--zs-ui-steel);
 		}
 	}
 
@@ -279,15 +278,15 @@
 		margin-bottom: 0.35rem;
 
 		b {
-			font-family: var(--hs-type-title-font);
+			font-family: var(--zs-type-title-font);
 			font-size: 0.95rem;
 			letter-spacing: 0.08em;
-			color: #8be04a;
-			text-shadow: 2px 2px 0 var(--hs-ui-ink-deep);
+			color: var(--zs-bar-accent);
+			text-shadow: 2px 2px 0 var(--zs-ui-ink-deep);
 		}
 		span {
 			font-size: 0.7rem;
-			color: var(--hs-ui-parchment);
+			color: var(--zs-ui-steel);
 			opacity: 0.9;
 		}
 	}
@@ -300,7 +299,7 @@
 	}
 
 	.act {
-		--accent: #8be04a;
+		--accent: var(--zs-bar-accent);
 		display: grid;
 		grid-template-columns: auto minmax(0, 1fr) auto;
 		align-items: center;
@@ -308,7 +307,7 @@
 		padding: 0.35rem 0.45rem;
 		background: rgba(0, 0, 0, 0.5);
 		box-shadow:
-			inset 0 0 0 3px var(--hs-ui-ink-deep),
+			inset 0 0 0 3px var(--zs-ui-ink-deep),
 			inset 0 0 0 5px color-mix(in srgb, var(--accent) 55%, #000),
 			0 3px 0 #000;
 		transition: box-shadow 0.1s steps(2);
@@ -316,7 +315,7 @@
 		&.on {
 			background: color-mix(in srgb, var(--accent) 22%, rgba(0, 0, 0, 0.6));
 			box-shadow:
-				inset 0 0 0 3px var(--hs-ui-ink-deep),
+				inset 0 0 0 3px var(--zs-ui-ink-deep),
 				inset 0 0 0 5px var(--accent),
 				0 0 10px color-mix(in srgb, var(--accent) 60%, transparent),
 				0 3px 0 #000;
@@ -361,19 +360,19 @@
 		flex-wrap: wrap;
 
 		b {
-			font-family: var(--hs-type-title-font);
+			font-family: var(--zs-type-title-font);
 			font-size: 0.85rem;
 			letter-spacing: 0.05em;
-			color: var(--hs-ui-gold-light);
-			text-shadow: 2px 2px 0 var(--hs-ui-ink-deep);
+			color: var(--zs-bar-accent);
+			text-shadow: 2px 2px 0 var(--zs-ui-ink-deep);
 		}
 		i {
 			font-style: normal;
-			font-family: var(--hs-type-number-font);
+			font-family: var(--zs-type-number-font);
 			font-weight: 700;
 			font-size: 0.72rem;
 			padding: 0 0.3rem;
-			color: var(--hs-ui-ink-deep);
+			color: var(--zs-ui-ink-deep);
 			background: var(--accent);
 		}
 	}
@@ -381,15 +380,15 @@
 	.act-gives {
 		font-size: 0.64rem;
 		line-height: 1.25;
-		color: var(--hs-ui-parchment);
+		color: var(--zs-ui-steel);
 	}
 
 	.act-money {
-		font-family: var(--hs-type-number-font);
+		font-family: var(--zs-type-number-font);
 		font-weight: 700;
 		font-size: 0.9rem;
 		color: #fff;
-		text-shadow: 2px 2px 0 var(--hs-ui-ink-deep);
+		text-shadow: 2px 2px 0 var(--zs-ui-ink-deep);
 	}
 
 	.act-go {
@@ -400,11 +399,11 @@
 		image-rendering: pixelated;
 		background: none;
 		cursor: pointer;
-		font-family: var(--hs-type-title-font);
+		font-family: var(--zs-type-title-font);
 		font-weight: 700;
 		font-size: 0.78rem;
 		letter-spacing: 0.06em;
-		color: var(--hs-ui-ink-deep);
+		color: var(--zs-ui-ink-deep);
 
 		&:hover:not(:disabled),
 		&:focus-visible {
@@ -425,8 +424,8 @@
 			box-shadow:
 				inset 0 -3px 0 rgba(0, 0, 0, 0.3),
 				inset 0 3px 0 rgba(255, 255, 255, 0.4),
-				0 0 0 3px var(--hs-ui-ink-deep);
-			animation: torch 1.4s steps(2) infinite;
+				0 0 0 3px var(--zs-ui-ink-deep);
+			animation: lamp 1.4s steps(2) infinite;
 		}
 	}
 
@@ -439,7 +438,7 @@
 	}
 
 	.card {
-		--accent: var(--hs-ui-gold);
+		--accent: var(--zs-bar-accent);
 		position: relative;
 		display: flex;
 		flex-direction: column;
@@ -456,7 +455,7 @@
 			/* the dearer buys glow, two hard steps (no smooth pulse on pixel art) */
 			animation:
 				rise 0.36s steps(4) both,
-				torch 1.4s steps(2) 0.5s infinite;
+				lamp 1.4s steps(2) 0.5s infinite;
 		}
 
 		&:hover:not(.off),
@@ -479,17 +478,17 @@
 		transform: translateX(-50%);
 		z-index: 2;
 		padding: 0.05rem 0.65rem 0.1rem;
-		font-family: var(--hs-type-number-font);
+		font-family: var(--zs-type-number-font);
 		font-weight: 700;
 		font-size: 1.15rem;
 		line-height: 1.1;
 		white-space: nowrap;
-		color: var(--hs-ui-ink-deep);
+		color: var(--zs-ui-ink-deep);
 		background: var(--accent);
 		box-shadow:
 			inset 0 -3px 0 rgba(0, 0, 0, 0.3),
 			inset 0 3px 0 rgba(255, 255, 255, 0.35),
-			0 0 0 3px var(--hs-ui-ink-deep),
+			0 0 0 3px var(--zs-ui-ink-deep),
 			0 4px 0 3px #000;
 	}
 
@@ -523,12 +522,12 @@
 		align-items: center;
 		justify-content: center;
 		background:
-			radial-gradient(ellipse at 50% 58%, transparent 30%, rgba(var(--hs-ui-ink-deep-rgb), 0.75) 100%),
+			radial-gradient(ellipse at 50% 58%, transparent 30%, rgba(var(--zs-ui-ink-deep-rgb), 0.75) 100%),
 			var(--scene) var(--crop) / 260% auto no-repeat,
-			var(--hs-ui-ink-deep);
+			var(--zs-ui-ink-deep);
 		image-rendering: pixelated;
 		box-shadow:
-			inset 0 0 0 3px var(--hs-ui-ink-deep),
+			inset 0 0 0 3px var(--zs-ui-ink-deep),
 			inset 0 0 0 6px color-mix(in srgb, var(--accent) 75%, #000),
 			inset 0 0 0 9px rgba(0, 0, 0, 0.45);
 		clip-path: polygon(
@@ -545,7 +544,7 @@
 		place-items: center;
 		width: 58%;
 		aspect-ratio: 1;
-		background: radial-gradient(circle, rgba(var(--hs-ui-ink-deep-rgb), 0.7) 0 55%, transparent 72%);
+		background: radial-gradient(circle, rgba(var(--zs-ui-ink-deep-rgb), 0.7) 0 55%, transparent 72%);
 	}
 
 	.icon {
@@ -571,23 +570,16 @@
 		filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.7));
 	}
 
-	/* ULTRA: the second glove sits on the left, mirrored, so the card reads as a pair */
-	.card.gold .corner {
-		right: auto;
-		left: 8%;
-		transform: scaleX(-1);
-	}
-
 	.title {
 		margin-top: 0.1rem;
-		font-family: var(--hs-type-title-font);
+		font-family: var(--zs-type-title-font);
 		font-weight: 700;
 		font-size: clamp(0.72rem, 1.05vw, 0.95rem);
 		line-height: 1.1;
 		letter-spacing: 0.05em;
 		text-align: center;
-		color: var(--hs-ui-gold-light);
-		text-shadow: 2px 2px 0 var(--hs-ui-ink-deep);
+		color: var(--zs-bar-accent);
+		text-shadow: 2px 2px 0 var(--zs-ui-ink-deep);
 	}
 
 	.title.long {
@@ -602,21 +594,21 @@
 		background: rgba(0, 0, 0, 0.6);
 		box-shadow:
 			inset 3px 3px 0 #000,
-			inset -3px -3px 0 var(--hs-px-stone);
+			inset -3px -3px 0 var(--zs-px-steel);
 	}
 
 	.money {
 		display: block;
-		font-family: var(--hs-type-number-font);
+		font-family: var(--zs-type-number-font);
 		font-weight: 700;
 		font-size: clamp(1rem, 1.7vw, 1.45rem);
 		line-height: 1.1;
 		color: #fff;
-		text-shadow: 2px 2px 0 var(--hs-ui-ink-deep);
+		text-shadow: 2px 2px 0 var(--zs-ui-ink-deep);
 	}
 
 	.card.top .money {
-		color: var(--hs-ui-gold-light);
+		color: var(--zs-bar-accent);
 	}
 
 	.gives {
@@ -628,7 +620,7 @@
 		/* takes the slack so every card's BUY button stands on one line */
 		flex: 1 0 auto;
 		text-align: center;
-		color: var(--hs-ui-parchment);
+		color: var(--zs-ui-steel);
 		opacity: 0.92;
 	}
 
@@ -641,11 +633,11 @@
 		image-rendering: pixelated;
 		background: none;
 		cursor: pointer;
-		font-family: var(--hs-type-title-font);
+		font-family: var(--zs-type-title-font);
 		font-weight: 700;
 		font-size: 0.95rem;
 		letter-spacing: 0.08em;
-		color: var(--hs-ui-ink-deep);
+		color: var(--zs-ui-ink-deep);
 
 		&:hover:not(:disabled),
 		&:focus-visible {
@@ -665,37 +657,42 @@
 		margin: 0.45rem 0 0;
 		font-size: 0.68rem;
 		text-align: center;
-		color: var(--hs-ui-gold-light);
+		color: var(--zs-bar-accent);
 	}
 
-	footer {
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		gap: 1rem;
-		flex-wrap: wrap;
-		margin-top: 0.8rem;
-	}
 
-	.balance {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		padding: 0.3rem 1.1rem;
-		background: var(--hs-ui-ink-deep);
-		box-shadow:
-			inset 0 0 0 3px color-mix(in srgb, var(--hs-ui-gold) 60%, #000),
-			0 3px 0 #000;
 
-		span {
-			font-size: 0.62rem;
-			letter-spacing: 0.08em;
-			opacity: 0.8;
+	/* a full desktop window: the three cards take the panel's width and the texts come up with them */
+	@media (min-width: 70rem) and (min-height: 44rem) {
+		.cards {
+			grid-template-columns: repeat(var(--n), minmax(0, 18rem));
+			gap: 1rem;
 		}
-		b {
-			font-family: var(--hs-type-number-font);
+		.window {
+			aspect-ratio: 16 / 9;
+		}
+		.badge {
+			width: auto;
+			height: 94%;
+		}
+		.title,
+		.title.long {
 			font-size: 1.1rem;
-			color: var(--hs-ui-bone);
+		}
+		.money {
+			font-size: 1.7rem;
+		}
+		.gives {
+			font-size: 0.86rem;
+		}
+		.act {
+			padding: 0.55rem 0.7rem;
+		}
+		.act-gives {
+			font-size: 0.8rem;
+		}
+		.act-head span {
+			font-size: 0.82rem;
 		}
 	}
 
@@ -758,7 +755,7 @@
 	@media (max-height: 34rem) and (min-aspect-ratio: 4/3) {
 		.hm-buy {
 			padding: 0.2rem 0.6rem 0.4rem;
-			max-height: 97vh;
+			max-height: calc(100vh - 78px);
 			border-width: 14px;
 			border-image-width: 14px;
 		}
@@ -791,9 +788,6 @@
 			border-width: 8px;
 			border-image-width: 8px;
 		}
-		footer {
-			margin-top: 0.45rem;
-		}
 	}
 
 	@keyframes rise {
@@ -803,13 +797,13 @@
 		}
 	}
 
-	@keyframes torch {
+	@keyframes lamp {
 		0%,
 		100% {
-			filter: drop-shadow(0 0 6px rgba(var(--hs-ui-gold-rgb), 0.45));
+			filter: drop-shadow(0 0 6px rgba(166, 210, 74, 0.45));
 		}
 		50% {
-			filter: drop-shadow(0 0 12px rgba(var(--hs-ui-gold-rgb), 0.75));
+			filter: drop-shadow(0 0 12px rgba(166, 210, 74, 0.75));
 		}
 	}
 

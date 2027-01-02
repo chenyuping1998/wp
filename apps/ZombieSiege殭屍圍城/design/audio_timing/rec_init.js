@@ -1,0 +1,17 @@
+(()=>{ const R=window.__REC={starts:[],sync:[],reels:[],blocks:[],rate:0,t0:null,lat:null};
+const of=window.fetch; const names=new WeakMap();
+window.fetch=async function(i,o){const r=await of.call(this,i,o);const u=String(i instanceof Request?i.url:i);if(/assets\/audio/.test(u)){const ab=r.arrayBuffer.bind(r);r.arrayBuffer=async()=>{const b=await ab();names.set(b,u.split('/').pop());return b}}return r};
+const dec=BaseAudioContext.prototype.decodeAudioData; const bn=new WeakMap();
+BaseAudioContext.prototype.decodeAudioData=function(b,...a){const n=names.get(b);const p=dec.call(this,b,...a);p.then(x=>bn.set(x,n)).catch(()=>{});return p};
+const code=`class T extends AudioWorkletProcessor{constructor(){super();this.b=[];this.n=0}process(i){const a=i[0][0],b=i[1][0];const o=new Int16Array(256);for(let k=0;k<128;k++){o[2*k]=a?Math.max(-1,Math.min(1,a[k]))*32767:0;o[2*k+1]=b?Math.max(-1,Math.min(1,b[k]))*32767:0}if(!this.b.length)this.f=currentFrame;this.b.push(o);if(this.b.length>=64){const m=new Int16Array(this.b.length*256);this.b.forEach((x,j)=>m.set(x,j*256));this.port.postMessage([this.f,m],[m.buffer]);this.b=[]}return true}}registerProcessor('tap',T)`;
+const con=AudioNode.prototype.connect; const taps=new WeakMap();
+const tap=(ctx)=>{let t=taps.get(ctx);if(t)return t;t={q:[],node:null};taps.set(ctx,t);
+ ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([code],{type:'text/javascript'}))).then(()=>{t.node=new AudioWorkletNode(ctx,'tap',{numberOfInputs:2,numberOfOutputs:1});t.node.port.onmessage=e=>{if(R.on!==false)(t.blocks??=[]).push(e.data)};con.call(t.node,ctx.destination);t.q.forEach(([n,c])=>con.call(n,t.node,0,c))});return t};
+AudioNode.prototype.connect=function(d,...a){const sfx=this instanceof DynamicsCompressorNode||this.__sfx;if(sfx&&d instanceof AudioNode)d.__sfx=!(d instanceof AudioDestinationNode);if(d instanceof AudioDestinationNode){const t=tap(this.context);if(sfx||window.__gameCtx===this.context){R.ctx=this.context;R.rate=this.context.sampleRate;R.tap=t}const c=sfx?1:0;t.node?con.call(this,t.node,0,c):t.q.push([this,c])}return con.call(this,d,...a)};
+const st=AudioBufferSourceNode.prototype.start;
+AudioBufferSourceNode.prototype.start=function(w=0,o=0,...a){if(this.context===R.ctx||!R.ctx)R.starts.push({n:bn.get(this.buffer)||'?',w:Math.max(w,this.context.currentTime),o,r:this.playbackRate.value,l:this.loop,p:performance.now()});return st.call(this,w,o,...a)};
+let last='';const f=()=>{const c=R.ctx;if(c){const g=c.getOutputTimestamp?c.getOutputTimestamp():{};if(!R.s0){R.s0=1;R.sync=[]}R.sync.push([performance.now(),c.currentTime,g.performanceTime||0,g.contextTime||0]);R.lat=[c.baseLatency,c.outputLatency]}
+ const h=window.__HM_REELS__;if(h){const s=JSON.stringify(h());if(s!==last){last=s;R.reels.push([performance.now(),s])}}requestAnimationFrame(f)};requestAnimationFrame(f);
+window.__DUMP=()=>{R.on=false;R.blocks=R.tap.blocks;const n=R.blocks.reduce((s,b)=>s+b[1].length,0),m=new Int16Array(n);let k=0;for(const b of R.blocks){m.set(b[1],k);k+=b[1].length}R.pcm=new Uint8Array(m.buffer);return JSON.stringify({bytes:R.pcm.length,first:R.blocks[0]?.[0],rate:R.rate,lat:R.lat,starts:R.starts,sync:R.sync.filter((_,i)=>i%6===0),reels:R.reels,cues:window.__HM_CUES__?.()})};
+window.__PCM=(a,b)=>{let s='';const x=R.pcm.subarray(a,b);for(let i=0;i<x.length;i+=8192)s+=String.fromCharCode.apply(null,x.subarray(i,i+8192));return btoa(s)};
+})();

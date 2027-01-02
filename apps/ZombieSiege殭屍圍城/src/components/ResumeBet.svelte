@@ -41,15 +41,10 @@
 		// Wipe what the previous run left on the board. The resumeGame path never
 		// goes through `onNewGameStart`, which is what normally sweeps these up
 		// between spins — so without this a replayed bonus round would start with
-		// the last run's expanded reels still standing on the grid.
+		// the last run's sticky WILD still pinned over the grid.
 		stateBet.winBookEventAmount = 0;
 		context.eventEmitter.broadcast({ type: 'winLinesClear' });
-		// this game's leftovers: expanded VOLLEY / DUEL / SLASH reels and the
-		// SLASH SPIN meter (the source game's block / ladder resets were dead here)
-		context.eventEmitter.broadcast({ type: 'featureReelsClear' });
-		context.eventEmitter.broadcast({ type: 'slashMeterHide' });
-		context.stateGame.slashPoints = 0;
-		context.stateGame.slashSpin = false;
+		context.eventEmitter.broadcast({ type: 'zombieClear' });
 
 		// resumeGame nulls betToResume out as it starts, so each run re-seeds it
 		// from the copy stateReplay is holding.

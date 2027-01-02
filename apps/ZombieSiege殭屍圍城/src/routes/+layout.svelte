@@ -47,11 +47,6 @@
 	<IntroFeatures onclose={() => (showIntro = false)} />
 {/if}
 
-<!--
-	12-12: the vendor's own Silverstars splash in front of everything (black card, star + 777 + SILVERSTARS STUDIO,
-	1.6 s then fades), same component as Loot Knight / Volt / Fang / Mummy. Not the Stake Engine loader, which stays out.
-	z-index 999 sits over the intro card, which is already loading underneath.
--->
 <WildPartyLoader />
 
 {@render props.children()}

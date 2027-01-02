@@ -1,0 +1,8 @@
+IMAGE EDIT of the attached input sheet, keep the image size.
+
+The sheet is a grid of 2 rows x 6 cells on a flat pure green #00ff00 background, read left to right, top row first. Every cell shows the same finished pixel-art game symbol, the resting frame of a short looping idle, with empty room around it. Each art pixel is exactly 5x5 image pixels: keep that grid and the palette.
+Redraw each cell as one frame of the idle, like neighbouring frames of a hand-drawn pixel animation: the object MOVES as described, by whole art pixels. Same design in every cell: same parts, same size, same outline, same colours. Parts a cell does not mention stay exactly as in the input, pixel for pixel.
+Cell 1: unchanged, the resting image. Cell 2: the torn flap lifts 1 art pixel. Cell 3: the flap lifts 3 pixels. Cell 4: the flap falls back. Cell 5: the box leans 3 degrees right. Cell 6: one cereal ring hops 2 pixels. Cell 7: the ring hops 4 pixels, the box upright. Cell 8: the ring lands. Cell 9: the box sinks 1 pixel. Cell 10: the box 1 pixel up. Cell 11: the flap trembles 1 pixel. Cell 12: unchanged, the resting image.
+No new parts, no sparkles, stars, glow, rays, motion lines or trails, no text, borders or shadows. Nothing leaves its cell. The background stays one flat colour everywhere.
+
+Object: the red cereal box.

@@ -1,17 +1,21 @@
+import { barFootprint } from './barFootprint.svelte';
 import _ from 'lodash';
 import type { Tween } from 'svelte/motion';
 
 import { stateBet } from 'state-shared';
-import { createEnhanceBoard, createReelForSpinning, reelLandOptions, spraySpinOptions, spraySpinTier, strikeSprayReel } from 'utils-slots';
+import { createEnhanceBoard, createReelForSpinning } from 'utils-slots';
 import { createGetWinLevelDataByWinLevelAlias } from 'utils-shared/winLevel';
 
 import { uiTheme } from 'components-ui-pixi';
-import { barBoost } from '../components/ui/mummyBarGeometry';
 
 import type { GameType, RawSymbol, SymbolState } from './types';
 import { stateLayoutDerived } from './stateLayout';
 import { winLevelMap } from './winLevelMap';
 import { eventEmitter } from './eventEmitter';
+import { zombieMoanCue } from './zombieLooks';
+import { createReelBeat } from './reelBeat';
+import { landCues, landCuesStart } from './landCues';
+import { musicClock, delayTo, until } from './musicClock';
 import {
 	FRAME_INK_W,
 	FRAME_INK_H,
@@ -22,19 +26,89 @@ import {
 	SPIN_OPTIONS_DEFAULT,
 	SPIN_OPTIONS_FAST,
 	INITIAL_SYMBOL_STATE,
-	SCATTER_LAND_SOUND_MAP,
+	REEL_LENGTH,
+	artNameOf,
 } from './constants';
 
-const onSymbolLand = ({ rawSymbol, symbolIndex }: { rawSymbol: RawSymbol; symbolIndex?: number }) => {
-	// The padding rows (index 0 and 6) land with the board but are not on it.
-	if (symbolIndex !== undefined && (symbolIndex < 1 || symbolIndex > BOARD_DIMENSIONS.y)) return;
-	if (rawSymbol.name === 'S') {
-		eventEmitter.broadcast({ type: 'soundScatterCounterIncrease' });
-		eventEmitter.broadcast({
-			type: 'soundOnce',
-			name: SCATTER_LAND_SOUND_MAP[scatterLandIndex()],
-		});
+let zombieLandVoices = 0;
+export const prepareZombieLandVoices = (board: RawSymbol[][]) => {
+	const visibleZombies = board.flatMap((reel) => reel.slice(1, BOARD_DIMENSIONS.y + 1))
+		.filter((cell) => cell.name === 'Z').length;
+	zombieLandVoices = visibleZombies > 3 ? 1 : visibleZombies;
+};
+
+// ── the reels' rhythm (reelBeat.ts) ───────────────────────────────────────
+const LAST_REEL = BOARD_DIMENSIONS.x - 1;
+const reelBeat = createReelBeat(SYMBOL_SIZE, BOARD_DIMENSIONS.x, REEL_LENGTH);
+const spinLevel = () => (stateBet.isTurbo ? 1 : 0);
+/** the strips already running when their result comes in (the pre-spin at the press) */
+const running = new Set<number>();
+/** A reel down earlier than this before its beat was stopped by the player: nothing waits for the beat. */
+const SLAM_MS = 70;
+/** a stop is handed over this long before it has to be: a busy page's timers are late */
+const TELL_MS = 40;
+/** performance.now() of the beat a reel is landing on right now; undefined on a slam */
+export const landingAt = (reelIndex: number) => {
+	const at = reelBeat.stop(reelIndex)?.at;
+	return at !== undefined && Math.abs(performance.now() - at) <= SLAM_MS ? at : undefined;
+};
+/** the row lets go: what is still due from the last board is not heard over the running reels */
+const reelsStart = (fromRest: boolean) => {
+	eventEmitter.broadcast({ type: 'soundActsStop' });
+	eventEmitter.broadcast({ type: 'soundReelBed', level: 1 });
+	landCuesStart();
+	told.fill(false);
+	flares = 0;
+	// the strips are pulled up against the housing and let go: it is felt and heard as they turn
+	const turnAt = reelBeat.start(spinLevel(), fromRest);
+	const strength = stateBet.isTurbo ? 0.3 : 0.5;
+	eventEmitter.broadcast({ type: 'soundCue', name: 'reel_go', volume: stateBet.isTurbo ? 0.5 : 0.8, delay: delayTo(turnAt) });
+	void until(turnAt).then(() => eventEmitter.broadcast({ type: 'boardFrameImpact', strength }));
+};
+
+// What a stop sounds like is handed over before the reel is down, or it would be heard behind the picture (audioClock.ts).
+// Once handed over the reel is as good as down: a quick-stop after that changes nothing. One before it speaks for itself.
+/** reels whose stop has been handed over */
+const told = [false, false, false, false, false];
+/** flares heard so far this spin */
+let flares = 0;
+const timers: ReturnType<typeof setTimeout>[] = [];
+/** the visible symbols' own voices, from the top: a flare on the stop, a zombie a sixteenth after it, clear of the clank */
+const symbolVoices = (symbols: readonly RawSymbol[], delay: number) => {
+	for (const symbol of symbols) {
+		if (symbol.name === 'Z' && zombieLandVoices > 0) {
+			zombieLandVoices -= 1;
+			eventEmitter.broadcast({ type: 'soundCue', name: zombieMoanCue(symbol.look), volume: 0.55, delay: delay + musicClock.beat() / 4 });
+		}
+		if (symbol.name === 'S') {
+			flares = Math.min(5, flares + 1);
+			eventEmitter.broadcast({ type: 'soundCue', name: `flare_${flares as 1 | 2 | 3 | 4 | 5}`, delay });
+		}
 	}
+};
+/** `at`: the beat it lands on; undefined: it is down already, off the plan */
+const tellStop = (reelIndex: number, symbols: readonly RawSymbol[], at: number | undefined) => {
+	if (told[reelIndex]) return;
+	told[reelIndex] = true;
+	// One click for every reel, a heavier one for a reel that was teased
+	const teasing = (stateGame.anticipation[reelIndex] ?? 0) > 0;
+	const delay = at === undefined ? 0 : delayTo(at);
+	eventEmitter.broadcast({ type: 'soundOnce', name: teasing ? 'sfx_reel_stop_tease' : 'sfx_reel_stop', forcePlay: !stateBet.isTurbo, delay });
+	const next = at === undefined ? undefined : reelBeat.stop(reelIndex + 1);
+	// fewer reels running, a thinner bed; a tease has its own and a riser to its beat
+	eventEmitter.broadcast({ type: 'soundReelBed', level: at === undefined ? 0 : next?.teased ? 0.25 : (LAST_REEL - reelIndex) / LAST_REEL, at });
+	if (next?.teased) eventEmitter.broadcast({ type: 'soundTeaseRise', at: next.at });
+	symbolVoices(symbols, delay);
+	// what the symbols do next (game/landCues.ts)
+	for (const cue of landCues(reelIndex, symbols.map(artNameOf), stateBet.isTurbo))
+		eventEmitter.broadcast({ type: 'soundCue', name: cue.name, volume: cue.volume, rate: cue.rate, delay: delay + cue.beats * musicClock.beat(), act: true });
+};
+
+const onSymbolLand = ({ rawSymbol, symbolIndex }: { rawSymbol: RawSymbol; symbolIndex?: number }) => {
+	// The padding rows (index 0 and 5) land with the board but are not on it.
+	if (symbolIndex !== undefined && (symbolIndex < 1 || symbolIndex > BOARD_DIMENSIONS.y)) return;
+	// its sound went with the reel's stop (tellStop)
+	if (rawSymbol.name === 'S') eventEmitter.broadcast({ type: 'soundScatterCounterIncrease' });
 };
 
 const board = _.range(BOARD_DIMENSIONS.x).map((reelIndex) => {
@@ -45,37 +119,41 @@ const board = _.range(BOARD_DIMENSIONS.x).map((reelIndex) => {
 		initialSymbolState: INITIAL_SYMBOL_STATE,
 		heavyLanding: () => reelIndex === BOARD_DIMENSIONS.x - 1,
 		onReelStopping: () => {
-			// One click for every reel, a raised one only for a reel that was
-			// teased (two scatters down, or every reel of a SLASH SPIN).
-			const teasing = (stateGame.anticipation[reelIndex] ?? 0) > 0;
-			const last = reelIndex === BOARD_DIMENSIONS.x - 1;
-			if (!stateBet.isTurbo || last || stateGame.gameType === 'freegame') {
-				strikeSprayReel(reelIndex, 1, teasing ? 0.5 : last ? 0.42 : 0.28);
-			}
-			eventEmitter.broadcast({
-				type: 'soundOnce',
-				name: teasing ? 'sfx_reel_stop_tease' : 'sfx_reel_stop',
-				forcePlay: !stateBet.isTurbo,
-			});
-			// the reel's flame frame goes out as it stops (Anticipations.svelte)
-			stateGame.teaseFrames[reelIndex] = false;
+			clearTimeout(timers[reelIndex]);
+			const symbols = reel.reelState.symbols.filter((symbol) => symbol.symbolIndex >= 1 && symbol.symbolIndex <= BOARD_DIMENSIONS.y).map((symbol) => symbol.rawSymbol);
+			tellStop(reelIndex, symbols, landingAt(reelIndex));
 		},
-		onSymbolLand: ({ rawSymbol, symbolIndex }) => onSymbolLand({ rawSymbol, symbolIndex }),
+		onSymbolLand,
 	});
 
-	// Turbo is read from the bet state, not from the reel's spin type: a teased
-	// reel spins as 'anticipated' even in turbo, and turbo gives it no extra
-	// time (SPEC §2.5), so the turbo options zero the tease padding too.
-	reel.reelState.spinOptions = () => {
-		const options = stateBet.isTurbo ? SPIN_OPTIONS_FAST : SPIN_OPTIONS_DEFAULT;
-		const { spinType } = reel.reelState;
-		const landingTier = spraySpinTier(stateBet.isTurbo, stateBet.turboLevel);
-		// Keep the authored Scatter tease and the free-game stagger in Turbo.
-		if (spinType === 'anticipated' || (stateGame.gameType === 'freegame' && stateBet.isTurbo && spinType === 'normal')) {
-			return { ...options, reelLandOvershoot: reelLandOptions(landingTier) };
+	const { preSpin, prepareToSpin } = reel;
+	reel.preSpin = (options) => {
+		if (reelIndex === 0) {
+			reelBeat.clear();
+			reelsStart(false);
 		}
-		return { ...options, ...spraySpinOptions(SYMBOL_SIZE, spraySpinTier(spinType === 'fast', stateBet.turboLevel)) };
+		running.add(reelIndex);
+		return preSpin(options);
 	};
+	// The engine hands out the results reel by reel, 0 to 4, in one go; the plan has to exist before prepareToSpin
+	// sizes the strip from it.
+	reel.prepareToSpin = (options) => {
+		const fromRest = !running.delete(reelIndex);
+		if (reelIndex === 0 && fromRest) reelsStart(true);
+		reelBeat.plan({ reel: reelIndex, level: spinLevel(), teased: options.spinType === 'anticipated', fromRest });
+		const size = prepareToSpin(options);
+		const visible = options.symbols.slice(1, BOARD_DIMENSIONS.y + 1);
+		const at = reelBeat.stop(reelIndex)!.at;
+		clearTimeout(timers[reelIndex]);
+		timers[reelIndex] = setTimeout(() => tellStop(reelIndex, visible, at), at - musicClock.leadMs() - TELL_MS - performance.now());
+		return size;
+	};
+	// Reel FX v1 (constants.ts) on the music's grid. Turbo is read from the bet state, not the reel's spin type: a
+	// teased reel spins as 'anticipated' in turbo too.
+	reel.reelState.spinOptions = () => ({
+		...(stateBet.isTurbo ? SPIN_OPTIONS_FAST : SPIN_OPTIONS_DEFAULT),
+		...reelBeat.options(reelIndex, spinLevel()),
+	});
 
 	return reel;
 });
@@ -98,11 +176,6 @@ export const stateGame = $state({
 	gameType: 'basegame' as GameType,
 	multiplierBoard: [] as (MultiplierSymbol | undefined)[][],
 	scatterCounter: 0,
-	/**
-	 * Book-unit total of the win volley currently being presented (100 = 1× bet),
-	 * written by the `winInfo` handler. Symbol presentations read it to decide
-	 * whether this win is a big one — see SymbolWinAnim's big-win faces.
-	 */
 	currentWinTotal: 0,
 	/**
 	 * How many win lines are drawn right now. Debug-only bookkeeping, written by
@@ -112,49 +185,14 @@ export const stateGame = $state({
 	 * that needs measuring rather than eyeballing.
 	 */
 	debugWinLineCount: 0,
-	/**
-	 * The cells taking part in the win volley on screen right now, or empty.
-	 *
-	 * Written by Board.svelte around `boardWithAnimateSymbols`, read by every
-	 * symbol so the ones NOT in it can stand down: a winning board dims
-	 * everything else instead of leaving twenty equally bright tiles with a thin
-	 * line drawn over some of them.
-	 *
-	 * This is lifted from the reference build the user pointed at (MadLab's
-	 * Nights of Miami, the same 5x4/14-line shape on the same engine): its
-	 * winning cells stay lit and the rest go dark, which is what makes a win read
-	 * as an event rather than as a line being drawn. It costs nothing and it is
-	 * the single largest readability difference between the two boards.
-	 */
 	winningCells: [] as { reel: number; row: number }[],
-	// Per-reel anticipation magnitude for the spin now on the reels, after
-	// bookEventHandlerMap's gate. 0 = no tease, 1 = two scatters already landed,
-	// 2+ = three or more (the trigger count), so 2+ means the next scatter pays.
-	// The reel itself only carries a boolean (reelState.anticipating) because
-	// utils-slots discards the magnitude; this is the Hot Miami-side copy that
-	// lets the tease escalate.
 	anticipation: [] as number[],
-	/**
-	 * Per reel: is its flame frame lit right now (SPEC §2.5). Teased reels light
-	 * one at a time as the reel before them stops; on a SLASH SPIN all five
-	 * light at the start. A reel's frame goes out when it stops.
-	 */
-	teaseFrames: [false, false, false, false, false] as boolean[],
 	/** a seeded generator for this board's cosmetic choices (game/seeded.ts) */
 	spinRandom: (() => 0.5) as () => number,
-	/** which free game is running: BOUNTY HUNT (FG) or SUPER BOUNTY HUNT (SFG) */
-	bonusType: null as null | 'FG' | 'SFG',
-	/** SUPER BOUNTY HUNT meter: running road-cell points (the meter shows points % FEATURE_RULES.slashStep) */
-	slashPoints: 0,
-	/**
-	 * Cells whose reel symbol is drawn by CarRun instead (the landed car once CarRun has taken it
-	 * over, then every road tile). ReelSymbol draws them at alpha 0 — never unmounted, because a
-	 * symbol in the 'win' state resolves the win await from its own oncomplete. Cleared with the
-	 * feature reels (featureReelsClear) when the next spin starts.
-	 */
-	carCells: [] as { reel: number; row: number }[],
-	/** true while the extra SLASH SPIN board is on the reels */
-	slashSpin: false,
+	/** which free games are running: HOLD TILL DAWN, BACKUP ARRIVES, ALL-OUT ASSAULT */
+	bonusType: null as null | 'FG' | 'SFG' | 'MFG',
+	/** the last free spin's dawn has broken: the scene is the sunrise until the feature ends */
+	dawnBroke: false,
 	/** the win of the board on the reels (setWin.amount), for the score preview and tiers */
 	boardWin: 0,
 
@@ -164,88 +202,32 @@ export const stateGame = $state({
 	// True for as long as the win banner (BIG / SUPER / MEGA / EPIC / MAX WIN)
 	// is on screen: nothing behind it may be dimmed.
 	winCelebrationShow: false,
-	/** What the side character is asked to do, as a cue (CastSpine.svelte maps cues to clips). */
+	/** what the crew member is asked to do (CrewFigure maps cues to clips) */
 	castReaction: { kind: 'idle' as CastCue, seq: 0 },
-	/** MainContainer point of the side hero's casting hand (Cast.svelte); HeroStage launches its projectile from here */
-	castHand: { x: 0, y: 0, show: false },
-	/**
-	 * 12-12: when the side hero's skill releases (drawing 7, the slash / thrust / loose), performance.now() ms;
-	 * 0 when no skill is playing. PixelFigure sets it as the skill starts, HeroStage times the charge and the
-	 * launch to it so the projectile leaves on the drawing that throws it.
-	 */
+	/** when the crew member's running act lets go (siegeNow() ms, 0 = none): ZombieStage fires on it */
 	castSkillRelease: 0,
+	/** the volley being cued: how many rows fire, and the seconds from one shot to the next (bookEventHandlerMap) */
+	castVolley: { shots: 1, gap: 0.5, stunt: false },
+	/** where the courier catches the box that comes back, in stage coordinates; null when nobody is there to */
+	castCatch: null as { x: number; y: number } | null,
+	/** where that shot leaves the crew member, in stage coordinates; null when nobody stands beside the board */
+	castMuzzle: null as { x: number; y: number } | null,
 	/** true while the MG <-> FG transition covers the scene (Transition.svelte): an `enter` waits for it to clear */
 	sceneCovered: false,
 });
 
 /**
- * Side-character cues (design/FRONTEND_BRIEF_1114D.md §3, Hairpin Heat 1125G):
- *   enter     the board first appears, or the character changes (FG entry / exit)
- *   watch     a scatter tease, or a car / duel / finish-line reel, starts (held until watchEnd)
- *   watchEnd  that tease / reel presentation is over
- *   winSmall  an ordinary line win (< 10x) is drawn, once per board
- *   winBig    a line win under 10x on a board a car drove or a duel was raced on (instead of
- *             winSmall, as the lines are drawn); any board of 10x and more (setWin: the board number /
- *             first big-win level starts, race board or not); a free-game total of 10x and more
+ * Crew cues:
+ *   enter     the board first appears, or the scene changed
+ *   watch     the reels run, or a respin starts (held until watchEnd)
+ *   sigh      a tease that came to nothing
+ *   winSmall  a win under 10x is drawn, once per board
+ *   winBig    any board of 10x and more
+ *   shoot / reshoot   the survivors on the board fire (reshoot when a sticky W in the row climbs)
+ *   dawn      the last free spin's sunrise
  */
-export type CastCue = 'idle' | 'enter' | 'watch' | 'watchEnd' | 'winSmall' | 'winBig' | 'sigh' | 'skill';
+export type CastCue = 'idle' | 'enter' | 'watch' | 'watchEnd' | 'winSmall' | 'winBig' | 'sigh' | 'shoot' | 'reshoot' | 'dawn';
 
-// The reel housing fills 94% of the box height (BOARD_SIZES is 590 tall and
-// BoardFrame draws it at FRAME_SCALE 1.28 → 755 of 800), so a strip along the
-// bottom cannot simply be laid over it. Nor can the board just be pushed up: the
-// game box maps exactly onto the canvas, so anything past the top edge is
-// clipped rather than spilling into the background. It is scaled down instead,
-// and lifted by half of what the strip took so it stays centred in what is left.
-//
-// Measured rather than guessed: at 0.96 the housing landed within 2px of both
-// the canvas top and the strip — visually fine but no margin at all, and a
-// different viewport aspect would have pushed it under. Now that the strip is a
-// framed panel rather than a flat band it is taller, and the board gives up a
-// little more again. Raising this is what to try first if the board ever needs
-// to be bigger; the housing bottom against uiTheme.barHeight is the limit.
-//
-// 2026-08-11, 0.89 → 1.12. The paragraph above reasons about the housing *box*,
-// which is the wrong quantity: the box is mostly transparent margin. What the
-// player sees is the ink, and every limit below is measured against that.
-//
-//   housing box  = BOARD_SIZES * shrink * BoardFrame's FRAME_SCALE (1.28)
-//   visible ink  = housing box * 0.938   (frame_edge.png's alpha bbox fills
-//                  0.938 of its 1280 square — GoBananas' fills 0.970, so the two
-//                  games' shrink values are NOT comparable as raw numbers)
-//   board centre = (711, 330);  available height = 800 - uiTheme.barHeight = 660
-//
-// Two things bind, and the vertical one is the looser of the two:
-//
-//   BOTTOM  ink reaches the bet bar at shrink 1.16.
-//   LEFT    Buy Bonus is pinned at railWidth/2 = x 200 and drawn UI_BASE_SIZE
-//           (150) * uiTheme.buyBonusRailScale wide, with buybonus_plate.png
-//           filling 0.981 of its square. At the shared default scale 2.4 that
-//           plate ends at x 376, while the board's ink edge is 711 - 354.2 *
-//           shrink — x 397 at 0.89. Twenty pixels. THAT is what pinned the board
-//           at 0.89, not the bet bar, and it is why 0.94 (tried earlier the same
-//           day) was already 1px inside the plate.
-//
-// buyBonusRailScale is therefore 1.35 in uiTheme.ts, ending the plate at x 299.
-//
-// Sized against GoBananas, the only in-repo reference that matters here: it
-// fills 98.8% of its available height, with 4px top and bottom. 1.12 fills 96.2%
-// with 13px, and holds 15px off Buy Bonus. 1.16 would reach 99.6% but leaves 1px
-// on all three limits, which is not a margin. So 1.12 is the last value with
-// somewhere to fall.
-//
-// Cell size runs 105px at 0.89 -> 132px at 1.12, +58% in area. GoBananas' cells
-// are 105px, but it is 5x5 against this game's 5x4 — filling the same height
-// with one fewer row necessarily means bigger cells, so 132 vs 105 is the
-// expected result of matching it, not an overshoot.
-//
-// Moving the board means re-checking all three together: bar below, Buy Bonus
-// left, and FreeSpinCounter — which tracks the housing width in
-// FreeSpinCounter.svelte precisely so it cannot be forgotten again.
-//
-// None of this removes the left/right whitespace, and nothing can. The board is
-// 5x4 inside a 1.78 box, so it is height-bound and can never fill the width.
-// Content *beside* the reels is what fills that — the backgrounds' edge
-// subjects — not a bigger board.
 const BOARD_SHRINK = 1.12;
 
 // ── portrait: fit the housing between the top strip and the WIN plate ──────
@@ -264,28 +246,16 @@ const BOARD_SHRINK = 1.12;
 // moved up first, and shrunk only by what does not fit, but never below the
 // width at which a side band would open (Cast.svelte's 15% test). 390x844 is
 // unchanged (it already fits); 425x812 shrinks ~5%; 320x568 ~19% — there the
-// strip stays too thin for logo + cast, and the free-game HUD takes it as one
-// row instead (hudLayout.portraitCompactStrip). The same size in both games,
+// strip stays too thin for logo + cast. The same size in both games,
 // so the feature still opens at the base game's board size.
 const HOUSING_INK = FRAME_INK_H;
-/**
- * Landscape (Stone 2026-11-15, "look at Wild Alchemy: board, bar and figure"):
- * the board is centred like the sibling's, so the bet bar (centred on the
- * screen) stands right under it, and the side character gets the band from the
- * frame's right edge to the screen's. This board is wide (5 reels of 1.5:1), so
- * its ink width is capped at BOARD_MAX_W of the screen: each side band keeps
- * ~21 % of the width, enough for a figure about half the screen tall, like the
- * sibling's. A board that the cap made
- * shorter than the free height stands just above the bar (BOARD_BAR_GAP), as
- * the sibling's does, not floating in the middle (it was left of centre with a
- * 28 % share before).
- */
 const BOARD_MAX_W = 0.58; // 2026-11-15: 0.66 left the figure too small (Stone); 0.58 gives ~0.5 of the screen's height, like the sibling's
 /** canvas fraction kept between the frame's bottom and the bar's top (the sibling's board almost stands on its bar) */
 const BOARD_BAR_GAP = 0.025;
 /** LayoutPortrait: WIN plate centre above the standard floor, its half-height (std units). */
-const PORTRAIT_WIN_Y = 670;
-const PORTRAIT_WIN_HALF = 56;
+// bar v5 upright: the tiles' top edge (floor 50 + up 122 + tile 226) and the menu square over the buy tile (96 + 18)
+const PORTRAIT_WIN_Y = 512;
+const PORTRAIT_WIN_HALF = 10;
 /** canvas px between the housing ink and the WIN plate */
 const PORTRAIT_WIN_GAP = 8;
 /** cornerLogo: the clock line + gap above the strip; the strip's minimum height */
@@ -325,15 +295,9 @@ const portraitFit = (y: number, scale: number) => {
 	return { y: toMainY(centre), scale: scale * k };
 };
 
-// ── landscape: the whole housing on screen, above the bar ────────────────
-//
-// BOARD_SHRINK (1.12) was set for a 5x4 board. The 6x6 housing at that size is
-// taller than a 16:9 screen minus the bar: at 1920x1080 its ink ran from y -51
-// to 945, so the frame's top edge was off the screen and bar v3 had to shrink to
-// 0.61x to clear the bottom (Dragon Tide's bar is full size). So in landscape the
-// housing is kept between a small top margin and the bar's strip — moved first,
-// shrunk only by what does not fit. 16:10 and 4:3 already fit and do not change.
 const LANDSCAPE_TOP_MARGIN = 6;
+/** bar v5 keeps the bottom centre almost clear (only WIN): the board may stand lower than the tiles' tops */
+const BAR_OVERLAP = 0.72;
 
 const landscapeFit = (y: number, scale: number) => {
 	if (stateLayoutDerived.layoutType() === 'portrait') return { y, scale };
@@ -341,7 +305,7 @@ const landscapeFit = (y: number, scale: number) => {
 	const main = stateLayoutDerived.mainLayout();
 	// the bar stands on the screen's bottom edge in the standard box
 	const stdScale = Math.min(canvas.width / 1920, canvas.height / 1080);
-	const bottomLimit = canvas.height - uiTheme.barHeight * barBoost(canvas) * stdScale;
+	const bottomLimit = canvas.height - uiTheme.barHeight * BAR_OVERLAP * stdScale;
 	const topLimit = LANDSCAPE_TOP_MARGIN * stdScale;
 	const toMainY = (c: number) => (c - main.y) / main.scale + main.height * main.anchor;
 	const half = (BOARD_SIZES.height * scale * HOUSING_INK * main.scale) / 2;
@@ -370,8 +334,14 @@ const boardLayout = () => {
 	const artPixel = 3.5 * fit.scale * layout.scale;
 	const whole = Math.floor(artPixel);
 	const scale = whole > 0 && whole / artPixel >= 0.8 ? whole / (3.5 * layout.scale) : fit.scale;
+	let x = layout.width * (stateLayoutDerived.layoutType() === 'portrait' ? 0.5 : 0.54);
+	if (stateLayoutDerived.layoutType() !== 'portrait' && barFootprint.right > 0) {
+		// small windows: the spin tile keeps its touch size, so the cells step left of it
+		const tile = (barFootprint.right - 4 - layout.x) / layout.scale + layout.width * layout.anchor;
+		x = Math.max(layout.width * 0.49, Math.min(x, tile - (BOARD_SIZES.width * scale) / 2));
+	}
 	return {
-		x: layout.width * (stateLayoutDerived.layoutType() === 'portrait' ? 0.5 : 0.46),
+		x,
 		y: fit.y,
 		scale,
 		anchor: { x: 0.5, y: 0.5 },
@@ -384,6 +354,12 @@ const boardLayout = () => {
 export const housingInkRight = () => {
 	const b = boardLayout();
 	return b.x + (BOARD_SIZES.width * b.scale * FRAME_INK_W) / 2;
+};
+
+/** MainContainer x of the frame's left ink edge (the crew's band ends here). */
+export const housingInkLeft = () => {
+	const b = boardLayout();
+	return b.x - (BOARD_SIZES.width * b.scale * FRAME_INK_W) / 2;
 };
 
 /** MainContainer y of the frame's bottom ink edge (Cast.svelte: the figure may pass behind the frame above it). */
@@ -452,11 +428,6 @@ if (typeof window !== 'undefined' && /[?&]hmdebug=1(&|$)/.test(window.location.s
 			// motion blur's vertical stretch, which is still decaying at that
 			// moment and pulls the aspect ratio the other way.
 			symbolState: reel.reelState.symbols[1]?.symbolState,
-			// What this reel is showing. Added while checking that a teasing reel
-			// scrolls the ordinary strip: the question "is there a scatter on the
-			// reels that already stopped" cannot be answered from a screenshot of a
-			// board mid-spin, and reading it off the rendered sprites means reading
-			// motion-blurred art. Names only, and only under ?hmdebug=1.
 			names: reel.reelState.symbols.map((symbol) => symbol.rawSymbol?.name),
 		}));
 
@@ -476,6 +447,13 @@ if (typeof window !== 'undefined' && /[?&]hmdebug=1(&|$)/.test(window.location.s
 		dimmedBy: stateGame.winningCells.length,
 		anticipation: [...stateGame.anticipation],
 	});
+
+	// The scene behind the board on demand (QA): ('basegame' | 'freegame', 'FG' | 'SFG' | 'MFG', dawn)
+	(window as unknown as { __HM_SCENE__: (game: GameType, bonus?: 'FG' | 'SFG' | 'MFG', dawn?: boolean) => void }).__HM_SCENE__ = (game, bonus, dawn = false) => {
+		stateGame.gameType = game;
+		stateGame.bonusType = bonus ?? null;
+		stateGame.dawnBroke = dawn;
+	};
 
 	// Bet mode, settable — the same argument as __HM_TURBO__ below: the buy menu
 	// is a Pixi overlay, and "a bought round must not tease" cannot be checked

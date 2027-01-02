@@ -1,12 +1,5 @@
 <script lang="ts">
 	import { UI_COLORS } from '../game/palette';
-	/**
-	 * The top-left clock + game name, in this game's ink.
-	 *
-	 * Same layout as the shared UiGameName (components-ui-pixi), whose fill is a
-	 * hard-coded WHITE: on Wild Alchemy's parchment backdrop white type all but
-	 * vanished. Kept in the app so the shared package stays untouched.
-	 */
 	import { SvelteDate } from 'svelte/reactivity';
 	import { Container, Text, REM } from 'pixi-svelte';
 	import { uiTheme } from 'components-ui-pixi';
@@ -18,7 +11,7 @@
 	const props: Props = $props();
 
 	/** dark-brown ink of the plates' outlines; a paper-tone edge keeps it legible over a darker patch */
-	const INK = 0x3b2414;
+	const INK = 0x1c0618;
 	const PAPER_EDGE = UI_COLORS.paper;
 
 	const reactiveDate = new SvelteDate();

@@ -7,7 +7,7 @@ type Terms = ReturnType<typeof getSocialTerms>;
 
 /**
  * Zombie Siege's own sentences for the rules page, the pay table and the feature cards, in every UI language
- * (rewritten 2026-12-18 for survivors, zombies, sticky WILD and dawn; was Hero Squad's). Every figure is a
+ * (rewritten 2026-12-18 for survivors, zombies, sticky WILD and dawn). Every figure is a
  * {placeholder} filled from the math's figures below, featureTextVars and modeText.ts MODE_FIGURES. Feature
  * names (FEATURE_NAMES), WILD and Scatter stay the same in every language as on the board.
  *
@@ -22,7 +22,7 @@ export type GameText = {
 	sections: readonly RulesSection[];
 	/** the Scatter line (pay table and intro card) */
 	scatter: (n?: number) => string;
-	/** one line per buy card: HOLD TILL DAWN, BACKUP ARRIVES, FULL COUNTERATTACK */
+	/** one line per buy card: HOLD TILL DAWN, BACKUP ARRIVES, ALL-OUT ASSAULT */
 	tiers: readonly [string, string, string];
 	/** how many spins the feature can have */
 	limits: string;
@@ -45,7 +45,7 @@ const ZOMBIE = {
 };
 
 type SymbolKey = 'H1' | 'H2' | 'H3' | 'H4' | 'L1' | 'L2' | 'L3' | 'L4' | 'SV' | 'Z' | 'S';
-// SPEC §2 (draft until the art lands): shotgun, first-aid kit, canned food, walkie-talkie; the lows are four
+// SPEC §2 (final art): shotgun, first-aid kit, canned food, walkie-talkie; the lows are four
 // supermarket goods (soda, cereal, batteries, duct tape); S is the rooftop flare.
 const SYMBOL_NAMES: Record<RulesLang, Record<SymbolKey, string>> = {
 	en: { H1: 'Shotgun', H2: 'First-Aid Kit', H3: 'Canned Food', H4: 'Walkie-Talkie', L1: 'Soda', L2: 'Cereal', L3: 'Batteries', L4: 'Duct Tape', SV: 'Survivor', Z: 'Zombie', S: 'Flare — Scatter' },

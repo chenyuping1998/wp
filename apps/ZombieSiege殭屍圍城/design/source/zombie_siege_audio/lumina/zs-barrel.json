@@ -1,0 +1,24 @@
+{
+ "pass": true,
+ "id": "zs-barrel",
+ "format": "wav",
+ "masterSha256": "88460794b257d5a192fda9956b1dc6f9116dd2bbee66b39d16fb14e50d5d6481",
+ "sha256": "88460794b257d5a192fda9956b1dc6f9116dd2bbee66b39d16fb14e50d5d6481",
+ "variants": 4,
+ "credits": [
+  {
+   "title": "Two close range shots.wav",
+   "author": "moosegravy",
+   "url": "https://freesound.org/people/moosegravy/sounds/435405/",
+   "license": "CC0-1.0",
+   "verifiedOn": "2026-11-21"
+  },
+  {
+   "title": "Rifle Gun Shot AK47. close recording in a shooting range.",
+   "author": "felix.blume",
+   "url": "https://freesound.org/people/felix.blume/sounds/136399/",
+   "license": "CC0-1.0",
+   "verifiedOn": "2026-11-21"
+  }
+ ]
+}

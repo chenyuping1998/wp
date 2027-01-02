@@ -58,7 +58,7 @@ export const FEATURE_BUYS: FeatureBuy[] = [
 
 /**
  * The active modes (12-18, user: 低倍數的激活): switched on from the feature menu and kept on, spin after
- * spin, until switched off (type 'activate'; KO Arcade / Fjord Saga's pattern).
+ * spin, until switched off (type 'activate'; Fjord Saga's pattern).
  */
 export type ActiveKey = 'alarm' | 'rescue';
 export type ActiveMode = {
@@ -159,7 +159,7 @@ const buildBuy = (buy: FeatureBuy): BetModeData => {
 	};
 };
 
-export const BOUNTY_BLADE_BET_MODE_META: Record<string, BetModeData> = {
+export const BET_MODE_META: Record<string, BetModeData> = {
 	BASE: {
 		mode: 'BASE',
 		costMultiplier: config.betModes.base.cost,

@@ -1,0 +1,45 @@
+{
+ "pass": true,
+ "id": "zs-cinder",
+ "format": "wav",
+ "masterSha256": "631c006bb9fdea4a0e2c3c0e64a72cbde412ce4b35b086d5979efd321161a5ee",
+ "sha256": "631c006bb9fdea4a0e2c3c0e64a72cbde412ce4b35b086d5979efd321161a5ee",
+ "variants": 4,
+ "credits": [
+  {
+   "title": "TELV 152 Burlap Bag Rustles.mp3",
+   "author": "mf_gloom",
+   "url": "https://freesound.org/people/mf_gloom/sounds/517849/",
+   "license": "CC0-1.0",
+   "verifiedOn": "2026-11-21"
+  },
+  {
+   "title": "Thunderclap",
+   "author": "Fission9",
+   "url": "https://freesound.org/people/Fission9/sounds/534023/",
+   "license": "CC0-1.0",
+   "verifiedOn": "2026-11-21"
+  },
+  {
+   "title": "Bonfire CU with hiss.aif",
+   "author": "surrey_film",
+   "url": "https://freesound.org/people/surrey_film/sounds/86342/",
+   "license": "CC0-1.0",
+   "verifiedOn": "2026-11-21"
+  },
+  {
+   "title": "Firecracker Explosion",
+   "author": "unfa",
+   "url": "https://freesound.org/people/unfa/sounds/609588/",
+   "license": "CC0-1.0",
+   "verifiedOn": "2026-11-21"
+  },
+  {
+   "title": "Footsteps_Mountain_Boots_Gravel_Mono.wav",
+   "author": "Nox_Sound",
+   "url": "https://freesound.org/people/Nox_Sound/sounds/556002/",
+   "license": "CC0-1.0",
+   "verifiedOn": "2026-11-21"
+  }
+ ]
+}

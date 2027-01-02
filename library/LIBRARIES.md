@@ -29,9 +29,11 @@
 - **做法**：挑貼圖 → 轉成白底透明（卡通款要先切成兩三階上色，寫實柔光直接蓋會像煙或灰雨）→ 在 pixi 用 Sprite／FxSheet 照範例的動作重做，或在 Blender 烘成圖集。範例的 `.efkproj` 可以讀，用來參考時長、縮放曲線、用了哪張貼圖。
 - **已用過**（記在各款 `design/CREDITS_EFFEKSEER.md`）：
   - 塗鴉猴：NextSoft `Shock_wave001`（放射集中線）、AndrewFM `actionlines`（轉輪速度線）
-  - 夜博物館：NextSoft `MagicCircle1`、`Shock_wave_ring001`，Pierre `Glass`（金箔）、Pierre02 `Line1`（轉輪光痕）
+  - 夜博物館：NextSoft `MagicCircle1`、`Shock_wave_ring001`，Pierre `Glass`（金箔）、Pierre02 `Line1`（轉輪光痕）；百搭轉換（2026-12-25）用 Pierre01 `Burst_1`／`Burst_2`（光柱）、Pierre02 `Line3`／`Line4`／`Line5`（反光紋）、NextSoft `LazerMain01`（光束流光）、Pierre02 `Feather`（金箔捲片）
   - 維京：NextSoft `Icicle001`、`Thunder10`、`Crystal001`，Pierre02 `Line_2`（風線）、Pierre01 `Fire`（卡通火舌）
   - 飛碟：NextSoft `Sonic_wave_ring005`（繞圓成中獎電波環）、AndrewFM `Shock_wave_ring002`（繞圓成落地衝擊環）；另用自家 neon 連線風格（`build_saucer_winsignal.py`）
+  - 爵士猴：Pierre01 `Splash`（墨漬）、NextSoft `Line02`（聲波），切成平塗印刷墨色（`build_swing_ink.py`）
+  - 玉茗茶樓：AndrewFM `Wind01`（筆刷圓相，切成 8 格逐筆畫出）、Pierre01 `Smoke`（蒸氣雲形，邊緣改成雲頭捲），平塗墨線（`build_tea_fx.py`）
 - **陷阱**：Pierre01 `Wind.png` 是旋渦不是風；LA 格式的圖亮度在 L、透明在 A，要相乘。
 
 ### Ink Studio（`wp/library/ink-studio/`，2026-11-27 拉）

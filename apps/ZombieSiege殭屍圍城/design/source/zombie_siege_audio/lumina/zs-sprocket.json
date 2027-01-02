@@ -1,0 +1,24 @@
+{
+ "pass": true,
+ "id": "zs-sprocket",
+ "format": "wav",
+ "masterSha256": "d4e23e4fdd215f660dce08c56e9f4f3a140b0df6e796e4bb03c4406fcb829659",
+ "sha256": "d4e23e4fdd215f660dce08c56e9f4f3a140b0df6e796e4bb03c4406fcb829659",
+ "variants": 4,
+ "credits": [
+  {
+   "title": "Tank Tread",
+   "author": "77Pacer",
+   "url": "https://freesound.org/people/77Pacer/sounds/425271/",
+   "license": "CC0-1.0",
+   "verifiedOn": "2026-11-21"
+  },
+  {
+   "title": "Big Metal Chain",
+   "author": "qubodup",
+   "url": "https://freesound.org/people/qubodup/sounds/199282/",
+   "license": "CC0-1.0",
+   "verifiedOn": "2026-11-21"
+  }
+ ]
+}

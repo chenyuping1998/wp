@@ -1,51 +1,3 @@
-/**
- * What the two CHARACTERS do when nothing is happening.
- *
- * `idleBreathe.ts` already gives every symbol on a settled board a ~1% breath.
- * That is ambient, deliberately identical across the board, and it is the right
- * thing for a letter or a boombox. It is not what makes a person look alive.
- *
- * The method here is lifted from Hacksaw's *Miami Mayhem* (1824/1.23.2), whose
- * five background characters sway continuously without ever reading as a loop.
- * The numbers below are theirs, measured off their spine skeletons; the art and
- * the skeletons are theirs and are NOT used — the pack's own note says so, and
- * this file implements the method on our own rigged parts.
- *
- * Four rules, in the order they matter:
- *
- *   1. LOOP LENGTHS MUST NOT MATCH. Their five characters run 3.33 / 5 / 6.67 /
- *      8 / 8 seconds, chosen so all five realign only every 40s. Ours are 8s and
- *      5s: the guy and the blonde return to the same relative pose once every
- *      40 seconds, so a board holding both never shows the same pair twice in a
- *      session anyone sits through. This is the cheapest of the four and the one
- *      that does the most.
- *
- *   2. THE BODY BARELY MOVES; THE APPENDAGES CARRY IT. Their bodies rotate
- *      1-3.3 degrees while hair reaches 27.5, a beard 13.9, cigar smoke 25.9 —
- *      a 4x to 8x spread. A body that moves as much as its hair reads as a
- *      person swaying, which is worse than a person standing still.
- *
- *   3. FOLLOW-THROUGH: EACH LINK ~2x ITS PARENT, AND LATER. Their beard is
- *      6.9 degrees at the jaw and 13.9 at the tip, with the tip lagging. That
- *      lag is the whole illusion of mass — hair does not move WITH a head, it
- *      is dragged by it.
- *
- *   4. ONE IRREGULAR JITTER PER LOOP. In their 8s green_guy loop, one 0.83s
- *      window carries five unevenly spaced keys of +-0.5 degrees, and nothing
- *      else in the loop is like it. Their note calls this the most worthwhile
- *      trick and it is nearly free: a regular loop is recognised as a loop after
- *      about two passes, and one asymmetric hiccup stops that from happening.
- *
- * Their breathing bone is also worth copying exactly: it translates AND scales
- * vertically on the same period, because translation alone reads as the whole
- * figure floating rather than as a chest filling.
- *
- * ── Why this file imports nothing ────────────────────────────────────────────
- *
- * Same rule as symbolWinMotion.ts, symbolLandMotion.ts and symbolParts.ts: the
- * gate (design/check_idle_sway.mjs) loads this table in plain node, and node ESM
- * cannot resolve an extensionless relative import.
- */
 
 const DEG = Math.PI / 180;
 
@@ -240,31 +192,6 @@ export const swayFrame = (rig: SwayRig, partName: string, t: number): SwayFrame 
 	};
 };
 
-/**
- * ── The cast standing beside the board ──────────────────────────────────────
- *
- * Same method, one layer.
- *
- * The two figures beside the board are a single flat cut-out each (split out of
- * the store tile by design/build_cast_figures.py), so rules 2 and 3 — the body
- * barely moves, appendages carry it, each link doubles — have nothing to act on:
- * there is no hair layer to lag behind a head that is welded to the torso.
- *
- * That is not a reason to move the body more. It is a reason to move it LESS and
- * lean entirely on the two rules that survive: loops that do not match, and one
- * irregular hiccup per loop. A flat figure rotating 1.3 degrees while breathing
- * reads as a person standing; the same figure rotating 5 reads as a cardboard
- * cut-out being waved.
- *
- * Loop lengths are chosen against the SYMBOLS' as well as against each other —
- * 8000 / 5000 / 6500 / 4000 share a common multiple of 520 seconds, which is the
- * whole idle clock. Nothing on screen repeats its relationship to anything else
- * inside any session.
- *
- * When the rigged art lands (docs/art-prompts-hot-miami-parts.md section 14)
- * these become full SwayRigs with a legs/torso/head/hair/hair_tip chain and this
- * block goes away.
- */
 export type CastSway = {
 	loopMs: number;
 	rotationDeg: number;

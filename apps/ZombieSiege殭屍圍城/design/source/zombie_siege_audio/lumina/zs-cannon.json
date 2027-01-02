@@ -1,0 +1,24 @@
+{
+ "pass": true,
+ "id": "zs-cannon",
+ "format": "wav",
+ "masterSha256": "746adcc48c61dd479cd41af542c295a66e9eddf8131a4e8e7d9dc89e73adc4b2",
+ "sha256": "746adcc48c61dd479cd41af542c295a66e9eddf8131a4e8e7d9dc89e73adc4b2",
+ "variants": 4,
+ "credits": [
+  {
+   "title": "Firecracker Explosion",
+   "author": "unfa",
+   "url": "https://freesound.org/people/unfa/sounds/609588/",
+   "license": "CC0-1.0",
+   "verifiedOn": "2026-11-21"
+  },
+  {
+   "title": "Scrap metal dropping / crashing",
+   "author": "SamsterBirdies",
+   "url": "https://freesound.org/people/SamsterBirdies/sounds/587443/",
+   "license": "CC0-1.0",
+   "verifiedOn": "2026-11-21"
+  }
+ ]
+}

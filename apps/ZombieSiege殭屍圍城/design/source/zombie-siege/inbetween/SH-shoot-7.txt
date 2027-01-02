@@ -1,0 +1,8 @@
+IMAGE EDIT, keep the image size. The image is four equal panels, 2 columns x 2 rows, read left to right, top row first. Panel 1 (top left) and panel 4 (bottom right) are two key frames of one pixel-art animation; do not change a single pixel of them. Draw ONLY the two empty panels: panel 2 (top right) is the pose at one third of the way from panel 1 to panel 4, panel 3 (bottom left) is the pose at two thirds of the way.
+
+First key: blows across the tip of the barrel, eyebrow up.
+Last key: the relaxed standing pose.
+
+Character: a stocky retired sheriff in his sixties, side view facing RIGHT. A wide tan cowboy hat, white hair, a huge white walrus moustache, heavy half-closed eyes, a brown vest with a gold star over a cream shirt with rolled sleeves, blue jeans, a big gold buckle, brown boots, one oversized toy-like revolver.
+
+Same design, same scale, same pixel grid as the keys (every art pixel is a 6x6 block of image pixels), the same colours only, the same dark outline. The in-between must sit between the two keys, never beyond either of them. Every prop that is in both keys is also in the in-between, exactly once. Feet on the same ground line as the keys unless both keys leave the ground. Let the hat brim and the ends of the moustache trail a little behind the body. The orange rim light stays only on the right-hand edges. No motion lines, no blur, no glow, no sparkles, no muzzle flash, no effects, no text. The background stays flat pure green #00ff00.

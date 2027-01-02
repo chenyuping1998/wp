@@ -1,0 +1,8 @@
+IMAGE EDIT of the attached input sheet, keep the image size.
+
+The sheet is a grid of 3 rows x 4 cells on a flat pure magenta #ff00ff background, read left to right, top row first. Every cell shows the same finished pixel-art game symbol, the resting frame of a short looping idle, with empty room around it. Each art pixel is exactly 6x6 image pixels: keep that grid and the palette.
+Redraw each cell as one frame of the idle, like neighbouring frames of a hand-drawn pixel animation: the object MOVES as described, by whole art pixels. Same design in every cell: same parts, same size, same outline, same colours. Parts a cell does not mention stay exactly as in the input, pixel for pixel. The flat cut at the bottom edge never moves up or down.
+Cell 1: unchanged, the resting image. Cell 2: the head leans 1 art pixel to the left. Cell 3: the head leans 2 pixels to the left, the hands 1 pixel lower. Cell 4: the hands 2 pixels lower. Cell 5: the mouth 1 pixel wider open. Cell 6: the head back in the middle. Cell 7: the head 1 pixel to the right, the left hand 2 pixels up. Cell 8: the head 2 pixels right, the fingers curl. Cell 9: the pupils roll up. Cell 10: the pupils roll down in different directions. Cell 11: the hair tuft bends 2 pixels. Cell 12: unchanged, the resting image.
+No new parts, no sparkles, stars, glow, rays, motion lines or trails, no text, borders or shadows. Nothing leaves its cell. The background stays one flat colour everywhere.
+
+Object: the office zombie with brown tufted hair, orange lanyard and teal vest.

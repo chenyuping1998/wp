@@ -1,0 +1,17 @@
+{
+ "pass": true,
+ "id": "zs-horn",
+ "format": "wav",
+ "masterSha256": "1bfcd7ed92787b5d22ca9a15d9e28e36d596e0f126a9b3d72741e7266c698b74",
+ "sha256": "1bfcd7ed92787b5d22ca9a15d9e28e36d596e0f126a9b3d72741e7266c698b74",
+ "variants": 4,
+ "credits": [
+  {
+   "title": "Car Horn.wav",
+   "author": "DuranBurrus",
+   "url": "https://freesound.org/people/DuranBurrus/sounds/547667/",
+   "license": "CC0-1.0",
+   "verifiedOn": "2026-11-21"
+  }
+ ]
+}

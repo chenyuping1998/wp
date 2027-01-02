@@ -1,0 +1,93 @@
+[
+  {
+    "output_filename": "crew_pick_sheriff.wav",
+    "source": "OpenAI Sound, original generated nonverbal one-shot",
+    "source_take": "sheriff.wav",
+    "cue_index": 1,
+    "sha256": "6e442f010c0a571f4f2aa1c059f75c820781994eeeff91d9dbcc0fd93f85b890"
+  },
+  {
+    "output_filename": "crew_cheer_sheriff.wav",
+    "source": "OpenAI Sound, original generated nonverbal one-shot",
+    "source_take": "sheriff.wav",
+    "cue_index": 2,
+    "sha256": "809954769758a02dfea3f449d8edec067a1800100a8cdc5f543ffd05cd317d02"
+  },
+  {
+    "output_filename": "crew_sigh.wav",
+    "source": "OpenAI Sound, original generated nonverbal one-shot",
+    "source_take": "sheriff.wav",
+    "cue_index": 3,
+    "sha256": "fc8d1bbe8f5309128d8cc24c780f73b3c271fb97d5aa1e1a938baf3ef3c54bfd"
+  },
+  {
+    "output_filename": "crew_pick_cheer.wav",
+    "source": "OpenAI Sound, original generated nonverbal one-shot",
+    "source_take": "cheer.wav",
+    "cue_index": 1,
+    "sha256": "b5f372cf3839ce05cea7365a2c8774af7d4e9633338784061b4e9c7cc0b8c764"
+  },
+  {
+    "output_filename": "crew_cheer_cheer.wav",
+    "source": "OpenAI Sound, original generated nonverbal one-shot",
+    "source_take": "cheer.wav",
+    "cue_index": 2,
+    "sha256": "72f84b67b82815cfbc2dbf4ade0d0c5e9f32efb7233a8793b78773261a9e0ea7"
+  },
+  {
+    "output_filename": "crew_sigh_cheer.wav",
+    "source": "OpenAI Sound, original generated nonverbal one-shot",
+    "source_take": "cheer.wav",
+    "cue_index": 3,
+    "sha256": "33eaaa4417e33e353e68b7a000ac52699ded9ccc218dbe20e2f621ef3875be5e"
+  },
+  {
+    "output_filename": "crew_pick_courier.wav",
+    "source": "OpenAI Sound, original generated nonverbal one-shot",
+    "source_take": "courier.wav",
+    "cue_index": 1,
+    "sha256": "311f93d9831d6e8712363e3794ad289857846a22143858e26b8c283191a4fb9e"
+  },
+  {
+    "output_filename": "crew_cheer_courier.wav",
+    "source": "OpenAI Sound, original generated nonverbal one-shot",
+    "source_take": "courier.wav",
+    "cue_index": 2,
+    "sha256": "5d9fe6c7b92079fe805a31c644546c191c0eed8cee970e8d151d4a5916161565"
+  },
+  {
+    "output_filename": "crew_sigh_courier.wav",
+    "source": "OpenAI Sound, original generated nonverbal one-shot",
+    "source_take": "courier.wav",
+    "cue_index": 3,
+    "sha256": "d0ae6e444aee4dd262fbedd31d64b9abbbd52c25025d17934400b11b5073ba15"
+  },
+  {
+    "output_filename": "zombie_moan.wav",
+    "source": "OpenAI Sound, original generated nonverbal one-shot",
+    "source_take": "zombies.wav",
+    "cue_index": 1,
+    "sha256": "6361a7bee582c66ec1ec2da67f20fc769a05eea2050568aa7954a3c9bd485081"
+  },
+  {
+    "output_filename": "zombie_moan_clerk.wav",
+    "source": "OpenAI Sound, original generated nonverbal one-shot",
+    "source_take": "zombies.wav",
+    "cue_index": 2,
+    "sha256": "cd76aab0edc1e044da36ed95fb5d51dafaf3c6a39735bab6c385f0b5b048ccdd"
+  },
+  {
+    "output_filename": "zombie_moan_jogger.wav",
+    "source": "OpenAI Sound, original generated nonverbal one-shot",
+    "source_take": "zombies.wav",
+    "cue_index": 3,
+    "sha256": "3453451566e18704b8e2f010dad39929de47d88c628e91a234b50cd50f0d5c89"
+  },
+  {
+    "output_filename": "zombie_hit.wav",
+    "source": "OpenAI Sound, original generated nonverbal one-shot",
+    "source_take": "zombies.wav",
+    "cue_index": 4,
+    "sha256": "a4d892c1e90a640848acf4e82b5bfc98e78ad765fa6f8dae2d62d89bbc620f28"
+  }
+]

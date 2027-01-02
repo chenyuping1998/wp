@@ -1,0 +1,9 @@
+IMAGE EDIT of the attached input sheet, keep the image size.
+
+The sheet is 2 rows x 4 cells, read left to right, top row first: neighbouring frames of one pixel-art animation. Cells 1 are locked: do not change a single pixel of them. Change ONLY cells 2, 3, 4, 5, 6, 7, 8.
+
+In every one of those cells both eyes are big plain white circles, each with one clear dark X, five art pixels wide, made of single-pixel diagonal lines. Never half shut, never pupils. The hair, mouth, tongue, arms and body stay exactly as they are.
+
+Object: the jogger zombie with ginger hair, plain blue headband and orange headphones, cut off flat at the chest.
+
+Same scale and same pixel grid (every art pixel is a 8x8 block of image pixels), same colours, same dark outline. No motion lines, no blur, no glow, no sparkles, no effects, no text. The background stays flat pure magenta #ff00ff.

@@ -11,7 +11,11 @@
 		| { type: 'zombieSticky'; sticky: BookStickyWild[] }
 		/** a new board: the base game's one-spin W plates go, sticky ones stay */
 		| { type: 'zombieSpinEnd' }
-		| { type: 'zombieClear' };
+		| { type: 'zombieClear' }
+		/** the helicopter or the tank brings the sticky W a richer feature starts with */
+		| { type: 'zombieArrive'; by: 'heli' | 'tank'; sticky: BookStickyWild[]; onCell: (position: Position) => void }
+		/** a zombie standing in the way of a line shrugs */
+		| { type: 'zombieBlock'; cell: Position };
 </script>
 
 <script lang="ts">
@@ -29,6 +33,8 @@
 		zombieSticky: ({ sticky }) => api?.setSticky(sticky),
 		zombieSpinEnd: () => api?.spinEnd(),
 		zombieClear: () => api?.clear(),
+		zombieArrive: ({ by, sticky, onCell }) => api?.arrive(by, sticky, onCell),
+		zombieBlock: ({ cell }) => void api?.block(cell),
 	});
 </script>
 

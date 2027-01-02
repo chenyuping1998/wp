@@ -3,6 +3,8 @@
 	import { zIndex } from 'constants-shared/zIndex';
 	import { stateModal, stateUrlDerived } from 'state-shared';
 
+	import { BAR_FONT } from '../../game/fonts';
+	import { GLASS_BAR } from '../../game/glassBar';
 	import { gameText } from '../../game/i18nText';
 
 	/**
@@ -37,7 +39,7 @@
 
 {#if stateModal.modal?.name === 'error'}
 	<Popup zIndex={zIndex.modal + 40} persistent onclose={() => (stateModal.modal = null)}>
-		<div class="bb-error" role="alertdialog" aria-labelledby="bb-error-title" dir={rtl}>
+		<div class="bb-error" role="alertdialog" aria-labelledby="bb-error-title" dir={rtl} style:--accent={GLASS_BAR.accent} style:--panel={GLASS_BAR.panel} style:--bar-font={BAR_FONT}>
 			{#if rgs}
 				<p id="bb-error-title" class="lead">{gameText('errorServer')}</p>
 				<p class="code">{rgs.code}{rgs.message ? ` · ${rgs.message}` : ''}</p>
@@ -54,79 +56,82 @@
 	.bb-error {
 		position: relative;
 		z-index: 100;
-		width: min(92vw, 26rem);
+		width: min(92vw, 420px);
 		max-height: 92vh;
 		overflow-y: auto;
 		box-sizing: border-box;
-		padding: 0.6rem 0.8rem;
-		/* stepped slate plate (game/pixelFrames.ts) */
-		border: 24px solid transparent;
-		border-image: var(--hs-px-frame-panel) 32 fill / 24px stretch;
-		image-rendering: pixelated;
-		color: var(--hs-ui-bone);
-		font-family: var(--gb-body-font);
+		padding: 22px 24px;
 		text-align: center;
+		border: 1.8px solid #ffffffb8;
+		border-radius: 20px;
+		background: color-mix(in srgb, var(--panel) 96%, transparent);
+		box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.3), 0 12px 40px rgba(0, 0, 0, 0.55);
+		color: #fff;
+		font-family: var(--bar-font);
+		font-weight: 700;
 	}
 
 	h2 {
-		margin: 0 0 0.6rem;
-		font-family: var(--hs-type-title-font);
-		font-size: 1.25rem;
-		letter-spacing: 0.08em;
-		color: var(--hs-ui-gold-light);
-		text-shadow: 2px 2px 0 var(--hs-ui-ink-deep);
+		margin: 0;
+		font: 800 18px/1.25 var(--bar-font);
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--accent);
+		margin-bottom: 10px;
+	}
+
+	/* Modals.svelte sets the popups' faces with !important */
+	.bb-error h2,
+	.bb-error p,
+	.bb-error .reload {
+		font-family: var(--bar-font) !important;
 	}
 
 	.lead {
 		margin: 0;
-		font-size: 0.95rem;
+		font-size: 16px;
 		line-height: 1.45;
 	}
 
 	.code {
-		margin: 0.6rem 0 0;
-		font-size: 0.72rem;
-		opacity: 0.6;
+		margin: 10px 0 0;
+		font-size: 12px;
+		opacity: 0.65;
 		word-break: break-word;
 	}
 
 	.reload {
-		margin-top: 1rem;
+		margin-top: 16px;
 		min-width: 9rem;
-		padding: 0.1rem 1rem;
-		border: 12px solid transparent;
-		border-image: var(--hs-px-btn-gold) 32 fill / 12px stretch;
-		border-radius: 0;
-		image-rendering: pixelated;
-		background: none;
-		box-shadow: none;
+		padding: 0 1.6rem;
+		height: 48px;
+		border: 0;
+		border-radius: 14px;
+		background: var(--accent);
+		color: #0a0d12;
+		font: 900 17px/1 var(--bar-font);
+		letter-spacing: 0.06em;
 		cursor: pointer;
-		font-family: var(--hs-type-title-font);
-		font-size: 0.9rem;
-		letter-spacing: 0.05em;
-		color: var(--hs-ui-ink-deep);
 
 		&:hover {
-			border-image-source: var(--hs-px-btn-gold-lit);
+			background: #fff;
+		}
+		&:focus-visible {
+			outline: 2px solid #fff;
+			outline-offset: 2px;
 		}
 	}
 
-	@media (max-height: 17rem) {
+	@media (max-height: 300px) {
 		.bb-error {
-			padding: 0.3rem 0.5rem;
-			border-width: 15px;
-			border-image-width: 15px;
-		}
-		h2 {
-			font-size: 1rem;
-			margin-bottom: 0.3rem;
+			padding: 12px 18px;
 		}
 		.lead {
-			font-size: 0.78rem;
+			font-size: 14px;
 		}
 		.reload {
-			margin-top: 0.55rem;
-			padding: 0 0.8rem;
+			margin-top: 8px;
+			height: 40px;
 		}
 	}
 </style>

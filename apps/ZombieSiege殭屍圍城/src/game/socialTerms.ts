@@ -27,6 +27,8 @@ export const getSocialTerms = () => {
 		totalBet: pick('total bet', 'total amount'),
 		// Max win is a multiple of the BASE bet, not of a feature's entry cost —
 		// "total bet" read as the 100x-1000x buy price there (2026-09-27).
+		paylines: pick('paylines', 'playlines'),
+		paylinesUpper: pick('PAYLINES', 'PLAYLINES'),
 		baseBet: pick('base bet', 'base amount'),
 		betLevel: pick('bet level', 'amount level'),
 		betLevels: pick('bet levels', 'amount levels'),
@@ -59,10 +61,6 @@ export const getSocialTerms = () => {
 		),
 		insufficientForMode: pick('Balance too low for this feature.', 'Balance too low for this feature.'),
 
-		// "pay" is restricted in social play just as "bet" is
-		payline: pick('payline', 'playline'),
-		paylines: pick('paylines', 'playlines'),
-		paylinesUpper: pick('PAYLINES', 'PLAYLINES'),
 		// "WIN TABLE", not "PLAY TABLE". This is one of the two terms Stake names
 		// explicitly rather than leaving to the pay→play substitution, and Wild
 		// Party shipped the derived guess, passed its own restricted-word guard on
@@ -94,12 +92,8 @@ export const getSocialTerms = () => {
 			'Winning combinations pay left to right, starting from the leftmost reel on adjacent reels',
 			'Winning combinations start from left to right, on adjacent reels beginning with the leftmost reel',
 		),
-		// "Does not award" next to "Scatters award Free Spins" reads as a
-		// contradiction, so social play states it the other way round.
 		doesNotPay: pick('Does not pay', 'No line win'),
 		doesNotPayAlone: pick('Does not pay on its own', 'No line win on its own'),
-		// Same trap in the Scatter section of the rules, where the sentence
-		// continues "and does not need to land on a payline".
 		noPayOnItsOwn: pick(
 			'It does not pay on its own',
 			'It does not award a line win on its own',

@@ -6,404 +6,354 @@
 </script>
 
 <script lang="ts">
-	import { BaseSprite, Container, Graphics, Sprite, Text, getContextApp } from 'pixi-svelte';
-	import type { Texture } from 'pixi.js';
+	import { onMount } from 'svelte';
+	import { Container, Graphics, Sprite, Text } from 'pixi-svelte';
 	import { MainContainer } from 'components-layout';
+	import type { Graphics as PixiGraphics } from 'pixi.js';
 	import { bookEventAmountToCurrencyString } from 'utils-shared/amount';
 	import { stateBet } from 'state-shared';
 
-	import GoldText from './GoldText.svelte';
-	import WinCoins from './WinCoins.svelte';
+	import FilmBurn from './FilmBurn.svelte';
+	import WinHorde, { FLIGHT, KILLS, SHOT_BEATS } from './WinHorde.svelte';
+	import PaperRain from './PaperRain.svelte';
+	import SkyFx, { type SkyCue } from './SkyFx.svelte';
+	import CrewFigure from './CrewFigure.svelte';
 	import PressToContinue from './PressToContinue.svelte';
-	import WinFigure from './WinFigure.svelte';
-	import CardCast from './CardCast.svelte';
 	import { heroPick } from '../game/heroPick.svelte';
-	import { pushAt } from '../game/winFigureMotion';
-	import Petals from './Petals.svelte';
-	import FxBurst from './FxBurst.svelte';
-	import { onMount } from 'svelte';
 	import { getContext } from '../game/context';
-	import { stateGame } from '../game/stateGame.svelte';
 	import { REF_TIMING } from '../game/refTiming';
-	import { BIG_WIN_LEVELS } from '../game/constants';
-	import { UI_COLORS } from '../game/palette';
-	import { DISPLAY_FONT, DISPLAY_FONT_WEIGHT, TITLE_FONT, TITLE_FONT_WEIGHT } from '../game/fonts';
+	import { musicClock, delayTo, until } from '../game/musicClock';
+	import type { SfxName } from './Sound.svelte';
+	import { BIG_WIN_LEVELS, BOARD_ART_DOT } from '../game/constants';
+	import { makeBurn, type Burn } from '../game/filmBurn';
+	import { DISPLAY_FONT, DISPLAY_FONT_WEIGHT } from '../game/fonts';
 
 	/**
-	 * Win presentation tiers (SPEC §2.7), amounts in book units (100 = 1x):
+	 * Wins of 10x and more, amounts in book units (100 = 1x):
 	 *
-	 *   boardNumber  10x-25x: the number counts up in the middle of the board,
-	 *                ease-out, at most 1.5 s, holds 0.7 s. For >= 25x it counts
-	 *                only to 25x and hands over to the big-win screen.
-	 *   bigWinShow   one level per boundary: BIG (to 50x), SUPER (to 100x), MEGA
-	 *                (to the total); each level 3.0 s, the number stops exactly
-	 *                on the boundary before the next level; 1.0 s hold, 0.25 s
-	 *                close. A tap skips to the final amount.
-	 *   wincapShow   MAX WIN banner at 20,000x; the round closes after it.
+	 *   boardNumber  10x-25x: the amount counts up on a plate in the middle of the board. From 25x it only counts to
+	 *                25x and hands over to the big-win screen.
+	 *   bigWinShow   one screen per level: BIG (to 50x), SUPER (to 100x), MEGA (to the total); the count stops on each
+	 *                boundary. Each has its own music (STING_BPM), and everything on the screen moves on it. A tap goes straight to the last level and the total.
+	 *   wincapShow   MAX WIN at the cap; the round closes after it.
 	 *
-	 * Each level is its own screen (SPEC §3.1): BIG = the driver, SUPER = the
-	 * rival, MEGA = the driver again (1126J: their Spine rigs, CardCast, each playing win_big on its
-	 * level's arrival; the 1123C stills on WinFigure only as the fallback), on win_big/super/mega_bg with the hanging
-	 * wooden title plate; MAX WIN keeps the MEGA screen. The amount sits on the
-	 * paper panel (hud/panel.png), never on the art; the koban shower is
-	 * WinCoins. Turbo: REF_TIMING turbo values.
+	 * The screen burns through the board like film in the gate (FilmBurn), and each level through the one before. On it the
+	 * picked survivor holds off a horde (WinHorde): a shot on each of the first three beats, and the chord blows up the rest.
+	 * Fireworks at both edges, more of them with each level; MEGA and MAX have the stage's fire as well.
+	 *
+	 * Each level is one of three pictures of the roof, the night a step lighter each time, the drawn word, the amount on the drawn plate and the picked
+	 * survivor. All on one whole-number pixel scale.
 	 */
 	const context = getContext();
 
-	const LEVEL_TEXT = ['BIG WIN', 'SUPER WIN', 'MEGA WIN'];
-	// Hero Squad: each level stands in one of the game's own scenes (camp, crystal cave, dragon's lair)
-	const LEVEL_BG = ['bbSceneMg', 'bbSceneFg', 'bbSceneSfg'];
-	// who stands on each level's screen (MAX keeps MEGA's). 1126J: the rig (CardCast) where the still stood;
-	// LEVEL_PERSON / LEVEL_KIND are the fallback's still (people/driver.png, rival.png) and WinFigure's
-	// motion recipe (inherited names) — what a level shows while that figure's rig is not exported
-	const LEVEL_WHO = ['driver', 'rival', 'driver'] as const;
-	// 1126L: a big win inside GREEN FLAG / TITLE CHASE is the rival's on every level (she is the free
-	// games' figure); the base game keeps LEVEL_WHO
-	const LEVEL_PERSON = ['hhDriver', 'hhRival', 'hhDriver'];
-	const LEVEL_KIND = ['fox', 'butcher', 'boss'] as const;
-	/** native sizes (manifest_1123.json) for aspect ratios */
-	const PERSON_SIZE: Record<string, [number, number]> = { hhDriver: [405, 1024], hhRival: [402, 1024] };
-	const TITLE_PLATE = { w: 910, h: 280 };
+	const SCENES = ['zsSceneWin1', 'zsSceneWin1', 'zsSceneWin2', 'zsSceneWin3'];
+	const WORDS = ['zsWordBigWin', 'zsWordSuperWin', 'zsWordMegaWin', 'zsWordMaxWin'];
+	const NOTES = [14, 22, 32, 40];
 
 	let boardShow = $state(false);
 	let boardValue = $state(0);
+	let boardAt = $state(0);
+	let boardHits = $state<number[]>([]);
+	let boardHold = $state(true);
 	let bigShow = $state(false);
-	let bigValue = $state(0);
-	let bigLevel = $state(0);
-	let levelPunch = $state(0);
-	let capShow = $state(false);
-	let capValue = $state(0);
+	let value = $state(0);
+	/** 0 BIG, 1 SUPER, 2 MEGA, 3 MAX */
+	let level = $state(0);
+	let levelAt = $state(0);
+	let levelSeq = $state(0);
+	/** the level this one burns through, and when that came on; the last one of the round cheers at the end */
+	let prev = $state(0);
+	let prevAt = $state(0);
+	let lastLevel = $state(true);
+	let openAt = $state(0);
+	let burn = $state.raw<Burn | null>(null);
+	const BURN_MS = 760;
+	/** from the plate outwards; worked out in a quiet moment before it is needed */
+	const readyBurn = () => {
+		const { width, height } = context.stateLayoutDerived.canvasSizes();
+		burn = makeBurn(width, height, 0.55, 0.5);
+	};
+	onMount(() => {
+		const soon = setTimeout(readyBurn, 2500);
+		return () => clearTimeout(soon);
+	});
+	let closing = $state(0);
 	let skip = false;
-
-	const turbo = () => stateBet.isTurbo;
-	const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
-	/** `skippable` false: a tap does not jump it to its end (a level's arrival punch, the close) */
-	const animate = (ms: number, step: (p: number) => void, skippable = true) =>
-		new Promise<void>((resolve) => {
-			const start = performance.now();
-			const frame = (now: number) => {
-				const p = skip && skippable ? 1 : Math.min(1, (now - start) / Math.max(1, ms));
-				step(p);
-				if (p < 1) requestAnimationFrame(frame);
-				else resolve();
-			};
-			requestAnimationFrame(frame);
-		});
-	const easeOut = (p: number) => 1 - (1 - p) ** 3;
-
-	/** board centre in MainContainer units */
-	const centre = $derived.by(() => {
-		const b = context.stateGameDerived.boardLayout();
-		return { x: b.x, y: b.y, w: b.width * b.scale, h: b.height * b.scale };
+	let now = $state(0);
+	onMount(() => {
+		let raf = 0;
+		const tick = (t: number) => {
+			if (boardShow || bigShow) now = t;
+			raf = requestAnimationFrame(tick);
+		};
+		raf = requestAnimationFrame(tick);
+		return () => cancelAnimationFrame(raf);
 	});
 
+	const turbo = () => stateBet.isTurbo;
+	const frame = () => new Promise<number>((resolve) => requestAnimationFrame(resolve));
+	/** u 0..1 between two performance.now() moments; a tap ends it */
+	const between = async (from: number, to: number, step: (u: number) => void, skippable = true) => {
+		for (;;) {
+			const u = skip && skippable ? 1 : Math.min(1, Math.max(0, (performance.now() - from) / Math.max(1, to - from)));
+			step(u);
+			if (u >= 1) return;
+			await frame();
+		}
+	};
+	const say = (at: number, name: SfxName, volume: number, rate = 1) =>
+		context.eventEmitter.broadcast({ type: 'soundCue', name, volume, rate, delay: delayTo(at), act: true });
+	// The level's music (win() in design/build_zombie_siege_audio.py) is its own clock: four beats of riff while the number
+	// climbs, the chord on beat 4 as it stops, and the next level comes in on beat 6.
+	const STINGS = ['sfx_winlevel_big', 'sfx_winlevel_superwin', 'sfx_winlevel_mega', 'sfx_winlevel_max'] as const;
+	const STING_BPM = 132;
+	const B = 60000 / STING_BPM;
+	const CHORD = 4;
+	const open = (at: number) => {
+		closing = 0;
+		openAt = at;
+		now = performance.now();
+		if (!burn || burn.w !== Math.ceil(canvas.width / burn.dot) || burn.h !== Math.ceil(canvas.height / burn.dot)) readyBurn();
+		bigShow = true;
+		// the number on the board stays until the fire has passed it
+		setTimeout(() => (boardShow = false), BURN_MS);
+		context.eventEmitter.broadcast({ type: 'soundMusicHush' });
+		musicClock.solo(STING_BPM, at);
+		context.eventEmitter.broadcast({ type: 'soundLoop', name: 'sfx_bigwin_coinloop' });
+	};
+	const close = async () => {
+		const from = performance.now();
+		say(from, 'burn', 0.7);
+		await between(from, from + 620, (p) => (closing = p), false);
+		bigShow = false;
+		if (skip) context.eventEmitter.broadcast({ type: 'soundActsStop' });
+		musicClock.tutti();
+	};
+	const arrive = (next: number, at: number, last: boolean) => {
+		prev = level;
+		prevAt = levelAt;
+		lastLevel = last;
+		level = next;
+		levelAt = at;
+		now = Math.max(at, performance.now());
+		levelSeq += 1;
+		// the last level's ring goes as the new one comes in
+		context.eventEmitter.broadcast({ type: 'soundActsStop' });
+		context.eventEmitter.broadcast({ type: 'soundOnce', name: STINGS[next], delay: delayTo(at), act: true });
+		say(at, 'burn', 0.6);
+		// the fire at the edges (sky, below), and the horde
+		if (next >= 2) say(at, 'tank_fire', 0.45, 0.8);
+		const hero = heroPick.hero;
+		SHOT_BEATS.forEach((beat, n) => {
+			say(at + beat * B, `shot_${hero}` as SfxName, 0.55);
+			const hit = at + (beat + FLIGHT[hero]) * B;
+			if (n === 3) return say(hit, 'tank_fire', 0.7, 0.9);
+			say(hit, 'zombie_hit', 0.5, 1 + 0.05 * n);
+			for (let i = 0; i < KILLS[next][n]; i++) say(hit + i * 0.06 * B, 'zombie_pop', 0.45, 2 ** ([0, 3, 5, 7, 10][n + i] / 12));
+		});
+	};
+	/** the count is over: the till stops with the chord */
+	const counted = () => context.eventEmitter.broadcast({ type: 'soundStop', name: 'sfx_bigwin_coinloop' });
+
 	context.eventEmitter.subscribeOnMount({
+		// three stabs up the scale a beat apart while it counts (Turbo two), and the total on the next beat
 		boardNumber: async ({ to, hold }) => {
 			skip = false;
-			boardShow = true;
-			boardAt = clock;
 			boardValue = 0;
-			const count = (turbo() ? REF_TIMING.boardNumber.turboCount : REF_TIMING.boardNumber.count) * 1000;
-			await animate(count, (p) => (boardValue = to * easeOut(p)));
+			const beat = musicClock.beatMs();
+			const beats = turbo() ? 2 : 3;
+			const start = musicClock.next(0, 1);
+			boardAt = start;
+			boardHits = Array.from({ length: beats + 1 }, (_, i) => start + i * beat);
+			boardHold = hold;
+			now = performance.now();
+			boardShow = true;
+			for (let i = 0; i < beats; i++) say(start + i * beat, 'stab', 0.62 + 0.08 * i, musicClock.stepRate(i));
+			for (let i = 1; i < beats * 4; i++) if (i % 4) say(start + (i * beat) / 4, 'count_tick', 0.25 + 0.02 * i, 1 + i * 0.03);
+			const end = start + beats * beat;
+			if (hold) say(end, 'board_number', 0.85);
+			await between(start, end, (u) => (boardValue = to * (1 - (1 - u) ** 3)));
 			boardValue = to;
-			if (hold) await wait((turbo() ? REF_TIMING.boardNumber.turboHold : REF_TIMING.boardNumber.hold) * 1000);
-			boardShow = false;
+			if (hold) await until(end + (turbo() ? 1 : 2) * beat - 60);
+			if (hold) boardShow = false;
 		},
 		bigWinShow: async ({ amount }) => {
 			skip = false;
-			bigShow = true;
-			bigValue = BIG_WIN_LEVELS[0] * 100;
-			const levelMs = (turbo() ? REF_TIMING.bigWin.turboLevel : REF_TIMING.bigWin.level) * 1000;
-			// boundaries: 25x -> 50x -> 100x -> total; one level per stretch
+			value = BIG_WIN_LEVELS[0] * 100;
+			level = 0;
+			let at = musicClock.next(0, 1);
+			open(at);
 			const bounds = [...BIG_WIN_LEVELS.map((x) => x * 100), Infinity];
-			// the level the total ends on (BIG 0, SUPER 1, MEGA 2)
 			let last = 0;
 			while (last < 2 && amount > bounds[last + 1]) last++;
-			const arrive = (level: number) => {
-				bigLevel = level;
-				levelAt = clock;
-				burstKey += 1;
-				animate(380, (p) => (levelPunch = p), false);
-				context.eventEmitter.broadcast({ type: 'soundOnce', name: level === 0 ? 'sfx_winlevel_big' : level === 1 ? 'sfx_winlevel_superwin' : 'sfx_winlevel_mega' });
-			};
-			// 1126K: a tap (skip) jumps straight to the last level — that level's card and sting only. It used
-			// to run the remaining levels one frame each: SUPER flashed for a frame and the SUPER and MEGA
-			// stings started 31 ms apart.
-			let skipped = false;
-			for (let level = 0; ; level++) {
-				arrive(level);
-				const from = bounds[level];
-				const to = Math.min(amount, bounds[level + 1]);
-				await animate(levelMs, (p) => (bigValue = from + (to - from) * p));
-				bigValue = to;
-				if (level >= last) break;
-				if (skip) {
-					arrive(last);
-					skipped = true;
-					break;
+			for (let i = 0; ; i++) {
+				arrive(i, at, i >= last);
+				const from = bounds[i];
+				const to = Math.min(amount, bounds[i + 1]);
+				await between(at, at + CHORD * B, (u) => (value = from + (to - from) * u));
+				value = to;
+				if (i >= last) break;
+				if (!skip) {
+					const next = at + (turbo() ? CHORD : 6) * B;
+					await between(performance.now(), next - 8, () => {});
+					if (!skip) {
+						at = next;
+						continue;
+					}
 				}
+				// a tap goes straight to the last level: its picture and its sting only
+				at = performance.now();
+				musicClock.solo(STING_BPM, at);
+				arrive(last, at, true);
+				break;
 			}
-			bigValue = amount;
-			// after a skip the last card still lands (its punch runs 380 ms) before the 0.25 s close
-			await wait(skip ? (skipped ? 450 : 300) : (turbo() ? REF_TIMING.bigWin.turboHold : REF_TIMING.bigWin.hold) * 1000);
-			await animate(REF_TIMING.bigWin.close * 1000, (p) => (levelPunch = 1 + p), false);
-			bigShow = false;
-			levelPunch = 0;
+			value = amount;
+			counted();
+			const now_ = performance.now();
+			await between(now_, skip ? now_ + 2 * B : at + (CHORD + (turbo() ? 2 : 4)) * B, () => {}, false);
+			await close();
 		},
 		wincapShow: async ({ amount }) => {
 			skip = false;
-			capShow = true;
-			capValue = amount;
-			levelAt = clock;
-			burstKey += 1;
-			animate(380, (p) => (levelPunch = p));
-			context.eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_winlevel_max' });
-			await wait(3000);
-			capShow = false;
-			levelPunch = 0;
+			value = amount;
+			const at = musicClock.next(0, 1);
+			open(at);
+			level = 3;
+			arrive(3, at, true);
+			await until(at + CHORD * B);
+			counted();
+			await until(at + 8 * B);
+			await close();
 		},
 	});
 
-	/** the big-win scene's geometry, for the level on screen. Landscape: the
-	 *  figure stands in the left third, the title plate and the amount panel
-	 *  share the right two thirds (never over the figure). Portrait: title and
-	 *  amount in the upper half, the figure below them. */
-	// 12-12: the amount sits on the crowned, laurelled plate (heroSquad/hud/win_plate.png, batch 4) instead of the
-	// plain maroon panel, where ink numerals on dark maroon hardly read; gold numerals on the plate's field now.
-	// FIELD = the maroon field inside the plate (measured on the 604 x 432 art: x 96..503, y 124..243).
-	const PANEL = { w: 604, h: 432 };
-	const FIELD = { w: 408 / 604, h: 120 / 432, dy: (183.5 - 216) / 432 };
-	const scene = $derived.by(() => {
-		const level = capShow ? 2 : bigLevel;
-		const canvas = context.stateLayoutDerived.canvasSizes();
-		const main = context.stateLayoutDerived.mainLayout();
-		const inFeature = stateGame.gameType === 'freegame';
-		const person = inFeature ? 'hhRival' : LEVEL_PERSON[level];
-		const who = inFeature ? ('rival' as const) : LEVEL_WHO[level];
-		const portrait = main.width < main.height;
-		const aspect = PERSON_SIZE[person][0] / PERSON_SIZE[person][1];
-		const ph = portrait ? Math.min(main.height * 0.46, (main.width * 0.8) / aspect) : Math.min(main.height * 0.92, (main.width * 0.31) / aspect);
-		const pw = ph * aspect;
-		const plateW = portrait ? main.width * 0.86 : Math.min(main.width * 0.5, main.height * 1.05);
-		const plateH = (plateW * TITLE_PLATE.h) / TITLE_PLATE.w;
-		const panelW = plateW * (portrait ? 0.8 : 0.72);
-		const panelH = (panelW * PANEL.h) / PANEL.w;
-		const cx = portrait ? main.width / 2 : main.width * (2 / 3);
-		const titleY = portrait ? main.height * 0.16 : main.height * 0.3;
-		return {
-			level,
-			bg: LEVEL_BG[level],
-			canvas,
-			cover: Math.max(canvas.width / 1920, canvas.height / 1080),
-			person,
-			who,
-			pw,
-			ph,
-			px: portrait ? main.width / 2 : main.width / 6,
-			py: main.height + 10,
-			cx,
-			titleY,
-			plateW,
-			plateH,
-			panelW,
-			panelH,
-			// the crown tucks up under the title a little (it is part of the plate, not the field)
-			panelY: titleY + plateH * 0.5 + panelH * 0.4,
-		};
-	});
-	/** BIG: ink letters with a thin cream edge; SUPER / MEGA / MAX: racing blue with an ink edge (red is reserved, palette.ts) */
-	const titleStyle = $derived.by(() => {
-		const hot = capShow || bigLevel >= 1;
-		return {
-			fontFamily: TITLE_FONT,
-			fontWeight: TITLE_FONT_WEIGHT,
-			fontSize: scene.plateW * 0.1,
-			letterSpacing: 4,
-			fill: hot ? UI_COLORS.indigo : UI_COLORS.ink,
-			stroke: { color: hot ? UI_COLORS.ink : UI_COLORS.paper, width: hot ? scene.plateW * 0.008 : scene.plateW * 0.006, join: 'round' as const },
-		};
-	});
-
-	// ── review 2026-11-18 ("Poor animations", "Low quality assets") ─────────────
-	// Each level now ARRIVES: a white flash and a shake, the figure slides in from
-	// its side with an overshoot, light rays turn behind the title, the title
-	// swings on its ropes, the amount panel pulses, petals drift through. The
-	// title is the painted wordmark (art/2026-11-18-review-fix r8-r11) once it is
-	// loaded; the plate + font is only the fallback.
-	let clock = $state(0);
-	let levelAt = $state(0);
-	let burstKey = $state(0);
-	onMount(() => {
-		let raf = 0;
-		let last = performance.now();
-		const f = (now: number) => {
-			clock += Math.min(0.05, (now - last) / 1000);
-			last = now;
-			raf = requestAnimationFrame(f);
-		};
-		raf = requestAnimationFrame(f);
-		return () => cancelAnimationFrame(raf);
-	});
-	const sinceLevel = $derived(clock - levelAt);
-
-	// 12-11 fireworks over the big-win screen (pixelfx firework-burst in the heroes' gold / mage violet / archer
-	// green, design/build_hero_fx.py): rockets burst one after another in the sky band left and right of the title,
-	// more of them each level (BIG 1, SUPER 2, MEGA / MAX 3 in the air), whole art pixels at any screen size
-	const fwApp = getContextApp();
-	const fwSheets = (['firework_gold', 'firework_violet', 'firework_leaf'] as const).map(
-		(k) => (((fwApp.stateApp.loadedAssets ?? {}) as Record<string, unknown>)[`hsfx_${k}`] as Texture[] | undefined) ?? [],
+	// ── the big-win screen, in canvas px ─────────────────────────────────────
+	const canvas = $derived(context.stateLayoutDerived.canvasSizes());
+	const portrait = $derived(canvas.height > canvas.width);
+	const fitTo = $derived(portrait ? Math.min(canvas.width / 1080, canvas.height / 1920) : Math.min(canvas.width / 1920, canvas.height / 1080));
+	/** whole screen px per art px from 1 up; a tiny pop-out goes below one */
+	const whole = (v: number) => (v >= 1 ? Math.floor(v) : v);
+	const k = $derived(whole(4 * fitTo + 0.05));
+	const person = $derived(whole((portrait ? 5 : 5.6) * fitTo + 0.05));
+	/** a little larger than the screen: it shakes */
+	const cover = $derived(Math.max((canvas.width + 24 * k) / 512, (canvas.height + 16 * k) / 300));
+	const age = $derived(Math.max(0, now - levelAt));
+	/** the word drops in and knocks twice; art px */
+	const DROP = [-60, -34, -14, 0, 4, 2, 0, -1, 0];
+	const wordY = $derived(DROP[Math.min(DROP.length - 1, Math.floor(age / 40))]);
+	/** the riff's accents, beats: the plate and the number jump two dots on each, the picture shakes on the chord */
+	const ACCENTS = [1, 1.5, 2, 3, 4, 5, 6, 7];
+	const since = (hits: readonly number[], t: number) => t - Math.max(-Infinity, ...hits.filter((h) => h <= t));
+	const jump = (ms: number) => (ms < 40 ? -2 : ms < 80 ? -3 : ms < 120 ? -1 : 0);
+	const accent = $derived(since(ACCENTS, age / B) * B);
+	const plateY = $derived(age < 200 ? [24, 12, 4, -3, -1, 0][Math.min(5, Math.floor(age / 40))] : jump(accent));
+	const knock = $derived(age > CHORD * B ? age - CHORD * B : age - 120);
+	/** the three shots before it: one dot */
+	const kick = $derived(since(SHOT_BEATS.slice(0, 3), age / B) * B);
+	const shake = $derived(kick < 80 && age < CHORD * B ? (kick < 40 ? -1 : 1) : knock > 0 && knock < 300 ? Math.round((1 - knock / 300) * [3, 4, 7, 8][level]) * (Math.floor(age / 40) % 2 ? 1 : -1) : 0);
+	const place = $derived(
+		portrait
+			? { x: canvas.width / 2, word: canvas.height * 0.13, plate: canvas.height * 0.33, px: canvas.width * 0.28, foot: canvas.height * 0.93 }
+			: { x: canvas.width * 0.62, word: canvas.height * 0.17, plate: canvas.height * 0.47, px: canvas.width * 0.2, foot: canvas.height * 0.965 },
 	);
-	const FW_CYCLE = 1.8;
-	const fireworks = $derived.by(() => {
-		if (!(bigShow || capShow) || !fwSheets[0].length) return [];
-		const lanes = capShow ? 3 : bigLevel + 1;
-		const { width, height } = scene.canvas;
-		const k = Math.max(2, Math.round((height * 0.34) / 190));
-		const out: { id: string; tex: Texture; x: number; y: number; k: number }[] = [];
-		for (let lane = 0; lane < lanes; lane++) {
-			// each lane fires every FW_CYCLE s (a burst runs ~1.7 s), the lanes staggered evenly
-			const t = clock + (lane * FW_CYCLE) / lanes;
-			const n = Math.floor(t / FW_CYCLE) * lanes + lane;
-			const age = t % FW_CYCLE;
-			const frames = fwSheets[n % 3].length ? fwSheets[n % 3] : fwSheets[0];
-			const f = Math.floor(age * 15);
-			if (f >= frames.length) continue;
-			// golden-ratio scatter over the top 55 % of the screen, alternating sides of the title
-			const r = (n * 0.618034) % 1;
-			const side = n % 2 === 0 ? r * 0.38 : 0.62 + r * 0.38;
-			out.push({ id: `${lane}`, tex: frames[f], x: Math.round(width * side), y: Math.round(height * (0.18 + ((n * 0.381966) % 1) * 0.32)), k });
-		}
-		return out;
+	/** in shares of the screen, at the edges: the middle is the word's and the amount's */
+	const sky = $derived.by((): SkyCue[] => {
+		const w = canvas.width;
+		const h = canvas.height;
+		const rocket = (i: number, at: number): SkyCue => {
+			const [x, y] = [[0.07, 0.2], [0.94, 0.16], [0.3, 0.12], [0.96, 0.5], [0.04, 0.48], [0.82, 0.08]][i];
+			return { name: i % 2 ? 'rocketPink' : 'rocketGold', x: w * x, y: h * y, at, every: (level >= 2 ? 4 : 6) * B };
+		};
+		const count = [2, 4, 6, 6][level];
+		const rockets = Array.from({ length: count }, (_, i) => rocket(i, (1 + i * (4 / count)) * B));
+		if (level < 2) return rockets;
+		// the stage's fire: with the picture, and again with the chord
+		const fire = (x: number, at: number, flip = false): SkyCue => ({ name: 'pillar', x: w * x, y: h, at: at * B, every: 4 * B, flip });
+		return [fire(0.03, 0), fire(0.97, 0, true), ...(level === 3 ? [fire(0.12, 0.5), fire(0.88, 0.5, true)] : []), ...rockets];
 	});
-	let boardAt = $state(0);
-	const boardPop = $derived.by(() => {
-		const t = clock - boardAt;
-		if (t < 0.3) return 0.6 + 0.4 * (1 + 2.4 * (t / 0.3 - 1) ** 3 + 1.4 * (t / 0.3 - 1) ** 2);
-		return 1 + 0.025 * Math.sin(t * 11);
+	/** how far the burns are: the screen through the board, this level through the one before */
+	const entry = $derived((now - openAt) / BURN_MS);
+	const over = $derived(levelSeq > 1 && levelAt !== openAt ? (now - levelAt) / BURN_MS : 1);
+	/** they shoot, and when the last of it is down they cheer */
+	const cheers = $derived(lastLevel && age > 5.4 * B);
+	const volley = $derived({ shots: SHOT_BEATS.length, gap: B / 1000, first: levelAt + SHOT_BEATS[0] * B });
+	const horde = $derived({
+		beat: B, hero: heroPick.hero, person, k: person,
+		foot: { x: place.px, y: place.foot }, ground: canvas.height * (portrait ? 0.92 : 0.93), front: canvas.width * (portrait ? 0.66 : 0.5), width: canvas.width, height: canvas.height,
 	});
-	const levelFlash = $derived(sinceLevel < 0.3 ? 0.55 * (1 - sinceLevel / 0.3) : 0);
-	const levelShake = $derived(sinceLevel < 0.45 ? 1 - sinceLevel / 0.45 : 0);
-	const figureIn = $derived(Math.min(1, sinceLevel / 0.45));
-	const figureDx = $derived(-(1 - (1 + 2.2 * (figureIn - 1) ** 3 + 1.2 * (figureIn - 1) ** 2)) * 420);
-	const panelPulse = $derived(sinceLevel < 0.35 ? 1 + 0.18 * Math.sin((sinceLevel / 0.35) * Math.PI) : 1 + 0.015 * Math.sin(clock * 5));
-	const TITLE_ART = ['bbTitleBig', 'bbTitleSuper', 'bbTitleMega'];
-	const titleArtKey = $derived(capShow ? 'bbTitleMax' : TITLE_ART[bigLevel]);
-	const loaded = $derived((context.stateApp.loadedAssets ?? {}) as Record<string, unknown>);
-	const hasTitleArt = $derived(!!loaded[titleArtKey]);
-	const RAYS = 14;
-	const RAY_INDEX = Array.from({ length: RAYS }, (_, n) => n);
+	const px = (v: number) => Math.round(v);
+	const dark = (g: PixiGraphics) => void g.clear().rect(0, 0, canvas.width, canvas.height).fill({ color: 0x1c0618, alpha: 0.38 });
+	const money = (v: number) => bookEventAmountToCurrencyString(Math.round(v));
+	// the drawn plate is 207x108, its field (30,16) 146x76
+	const FIELD = { w: 146, y: 16 + 76 / 2 - 54 };
+	let amountW = $state(0);
+	let boardW = $state(0);
+	const style = (size: number) => ({
+		fontFamily: DISPLAY_FONT,
+		fontWeight: DISPLAY_FONT_WEIGHT,
+		fontSize: size,
+		fill: 0xfeef6f,
+		stroke: { color: 0x1c0618, width: size * 0.14, join: 'miter' as const },
+	});
 
-	const slam = (p: number) => (p <= 0 ? 0 : p >= 1 ? 1 : 1 + 0.6 * (1 - p) ** 2 * Math.cos(p * 3.2));
-	const closing = $derived(levelPunch > 1 ? levelPunch - 1 : 0);
+	const board = $derived(context.stateGameDerived.boardLayout());
+	const dot = $derived(BOARD_ART_DOT * board.scale);
+	/** every stab of the count strikes a corner of the plate, and the last one sets off a rocket on either side of it */
+	const CORNERS = [[-98, -30], [98, -34], [-98, 40]] as const;
+	const boardSparks = $derived(boardHits.slice(0, -1).map((at, i): SkyCue => ({ name: 'ching', x: CORNERS[i % 3][0] * dot, y: CORNERS[i % 3][1] * dot, at: at - boardAt, flip: i % 2 === 0 })));
+	/** a rocket is this long on its way up: it bursts on the beat */
+	const ROCKET_RISE_MS = 220;
+	const boardSky = $derived(
+		boardHold && boardHits.length ? [-1, 1].map((side): SkyCue => ({ name: side < 0 ? 'rocketGold' : 'rocketPink', x: side * 112 * dot, y: -34 * dot, at: boardHits[boardHits.length - 1] - boardAt - ROCKET_RISE_MS })) : [],
+	);
+	const boardPop = $derived(now - boardAt < 160 ? [10, 4, -3, -1, 0][Math.min(4, Math.floor(Math.max(0, now - boardAt) / 40))] : jump(since(boardHits, now)));
 </script>
 
-<!-- 10x-25x: the number in the middle of the board, on its own ink plate -->
 {#if boardShow}
 	<MainContainer>
-		<!-- review 2026-11-18: the painted gold tag (hud/tag_plate.png) instead of a
-		     code-drawn dark plate; it pops in and the figures beat while counting -->
-		<Container x={centre.x} y={centre.y} scale={boardPop}>
-			<Sprite key="fxGlow" anchor={0.5} width={centre.w * 0.75} height={centre.h * 0.42} tint={0xf2c45a} alpha={0.45} blendMode="add" />
-			<Sprite key="bbTagPlate" anchor={0.5} width={centre.w * 0.5} height={(centre.w * 0.5 * 132) / 384} />
-			<GoldText
-				variant="ink"
-				text={bookEventAmountToCurrencyString(Math.round(boardValue))}
-				fontSize={centre.h * 0.1}
-				maxWidth={centre.w * 0.4}
-				fill={UI_COLORS.ink}
-				fontFamily={DISPLAY_FONT}
-				fontWeight={DISPLAY_FONT_WEIGHT}
-			/>
+		<Container x={board.x} y={board.y}>
+			<SkyFx cues={boardSky} age={now - boardAt} k={dot} />
+		</Container>
+		<Container x={board.x} y={board.y + boardPop * dot}>
+			<Sprite key="zsWinPlate" anchor={0.5} scale={dot} />
+			<Container y={FIELD.y * dot} scale={boardW > (FIELD.w - 8) * dot ? ((FIELD.w - 8) * dot) / boardW : 1}>
+				<Text anchor={0.5} text={money(boardValue)} style={style(30 * dot)} onresize={({ width }) => (boardW = width)} />
+			</Container>
+			<SkyFx cues={boardSparks} age={now - boardAt} k={dot} />
 		</Container>
 	</MainContainer>
 {/if}
 
-<!-- >= 25x: the big-win screen, one scene per level -->
-{#if bigShow || capShow}
-	<Container alpha={1 - closing}>
-		<Sprite key={scene.bg} anchor={0.5} x={scene.canvas.width / 2} y={scene.canvas.height / 2} width={1920 * scene.cover} height={1080 * scene.cover} />
+{#if bigShow}
+	<Container>
+		<FilmBurn part="hole" {burn} u={closing > 0 ? closing : entry} outside={closing > 0} width={canvas.width} height={canvas.height} />
+		<!-- the level before, until this one has burnt through it -->
+		<Container alpha={over < 1 ? 1 : 0}>
+			<Sprite key={SCENES[prev]} anchor={0.5} x={px(canvas.width / 2)} y={px(canvas.height / 2)} width={512 * cover} height={300 * cover} />
+			<Graphics draw={dark} />
+			<WinHorde {...horde} age={now - prevAt} level={prev} seq={levelSeq - 1} />
+		</Container>
+		<Container>
+			<FilmBurn part="hole" {burn} u={over} width={canvas.width} height={canvas.height} />
+			<Container x={shake * k}>
+				<Sprite key={SCENES[level]} anchor={0.5} x={px(canvas.width / 2)} y={px(canvas.height / 2)} width={512 * cover} height={300 * cover} />
+				<!-- the picture steps back so the word and the amount stand out -->
+				<Graphics draw={dark} />
+				<SkyFx cues={sky} {age} k={Math.max(1, k)} />
+				<PaperRain k={Math.max(1, k)} count={NOTES[level]} />
+				<WinHorde {...horde} {age} {level} seq={levelSeq} />
+			</Container>
+		</Container>
+		<FilmBurn part="edge" {burn} u={over} seconds={BURN_MS / 1000} width={canvas.width} height={canvas.height} />
+		<Container x={shake * k}>
+			<CrewFigure hero={heroPick.hero} x={place.px} y={place.foot} height={person * 150} pixelScale={1} cue={cheers ? 'winBig' : 'shoot'} seq={levelSeq * 2 + (cheers ? 1 : 0)} repeat={cheers ? 0.7 : undefined} {volley} />
+			<Sprite key="zsWinPlate" anchor={0.5} x={px(place.x)} y={px(place.plate) + plateY * k} scale={k} />
+			<Container x={px(place.x)} y={px(place.plate) + (plateY + FIELD.y) * k} scale={amountW > (FIELD.w - 8) * k ? ((FIELD.w - 8) * k) / amountW : 1}>
+				<Text anchor={0.5} text={money(value)} style={style(34 * k)} onresize={({ width }) => (amountW = width)} />
+			</Container>
+			<Sprite key={WORDS[level]} anchor={0.5} x={px(place.x)} y={px(place.word) + wordY * k} scale={k} />
+		</Container>
 	</Container>
-	<WinCoins />
-	<!-- petals behind the figure, title and amount: they never cross a number -->
-	<Petals active={bigShow || capShow} count={16} />
-	<Container alpha={1 - closing}>
-		{#each fireworks as fw (fw.id)}
-			<BaseSprite texture={fw.tex} x={fw.x} y={fw.y} anchor={0.5} scale={fw.k} roundPixels />
-		{/each}
-	</Container>
-	<MainContainer>
-		<!-- the whole scene shakes on each level's arrival -->
-		<Container
-			x={levelShake ? Math.sin(clock * 95) * 16 * levelShake : 0}
-			y={levelShake ? Math.cos(clock * 81) * 12 * levelShake : 0}
-		>
-		<Container alpha={1 - closing}>
-			<!-- the figure arrives with its level and moves all through it: 1126J its rig plays win_big on
-			     the level's arrival (burstKey) and then idles, with the same slow push-in from the soles
-			     (winFigureMotion.pushAt) and the same feet, height and facing as the still; until a
-			     figure's rig is exported its level keeps WinFigure (the still warped: sway, breath, head;
-			     H25 2026-11-17). The figure is re-keyed per person: BIG -> SUPER -> MEGA always changes. -->
-			{#key scene.person}
-				<Container x={scene.px + figureDx} y={scene.py + (1 - Math.min(1, levelPunch)) * 80}>
-					<CardCast who={scene.who} hero={heroPick.hero} height={scene.ph * pushAt(sinceLevel)} act={{ clip: 'win_big', seq: burstKey }} again={0.9}>
-						{#snippet fallback()}
-							<WinFigure key={scene.person} kind={LEVEL_KIND[scene.level]} x={0} y={0} width={scene.pw} height={scene.ph} />
-						{/snippet}
-					</CardCast>
-				</Container>
-			{/key}
-		</Container>
-		<Container alpha={1 - closing}>
-			<!-- light rays turning behind the title (soft streaks, additive, tier-tinted) -->
-			<Container x={scene.cx} y={scene.titleY} rotation={clock * 0.18}>
-				{#each RAY_INDEX as ray (ray)}
-					<Sprite
-						key="fxStreak"
-						anchor={{ x: 0.5, y: 1 }}
-						rotation={(ray / RAYS) * Math.PI * 2}
-						width={scene.plateW * 0.2}
-						height={scene.plateW * (0.85 + 0.15 * Math.sin(clock * 1.7 + ray))}
-						tint={capShow || bigLevel === 2 ? 0xe8922e : bigLevel === 1 ? 0xe9b440 : 0xf0c860}
-						alpha={(0.42 + 0.14 * Math.sin(clock * 2.3 + ray * 1.7)) * Math.min(1, sinceLevel / 0.25 + 0.3)}
-					/>
-				{/each}
-			</Container>
-			<!-- the title: painted wordmark when delivered (12-12: it slams and breathes but never turns — a rotated
-			     pixel sprite goes jagged) -->
-			<Container
-				x={scene.cx}
-				y={scene.titleY}
-				scale={slam(Math.min(1, levelPunch)) * (1 + 0.02 * Math.sin(clock * 2.4))}
-			>
-				{#if hasTitleArt}
-					<Sprite key={titleArtKey} anchor={0.5} width={scene.plateW * 1.12} height={(scene.plateW * 1.12 * 686) / 1600} />
-				{:else}
-					<Sprite key="bbWinTitlePlate" anchor={0.5} width={scene.plateW} height={scene.plateH} />
-					<Text anchor={0.5} y={scene.plateH * 0.12} text={capShow ? 'MAX WIN' : LEVEL_TEXT[bigLevel]} style={titleStyle} />
-				{/if}
-				{#key burstKey}
-					<FxBurst scale={1.8} />
-				{/key}
-			</Container>
-			<!-- the amount on the crowned plate (hud/win_plate.png), gold numerals on its field -->
-			<Container x={scene.cx} y={scene.panelY} scale={panelPulse}>
-				<Sprite key="hsWinPlate" anchor={0.5} width={scene.panelW} height={scene.panelH} roundPixels />
-				<GoldText
-					y={scene.panelH * FIELD.dy}
-					text={bookEventAmountToCurrencyString(Math.round(capShow ? capValue : bigValue))}
-					fontSize={scene.panelH * FIELD.h * 0.66}
-					maxWidth={scene.panelW * FIELD.w * 0.9}
-					fontFamily={DISPLAY_FONT}
-					fontWeight={DISPLAY_FONT_WEIGHT}
-				/>
-			</Container>
-		</Container>
-		</Container>
-	</MainContainer>
-	{#if levelFlash > 0}
-		<Container alpha={levelFlash}>
-			<Sprite key="fxGlow" anchor={0.5} x={scene.canvas.width / 2} y={scene.canvas.height / 2} width={scene.canvas.width * 2.2} height={scene.canvas.height * 2.2} tint={0xfff6e0} blendMode="add" />
-		</Container>
-	{/if}
+	<FilmBurn part="edge" {burn} u={closing > 0 ? closing : entry} seconds={BURN_MS / 1000} width={canvas.width} height={canvas.height} />
 	<PressToContinue showLabel={false} tone="light" onpress={() => (skip = true)} />
 {/if}

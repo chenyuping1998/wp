@@ -1,0 +1,17 @@
+{
+ "pass": true,
+ "id": "zs-heliin",
+ "format": "wav",
+ "masterSha256": "749b94dc2be0375928c9d3d538e910c59996b38a7a6e3fe440ff1c900d73dce6",
+ "sha256": "749b94dc2be0375928c9d3d538e910c59996b38a7a6e3fe440ff1c900d73dce6",
+ "variants": 4,
+ "credits": [
+  {
+   "title": "Helicopter Flyby",
+   "author": "m_cel",
+   "url": "https://freesound.org/people/m_cel/sounds/534855/",
+   "license": "CC0-1.0",
+   "verifiedOn": "2026-11-21"
+  }
+ ]
+}

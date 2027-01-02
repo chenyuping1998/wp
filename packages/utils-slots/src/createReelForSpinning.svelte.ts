@@ -373,7 +373,30 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 		const speed = reelState.spinOptions().reelSpinSpeed;
 		const land = reelState.spinOptions().reelLandOvershoot;
 		const targetY = defaultY + getBounceSize();
-		const T = Math.abs(targetY - reelY.current) / speed;
+		const planned = Math.abs(targetY - reelY.current) / speed;
+		const landAt = reelState.spinOptions().reelStopSchedule?.landAt;
+		// An appointment (see types.ts landAt) is kept from wherever the clock is now;
+		// one that has all but passed still gets a slide, at about three times the speed.
+		const T = landAt === undefined ? planned : Math.max(planned * 0.35, landAt - performance.now());
+		const launch = reelState.spinOptions().reelLaunch;
+		const launchDelay = launch?.delayMs ?? 0;
+		// Start from rest (see types.ts reelLaunch): nothing for `delayMs`, then the
+		// speed ramps with back.in, then a constant speed that arrives on time.
+		if (launch && T > (launchDelay + launch.ms) * 1.05) {
+			const s = launch.back ?? 1.25;
+			const area = (s + 1) / 4 - s / 3; // integral of back.in over 0..1
+			const distance = Math.abs(targetY - reelY.current);
+			const cruise = distance / (T - launchDelay - launch.ms * (1 - area));
+			const travelled = (ms: number) => {
+				if (ms <= 0) return 0;
+				if (ms >= launch.ms) return cruise * (launch.ms * area + ms - launch.ms);
+				const u = ms / launch.ms;
+				return cruise * launch.ms * (((s + 1) * u ** 4) / 4 - (s * u ** 3) / 3);
+			};
+			lastSlideSpeed = cruise;
+			await reelY.set(targetY, { duration: T, easing: (t) => travelled(t * T - launchDelay) / distance });
+			return;
+		}
 		const ratio = land?.approachSpeedRatio;
 		// Brake into the landing (see types.ts reelLandOvershoot.approachMs). Same
 		// distance, same duration: speed c (relative to the average) until t1, then
@@ -392,7 +415,7 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 			lastSlideSpeed = speed * ratio;
 			return;
 		}
-		await slideY({ reelY: targetY, speed });
+		await slideY({ reelY: targetY, speed: landAt === undefined ? speed : (speed * planned) / T });
 	};
 
 	const fastSpin = () =>
@@ -428,6 +451,7 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 	const anticipatedSpin = () =>
 		generalSpinWith({
 			slideDown: async () => {
+				if (reelState.spinOptions().reelStopSchedule?.anticipated) return scheduledSlide();
 				const bounceSize = getBounceSize();
 
 				await slideY({
@@ -494,7 +518,7 @@ export function createReelForSpinning<TRawSymbol extends object, TSymbolState ex
 		// slide travels (reelLength + padding) cells at reelSpinSpeed, so padding is
 		// whatever is left of the scheduled time after the reel's own length.
 		const schedule = reelState.spinOptions().reelStopSchedule;
-		if (schedule && prepareToSpinOptions.spinType !== 'anticipated') {
+		if (schedule && (schedule.anticipated || prepareToSpinOptions.spinType !== 'anticipated')) {
 			const cellsPerMs = reelState.spinOptions().reelSpinSpeed / reelOptions.symbolHeight;
 			const scheduled =
 				cellsPerMs * (schedule.firstMs + schedule.gapMs * reelOptions.reelIndex) -

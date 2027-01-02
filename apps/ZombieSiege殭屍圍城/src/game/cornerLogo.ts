@@ -1,18 +1,6 @@
 import type { getContext } from './context';
 import { FRAME_INK_W, FRAME_INK_H } from './constants';
 
-/**
- * The top-right logo and the top-left clock + name are drawn in CANVAS pixels at a
- * fixed REM size, while the board and the cast scale with the window. In a small
- * popout that put the logo over the housing's top-right symbol and over the cast's
- * face, and pushed the name text into the housing's top edge (480x270, 2026-10-12
- * audit). Stake opened exactly this on Deadwood Express after approval
- * (2026-10-04): "The Title of the game is obscuring the symbols on the board in
- * Popup S." Deadwood's fix only kept clear of the board; here the cast stands in
- * the same corner, so its head is a second thing to stay above.
- *
- * Same file in CapoNostra, TurfWar and HardTime — change all three together.
- */
 
 /** BoardFrame draws the frame art at this multiple of the board (all three games). */
 // The housing dimensions include the native art's stone rim.
@@ -34,7 +22,6 @@ export type CornerLogo = {
 	/** full-size sprite box, canvas px */
 	width: number;
 	height: number;
-	/** the snippet's own x shift at full size (Hard Time nudges its centred ink right) */
 	offsetX: number;
 	/** ink extent as fractions of the sprite box (measured off the PNG) */
 	inkLeft: number;
@@ -121,8 +108,8 @@ export const nameHitsHousing = (context: Context, nameRight: number) => {
  *  Was 110; 100 = stateGame.svelte.ts PORTRAIT_BAND_MIN, which the portrait
  *  board fit keeps free above the housing (320x568 had no strip at all). */
 const MIN_PORTRAIT_BAND = 100;
-/** The logo art: hud/logo.png, 1368x885 (ink fills the canvas). */
-const LOGO_ASPECT = 1368 / 885;
+/** The logo art: ui/logo.png, 183x110 (ink fills the canvas). */
+const LOGO_ASPECT = 183 / 110;
 
 export type PortraitBand = { top: number; bottom: number; width: number };
 /** The logo's ink as fractions of its canvas (measured off the PNG). */
@@ -197,14 +184,14 @@ export const canvasToMain = (context: Context, x: number, y: number) => {
 };
 
 /**
- * The landscape corner logo (CornerLogo.svelte, hud/logo.png 1368x885) in
+ * The landscape corner logo (CornerLogo.svelte, ui/logo.png 183x110) in
  * canvas px: top left under the clock line, as wide as the band left of the
  * board allows (it may reach over the frame's wooden border), at most 15 % of
  * the screen; null when it would be under 90 px wide. Also read by the bar's
- * replay side panel (MummyBar), which stands under it.
+ * replay side panel, which stands under it.
  */
 export const landscapeLogoBox = (context: Context) => {
-	const ASPECT = 1368 / 885;
+	const ASPECT = 183 / 110;
 	const CLOCK_LINE = 36;
 	const MIN_WIDTH = 90;
 	const housing = housingRect(context);
@@ -212,8 +199,10 @@ export const landscapeLogoBox = (context: Context) => {
 	const main = context.stateLayoutDerived.mainLayout();
 	const border = 51 * board.scale * main.scale;
 	const canvas = context.stateLayoutDerived.canvasSizes();
-	const width = Math.min(housing.left + border - 8, canvas.width * 0.15);
-	if (width < MIN_WIDTH) return null;
+	const room = Math.min(housing.left + border - 8, canvas.width * 0.15);
+	if (room < MIN_WIDTH) return null;
+	// a whole number of screen px per art px when it fits
+	const width = room >= 183 ? Math.floor(room / 183) * 183 : room;
 	const height = width / ASPECT;
 	return { x: 8 + width / 2, y: CLOCK_LINE + height / 2, width, height };
 };

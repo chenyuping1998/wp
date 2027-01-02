@@ -1,0 +1,31 @@
+{
+ "pass": true,
+ "id": "zs-scatter",
+ "format": "wav",
+ "masterSha256": "fb4e2636369975d75a4764f82f7a0337942c395af4e8d4546abc873fcc77e713",
+ "sha256": "fb4e2636369975d75a4764f82f7a0337942c395af4e8d4546abc873fcc77e713",
+ "variants": 4,
+ "credits": [
+  {
+   "title": "Firecracker Explosion",
+   "author": "unfa",
+   "url": "https://freesound.org/people/unfa/sounds/609588/",
+   "license": "CC0-1.0",
+   "verifiedOn": "2026-11-21"
+  },
+  {
+   "title": "Rifle Gun Shot AK47. close recording in a shooting range.",
+   "author": "felix.blume",
+   "url": "https://freesound.org/people/felix.blume/sounds/136399/",
+   "license": "CC0-1.0",
+   "verifiedOn": "2026-11-21"
+  },
+  {
+   "title": "Tank Tread",
+   "author": "77Pacer",
+   "url": "https://freesound.org/people/77Pacer/sounds/425271/",
+   "license": "CC0-1.0",
+   "verifiedOn": "2026-11-21"
+  }
+ ]
+}

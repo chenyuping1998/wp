@@ -55,7 +55,7 @@ type BookEventFreeSpinTrigger = {
 	totalFs: number;
 	/** the scatter cells */
 	positions: Position[];
-	/** FG = HOLD TILL DAWN; SFG = BACKUP ARRIVES (300x, 2 sticky x2); MFG = FULL COUNTERATTACK (500x, 3 sticky x2) */
+	/** FG = HOLD TILL DAWN; SFG = BACKUP ARRIVES (300x, 2 sticky x2); MFG = ALL-OUT ASSAULT (500x, 3 sticky x2) */
 	bonusType: 'FG' | 'SFG' | 'MFG';
 	/** the sticky W the feature starts with (SFG / MFG) */
 	stickyWilds: BookStickyWild[];
@@ -67,14 +67,6 @@ type BookEventUpdateFreeSpin = {
 	/** 1-based spin number */
 	amount: number;
 	total: number;
-};
-
-/** Free games: +2 / +4 from scatters (positions). */
-type BookEventFreeSpinRetrigger = {
-	index: number;
-	type: 'freeSpinRetrigger';
-	totalFs: number;
-	positions: Position[];
 };
 
 type BookEventSetWin = {
@@ -113,38 +105,6 @@ type BookEventWinInfo = {
 	}[];
 };
 
-/**
- * Hero Squad (math-sdk/games/HeroSquad英雄小隊/game_events.py). A hero as the math sends it: anchored at
- * (reel, row) (rows include the padding, 1 = top visible row), covering `cells` (game_config.hero_area of its
- * shape and level), every cell W, carrying `multiplier` (1 = WILD only, no plate). No event says which hero
- * the player picked: the base game plays `cells` with the pick, the free games with the shape's owner.
- */
-export type BookHero = {
-	id: number;
-	reel: number;
-	row: number;
-	shape: 'column' | 'row' | 'cross';
-	level: number;
-	multiplier: number;
-	/** free games: the hero stays and walks one reel left at the start of every spin */
-	sticky: boolean;
-	cells: Position[];
-};
-
-/** A HERO landed (it is on the reveal's board as HERO) and became a new hero. */
-type BookEventHeroReel = { index: number; type: 'heroReel' } & BookHero;
-
-/** Free games: a HERO landed at `landed`, inside sticky hero `id`'s area: that hero levelled up (state after). */
-type BookEventHeroLevelUp = { index: number; type: 'heroLevelUp'; landed: Position } & BookHero;
-
-/** Free games, after updateFreeSpin and before the reveal: every sticky hero walks one reel left.
- *  `left`: its anchor walked off the board (cells empty); it is gone. */
-type BookEventHeroMove = {
-	index: number;
-	type: 'heroMove';
-	heroes: (BookHero & { from: Position; left: boolean })[];
-};
-
 type BookEventWincap = {
 	index: number;
 	type: 'wincap';
@@ -163,7 +123,6 @@ export type BookEvent =
 	| BookEventWinInfo
 	| BookEventSetTotalWin
 	| BookEventFreeSpinTrigger
-	| BookEventFreeSpinRetrigger
 	| BookEventUpdateFreeSpin
 	| BookEventSurvivorShot
 	| BookEventDawn

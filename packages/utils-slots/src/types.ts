@@ -84,9 +84,32 @@ export type SpinningReelSpinOptions = {
 	 * Anticipated reels keep the padding rule, and every reel after one still
 	 * lands at least `gapMs` after the reel before it.
 	 *
+	 * `anticipated: true` (2026-12-25, Loot Knight) puts the teased reels on the
+	 * table too, for a game that plans every landing itself (on its music's
+	 * beats): they then ignore reelPaddingMultiplierAnticipated and
+	 * reelSpinSpeedAnticipated. Unset: teased reels keep the padding rule.
+	 *
+	 * `landAt` (same day): the performance.now() moment the strip has to be at
+	 * rest. firstMs / gapMs still size the strip, but the slide's duration is read
+	 * from the clock when it really starts - building five long strips takes a
+	 * phone tens of ms, which would otherwise push every stop off the beat.
+	 * Unset: the slide takes its distance / reelSpinSpeed.
+	 *
 	 * Optional: unset keeps the padding-based stagger exactly.
 	 */
-	reelStopSchedule?: { firstMs: number; gapMs: number };
+	reelStopSchedule?: { firstMs: number; gapMs: number; anticipated?: boolean; landAt?: number };
+	/**
+	 * 2026-12-25 (Loot Knight): the start of a scheduled slide that begins from
+	 * REST - free spins and a held Space have no pre-spin, so the strip used to
+	 * be at full speed on its first frame. After `delayMs` (the reels letting go
+	 * one after another) the speed ramps up with back.in(`back`) over `ms`: the
+	 * strip pulls back a little, then goes. Same distance, same landing time; the
+	 * rest of the slide runs a little faster to make up for it. Set it only for a
+	 * spin whose reels are standing still. Not combined with approachMs.
+	 *
+	 * Optional: unset starts at full speed, exactly as before.
+	 */
+	reelLaunch?: { ms: number; delayMs?: number; back?: number };
 	/**
 	 * Reel FX v1: the landing. The reel keeps its spin speed through the stop
 	 * and decelerates evenly so that it is `size` cells past rest after `outMs` -

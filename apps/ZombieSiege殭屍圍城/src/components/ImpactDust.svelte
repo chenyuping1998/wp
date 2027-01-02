@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { Container, Sprite } from 'pixi-svelte';
+	import { Container, Graphics } from 'pixi-svelte';
 
-	// Reel-stop impact: a low, wide cone of sandy dust hugging the floor. Reads
-	// as weight landing, not as a celebration — hence the flat fan and the
-	// squashed floor flash.
+	import { BOARD_ART_DOT as U } from '../game/constants';
+
+	// Reel stop: a few square chips of steel dust kicked out low along the floor, in whole art px.
 	type Props = {
 		x?: number;
 		y?: number;
@@ -14,7 +14,7 @@
 	const props: Props = $props();
 
 	const DURATION = 360;
-	const DUST_COLORS = [0xd9c9a0, 0xe8dcb8, 0xc2ae82];
+	const DUST_COLORS = [0xa3b0cd, 0xc8c3cc, 0x596b83];
 
 	type Puff = { angle: number; speed: number; size: number; color: number };
 
@@ -23,7 +23,7 @@
 		return {
 			angle: -Math.PI / 2 + side * (0.75 + Math.random() * 0.65),
 			speed: 120 + Math.random() * 110,
-			size: 14 + Math.random() * 16,
+			size: 2 + Math.floor(Math.random() * 2),
 			color: DUST_COLORS[i % DUST_COLORS.length],
 		};
 	});
@@ -54,37 +54,19 @@
 			x: Math.cos(puff.angle) * dist,
 			// the floor blocks downward motion: clamp above the impact line
 			y: Math.min(0, Math.sin(puff.angle) * dist) - 4,
-			size: puff.size * (1 - t * 0.4),
-			alpha: (1 - t) ** 1.4 * 0.85,
+			dots: Math.max(1, Math.round(puff.size * (1 - t * 0.7))),
 		};
 	};
 </script>
 
 <Container x={props.x ?? 0} y={props.y ?? 0}>
 	{#if t < 1}
-		<!-- squashed floor flash -->
-		<Sprite
-			key="fxGlow"
-			anchor={0.5}
-			y={-6}
-			tint={0xe8dcb8}
-			blendMode="add"
-			width={130 * easeOut(Math.min(1, t * 2.5))}
-			height={34 * easeOut(Math.min(1, t * 2.5))}
-			alpha={(1 - t) ** 1.5 * 0.7}
-		/>
-		{#each puffs as puff, index (index)}
-			{@const state = puffState(puff)}
-			<Sprite
-				key="fxGlow"
-				anchor={0.5}
-				x={state.x}
-				y={state.y}
-				tint={puff.color}
-				width={state.size}
-				height={state.size}
-				alpha={state.alpha}
-			/>
-		{/each}
+		<Graphics draw={(g) => {
+			g.clear();
+			for (const puff of puffs) {
+				const { x, y, dots } = puffState(puff);
+				g.rect(Math.round(x / U) * U, Math.round(y / U) * U, dots * U, dots * U).fill(puff.color);
+			}
+		}} />
 	{/if}
 </Container>

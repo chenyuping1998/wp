@@ -1,0 +1,17 @@
+{
+ "pass": true,
+ "id": "zs-diesel",
+ "format": "wav",
+ "masterSha256": "86d98528c6d611d4d12b30113684f53a8aad566286585ed14695571a52a18016",
+ "sha256": "86d98528c6d611d4d12b30113684f53a8aad566286585ed14695571a52a18016",
+ "variants": 4,
+ "credits": [
+  {
+   "title": "FORD LTL 9000_engine start and idle.wav",
+   "author": "YellowJacketStudios",
+   "url": "https://freesound.org/people/YellowJacketStudios/sounds/435656/",
+   "license": "CC0-1.0",
+   "verifiedOn": "2026-11-21"
+  }
+ ]
+}

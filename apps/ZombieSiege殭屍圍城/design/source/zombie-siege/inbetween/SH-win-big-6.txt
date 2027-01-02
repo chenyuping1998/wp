@@ -1,0 +1,8 @@
+IMAGE EDIT, keep the image size. The image is three equal panels side by side. The left panel and the right panel are two key frames of one pixel-art animation; do not change a single pixel of them. Draw ONLY the empty middle panel: the in-between pose exactly halfway from the left key to the right key.
+
+First key: stamps a little boot dance, left heel out.
+Last key: boot dance, right heel out.
+
+Character: a stocky retired sheriff in his sixties, side view facing RIGHT. A wide tan cowboy hat, white hair, a huge white walrus moustache, heavy half-closed eyes, a brown vest with a gold star over a cream shirt with rolled sleeves, blue jeans, a big gold buckle, brown boots, one oversized toy-like revolver.
+
+Same design, same scale, same pixel grid as the keys (every art pixel is a 4x4 block of image pixels), the same colours only, the same dark outline. The in-between must sit between the two keys, never beyond either of them. Every prop that is in both keys is also in the in-between, exactly once. Feet on the same ground line as the keys unless both keys leave the ground. Let the hat brim and the ends of the moustache trail a little behind the body. The orange rim light stays only on the right-hand edges. No motion lines, no blur, no glow, no sparkles, no muzzle flash, no effects, no text. The background stays flat pure green #00ff00.

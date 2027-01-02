@@ -8,6 +8,9 @@
 	import TransitionAnimation from './TransitionAnimation.svelte';
 	import { getContext } from '../game/context';
 	import { stateGame } from '../game/stateGame.svelte';
+	import { musicClock, until } from '../game/musicClock';
+	import { featureScaled } from '../game/timeScale';
+	import { TRANSITION_MS } from '../game/transitionFlag';
 
 	const context = getContext();
 
@@ -25,6 +28,9 @@
 		// its own tail (held black, then a one-second reveal) underneath whatever
 		// the caller does next, and unmounts itself when that finishes.
 		transition: async () => {
+			// it slams on a beat
+			const down = featureScaled(TRANSITION_MS.in);
+			await until(musicClock.next(down, 1) - down);
 			transitioning = true;
 			stateGame.sceneCovered = true;
 			await waitForResolve((resolve) => (onblack = resolve));

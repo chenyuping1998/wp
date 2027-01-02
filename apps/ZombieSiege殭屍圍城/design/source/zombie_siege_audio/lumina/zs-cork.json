@@ -1,0 +1,17 @@
+{
+ "pass": true,
+ "id": "zs-cork",
+ "format": "wav",
+ "masterSha256": "81a98edbac7c7633382f8b4007d92f303f937000c20152f25efb8e9214b61fe6",
+ "sha256": "81a98edbac7c7633382f8b4007d92f303f937000c20152f25efb8e9214b61fe6",
+ "variants": 4,
+ "credits": [
+  {
+   "title": "Squeaky cork pull",
+   "author": "Kinoton",
+   "url": "https://freesound.org/people/Kinoton/sounds/347353/",
+   "license": "CC0-1.0",
+   "verifiedOn": "2026-11-21"
+  }
+ ]
+}

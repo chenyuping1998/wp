@@ -11,7 +11,6 @@
 		x: number;
 		y: number;
 		animating: boolean;
-		/** 0 for a cell CarRun draws itself (stays mounted) */
 		alpha?: number;
 		zIndex?: number;
 		children: Snippet;

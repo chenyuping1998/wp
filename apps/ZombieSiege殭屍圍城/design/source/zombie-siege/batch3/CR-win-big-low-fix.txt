@@ -1,0 +1,9 @@
+IMAGE EDIT of the attached input sheet, keep the image size.
+
+The sheet is 2 rows x 3 cells, read left to right, top row first: neighbouring frames of one pixel-art animation. Cells 1, 5, 6 are locked: do not change a single pixel of them. Change ONLY cells 2, 3, 4.
+
+In every one of those cells the flat closed tan pizza box is clamped under his front arm against his ribs, one end sticking out in front. The body, legs and face stay exactly as they are.
+
+Character: a lanky adult man in his late twenties, a nervous food courier, side view facing RIGHT. A round yellow scooter helmet with the visor up, wide eyes, light stubble, a yellow jacket with one white sleeve band, blue-grey trousers, grey knee pads, plain grey and white shoes, fingerless gloves, a big square yellow delivery box on his back, one plain flat pizza box.
+
+Same scale and same pixel grid (every art pixel is a 5x5 block of image pixels), same colours, same dark outline. No motion lines, no blur, no glow, no sparkles, no effects, no text. The background stays flat pure green #00ff00.

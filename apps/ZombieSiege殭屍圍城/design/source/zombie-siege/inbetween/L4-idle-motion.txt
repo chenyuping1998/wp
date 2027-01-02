@@ -1,0 +1,8 @@
+IMAGE EDIT of the attached input sheet, keep the image size.
+
+The sheet is a grid of 2 rows x 6 cells on a flat pure green #00ff00 background, read left to right, top row first. Every cell shows the same finished pixel-art game symbol, the resting frame of a short looping idle, with empty room around it. Each art pixel is exactly 5x5 image pixels: keep that grid and the palette.
+Redraw each cell as one frame of the idle, like neighbouring frames of a hand-drawn pixel animation: the object MOVES as described, by whole art pixels. Same design in every cell: same parts, same size, same outline, same colours. Parts a cell does not mention stay exactly as in the input, pixel for pixel.
+Cell 1: unchanged, the resting image. Cell 2: the loose strip lifts 1 art pixel. Cell 3: the loose strip lifts 3 pixels. Cell 4: the strip curls inward. Cell 5: the roll turns 5 degrees left. Cell 6: the roll turns 10 degrees left. Cell 7: the roll turns back. Cell 8: the roll turns 5 degrees right. Cell 9: the roll at rest, the strip 1 pixel longer. Cell 10: the strip 2 pixels longer. Cell 11: the strip snaps back. Cell 12: unchanged, the resting image.
+No new parts, no sparkles, stars, glow, rays, motion lines or trails, no text, borders or shadows. Nothing leaves its cell. The background stays one flat colour everywhere.
+
+Object: the roll of grey duct tape.

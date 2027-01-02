@@ -1,0 +1,17 @@
+{
+ "pass": true,
+ "id": "zs-box",
+ "format": "wav",
+ "masterSha256": "28495fdfe5a15ad1bf42297ef69729dc5f2d8efe3fdd1e7e2c1060f4559deafa",
+ "sha256": "28495fdfe5a15ad1bf42297ef69729dc5f2d8efe3fdd1e7e2c1060f4559deafa",
+ "variants": 4,
+ "credits": [
+  {
+   "title": "Smack",
+   "author": "Joecrazy3193",
+   "url": "https://freesound.org/people/Joecrazy3193/sounds/458648/",
+   "license": "CC0-1.0",
+   "verifiedOn": "2026-11-21"
+  }
+ ]
+}

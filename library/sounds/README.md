@@ -63,6 +63,7 @@
 | 取樣音效驗收 | `E:\stake\tools\check_sampled_theme_audio.py` | 檢查每支輸出都有授權紀錄、loop 點、電平 |
 | 原創合成 | `wp/tools/build_new_game_audio.py` | 確定性樂器合成＋非語言角色聲音、32 小節同步分軌（Purrfia、鸚鵡） |
 | 主題合成 | `wp/tools/build_three_theme_audio.py`（借 Diner 的 `build_audio.py` DSP） | 舊茶樓系列；**別再拿舊 three_theme 產生器做新款** |
+| 像素機甲款產生器 | `wp/apps/MechaSquad機甲小隊/design/build_mecha_squad_audio.py` | 晶片音＋銅管＋機械錄音；有音高的音效跟著曲子換調。注意 VSCO 的 `MOHorn_sus_C3`、`Sum_SHTrumpet_stac_C3` 實際發聲是 C4（midi 60） |
 | 音量／頻譜量測 | `wp/tools/audit_new_game_audio.py`、`measure_three_theme_audio.py`、`E:\stake\tools\profile_audio_polish.py` | 峰值、RMS、LUFS、容量預算、頻譜 |
 | 混音情境預聽 | `E:\stake\tools\render_audio_polish_scenarios.py` | 把一手的事件序列渲染成混音檔來聽重疊 |
 | Sound.svelte 範本 | `wp/tools/install_new_game_sound.py` | 新款的音效元件與事件型別 |

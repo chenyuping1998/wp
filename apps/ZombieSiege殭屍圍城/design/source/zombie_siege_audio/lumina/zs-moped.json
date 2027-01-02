@@ -1,0 +1,17 @@
+{
+ "pass": true,
+ "id": "zs-moped",
+ "format": "wav",
+ "masterSha256": "16dd4847a3506bb33b8014e3f85265ad9c8d09641a702f731ef501fb76bd605e",
+ "sha256": "16dd4847a3506bb33b8014e3f85265ad9c8d09641a702f731ef501fb76bd605e",
+ "variants": 4,
+ "credits": [
+  {
+   "title": "Gilera Runner 2007 revs backfire cold idle",
+   "author": "lovretta",
+   "url": "https://freesound.org/people/lovretta/sounds/140384/",
+   "license": "CC0-1.0",
+   "verifiedOn": "2026-11-21"
+  }
+ ]
+}

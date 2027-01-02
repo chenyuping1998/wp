@@ -1,0 +1,17 @@
+{
+ "pass": true,
+ "id": "zs-rocket",
+ "format": "wav",
+ "masterSha256": "acb2415b4ae255be39130b7214ccea4e558c00868f3f286dd448f5efb028ca41",
+ "sha256": "acb2415b4ae255be39130b7214ccea4e558c00868f3f286dd448f5efb028ca41",
+ "variants": 4,
+ "credits": [
+  {
+   "title": "F16 fighter jet start up.aif",
+   "author": "ikbenraar",
+   "url": "https://freesound.org/people/ikbenraar/sounds/322178/",
+   "license": "CC0-1.0",
+   "verifiedOn": "2026-11-21"
+  }
+ ]
+}

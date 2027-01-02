@@ -1,18 +1,3 @@
-/**
- * Board / small-win look (12-02 trial; audit new-games/hairpin-heat/qa/1202-vs-bounty/REPORT.md item 3-4:
- * the most common win reads weakly because the board is pale and a "dimmed" cell is only made 38 % transparent
- * over the cream panel, so it turns khaki instead of dark. Bounty does the same thing over a navy panel.)
- *
- *   v8  as published: pastel cards, cream panel, dim = alpha 0.38 + asphalt tint
- *   a   resting board unchanged; while a win is shown the other cells are tinted dark (opaque) and a dark
- *       scrim covers the panel, so the lit cells and the line stand on a dark board
- *   b   resting board dark too: deep cards (cards_dark/, art/2026-12-02-board-look/recolor_cards.py) on an
- *       asphalt panel; while a win is shown the other cells are tinted near-black (opaque) with the scrim, as in a.
- *       (First try kept the v8 dim: 38 % of a deep card over the grey panel came out LIGHTER than a resting card.)
- *
- * Stone 12-02 picked **b** (問答, out/look_trial_*.jpg). `?board=v8` / `?board=a` in the dev build still shows the
- * others for side-by-side films; a production build always uses DEFAULT_LOOK.
- */
 export type BoardLook = 'v8' | 'a' | 'b';
 
 export const DEFAULT_LOOK: BoardLook = 'b';

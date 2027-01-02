@@ -1,0 +1,101 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Nunito;src:url("../../../apps/MummyMayhem木乃伊/static/fonts/Nunito.ttf");font-weight:200 1000}
+*{margin:0;box-sizing:border-box}html,body{background:#0d1016;overflow:hidden;font-family:Nunito,"Microsoft JhengHei",sans-serif}
+svg{display:block}</style></head><body><script>
+/* 第五版下注列設計稿。網址參數：?view=volt|mummy|putt|states|panels|v4  &p=1 直式  &st=idle|spin|auto|fs|big */
+const Q=new URLSearchParams(location.search),A='../../../apps/';
+const GAMES={
+ volt:{accent:'#6fe8ff',bg:'VoltMonster科學怪人/static/assets/sprites/voltBackground/bg_base_far.webp',frame:'VoltMonster科學怪人/static/assets/sprites/voltFrame/frame_edge.webp',sym:'VoltMonster科學怪人/static/assets/sprites/voltSymbols/',ext:'.webp',panel:'#0d141b'},
+ mummy:{accent:'#ffd36b',bg:'MummyMayhem木乃伊/static/assets/sprites/mummyBackground/bg_base.webp',frame:'MummyMayhem木乃伊/static/assets/sprites/mummyFrame/frame_edge.webp',sym:'MummyMayhem木乃伊/static/assets/sprites/mummySymbols/',ext:'.webp',panel:'#12100c'},
+ putt:{accent:'#ffe14d',bg:'PuttMonkey迷你高爾夫/static/assets/sprites/sushiBackground/bg_base.png',frame:null,sym:'PuttMonkey迷你高爾夫/static/assets/sprites/sushiSymbols/',ext:'.png',panel:'#10221a'}};
+/* ── 幾何：x 從各自角落往內量，y 從地板往上量 ── */
+const WIDE={W:1920,H:1080,EDGE:44,FLOOR:34,TILE:{w:236,h:196,y:132,tilt:24,r:26},SMALL:{s:62,r:15,gap:14},LBL:22,VAL:40,WINVAL:46,BETW:150,WINY:0};
+const TALL={W:1080,H:1920,EDGE:34,FLOOR:44,TILE:{w:266,h:226,y:158,tilt:27,r:30},SMALL:{s:88,r:20,gap:16},LBL:28,VAL:48,WINVAL:60,BETW:166,WINY:250};
+const uid=(()=>{let n=0;return()=>'u'+(++n)})();
+/* 透視玻璃片：外側高、內側低，上下邊往畫面中央收 */
+function tilePath(w,h,t,r,side){ // side=1 左群（內側在右）
+ const p=side>0?[[0,0],[w,t],[w,h-t*.45],[0,h]]:[[0,t],[w,0],[w,h],[0,h-t*.45]];let d='';
+ p.forEach((c,i)=>{const a=p[(i+3)%4],b=p[(i+1)%4],v=(q)=>{const L=Math.hypot(q[0]-c[0],q[1]-c[1]);return[c[0]+(q[0]-c[0])/L*r,c[1]+(q[1]-c[1])/L*r]},s=v(a),e=v(b);d+=(i?'L':'M')+s+'Q'+c+' '+e});return d+'Z'}
+const FEEL={idle:{f:.26,l:.72,lw:2.2},hover:{f:.4,l:1,lw:3,ac:1},press:{f:.66,l:.55,lw:2.2,dim:1},off:{f:.16,l:.4,lw:2,o:.42},on:{f:.4,l:1,lw:3,ac:1}};
+function glass(d,st,ac,h){const F=FEEL[st]||FEEL.idle,g=uid(),c=F.ac?ac:'#fff';
+ return `<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="${F.dim?0:.13}"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="${g}l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity="${F.l}"/><stop offset="1" stop-color="${c}" stop-opacity="${F.l*.5}"/></linearGradient></defs>
+ <path d="${d}" fill="#04070b" fill-opacity="${F.f}"/><path d="${d}" fill="url(#${g})"/><path d="${d}" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="${F.lw+3}"/><path d="${d}" fill="none" stroke="url(#${g}l)" stroke-width="${F.lw}"/>`}
+const rr=(s,r)=>`M${r},0H${s-r}Q${s},0 ${s},${r}V${s-r}Q${s},${s} ${s-r},${s}H${r}Q0,${s} 0,${s-r}V${r}Q0,0 ${r},0Z`;
+/* ── 圖示（沿用第三、四版的月牙箭頭，改白色） ── */
+function cres(r,a0,a1,w){const N=28,o=[],n=[];for(let i=0;i<=N;i++){const k=i/N,a=a0+(a1-a0)*k,q=w*(.07+.93*k**.6);o.push([Math.cos(a)*(r+q/2),Math.sin(a)*(r+q/2)]);n.unshift([Math.cos(a)*(r-q/2),Math.sin(a)*(r-q/2)])}
+ const s=w*.92,t=a1-w*1.45/r;return'M'+[...o,...n].map(p=>p.map(v=>v.toFixed(2))).join('L')+'Z M'+[[Math.cos(a1)*(r+s),Math.sin(a1)*(r+s)],[Math.cos(a1)*(r-s),Math.sin(a1)*(r-s)],[Math.cos(t)*r,Math.sin(t)*r]].map(p=>p.map(v=>v.toFixed(2))).join('L')+'Z'}
+const P=Math.PI,spinD=r=>cres(r,-P*.1,-P*.8,r*.42)+cres(r,P*.9,P*.2,r*.42);
+const bolt=(r,x=0)=>'M'+[.12,-1,.62,-1,.22,-.18,.58,-.18,-.32,1,-.06,.14,-.44,.14].reduce((a,v,i,z)=>i%2?a:[...a,[v*r+x,z[i+1]*r]],[]).join('L')+'Z';
+const IC={
+ menu:(s,c)=>[-1,0,1].map((k,i)=>`<rect x="${-s*.23}" y="${k*s*.17-s*.035}" width="${s*.46}" height="${s*.07}" rx="${s*.035}" fill="${c}"/>`).join(''),
+ close:(s,c)=>`<path d="M${-s*.18},${-s*.18}L${s*.18},${s*.18}M${s*.18},${-s*.18}L${-s*.18},${s*.18}" stroke="${c}" stroke-width="${s*.085}" stroke-linecap="round"/>`,
+ minus:(s,c)=>`<rect x="${-s*.25}" y="${-s*.05}" width="${s*.5}" height="${s*.1}" rx="${s*.05}" fill="${c}"/>`,
+ plus:(s,c)=>`<path d="M${-s*.2},0H${s*.2}M0,${-s*.2}V${s*.2}" stroke="${c}" stroke-width="${s*.1}" stroke-linecap="round"/>`,
+ auto:(s,c)=>`<path d="${spinD(s*.27)}" fill="${c}"/><path d="M${-s*.06},${-s*.11}L${s*.12},0L${-s*.06},${s*.11}Z" fill="${c}"/>`,
+ bolt:(s,c)=>`<path d="${bolt(s*.29)}" fill="${c}"/>`, bolt2:(s,c)=>`<path d="${bolt(s*.27,-s*.13)}${bolt(s*.27,s*.13)}" fill="${c}"/>`,
+ stop:(s,c)=>`<rect x="${-s*.17}" y="${-s*.17}" width="${s*.34}" height="${s*.34}" rx="${s*.06}" fill="${c}"/>`,
+ // 佔位：每款換成自己的主題圖示
+ buy:(s,c)=>{let d='';for(let i=0;i<10;i++){const a=-P/2+i*P/5,r=(i%2?.47:1)*s*.3;d+=(i?'L':'M')+Math.cos(a)*r+','+Math.sin(a)*r}return`<path d="${d}Z" fill="${c}" stroke="${c}" stroke-width="${s*.05}" stroke-linejoin="round"/>`}};
+const sh='filter="url(#ds)"';
+const ink=(st,ac)=>st==='hover'||st==='on'?ac:st==='press'?'#9aa3ab':'#fff';
+function small(x,y,s,r,ic,st,ac){return`<g transform="translate(${x},${y})" opacity="${FEEL[st]?.o||1}">${glass(rr(s,r),st,ac)}<g transform="translate(${s/2},${s/2})" ${sh}>${IC[ic](s,ink(st,ac))}</g></g>`}
+function tile(x,y,T,side,st,ac,inner){return`<g transform="translate(${x},${y})" opacity="${FEEL[st]?.o||1}">${glass(tilePath(T.w,T.h,T.tilt,T.r,side),st,ac)}<g transform="translate(${T.w/2},${T.h/2+T.tilt*.2})" ${sh}>${inner(ink(st,ac))}</g></g>`}
+const mc=document.createElement('canvas').getContext('2d');
+/* 太長就整組等比縮小，不壓扁 */
+const txt=(x,y,s,t,c,an='start',w=900,max)=>{if(max){mc.font=`${w} ${s}px Nunito`;const m=mc.measureText(t).width;if(m>max){const k=max/m;y-=s*.36*(1-k);s*=k}}return`<text x="${x}" y="${y}" font-size="${s}" font-weight="${w}" fill="${c}" text-anchor="${an}" ${sh} letter-spacing="${w===800?s*.06:0}">${t}</text>`};
+const spinIn=(G,o)=>c=>o.auto?`<rect x="-52" y="-56" width="104" height="104" rx="18" fill="none" stroke="${c}" stroke-width="7"/><text y="11" font-size="50" font-weight="900" fill="${c}" text-anchor="middle">${o.auto}</text>`
+ :`<g transform="rotate(${o.spin?-48:0})" opacity="${o.spin?.5:1}"><path d="${spinD(G.TILE.h*.27)}" fill="${c}"/></g>`+(o.armed?`<path d="M-13,-22L22,0L-13,22Z" fill="${c}"/>`:'');
+const buyIn=G=>c=>`<g transform="translate(0,${-G.LBL*.55})">${IC.buy(G.TILE.h*.72,c)}</g><text y="${G.TILE.h*.36}" font-size="${G.LBL}" font-weight="900" letter-spacing="2" fill="${c}" text-anchor="middle">BONUS</text>`;
+function bar(G,ac,o={}){const{W,H,EDGE:E,FLOOR:F,TILE:T,SMALL:S}=G,fy=H-F,ty=fy-T.y-T.h+30,b=o.busy?'off':'idle',tall=H>W;let s='';
+ s+=small(E,ty-S.gap-S.s,S.s,S.r,o.menu?'close':'menu',o.menu?'on':'idle',ac);
+ if(!o.fs)s+=tile(E,ty,T,1,o.buy||b,ac,buyIn(G));
+ const base=fy-6,lb=base-G.VAL-8;
+ s+=txt(E+2,lb,G.LBL,'BALANCE',ac,'start',800)+txt(E,base,G.VAL,o.bal||'$12,345.67','#fff','start',900,tall?420:400);
+ const sx=W-E-S.s-S.gap-T.w,cxr=W-E-S.s;
+ const cx=tall?(E+T.w+sx)/2:W/2,wy=tall?ty+T.h*.72:base;
+ s+=txt(cx,tall?wy-G.WINVAL-8:lb,G.LBL,o.fs?'TOTAL WIN':'WIN',ac,'middle',800)+txt(cx,wy,G.WINVAL,o.win||'$0.00',o.win?ac:'#fff','middle',900,tall?sx-E-T.w-34:620);
+ s+=tile(sx,ty,T,-1,o.spinSt||'idle',ac,spinIn(G,o));
+ const c0=ty+(T.h-S.s*2-S.gap)/2;
+ s+=small(cxr,c0,S.s,S.r,'auto',o.autoSt||(o.auto?'on':b),ac)+small(cxr,c0+S.s+S.gap,S.s,S.r,o.turbo===2?'bolt2':'bolt',o.turbo?'on':'idle',ac);
+ const by=fy-S.s,mx=sx+(cxr+S.s-sx)/2;
+ s+=small(sx,by,S.s,S.r,'minus',o.minus||b,ac)+small(cxr,by,S.s,S.r,'plus',o.plus||b,ac);
+ const bv=base;s+=`<g opacity="${o.busy&&!o.auto?.6:1}">`+txt(mx,lb,G.LBL,'BET',ac,'middle',800)+txt(mx,bv,G.VAL,o.bet||'$1.00','#fff','middle',900,cxr-sx-S.s-28)+'</g>';
+ const lw=cxr-sx-S.s-56,lx=mx-lw/2;s+=`<rect x="${lx}" y="${base+15}" width="${lw}" height="5" rx="2.5" fill="#000" opacity=".45"/><rect x="${lx}" y="${base+15}" width="${lw*.42}" height="5" rx="2.5" fill="#fff"/>`;
+ return s}
+/* 左右下角與底邊的柔和暗角：亮背景才看得清楚，暗背景幾乎看不出來 */
+const defs=(W,H,k)=>`<defs><filter id="ds" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="2.4" flood-color="#000" flood-opacity=".8"/></filter>
+<radialGradient id="sL" gradientUnits="userSpaceOnUse" cx="0" cy="${H}" r="${Math.min(W,H)*.62}"><stop offset="0" stop-color="#02060a" stop-opacity="${k}"/><stop offset=".55" stop-color="#02060a" stop-opacity="${k*.55}"/><stop offset="1" stop-color="#02060a" stop-opacity="0"/></radialGradient>
+<radialGradient id="sR" href="#sL" cx="${W}" cy="${H}"/><linearGradient id="sB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#02060a" stop-opacity="0"/><stop offset="1" stop-color="#02060a" stop-opacity="${k*.8}"/></linearGradient></defs>`;
+const scrim=(W,H)=>`<rect width="${W}" height="${H}" fill="url(#sL)"/><rect width="${W}" height="${H}" fill="url(#sR)"/><rect y="${H-190}" width="${W}" height="190" fill="url(#sB)"/>`;
+function board(g,W,H){const tall=H>W,B=tall?1000:850,x=(W-B)/2,y=tall?380:22,q=g.frame?B*.085:B*.03,c=(B-q*2)/5;const L=['h1','l2','h3','l4','l1','l5','h2','l3','h4','l2','l3','w','l1','h1','l5','h4','l4','l2','s','h3','l1','h3','l5','l2','h2'];
+ return`<rect x="${x+q*.7}" y="${y+q*.7}" width="${B-q*1.4}" height="${B-q*1.4}" rx="16" fill="#0a0d14" opacity=".9"/>`+L.map((n,i)=>`<image href="${A+g.sym+n+g.ext}" x="${x+q+i%5*c+c*.05}" y="${y+q+(i/5|0)*c+c*.05}" width="${c*.9}" height="${c*.9}"/>`).join('')+(g.frame?`<image href="${A+g.frame}" x="${x}" y="${y}" width="${B}" height="${B}"/>`:`<rect x="${x+8}" y="${y+8}" width="${B-16}" height="${B-16}" rx="22" fill="none" stroke="#f4ead2" stroke-width="16"/>`)}
+const out=(W,H,s)=>document.body.innerHTML=`<svg width="100vw" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+const ST={idle:{},spin:{spin:1,busy:1,turbo:1},auto:{auto:'47',busy:1,turbo:2,win:'$8.40'},fs:{fs:1,busy:1,win:'$236.50',spin:1},big:{bal:'NT$1,234,567,890.00',bet:'NT$25,000.00',win:'NT$250,000,000.00'},menu:{menu:1}};
+const view=Q.get('view')||'volt',tall=Q.get('p')==='1',G=tall?TALL:WIDE;
+function scene(n,o,G){const g=GAMES[n];return defs(G.W,G.H,n==='putt'?.62:.5)+`<image href="${A+g.bg}" width="${G.W}" height="${G.H}" preserveAspectRatio="xMidYMid slice"/>`+board(g,G.W,G.H)+scrim(G.W,G.H)+bar(G,g.accent,o)}
+document.fonts.load('900 40px Nunito').then(()=>{
+if(GAMES[view])out(G.W,G.H,scene(view,ST[Q.get('st')||'idle'],G));
+if(view==='states'){const ac='#6fe8ff',W=1920,H=1270,T=WIDE.TILE,g=GAMES.volt;let s=defs(W,H,.4)+`<image href="${A+g.bg}" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice" opacity=".75"/><rect width="${W}" height="${H}" fill="#070b11" opacity=".35"/>`;
+ const cols=[['平常','idle'],['滑過','hover'],['按下','press'],['不能按','off']];
+ cols.forEach(([t],i)=>s+=txt(420+i*380,70,30,t,'#fff','middle',900));
+ const row=(y,t)=>txt(50,y,28,t,ac,'start',900);
+ s+=row(200,'買入');cols.forEach(([,k],i)=>s+=tile(302+i*380,100,T,1,k,ac,buyIn(WIDE)));
+ s+=row(430,'旋轉');cols.forEach(([,k],i)=>s+=tile(302+i*380,330,T,-1,k,ac,spinIn(WIDE,{})));
+ s+=row(612,'小按鈕');cols.forEach(([,k],i)=>['menu','auto','bolt','minus','plus'].forEach((c,j)=>s+=small(255+i*380+j*68,566,62,15,c,k,ac)));
+ s+=`<rect x="50" y="668" width="1820" height="2" fill="#fff" opacity=".18"/>`;
+ [['轉動中（圖示變淡、持續轉）',{spin:1},'idle'],['選好自動局數、待開始',{armed:1},'on'],['自動播放中（按了就停）',{auto:'47'},'idle']].forEach(([t,o,k],i)=>s+=tile(110+i*380,710,T,-1,k,ac,spinIn(WIDE,o))+txt(228+i*380,950,24,t,'#fff','middle',800));
+ [['一般','bolt','idle'],['快','bolt','on'],['最快','bolt2','on']].forEach(([t,c,k],i)=>s+=`<g transform="translate(${1310+i*180},740) scale(1.7)">${small(0,0,62,15,c,k,ac)}</g>`+txt(1363+i*180,890,24,t,'#fff','middle',800));s+=txt(1543,950,24,'快轉三段','#fff','middle',800);
+ s+=txt(50,1030,28,'主題色（每款只換這一個顏色）',ac,'start',900);
+ [['科學怪人','#6fe8ff'],['吸血鬼','#ff5d7a'],['木乃伊','#ffd36b'],['高爾夫','#ffe14d'],['午夜花開','#e59bff']].forEach(([t,c],i)=>{const x=60+i*368;s+=small(x,1080,62,15,'bolt','on',c)+small(x+76,1080,62,15,'plus','hover',c)+txt(x+160,1102,22,'WIN',c,'start',800)+txt(x+160,1144,40,'$8.40',c)+txt(x,1200,24,t,'#fff','start',800)});
+ out(W,H,s)}
+if(view==='panels'){const g=GAMES.volt,ac=g.accent;let s=scene('volt',{menu:1,armed:1,autoSt:'on',spinSt:'on'},WIDE);
+ const pan=(x,y,w,h)=>{const d=`M${x+22},${y}H${x+w-22}Q${x+w},${y} ${x+w},${y+22}V${y+h-22}Q${x+w},${y+h} ${x+w-22},${y+h}H${x+22}Q${x},${y+h} ${x},${y+h-22}V${y+22}Q${x},${y} ${x+22},${y}Z`;return`<path d="${d}" fill="${g.panel}" fill-opacity=".9"/><path d="${d}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>`};
+ let x=44,y=232;s+=pan(x,y,380,378);
+ [['i','GAME INFO'],['▦','PAYTABLE'],['⚙','SETTINGS']].forEach(([i,t],k)=>s+=(k?'':`<rect x="${x+12}" y="${y+14}" width="356" height="62" rx="14" fill="${ac}" opacity=".14"/>`)+txt(x+52,y+56+k*70,30,i,k?'#fff':ac,'middle')+txt(x+96,y+55+k*70,28,t,k?'#fff':ac));
+ s+=`<rect x="${x+24}" y="${y+232}" width="332" height="2" fill="#fff" opacity=".18"/>`;
+ [['SOUND',.7],['MUSIC',.45]].forEach(([t,v],k)=>{const yy=y+276+k*62;s+=txt(x+28,yy+8,22,t,'#fff','start',800)+`<rect x="${x+136}" y="${yy-3}" width="212" height="6" rx="3" fill="#fff" opacity=".25"/><rect x="${x+136}" y="${yy-3}" width="${212*v}" height="6" rx="3" fill="${ac}"/><circle cx="${x+136+212*v}" cy="${yy}" r="12" fill="#fff"/>`});
+ x=1476;y=420;s+=pan(x,y,400,308)+txt(x+28,y+48,24,'AUTOPLAY',ac,'start',800);
+ ['∞','10','25','50','100','250','500','1000'].forEach((t,k)=>{const cx=x+24+k%4*90,cy=y+72+(k/4|0)*78,on=k===3;s+=`<rect x="${cx}" y="${cy}" width="82" height="66" rx="14" fill="${on?ac:'#fff'}" fill-opacity="${on?.2:.05}" stroke="${on?ac:'#fff'}" stroke-opacity="${on?1:.35}" stroke-width="2"/>`+txt(cx+41,cy+43,28,t,on?ac:'#fff','middle')});
+ s+=txt(x+200,y+272,21,'Press the spin button to start','#cfd6dc','middle',700);out(1920,1080,s)}
+});
+</script></body></html>

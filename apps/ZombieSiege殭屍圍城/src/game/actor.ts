@@ -4,7 +4,6 @@ import { stateBet } from 'state-shared';
 import { checkIsMultipleRevealEvents } from 'utils-book';
 import { waitForTimeout } from 'utils-shared/wait';
 import { createPrimaryMachines, createIntermediateMachines, createGameActor } from 'utils-xstate';
-import { startSpraySpinPush } from 'utils-slots';
 
 import type { Bet } from './typesBookEvent';
 import { playBet, convertTorResumableBet, stopWinLineReplay } from './utils';
@@ -12,6 +11,8 @@ import { stateGame, stateGameDerived } from './stateGame.svelte';
 import { eventEmitter } from './eventEmitter';
 import config from './config';
 import { landActsRemainingMs } from './symbolFrameAct';
+import { triggerSpinBreath } from './spinBreath.svelte';
+import { dealZombieLooks } from './zombieLooks';
 
 const primaryMachines = createPrimaryMachines<Bet>({
 	onResumeGameActive: (betToResume) => convertTorResumableBet(betToResume),
@@ -21,7 +22,7 @@ const primaryMachines = createPrimaryMachines<Bet>({
 			(bookEvent) => bookEvent?.type === 'reveal',
 		);
 
-		if (lastRevealEvent) stateGameDerived.enhancedBoard.settle(lastRevealEvent.board);
+		if (lastRevealEvent) stateGameDerived.enhancedBoard.settle(dealZombieLooks(lastRevealEvent.board, () => 0.5));
 	},
 	onNewGameStart: async () => {
 		// FIRST, before anything else and before the early returns below: the idle
@@ -31,28 +32,15 @@ const primaryMachines = createPrimaryMachines<Bet>({
 		// win lines, and lit symbols, over a board that was already spinning.
 		// Reported as "lines appearing from nowhere before the reels stop".
 		stopWinLineReplay();
-		// Autoplay and Space-hold start the next round the moment the last one ends: let a Scatter, Wild or reel
-		// feature still in its drawn landing act show its last drawing first (symbolFrameAct.ts). A round the
-		// player starts with a press is never held back.
 		if (stateBet.autoSpinsCounter > 0 || stateBet.isSpaceHold) {
-			const landing = landActsRemainingMs();
+			// autoplay shows the whole landing act; a held Space and Turbo go on once everything is down
+			const landing = landActsRemainingMs(!stateBet.isSpaceHold && !stateBet.isTurbo);
 			if (landing > 0) await waitForTimeout(landing + 17);
 		}
-		// Same argument as the line replay above, one layer down: `winningCells`
-		// dims every cell that is NOT paying, and it is cleared by the volley that
-		// set it. A volley that never completes — the board torn down by a feature
-		// ending underneath it, a round interrupted — therefore leaves the board
-		// permanently half-dark, which is exactly what was reported after a free
-		// game ended. Belt and braces with the watchdog in Board.svelte: this
-		// guarantees a fresh round starts with every symbol lit whatever happened
-		// in the last one.
 		stateGame.winningCells = [];
 		stateBet.winBookEventAmount = 0;
-		// Last round's expanded VOLLEY / DUEL / SLASH reels stay on the board
-		// until the next spin (SPEC §2.2): this press is that spin. Cleared here
-		// rather than in `reveal`, which only runs once the RGS has answered.
-		eventEmitter.broadcast({ type: 'featureReelsClear' });
-		startSpraySpinPush(stateBet.isTurbo);
+		eventEmitter.broadcast({ type: 'zombieSpinEnd' });
+		triggerSpinBreath();
 		if (stateBet.isSpaceHold) return;
 
 		// Turbo autoplay used to skip the pre-spin and sit still until the RGS
@@ -62,7 +50,7 @@ const primaryMachines = createPrimaryMachines<Bet>({
 
 		const forceNormalPreSpin = stateBet.isTurbo && stateGame.gameType === 'freegame';
 		await stateGameDerived.enhancedBoard.preSpin({
-			paddingBoard: config.paddingReels[stateGame.gameType].map((reel) => reel.map((symbol) => ({ ...symbol }))),
+			paddingBoard: dealZombieLooks(config.paddingReels[stateGame.gameType], Math.random),
 			isTurboBeforeAllOverride: forceNormalPreSpin ? false : undefined,
 		});
 	},

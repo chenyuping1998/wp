@@ -1,0 +1,9 @@
+IMAGE EDIT of the attached input sheet, keep the image size.
+
+The sheet is 3 rows x 4 cells, read left to right, top row first: neighbouring frames of one pixel-art animation. Cells 1, 11, 12 are locked: do not change a single pixel of them. Change ONLY cells 2, 3, 4, 5, 6, 7, 8, 9, 10.
+
+In every one of those cells the white and pink cannon hangs on a short pink strap from the front side of her belt, muzzle pointing down, in front of her thigh. It is the same cannon at the same size as in the locked cells. Arms, hands, face, hair and pom-pom stay exactly as they are.
+
+Character: an athletic adult woman of about thirty, a cheer captain, side view facing RIGHT. A long dark brown ponytail with a pink band, a confident grin, a pink and white zipped jacket, dark grey leggings, plain white trainers with pink soles, a pink pom-pom at her belt, a fat white confetti cannon with one pink stripe.
+
+Same scale and same pixel grid (every art pixel is a 3x3 block of image pixels), same colours, same dark outline. No motion lines, no blur, no glow, no sparkles, no effects, no text. The background stays flat pure green #00ff00.

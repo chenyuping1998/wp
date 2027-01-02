@@ -6,8 +6,8 @@ export type RawSymbol = {
 	name: SymbolName;
 	scatter?: boolean;
 	wild?: boolean;
-	/** a WILD made from a person symbol: which one, so the right WILD card is drawn */
-	from?: SymbolName;
+	/** a zombie (Z): which of the three looks this one wears (cosmetic, dealt by zombieLooks.ts) */
+	look?: 'ZO' | 'ZC' | 'ZJ';
 };
 export type BetMode = keyof typeof config.betModes;
 export type GameType = keyof typeof config.paddingReels;

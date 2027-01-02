@@ -3,22 +3,26 @@ import _ from 'lodash';
 import { recordBookEvent, checkIsMultipleRevealEvents, type BookEventHandlerMap } from 'utils-book';
 import { stateBet, stateUi, stateUrlDerived } from 'state-shared';
 import { waitForTimeout } from 'utils-shared/wait';
-import { startSpraySpinPush } from 'utils-slots';
 
 import { eventEmitter } from './eventEmitter';
 import { playBookEvent } from './utils';
-import { winLevelMap, withMaxWin, type WinLevel, type WinLevelData } from './winLevelMap';
-import { stateGame, stateGameDerived, type CastCue } from './stateGame.svelte';
+import { prepareZombieLandVoices, stateGame, stateGameDerived, type CastCue } from './stateGame.svelte';
 import type { BookEvent, BookEventOfType, BookEventContext } from './typesBookEvent';
 import type { Position, RawSymbol } from './types';
 import { BOARD_DIMENSIONS, INITIAL_BOARD, BOARD_NUMBER_MULTIPLE, BIG_WIN_MULTIPLE, SCORE_PREVIEW_MULTIPLES } from './constants';
 import { REF_TIMING } from './refTiming';
 import { hashString, seededRandom } from './seeded';
-import { turboPick } from './timeScale';
+import { featureScaled, turboPick } from './timeScale';
 import config from './config';
-import { heroBadgeState } from './heroPick.svelte';
 import type { BookStickyWild } from './typesBookEvent';
-import { frameActMs, landActsRemainingMs } from './symbolFrameAct';
+import { landActsRemainingMs } from './symbolFrameAct';
+import { triggerSpinBreath } from './spinBreath.svelte';
+import { dealZombieLooks } from './zombieLooks';
+import { blockedZombie } from './blockedLine';
+import { heroPick } from './heroPick.svelte';
+import { musicClock, delayTo, until } from './musicClock';
+import { TRANSITION_MS } from './transitionFlag';
+import type { CrewDialogue } from '../components/Sound.svelte';
 
 /**
  * Zombie Siege's book events, in the math's order (math-sdk/games/ZombieSiege殭屍圍城/gamestate.py):
@@ -30,19 +34,22 @@ import { frameActMs, landActsRemainingMs } from './symbolFrameAct';
  *
  * Every handler awaits its presentation; an event with no entry here would
  * hang the round silently, so the map and typesBookEvent.ts change together.
- * Timing: REF_TIMING (refTiming.ts), CAR_TIME (carTimeline.ts), the hero stage's own beats (HeroStage.svelte).
+ * Timing: REF_TIMING (refTiming.ts) and the shots' own beats (ZombieStage.svelte).
+ * Neighbouring events are found by `event.index`, never by array position: a resumed round's list starts with one
+ * extra snapshot event.
  *
  * Who fires is the front end's choice and never in the book (SPEC §3): the player's survivor pick plays every
  * shot. Board W (a shot's W, sticky W) are drawn by ZombieLayer; the cells themselves are set to W here.
  */
 
+/** where the bang is in the cues preview, preview_big and trigger_big (design/build_zombie_siege_audio.py), s */
+const PREVIEW_HIT = 1.1;
+const TRIGGER_BANG = 1.05;
+
 const sec = (seconds: number) => seconds * 1000;
 const pause = (seconds: number) => waitForTimeout(sec(seconds));
-// A Scatter / VS / KILL that just landed plays its hand-drawn landing act (symbolFrameAct.ts, 633 ms). Three things
-// take that cell over before it can finish, so they wait for it first — at most one act, usually ~350 ms (the reels
-// stop ~280 ms after touchdown): the next free spin, the trigger's scatter win, the retrigger's scatter fly.
-// Logged in 1124F (actlog, whole bonus): the next free spin cut a VS after drawing 5, and the trigger's win flash
-// restarted the last Scatter's act from drawing 2. A round the player starts with a press is not held (actor.ts).
+// A symbol that just landed finishes its landing drawings before the next spin or the trigger takes its cell over.
+// A round the player starts with a press is not held (actor.ts).
 const landActsDone = async () => {
 	const ms = landActsRemainingMs();
 	if (ms > 0) await waitForTimeout(ms + 17);
@@ -51,6 +58,8 @@ const landActsDone = async () => {
 const cue = (kind: CastCue) => {
 	stateGame.castReaction = { kind, seq: stateGame.castReaction.seq + 1 };
 };
+const speak = (line: CrewDialogue) =>
+	eventEmitter.broadcast({ type: 'soundCrewDialogue', hero: heroPick.hero, line });
 
 // The win lines of the round's last winInfo, kept so the board can keep showing
 // them while it sits idle waiting for the next spin. playBet owns the replay.
@@ -77,15 +86,7 @@ export const clearLastWinLines = () => {
 	lastWinTotal = undefined;
 };
 
-// `sting: false` where Win.svelte plays the level stings itself (bigWinShow plays
-// BIG / SUPER / MEGA as each level starts, wincapShow plays MAX): sounding the
-// final level here as well stacked two stings at the same instant (BIG doubled,
-// +6 dB; MEGA over BIG) and broke the measured ladder (audio pass 1125I).
-const winLevelSoundsPlay = (winLevelData: WinLevelData, { sting = true }: { sting?: boolean } = {}) => {
-	if (sting && winLevelData?.sound?.sfx) eventEmitter.broadcast({ type: 'soundOnce', name: winLevelData.sound.sfx });
-	if (winLevelData?.type === 'big') eventEmitter.broadcast({ type: 'soundLoop', name: 'sfx_bigwin_coinloop' });
-};
-
+// The level stings, the haul and the till under them belong to their screens (Win.svelte, FreeSpinOutro.svelte).
 const winLevelSoundsStop = () => {
 	eventEmitter.broadcast({ type: 'soundStop', name: 'sfx_bigwin_coinloop' });
 	eventEmitter.broadcast({
@@ -108,17 +109,15 @@ const animateSymbols = async ({ positions }: { positions: Position[] }) => {
 
 /** Events of the board this event belongs to: from its reveal up to the next one. */
 const boardEvents = (bookEvents: BookEvent[], index: number) => {
-	const start = _.findLastIndex(bookEvents.slice(0, index + 1), (event) => event.type === 'reveal');
-	const rest = bookEvents.slice(start + 1);
+	const start = _.findLast(bookEvents, (event) => event.type === 'reveal' && event.index <= index)?.index ?? -1;
+	const rest = bookEvents.filter((event) => event.type !== 'createBonusSnapshot' && event.index > start);
 	const end = rest.findIndex((event) => event.type === 'reveal' || event.type === 'updateFreeSpin');
 	return end < 0 ? rest : rest.slice(0, end);
 };
 
 /**
- * The seed of a board's cosmetic choices (who wins a DUEL, the loser's
- * multiplier, knife arcs). The client is never told the book id, so the round
- * is identified by its own content: the first board and the final win. With the
- * board's index inside the round, a replay of the same book plays identically.
+ * The seed of a board's cosmetic choices (which zombie wears which look). The client is never told the book id, so
+ * the round is identified by its own content: the first board and the final win. A replay plays identically.
  */
 const boardSeed = (bookEvents: BookEvent[], index: number) => {
 	const first = bookEvents.find((event) => event.type === 'reveal') as BookEventOfType<'reveal'> | undefined;
@@ -126,8 +125,7 @@ const boardSeed = (bookEvents: BookEvent[], index: number) => {
 	const roundId = hashString(
 		`${first ? first.board.map((reel) => reel.map((cell) => cell.name).join(',')).join('/') : ''}|${final?.amount ?? 0}`,
 	);
-	const boardIndex = bookEvents.slice(0, index + 1).filter((event) => event.type === 'reveal').length;
-	return (roundId ^ Math.imul(boardIndex, 0x9e3779b1)) >>> 0;
+	return (roundId ^ Math.imul(index + 1, 0x9e3779b1)) >>> 0;
 };
 
 /** The win of this board, in book units: its winInfo total (setWin is absent on a capped board). */
@@ -141,26 +139,19 @@ const boardWinOf = (bookEvents: BookEvent[], index: number) => {
 /** Book units -> bet multiples. */
 const multiple = (amount: number) => amount / 100;
 
-/** Set one cell of the board on the reels (a cell a car drove becoming W). */
+/** Set one cell of the board on the reels (a shot zombie becoming W). */
 export const setBoardCell = (position: Position, rawSymbol: RawSymbol) => {
 	const symbol = stateGame.board[position.reel]?.reelState.symbols[position.row];
 	if (symbol) symbol.rawSymbol = rawSymbol;
 };
 
-/** The DUEL / SLASH reels of a board already played (for the second one's lead-in). */
-let featuresPlayedThisBoard = 0;
-/** the side character's small-win nod plays once per board */
+/** the survivor's small-win nod plays once per board */
 let castWinCuedThisBoard = false;
-/**
- * a car drove, or a duel was raced, on this board: its pay is the driver's big reaction (win_big),
- * not the small nod (brief 1125G: "賽車和對決贏：win_big")
- */
-let castRaceThisBoard = false;
+/** the survivors fired on this board: its pay gets the big reaction, not the nod */
+let shotThisBoard = false;
 
 /**
- * Whether another reel presentation (a car, or an expanded DUEL / SLASH)
- * follows this event on the same board: the side character keeps watching
- * through all of them and lets go once, after the last.
+ * Whether shots or the dawn follow this event on the same board: the survivor beside the board keeps watching.
  */
 const featureAhead = (bookEvents: BookEvent[], index: number) =>
 	boardEvents(bookEvents, index).some(
@@ -173,17 +164,45 @@ const WILD = { name: 'W', wild: true } as RawSymbol;
 const paveWild = (position: Position) => setBoardCell(position, WILD);
 /** the math draws the free-game board under the sticky W; those cells read W on screen */
 const paveSticky = () => sticky.forEach(paveWild);
-/** MFG has no scene of its own yet: it plays as the super feature (SFG) until its art lands */
-const shownBonusType = (bonusType: 'FG' | 'SFG' | 'MFG') => (bonusType === 'FG' ? 'FG' : 'SFG') as 'FG' | 'SFG';
+/** two matches and then a zombie: that one shrugs at the player, at most one a board */
+const blockLine = () => {
+	const cell = blockedZombie(stateGameDerived.boardRaw());
+	if (cell) eventEmitter.broadcast({ type: 'zombieBlock', cell });
+	return Boolean(cell);
+};
+/** a board that pays nothing and has no zombie in a line's way: about every other one, one of them mocks the player */
+const tauntPlayer = () => {
+	if (stateBet.isTurbo || stateGame.spinRandom() > 0.5) return;
+	const zombies = stateGameDerived.boardRaw().flatMap((column, reel) =>
+		column.flatMap((symbol, row) => (symbol.name === 'Z' && isVisible({ reel, row }) ? [{ reel, row }] : [])),
+	);
+	const cell = zombies[Math.floor(stateGame.spinRandom() * zombies.length)];
+	if (cell) eventEmitter.broadcast({ type: 'zombieBlock', cell });
+};
+
+const showSpinCount = (current: number, total: number) => {
+	stateUi.freeSpinCounterShow = true;
+	stateUi.freeSpinCounterCurrent = current;
+	stateUi.freeSpinCounterTotal = total;
+	eventEmitter.broadcast({ type: 'freeSpinCounterShow' });
+	eventEmitter.broadcast({ type: 'freeSpinCounterUpdate', current, total });
+};
+
+/** the free games' scene, count and empty stage; also how a round resumed half way comes back */
+const enterFreeGames = (trigger: BookEventOfType<'freeSpinTrigger'>, current = 0) => {
+	stateGame.gameType = 'freegame';
+	stateGame.bonusType = trigger.bonusType;
+	stateGame.dawnBroke = false;
+	cue('enter');
+	eventEmitter.broadcast({ type: 'zombieClear' });
+	showSpinCount(current, trigger.totalFs);
+};
 
 export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContext> = {
 	reveal: async (bookEvent: BookEventOfType<'reveal'>, { bookEvents }: BookEventContext) => {
-		// free games land the HERO as the team crest; heroReel turns it to its owner (heroPick.svelte.ts)
-		heroBadgeState.crest = bookEvent.gameType === 'freegame';
-		heroBadgeState.flips = {};
 		const isBonusGame = checkIsMultipleRevealEvents({ bookEvents });
 		// a free spin (not the round's first board): the last board's landing acts finish first
-		const firstReveal = bookEvents.findIndex((event) => event.type === 'reveal') === bookEvent.index;
+		const firstReveal = bookEvents.find((event) => event.type === 'reveal')?.index === bookEvent.index && !bookEvents.some((event) => event.type === 'createBonusSnapshot');
 		if (isBonusGame && !firstReveal) await landActsDone();
 		if (isBonusGame) {
 			eventEmitter.broadcast({ type: 'stopButtonEnable' });
@@ -193,58 +212,46 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		stateGame.gameType = bookEvent.gameType;
 		stateGame.spinRandom = seededRandom(boardSeed(bookEvents, bookEvent.index));
 		stateGame.boardWin = boardWinOf(bookEvents, bookEvent.index);
-		featuresPlayedThisBoard = 0;
 		castWinCuedThisBoard = false;
-		castRaceThisBoard = false;
+		shotThisBoard = false;
 		// a new board: the last board's lines are no longer what is on screen
 		clearLastWinLines();
-		// last board's expanded reels stay until this spin (SPEC §2.2)
-		eventEmitter.broadcast({ type: 'featureReelsClear' });
 		// a shot's W lasts one spin in the base game; sticky W stay over the new board
 		eventEmitter.broadcast({ type: 'zombieSpinEnd' });
 		sticky = bookEvent.stickyWilds ?? [];
 		eventEmitter.broadcast({ type: 'winLinesHide' });
 		stateGame.winningCells = [];
 
-		// SLASH SPIN: all five reels framed from the start, each frame removed as
-		// its reel stops, at the ordinary cadence (the book's [1,2,3,4,5] is the
-		// framing, not five 1.5 s teases; decision 2026-11-14, HANDOFF.md).
-		// Otherwise the book's tease: two scatters down, every later reel framed
-		// one at a time and spun 1.5 s longer (turbo: 0.9 s, house-rules A7).
-		const slash = stateGame.slashSpin;
-		const anticipation = slash ? bookEvent.anticipation.map(() => 0) : bookEvent.anticipation;
-		stateGame.anticipation = slash ? bookEvent.anticipation.map(() => 1) : [...bookEvent.anticipation];
-		stateGame.teaseFrames = bookEvent.board.map(() => slash);
-
-		const padding = config.paddingReels[bookEvent.gameType];
-		// 12-02 (audit qa/1202-vs-bounty: on 57-67 % of spins nothing pays and the side figure only idled; Sumo's
-		// 11-30 review named the characters): the figure leans in to watch every spin while the reels run
-		if (!slash) cue('watch');
-		// A live bet starts the first pulse during pre-spin. Subsequent reveals and replays start here.
-		if (!firstReveal || stateUrlDerived.replay()) startSpraySpinPush(stateBet.isTurbo);
+		stateGame.anticipation = [...bookEvent.anticipation];
+		// every board gets its zombies' looks dealt before the reels carry them (seeded: a replay shows the same)
+		const board = dealZombieLooks(bookEvent.board, stateGame.spinRandom);
+		prepareZombieLandVoices(board);
+		cue('watch');
+		// a live bet's push started at the press (actor.ts); later reveals and replays start theirs here
+		if (!firstReveal || stateUrlDerived.replay()) triggerSpinBreath();
 		await stateGameDerived.enhancedBoard.spin({
-			revealEvent: { ...bookEvent, anticipation },
-			paddingBoard: padding.map((reel) => reel.map((symbol) => ({ ...symbol }) as RawSymbol)),
+			revealEvent: { ...bookEvent, board },
+			paddingBoard: dealZombieLooks(config.paddingReels[bookEvent.gameType], Math.random),
 		});
-		stateGame.teaseFrames = bookEvent.board.map(() => false);
 		stateGame.board.forEach((reel) => (reel.reelState.anticipating = false));
 		// the cells under a sticky W are W on the new board too
 		paveSticky();
 		eventEmitter.broadcast({ type: 'zombieSticky', sticky });
-		// the scatter tease (cued as it starts, Anticipations.svelte) is over with
-		// the reels; a reel presentation right after keeps the character watching
-		// (Hero Squad §3-1: a scatter tease that comes to nothing and pays nothing gets the shoulders-drop sigh)
-		if (!slash && bookEvent.anticipation.some((value) => value > 0) && !featureAhead(bookEvents, bookEvent.index))
-		{
-			const sigh = !boardEvents(bookEvents, bookEvent.index).some((event) => event.type === 'winInfo');
-			cue(sigh ? 'sigh' : 'watchEnd');
-			// 12-12: the figure says it on the drawing where the shoulders drop (heroSoundCues.ts); here only without one
-			if (sigh && !stateGame.castHand.show) eventEmitter.broadcast({ type: 'soundCue', name: 'cast_sigh', volume: 0.7, delay: 0.15 });
+		const events = boardEvents(bookEvents, bookEvent.index);
+		const pays = events.some((event) => event.type === 'winInfo');
+		let quiet = false;
+		if (!featureAhead(bookEvents, bookEvent.index) && !pays) {
+			// a tease that came to nothing: the shoulders drop; otherwise the figure just stands down
+			const triggered = events.some((event) => event.type === 'freeSpinTrigger');
+			const fellShort = !triggered && bookEvent.anticipation.some((value) => value > 0);
+			cue(fellShort ? 'sigh' : 'watchEnd');
+			if (fellShort) speak('sigh');
+			quiet = !triggered;
 		}
-		// ...and stands down when the board brings nothing (a win's cue or a reel presentation takes over otherwise)
-		else if (!slash && !featureAhead(bookEvents, bookEvent.index) && !boardEvents(bookEvents, bookEvent.index).some((event) => event.type === 'winInfo')) cue('watchEnd');
 		eventEmitter.broadcast({ type: 'soundScatterCounterClear' });
 		await landActsDone();
+		// nothing came of this board: once everything is down, one zombie has its say
+		if (quiet && !blockLine()) tauntPlayer();
 
 		// Score preview (SPEC §0 ④): a big board burns the frame after the reels
 		// stop and before any reel feature. >= 100x one grade, >= 500x a bigger
@@ -253,20 +260,32 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		const grade = SCORE_PREVIEW_MULTIPLES.filter((threshold) => boardMultiple >= threshold).length;
 		if (grade > 0) {
 			// the preview sting plays in turbo too (house-rules A7: an anticipation beat keeps its show)
-			eventEmitter.broadcast({ type: 'soundCue', name: grade >= 2 ? 'score_preview_big' : 'score_preview' });
+			// its bang is 1.1 s in, and comes on a beat
+			const beat = musicClock.beat();
+			const opens = musicClock.next(PREVIEW_HIT * 1000 + musicClock.leadMs(), 1) - PREVIEW_HIT * 1000;
+			eventEmitter.broadcast({ type: 'soundCue', name: grade >= 2 ? 'preview_big' : 'preview', delay: delayTo(opens) });
+			await until(opens);
 			await eventEmitter.broadcastAsync({
 				type: 'scorePreview',
 				grade: grade as 1 | 2,
-				seconds: turboPick(REF_TIMING.scorePreview),
+				hit: PREVIEW_HIT,
+				seconds: PREVIEW_HIT + beat * (stateBet.isTurbo ? 0.5 : 1),
 			});
 		}
 	},
 
-	survivorShot: async (bookEvent: BookEventOfType<'survivorShot'>) => {
-		// The survivors on reel 1 fire along their rows (SPEC §3): every zombie the bullet reaches turns W, a
-		// sticky W in the row takes +1. The side figure fires with them (animation brief: `skill`).
-		castRaceThisBoard = true;
-		cue('skill');
+	survivorShot: async (bookEvent: BookEventOfType<'survivorShot'>, { bookEvents }: BookEventContext) => {
+		// The survivors on reel 1 fire along their rows (SPEC §3), top row first: every zombie the shot reaches turns W,
+		// a sticky W in the row takes +1. The figure beside the board fires once for every row.
+		shotThisBoard = true;
+		// a shot for every row, each on the music's beat (Turbo: on its sixteenths)
+		// two or more down (or plates up): the figure ends on its stunt (crewStunts.ts)
+		const got = bookEvent.shots.reduce((n, shot) => n + shot.targets.length + shot.lifted.length, 0);
+		stateGame.castVolley = { shots: bookEvent.shots.length, gap: musicClock.beat() / (stateBet.isTurbo ? 4 : 1), stunt: got >= 2 };
+		stateGame.castMuzzle = null;
+		stateGame.castCatch = null;
+		cue(bookEvent.shots.some((shot) => shot.lifted.length > 0) ? 'reshoot' : 'shoot');
+		speak('act');
 		await eventEmitter.broadcastAsync({
 			type: 'zombieShoot',
 			shots: bookEvent.shots,
@@ -276,11 +295,16 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		});
 		sticky = bookEvent.stickyWilds;
 		paveSticky();
+		const events = boardEvents(bookEvents, bookEvent.index);
+		if (!events.some((event) => event.type === 'winInfo' || event.type === 'freeSpinTrigger' || event.type === 'dawn')) blockLine();
 	},
 
 	dawn: async (bookEvent: BookEventOfType<'dawn'>) => {
-		// the last free spin: dawn breaks, every sticky W doubles before the lines pay
-		castRaceThisBoard = true;
+		// the last free spin: the sun comes up and every sticky W doubles, before the lines pay
+		shotThisBoard = true;
+		cue('dawn');
+		speak('dawn');
+		stateGame.dawnBroke = true;
 		await eventEmitter.broadcastAsync({ type: 'zombieDawn', sticky: bookEvent.stickyWilds });
 		sticky = bookEvent.stickyWilds;
 	},
@@ -289,8 +313,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		// (12-12: the line chime plays as the lead strike arrives, on the music: WinLines)
 		stateGame.currentWinTotal = bookEvent.totalWin;
 		// A board the cap cuts short (a wincap follows this winInfo) pays the
-		// capped total, not the sum of its lines (19 lines of 3,000 would read
-		// 57,000 against a 20,000 win, self-check H16). Such a board shows its
+		// capped total, not the sum of its lines (self-check H16). Such a board shows its
 		// lines without per-line amounts and one total: the capped amount.
 		const capped = boardEvents(bookEvents, bookEvent.index).some(
 			(event) => event.type === 'wincap' && event.index > bookEvent.index,
@@ -308,13 +331,15 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		}));
 		const total = capped ? bookEvent.totalWin : undefined;
 		// a line win under 10x, once per board, as the lines are drawn: a small nod — or the big reaction
-		// when a car drove or a duel was raced on this board. A board of 10x and more gets win_big from
-		// setWin's number instead (cueing it here too played it twice, 0.15 s apart: bigWin book, 1125G)
+		// when the survivors fired on this board. A board of 10x and more gets it from setWin's number instead
 		if (multiple(bookEvent.totalWin) < BOARD_NUMBER_MULTIPLE && bookEvent.totalWin > 0 && !castWinCuedThisBoard) {
 			castWinCuedThisBoard = true;
-			cue(castRaceThisBoard ? 'winBig' : 'winSmall');
+			cue(shotThisBoard ? 'winBig' : 'winSmall');
+			if (shotThisBoard) speak('cheer');
 		}
-		await eventEmitter.broadcastAsync({ type: 'winLinesShow', wins: winLineData, total });
+		// from 10x on the count takes over from the lines on the same beat, and has to know of it in time (setWin)
+		const counts = !capped && multiple(bookEvent.totalWin) >= BOARD_NUMBER_MULTIPLE;
+		await eventEmitter.broadcastAsync({ type: 'winLinesShow', wins: winLineData, total, counts });
 		lastWinLines = winLineData;
 		lastWinTotal = total;
 	},
@@ -324,12 +349,12 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		const x = multiple(bookEvent.amount);
 		// < 10x: lines only (SPEC §2.7)
 		if (x < BOARD_NUMBER_MULTIPLE) return;
-		eventEmitter.broadcast({ type: 'winLinesHide' });
+		void until(musicClock.next(0, 1)).then(() => eventEmitter.broadcast({ type: 'winLinesHide' }));
 		stateGame.winningCells = [];
 		if (x < BIG_WIN_MULTIPLE) {
 			// 10x-25x: the number counts up in the middle of the board
 			cue('winBig');
-			eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_winlevel_nice' });
+			speak('cheer');
 			await eventEmitter.broadcastAsync({ type: 'boardNumber', amount: bookEvent.amount, to: bookEvent.amount, hold: true });
 			return;
 		}
@@ -337,8 +362,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		// per boundary (BIG / SUPER / MEGA), the number stopping on each.
 		cue('winBig');
 		await eventEmitter.broadcastAsync({ type: 'boardNumber', amount: bookEvent.amount, to: BIG_WIN_MULTIPLE * 100, hold: false });
-		const winLevelData = withMaxWin(winLevelMap[bookEvent.winLevel as WinLevel] ?? winLevelMap[4], bookEvent.amount);
-		winLevelSoundsPlay(winLevelData, { sting: false });
+		speak('win');
 		stateGame.winCelebrationShow = true;
 		await eventEmitter.broadcastAsync({ type: 'bigWinShow', amount: bookEvent.amount });
 		stateGame.winCelebrationShow = false;
@@ -352,57 +376,39 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 	freeSpinTrigger: async (bookEvent: BookEventOfType<'freeSpinTrigger'>) => {
 		clearLastWinLines();
 		eventEmitter.broadcast({ type: 'winLinesHide' });
+		// the music stops, its beat goes on: everything up to the shutter falls on it
+		const beat = musicClock.beatMs();
+		musicClock.solo(60000 / beat, musicClock.next(0, 1));
 		eventEmitter.broadcast({ type: 'soundStop', name: 'bgm_main' });
 		eventEmitter.broadcast({ type: 'soundFreeGameBell' });
-
-		// SPEC §2.6: the scatters flash about 1 s, one flies to the centre, the
-		// full-screen transition, the panel waits for START, the scene changes.
-		// The last Scatter's landing act first (its win flash would replay the drawings from 2).
+		// the flares go off (their last landing act first), the scene turns to night under the cover
 		await landActsDone();
-		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_scatter_win_v2' });
-		eventEmitter.broadcast({ type: 'scatterBurst', positions: bookEvent.positions });
-		await Promise.all([animateSymbols({ positions: bookEvent.positions }), pause(REF_TIMING.enter.flash)]);
-		const flyFrom = bookEvent.positions.find(isVisible);
-		if (flyFrom) await eventEmitter.broadcastAsync({ type: 'scatterFly', from: flyFrom, to: 'centre' });
-		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_superfreespin' });
+		const call = musicClock.next(0, 1);
+		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_scatter_win_v2', delay: delayTo(call) });
+		await until(call);
+		cue('winBig');
+		speak('cheer');
+		await Promise.all([animateSymbols({ positions: bookEvent.positions }), pause((2 * beat) / 1000)]);
+		// the night comes in with a long breath and a bang; the shutter is down on the bang
+		const bang = musicClock.next(TRIGGER_BANG * 1000 + musicClock.leadMs(), 1);
+		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_superfreespin', delay: delayTo(bang - TRIGGER_BANG * 1000) });
 		await eventEmitter.broadcastAsync({ type: 'uiHide' });
 		// returns at full cover: the scene becomes the feature where the player cannot see it
-		eventEmitter.broadcast({ type: 'soundCue', name: 'poster_tear', volume: 0.8 });
+		await until(bang - featureScaled(TRANSITION_MS.in) - 30);
 		await eventEmitter.broadcastAsync({ type: 'transition' });
-
-		stateGame.gameType = 'freegame';
-		stateGame.bonusType = shownBonusType(bookEvent.bonusType);
-		// the free games' figure takes the driver's place under the cover (the rival enters as it clears;
-		// until her rig is exported nobody does — the driver simply left with the transition)
-		cue('enter');
-		stateGame.slashPoints = 0;
-		stateGame.slashSpin = false;
-		eventEmitter.broadcast({ type: 'featureReelsClear' });
-		eventEmitter.broadcast({ type: 'zombieClear' });
+		musicClock.tutti();
+		enterFreeGames(bookEvent);
 		sticky = [];
-		eventEmitter.broadcast({ type: 'boardFrameGlowShow' });
-
-		eventEmitter.broadcast({ type: 'freeSpinIntroShow' });
-		eventEmitter.broadcast({ type: 'soundOnce', name: 'jng_intro_fs' });
 		eventEmitter.broadcast({ type: 'soundMusic', name: 'bgm_freespin' });
-		await eventEmitter.broadcastAsync({
-			type: 'freeSpinIntroUpdate',
-			totalFreeSpins: bookEvent.totalFs,
-			bonusType: shownBonusType(bookEvent.bonusType),
-		});
-		eventEmitter.broadcast({ type: 'freeSpinIntroHide' });
-		eventEmitter.broadcast({ type: 'freeSpinCounterShow' });
-		stateUi.freeSpinCounterShow = true;
-		eventEmitter.broadcast({ type: 'freeSpinCounterUpdate', current: 0, total: bookEvent.totalFs });
-		stateUi.freeSpinCounterCurrent = 0;
-		stateUi.freeSpinCounterTotal = bookEvent.totalFs;
-		await eventEmitter.broadcastAsync({ type: 'uiShow' });
-		// BACKUP ARRIVES / FULL COUNTERATTACK: the feature starts with sticky W x2 already up
+		speak('feature');
+		await eventEmitter.broadcastAsync({ type: 'freeSpinIntroShow', bonusType: bookEvent.bonusType, totalFs: bookEvent.totalFs });
+		// BACKUP ARRIVES / ALL-OUT ASSAULT: the helicopter or the tank delivers the sticky W the feature starts with
 		if (bookEvent.stickyWilds?.length) {
 			sticky = bookEvent.stickyWilds;
+			await eventEmitter.broadcastAsync({ type: 'zombieArrive', by: bookEvent.bonusType === 'MFG' ? 'tank' : 'heli', sticky, onCell: paveWild });
 			paveSticky();
-			eventEmitter.broadcast({ type: 'zombieSticky', sticky });
 		}
+		await eventEmitter.broadcastAsync({ type: 'uiShow' });
 		await eventEmitter.broadcastAsync({ type: 'drawerButtonShow' });
 		eventEmitter.broadcast({ type: 'drawerFold' });
 	},
@@ -410,44 +416,10 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 	updateFreeSpin: async (bookEvent: BookEventOfType<'updateFreeSpin'>) => {
 		// turbo: let the last free-spin board stand before the next one spins (2026-11-15)
 		const gap = turboPick(REF_TIMING.freeSpinGap);
-		if (gap > 0) await pause(gap);
-		// back from a SLASH SPIN board: the free-game loop returns (no-op when it is already playing)
-		if (stateGame.slashSpin) eventEmitter.broadcast({ type: 'soundMusic', name: 'bgm_freespin' });
-		stateGame.slashSpin = false;
+		if (gap > 0 && bookEvent.amount > 1) await pause(gap);
 		stateGame.winningCells = [];
 		eventEmitter.broadcast({ type: 'winLinesHide' });
-		eventEmitter.broadcast({ type: 'freeSpinCounterShow' });
-		stateUi.freeSpinCounterShow = true;
-		eventEmitter.broadcast({
-			type: 'freeSpinCounterUpdate',
-			current: bookEvent.amount,
-			total: bookEvent.total,
-		});
-		stateUi.freeSpinCounterCurrent = bookEvent.amount;
-		stateUi.freeSpinCounterTotal = bookEvent.total;
-	},
-
-	freeSpinRetrigger: async (bookEvent: BookEventOfType<'freeSpinRetrigger'>) => {
-		const added = Math.max(0, bookEvent.totalFs - stateUi.freeSpinCounterTotal);
-		if (bookEvent.positions.length > 0) {
-			// BOUNTY HUNT: the scatters glow and fly to the spin counter, +2 / +4 (after the last one's landing act).
-			await landActsDone();
-			eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_scatter_win_v2' });
-			eventEmitter.broadcast({ type: 'scatterBurst', positions: bookEvent.positions });
-			await Promise.all(
-				bookEvent.positions
-					.filter(isVisible)
-					.map((from) => eventEmitter.broadcastAsync({ type: 'scatterFly', from, to: 'counter' })),
-			);
-		}
-		eventEmitter.broadcast({
-			type: 'freeSpinCounterUpdate',
-			current: stateUi.freeSpinCounterCurrent,
-			total: bookEvent.totalFs,
-			added,
-		});
-		stateUi.freeSpinCounterTotal = bookEvent.totalFs;
-		await pause(REF_TIMING.unlock.counter);
+		showSpinCount(bookEvent.amount, bookEvent.total);
 	},
 
 	freeSpinEnd: async (bookEvent: BookEventOfType<'freeSpinEnd'>, { bookEvents }: BookEventContext) => {
@@ -459,9 +431,6 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			| { amount: number }
 			| undefined;
 		const outroAmount = Math.max(bookEvent.amount, lastTotal?.amount ?? 0);
-		const m = multiple(outroAmount);
-		const outroLevel = (m < 25 ? 1 : m < 50 ? 2 : m < 100 ? 3 : 4) as WinLevel;
-		const winLevelData = withMaxWin(winLevelMap[outroLevel] ?? winLevelMap[1], outroAmount);
 		// The last free spin's lines belong to the feature's board, not to the
 		// base board that comes back below: nothing of them may be replayed
 		// (self-check 2026-11-14 H14).
@@ -472,20 +441,12 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		const capped = bookEvents.some((event) => event.type === 'wincap' && event.index < bookEvent.index);
 		eventEmitter.broadcast({ type: 'boardShow' });
 		await eventEmitter.broadcastAsync({ type: 'uiHide' });
-		eventEmitter.broadcast({ type: 'boardFrameGlowHide' });
-		eventEmitter.broadcast({ type: 'slashMeterHide' });
 		if (multiple(outroAmount) >= BOARD_NUMBER_MULTIPLE) cue('winBig');
-		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_youwon_panel' });
-		// a capped feature already played MAX on its wincap card (Win.svelte wincapShow) 3.4 s earlier
-		// (1126K): the outro keeps the coin loop but not a second MAX sting
-		winLevelSoundsPlay(winLevelData, { sting: !capped });
-		// the outro card shows the rival herself (CardCast): the side-strip rival
-		// steps out until the scene swap under the transition cover (1126J)
+		// the figure steps out while the outro card is up
 		stateGame.featureSplashShow = true;
 		await eventEmitter.broadcastAsync({
 			type: 'freeSpinOutroShow',
 			amount: outroAmount,
-			bonusType: stateGame.bonusType ?? 'FG',
 			capped,
 		});
 		winLevelSoundsStop();
@@ -495,12 +456,10 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		// in the cover: back to the base game with a fresh board
 		stateGame.gameType = 'basegame';
 		stateGame.bonusType = null;
-		stateGame.slashSpin = false;
+		stateGame.dawnBroke = false;
 		stateGame.featureSplashShow = false;
-		// the driver is back: he slides in as the cover clears
 		cue('enter');
 		eventEmitter.broadcast({ type: 'soundMusic', name: 'bgm_main' });
-		eventEmitter.broadcast({ type: 'featureReelsClear' });
 		eventEmitter.broadcast({ type: 'zombieClear' });
 		sticky = [];
 		stateGameDerived.enhancedBoard.settle(INITIAL_BOARD);
@@ -518,19 +477,17 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			eventEmitter.broadcast({ type: 'freeSpinCounterHide' });
 			stateUi.freeSpinCounterShow = false;
 		}
-		eventEmitter.broadcast({ type: 'slashMeterHide' });
 		if (stateGame.gameType !== 'basegame') stateGame.gameType = 'basegame';
 		// the authoritative round total: the WIN field lands on it
 		stateBet.winBookEventAmount = bookEvent.amount;
 	},
 
 	wincap: async (bookEvent: BookEventOfType<'wincap'>) => {
-		// 20,000x reached: the math adds nothing after this. Cap banner, then the
+		// the cap (config max_win) is reached: the math adds nothing after this. Cap banner, then the
 		// round closes through the events that follow (setTotalWin, freeSpinEnd).
 		stateBet.winBookEventAmount = bookEvent.amount;
 		eventEmitter.broadcast({ type: 'winLinesHide' });
 		stateGame.winningCells = [];
-		winLevelSoundsPlay(winLevelMap.max, { sting: false });
 		stateGame.winCelebrationShow = true;
 		await eventEmitter.broadcastAsync({ type: 'wincapShow', amount: bookEvent.amount });
 		stateGame.winCelebrationShow = false;
@@ -544,25 +501,22 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 			return _.findLast(bookEvents, (event) => event.type === type) as BookEventOfType<T> | undefined;
 		}
 
-		const lastFreeSpinTriggerEvent = findLastBookEvent('freeSpinTrigger' as const);
-		const lastUpdateFreeSpinEvent = findLastBookEvent('updateFreeSpin' as const);
-		const lastSetTotalWinEvent = findLastBookEvent('setTotalWin' as const);
-		const lastRetrigger = findLastBookEvent('freeSpinRetrigger' as const);
-
-		if (lastFreeSpinTriggerEvent) await playBookEvent(lastFreeSpinTriggerEvent, { bookEvents });
-		if (lastUpdateFreeSpinEvent) playBookEvent(lastUpdateFreeSpinEvent, { bookEvents });
-		if (lastRetrigger && lastUpdateFreeSpinEvent && lastRetrigger.totalFs > lastUpdateFreeSpinEvent.total) {
-			stateUi.freeSpinCounterTotal = lastRetrigger.totalFs;
-			eventEmitter.broadcast({
-				type: 'freeSpinCounterUpdate',
-				current: stateUi.freeSpinCounterCurrent,
-				total: lastRetrigger.totalFs,
-			});
+		const trigger = findLastBookEvent('freeSpinTrigger' as const);
+		const spin = findLastBookEvent('updateFreeSpin' as const);
+		const total = findLastBookEvent('setTotalWin' as const);
+		// a round left inside the free games comes back where it stood: no opening again
+		if (trigger) {
+			enterFreeGames(trigger, spin?.amount ?? 0);
+			eventEmitter.broadcast({ type: 'soundMusic', name: 'bgm_freespin' });
+			stateGame.dawnBroke = bookEvents.some((event) => event.type === 'dawn');
+			// the board as it was: the last one dealt, then the sticky W the last event that carries them tells
+			const board = findLastBookEvent('reveal' as const);
+			if (board) stateGameDerived.enhancedBoard.settle(dealZombieLooks(board.board, () => 0.5));
+			const last = _.findLast(bookEvents, (event) => 'stickyWilds' in event) as { stickyWilds: BookStickyWild[] } | undefined;
+			sticky = last?.stickyWilds ?? [];
+			paveSticky();
+			eventEmitter.broadcast({ type: 'zombieSticky', sticky });
 		}
-		if (lastSetTotalWinEvent) playBookEvent(lastSetTotalWinEvent, { bookEvents });
-		// the sticky W as they stood: the last event that carries them
-		const lastSticky = _.findLast(bookEvents, (event) => 'stickyWilds' in event) as { stickyWilds: BookStickyWild[] } | undefined;
-		sticky = lastSticky?.stickyWilds ?? [];
-		eventEmitter.broadcast({ type: 'zombieSticky', sticky });
+		if (total) playBookEvent(total, { bookEvents });
 	},
 };

@@ -1,12 +1,9 @@
 <script lang="ts">
-	import { Popup } from 'components-shared';
-	import { zIndex } from 'constants-shared/zIndex';
-	import { stateModal, stateUrlDerived } from 'state-shared';
+	import { stateModal, stateUi, stateUrlDerived } from 'state-shared';
 
 	import { base } from '$app/paths';
 
 	import config from '../../game/config';
-	import { popupGhost } from './popupGhost';
 	import { getSocialTerms } from '../../game/socialTerms';
 	import {
 		CONTROL_ORDER,
@@ -19,7 +16,7 @@
 	} from '../../game/rulesCommon';
 	import { i18nDerived } from 'components-ui-pixi';
 	import BarIcon from './BarIcon.svelte';
-	import { AUTO_ROUNDS } from './mummyBarGeometry';
+	import GlassSheet from './GlassSheet.svelte';
 	import { gameText } from '../../game/i18nText';
 	import { gameRulesText } from '../../game/rulesText';
 	import { FEATURE_NAMES } from '../../game/featureRules';
@@ -40,14 +37,8 @@
 	const C = commonText(lang, T, social);
 	const G = gameRulesText(lang, T, social);
 
-	// Controls guide, in the order the controls sit on the bet bar (bar v3,
-	// ui/MummyBar.svelte, 2026-11-11): the buy tile, then along the console the
-	// menu bars and the menu panel's rows, BALANCE / WIN, the BET box and its
-	// arrows, Spin, and Auto Spin over Turbo. Each row shows the control as the
-	// bar draws it (ui/BarIcon.svelte), so a player matches what they read to
-	// what they see; every pressable control is listed (house-rules D2 item 9:
-	// the old guide still showed the shared bar's icons and promised autoplay
-	// stop conditions this bar does not have).
+	// Controls guide, in the order the controls sit on the bet bar (bar v5, ui/GlassBar.svelte): the left corner, the
+	// foot, the right corner. Each row shows the control as the bar draws it (ui/BarIcon.svelte).
 	type BarKind = 'buy' | 'menu' | 'info' | 'paytable' | 'settings' | 'sfx' | 'music' | 'readout' | 'bet' | 'step' | 'spin' | 'auto' | 'turbo';
 	const balanceLabel = i18nDerived.balance();
 	const betLabel = i18nDerived.betAmount();
@@ -68,7 +59,7 @@
 	// The guide's texts name the bar's own labels and the autoplay panel's
 	// range ({balance} {win} {start} {info} {paytable} {settings} {min} {max}),
 	// read from where the bar reads them so the two cannot disagree.
-	const rounds = AUTO_ROUNDS.map(Number).filter((n) => Number.isFinite(n));
+	const rounds = [10, 1000]; // GlassBar AUTO_OPTIONS
 	const fillIn: Record<string, string> = {
 		balance: balanceLabel,
 		win: i18nDerived.win(),
@@ -78,11 +69,12 @@
 		settings: i18nDerived.settings(),
 		min: String(Math.min(...rounds)),
 		max: String(Math.max(...rounds)),
-		// the feature names the buy control's line lists (featureRules FEATURE_NAMES)
-		car: FEATURE_NAMES.car,
-		duel: FEATURE_NAMES.duel,
-		fg: FEATURE_NAMES.fg,
-		sfg: FEATURE_NAMES.sfg,
+		// the feature names the buy control's line lists
+		b1: FEATURE_NAMES.buy1,
+		b2: FEATURE_NAMES.buy2,
+		b3: FEATURE_NAMES.buy3,
+		a1: FEATURE_NAMES.act1,
+		a2: FEATURE_NAMES.act2,
 	};
 	const fill = (text: string) => text.replace(/\{(\w+)\}/g, (m, k) => fillIn[k] ?? m);
 	const controls = CONTROL_ORDER.map((key) => ({
@@ -162,15 +154,19 @@
 			maxWin: C.maxWinCell(num(mode?.max_win ?? maxWin)),
 		};
 	});
+	/** the menu opened this page: back to it */
+	const close = () => (stateModal.modal = null);
+	const back = () => {
+		close();
+		stateUi.menuOpen = true;
+	};
 </script>
 
 {#if stateModal.modal?.name === 'gameRules'}
-	<Popup zIndex={zIndex.modal} onclose={() => (stateModal.modal = null)}>
-		<div class="wp-rules" use:popupGhost dir={C.dir}>
-			<h2>{FEATURE_NAMES.game.toUpperCase()} — {C.gameRulesCaps}</h2>
-
+	<GlassSheet title={C.gameRulesCaps} place="centre" onclose={close} onback={back}>
+		<div class="wp-rules" dir={C.dir}>
 			<section class="wp-card">
-				<h3><span class="wp-accent-bar"></span>{C.howTitle}</h3>
+				<h3>{C.howTitle}</h3>
 				<p>{C.how(vars)}</p>
 			</section>
 
@@ -178,13 +174,13 @@
 			     information. Kept as a definition list of the actual on-screen
 			     controls, in the order they sit on the bar. -->
 			<section class="wp-card">
-				<h3><span class="wp-accent-bar"></span>{C.controlsTitle}</h3>
+				<h3>{C.controlsTitle}</h3>
 				<ul class="wp-controls">
 					{#each controls as control (control.key)}
 						<li>
 							<span class="wp-control-icons" aria-hidden="true">
 								{#each control.icons as icon, i (i)}
-									<span class={icon.kind === 'readout' ? 'wp-bar-icon wp-bar-plate' : 'wp-bar-icon'}
+									<span class={icon.kind === 'readout' || icon.kind === 'bet' ? 'wp-bar-icon wp-bar-plate' : 'wp-bar-icon'}
 										><BarIcon kind={icon.kind} label={icon.label} /></span
 									>
 								{/each}
@@ -200,7 +196,7 @@
 			</section>
 
 			<section class="wp-card">
-				<h3><span class="wp-accent-bar"></span>{C.modesTitle}</h3>
+				<h3>{C.modesTitle}</h3>
 				<table class="wp-modes">
 					<thead>
 						<tr>
@@ -224,13 +220,13 @@
 			</section>
 
 			<section class="wp-card">
-				<h3><span class="wp-accent-bar"></span>{C.wildTitle}</h3>
+				<h3>{C.wildTitle}</h3>
 				<p>{G.wild}</p>
 			</section>
 
 			{#each G.sections as section, si (section.title)}
 				<section class="wp-card">
-					<h3><span class="wp-accent-bar"></span>{section.title}</h3>
+					<h3>{section.title}</h3>
 					{#each section.body as text, i (i)}
 						<p>{text}</p>
 					{/each}
@@ -238,7 +234,7 @@
 			{/each}
 
 			<section class="wp-card">
-				<h3><span class="wp-accent-bar"></span>{C.entryTitle}</h3>
+				<h3>{C.entryTitle}</h3>
 				<p>{C.entry(vars)}</p>
 				<ul class="wp-controls">
 					{#each buyCards as card (card.name)}
@@ -256,11 +252,10 @@
 			</section>
 
 			<section class="wp-card">
-				<h3><span class="wp-accent-bar"></span>{C.maxTitle}</h3>
+				<h3>{C.maxTitle}</h3>
 				<p>{C.max(vars)}</p>
 			</section>
 
-			<div class="wp-divider"></div>
 			<p class="wp-foot">
 				{C.foot} TM and &copy; 2026 Engine.
 			</p>
@@ -282,283 +277,172 @@
 			<!-- verify against the BUILD, not src: a shared component can reintroduce it
 			     grep -rl "Silverstars\|Stake Engine" apps/HardTime/build/ | wc -l  -> 0 -->
 		</div>
-	</Popup>
+	</GlassSheet>
 {/if}
 
 <style lang="scss">
-	@keyframes slideUp {
-		from {
-			opacity: 0;
-			transform: translateY(18px);
-		}
-		to {
-			opacity: 1;
-			transform: translateY(0);
-		}
-	}
-
-	@keyframes cardFadeIn {
-		from {
-			opacity: 0;
-			transform: translateY(10px);
-		}
-		to {
-			opacity: 1;
-			transform: translateY(0);
-		}
-	}
-
-	@keyframes shimmer {
-		0% { background-position: -200% center; }
-		100% { background-position: 200% center; }
-	}
-
-	@keyframes accentPulse {
-		0%, 100% { opacity: 0.7; box-shadow: 0 0 6px rgba(var(--hs-ui-gold-rgb), 0.3); }
-		50% { opacity: 1; box-shadow: 0 0 12px rgba(var(--hs-ui-gold-rgb), 0.55); }
-	}
-
+	/* the page inside ui/GlassSheet.svelte: its colours are the bar's (--gs-accent, white on glass) */
 	.wp-rules {
-		/* sit above the Popup's full-screen click-to-close layer (z-index 2),
-		   otherwise the overlay swallows wheel/touch events and blocks scrolling */
-		position: relative;
-		z-index: 100;
 		display: flex;
 		flex-direction: column;
-		gap: 0.75rem;
-		width: min(36rem, 90vw);
-		max-width: 36rem;
-		max-height: 80vh;
-		overflow-y: auto;
-		-webkit-overflow-scrolling: touch;
-		overscroll-behavior: contain;
-		padding: 0.6rem 0.9rem;
-		/* Loot Knight 12-05: the panel is a stepped slate plate (ui/frame_panel.png, game/pixelFrames.ts) */
-		box-sizing: border-box;
-		border: 24px solid transparent;
-		border-image: var(--hs-px-frame-panel) 32 fill / 24px stretch;
-		image-rendering: pixelated;
-		color: var(--hs-ui-bone);
-		text-align: left;
-		/* Body copy in Saira.
+		gap: 10px;
+		font-weight: 600;
+	}
 
-		   These two panels are NOT rendered inside .pop-up-wrap — verified in the
-		   running game, the parent chain is div > div > body — so every
-		   :global(.pop-up-wrap p) rule in Modals.svelte misses them and they
-		   inherited the font from <body>, which the shared template still sets to
-		   'proxima-nova'. That is a domain-locked Adobe Typekit face this app never
-		   loads, so it resolved to the browser's default sans and these panels ran
-		   in the operating system's UI font: the exact "standard fonts" finding
-		   game/fonts.ts records certification raising once already. Confirmed live
-		   with getComputedStyle before the fix, which reported proxima-nova on the
-		   paragraph under the PAY TABLE heading. */
-		font-family: var(--gb-body-font);
-		animation: slideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+	.wp-card {
+		padding: 14px 16px;
+		border: 1px solid #ffffff2e;
+		border-radius: 14px;
+		background: #ffffff0a;
 
-		/* custom scrollbar */
-		/* square gold scrollbar on an ink track (pixel UI) */
-		&::-webkit-scrollbar {
-			width: 6px;
+		h3 {
+			margin: 0 0 8px;
+			font: 800 15px/1.25 var(--gs-font);
+			letter-spacing: 0.03em;
+			color: var(--gs-accent);
 		}
 
-
-		&::-webkit-scrollbar-track {
-			background: rgba(var(--hs-ui-bone-rgb), 0.04);
-			border-radius: 4px;
-		}
-		&::-webkit-scrollbar-thumb {
-			background: linear-gradient(180deg, var(--hs-ui-gold) 0%, var(--hs-ui-gold-light) 100%);
-			border-radius: 4px;
+		p {
+			margin: 0;
+			font-size: 14px;
+			line-height: 1.5;
+			color: #ffffffd9;
 		}
 
-		h2 {
-			margin: 0 0 0.35rem;
-			text-align: center;
-			font-size: 1.65rem;
-			font-weight: 700;
-			letter-spacing: 0.08em;
-			font-family: var(--hs-type-title-font);
-			color: var(--hs-ui-gold-light);
-			text-shadow: 3px 3px 0 var(--hs-ui-ink-deep);
+		p + p {
+			margin-top: 6px;
 		}
 	}
 
-	/* Controls guide — each row pairs the button's own art with what it does, so
-	   the guide can be matched against the bar by sight rather than by name. */
+	/* Controls guide: each row pairs the control as the bar draws it with what it does */
 	.wp-controls {
 		list-style: none;
-		margin: 0.5rem 0 0;
+		margin: 0;
 		padding: 0;
-		display: flex;
-		flex-direction: column;
-		gap: 0.55rem;
+		display: grid;
+		gap: 12px;
 	}
 
 	.wp-controls li {
 		display: grid;
-		/* wide enough for the two-key stepper; a single icon sits left-aligned in
-		   the same column so every row's text starts on one line */
-		grid-template-columns: 4.6rem 1fr;
+		/* wide enough for the two-key rows; a single icon sits at the start of the same column */
+		grid-template-columns: 84px 1fr;
 		align-items: start;
-		gap: 0.7rem;
-	}
+		gap: 14px;
 
-	/* Rows that are genuinely text-only (the mode table notes below) still take
-	   the whole width. Every Controls row has an icon (ui/BarIcon.svelte). */
-	.wp-controls li.no-icon {
-		grid-template-columns: 1fr;
+		&.no-icon {
+			grid-template-columns: 1fr;
+		}
 	}
 
 	.wp-control-icons {
 		display: flex;
-		align-items: center;
-		gap: 0.4rem;
+		gap: 6px;
 	}
 
-	/* the bar's own controls (ui/BarIcon.svelte), drawn as the v3 bar draws them */
 	.wp-bar-icon {
-		width: 2.1rem;
-		height: 2.1rem;
+		width: 39px;
+		height: 39px;
 		flex: none;
-		/* nudge down so the glyph optically centres on the first line of text */
-		margin-top: -0.1rem;
 	}
 
-	/* the BALANCE readout is wider than it is tall: it takes the whole column */
+	/* a readout is wider than it is tall: it takes the whole column */
 	.wp-bar-plate {
-		width: 4.6rem;
+		width: 84px;
 	}
 
 	.wp-control-name {
 		display: block;
-		color: var(--hs-ui-bone);
-		font-weight: 700;
-		font-size: 0.86rem;
+		font-size: 14px;
+		font-weight: 800;
 		line-height: 1.3;
 	}
 
 	.wp-control-text {
 		display: block;
-		font-size: 0.8rem;
-		line-height: 1.35;
-		opacity: 0.88;
+		margin-top: 2px;
+		font-size: 13px;
+		line-height: 1.45;
+		color: #ffffffc7;
 	}
 
-	/* Mode comparison table — RTP and max win per mode, as certification asks
-	   these be clearly stated for every mode. Values come from the maths config
-	   (see modeRows), so the table cannot drift from what the game pays. */
+	/* RTP and max win per mode: the numbers being certified, in full white */
 	.wp-modes {
 		width: 100%;
 		border-collapse: collapse;
-		font-size: 0.82rem;
-		margin-top: 0.35rem;
-	}
+		font-size: 13px;
+		line-height: 1.3;
 
-	.wp-modes th,
-	.wp-modes td {
-		padding: 0.42rem 0.5rem;
-		text-align: left;
-		border-bottom: 3px solid var(--hs-px-slate);
-	}
-
-	.wp-modes thead th {
-		color: rgba(var(--hs-ui-gold-rgb), 0.9);
-		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.04em;
-		font-size: 0.72rem;
-		border-bottom-color: var(--hs-ui-gold-dark);
-	}
-
-	.wp-modes tbody th {
-		color: var(--hs-ui-bone);
-		font-weight: 700;
-		white-space: nowrap;
-	}
-
-	/* RTP and max win are the two numbers being certified — keep them legible
-	   rather than letting them sit in body-copy grey. And set them in the number
-	   face (Orbitron, --hs-type-number-font) with tabular figures, per ART_BRIEF §9.5:
-	   they are a column of values to be compared down the page, which is exactly
-	   what proportional running-text figures make harder. */
-	.wp-modes tbody td:nth-child(3),
-	.wp-modes tbody td:nth-child(4) {
-		color: var(--hs-ui-bone);
-		font-family: var(--hs-type-number-font);
-		font-variant-numeric: tabular-nums;
-		font-weight: 600;
-		white-space: nowrap;
-	}
-
-	.wp-modes tbody tr:last-child th,
-	.wp-modes tbody tr:last-child td {
-		border-bottom: none;
-	}
-
-	.wp-modes-note {
-		margin-top: 0.5rem;
-		font-size: 0.76rem;
-		opacity: 0.75;
-	}
-
-	.wp-card {
-		padding: 0.85rem 1rem;
-		background: var(--hs-ui-ink-deep);
-		box-shadow:
-			inset 3px 3px 0 #000,
-			inset -3px -3px 0 var(--hs-px-stone);
-		animation: cardFadeIn 0.3s steps(3) both;
-
-		&:hover {
-		box-shadow:
-			inset 3px 3px 0 #000,
-			inset -3px -3px 0 var(--hs-ui-gold-dark);
+		th,
+		td {
+			padding: 8px 8px 8px 0;
+			text-align: start;
+			border-bottom: 1px solid #ffffff24;
 		}
 
-		h3 {
-			display: flex;
-			align-items: center;
-			gap: 0.55rem;
-			margin: 0 0 0.45rem;
-			font-family: var(--hs-type-title-font);
-			font-size: 1.05rem;
-			font-weight: 700;
-			letter-spacing: 0.08em;
-			color: var(--hs-ui-gold);
+		thead th {
+			font-weight: 800;
+			font-size: 12px;
+			color: #ffffffb8;
 		}
 
-		p {
-			margin: 0;
-			font-size: 0.88rem;
-			line-height: 1.55;
-			color: var(--hs-ui-parchment);
-			padding-left: 0.9rem;
+		tbody th {
+			font-weight: 800;
+		}
+
+		tbody td {
+			color: #ffffffc7;
+		}
+
+		tbody td:nth-child(3),
+		tbody td:nth-child(4) {
+			color: #fff;
+			font-weight: 800;
+			font-variant-numeric: tabular-nums;
+			white-space: nowrap;
+		}
+
+		tbody tr:last-child th,
+		tbody tr:last-child td {
+			border-bottom: 0;
 		}
 	}
 
-	/* a gold pixel stud before each heading (was a pulsing gradient bar) */
-	.wp-accent-bar {
-		display: inline-block;
-		width: 6px;
-		height: 6px;
-		background: var(--hs-ui-gold-light);
-		box-shadow: 3px 3px 0 var(--hs-ui-gold-dark);
-		flex-shrink: 0;
+	.wp-card .wp-modes-note {
+		margin-top: 10px;
+		font-size: 12.5px;
+		color: #ffffffa6;
 	}
 
-	.wp-divider {
-		width: 60%;
-		height: 3px;
-		margin: 0.25rem auto;
-		background: repeating-linear-gradient(90deg, var(--hs-ui-gold-dark) 0 6px, transparent 6px 12px);
+	.wp-card .wp-controls + p {
+		margin-top: 12px;
 	}
 
 	.wp-foot {
-		margin: 0;
-		font-size: 0.75rem;
-		opacity: 0.5;
+		margin: 4px 8px 2px;
+		font-size: 12px;
+		line-height: 1.5;
 		text-align: center;
-		line-height: 1.45;
-		letter-spacing: 0.02em;
+		color: #ffffffa6;
+	}
+
+	@media (max-width: 480px) {
+		.wp-card {
+			padding: 12px;
+		}
+		.wp-controls li {
+			grid-template-columns: 70px 1fr;
+			gap: 10px;
+		}
+		.wp-bar-icon {
+			width: 32px;
+			height: 32px;
+		}
+		.wp-bar-plate {
+			width: 70px;
+		}
+		.wp-modes {
+			font-size: 12px;
+		}
 	}
 </style>

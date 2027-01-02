@@ -1,0 +1,17 @@
+{
+ "pass": true,
+ "id": "zs-squelch",
+ "format": "wav",
+ "masterSha256": "1533dd486f92103a99f97e860b80763a91052e197f9d54d5f705881504e749f2",
+ "sha256": "1533dd486f92103a99f97e860b80763a91052e197f9d54d5f705881504e749f2",
+ "variants": 4,
+ "credits": [
+  {
+   "title": "Mud Footsteps",
+   "author": "Ultra-Edward",
+   "url": "https://freesound.org/people/Ultra-Edward/sounds/840086/",
+   "license": "CC0-1.0",
+   "verifiedOn": "2026-11-21"
+  }
+ ]
+}

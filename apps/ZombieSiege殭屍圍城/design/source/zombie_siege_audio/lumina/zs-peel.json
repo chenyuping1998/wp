@@ -1,0 +1,17 @@
+{
+ "pass": true,
+ "id": "zs-peel",
+ "format": "wav",
+ "masterSha256": "f7014e341215f5e827f58bb267cf956c9d5f3a01adc3217d8ea5fe612f68de5c",
+ "sha256": "f7014e341215f5e827f58bb267cf956c9d5f3a01adc3217d8ea5fe612f68de5c",
+ "variants": 4,
+ "credits": [
+  {
+   "title": "Plants or Straw hay - dried cereals",
+   "author": "Vrymaa",
+   "url": "https://freesound.org/people/Vrymaa/sounds/734643/",
+   "license": "CC0-1.0",
+   "verifiedOn": "2026-11-21"
+  }
+ ]
+}

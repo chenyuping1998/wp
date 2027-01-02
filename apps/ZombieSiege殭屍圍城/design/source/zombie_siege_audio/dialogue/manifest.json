@@ -1,0 +1,164 @@
+{
+  "voice_pick_sheriff": {
+    "file": "voice_pick_sheriff.m4a",
+    "source": "sheriff.wav",
+    "sourceType": "OpenAI Sound, original English dialogue",
+    "script": "Stick with me, partner.",
+    "cue": "pick",
+    "duration": 1.35,
+    "sha256": "0085ca9ddb60ef398c5abd3fff84164f7ca93a90ae9062a473b2527d5ffc7621"
+  },
+  "voice_act_sheriff": {
+    "file": "voice_act_sheriff.m4a",
+    "source": "sheriff.wav",
+    "sourceType": "OpenAI Sound, original English dialogue",
+    "script": "I've got this row.",
+    "cue": "act",
+    "duration": 1.52,
+    "sha256": "a3a2de22983fcd87bb0b813e40b9997d6e1c3a749886d54b244f3892cb872893"
+  },
+  "voice_sigh_sheriff": {
+    "file": "voice_sigh_sheriff.m4a",
+    "source": "sheriff.wav",
+    "sourceType": "OpenAI Sound, original English dialogue",
+    "script": "Easy now. We've got time.",
+    "cue": "sigh",
+    "duration": 1.79,
+    "sha256": "30dadf04317b4c892ac77528edf01efb4045d0248616716e9fb2480a290d7ccc"
+  },
+  "voice_feature_sheriff": {
+    "file": "voice_feature_sheriff.m4a",
+    "source": "sheriff.wav",
+    "sourceType": "OpenAI Sound, original English dialogue",
+    "script": "We hold till sunrise.",
+    "cue": "feature",
+    "duration": 1.66,
+    "sha256": "331a8cf2c0d6885615d8e1602e8a81028bab20365dd9c7fad829c3b000472612"
+  },
+  "voice_dawn_sheriff": {
+    "file": "voice_dawn_sheriff.m4a",
+    "source": "sheriff.wav",
+    "sourceType": "OpenAI Sound, original English dialogue",
+    "script": "Well, look at that sunrise.",
+    "cue": "dawn",
+    "duration": 1.67,
+    "sha256": "932dc542a1582aa8b053edb3620aa21e7ea3e3d86b6034d6de191fea1adadc05"
+  },
+  "voice_win_sheriff": {
+    "file": "voice_win_sheriff.m4a",
+    "source": "sheriff.wav",
+    "sourceType": "OpenAI Sound, original English dialogue",
+    "script": "Not bad for a retiree.",
+    "cue": "win",
+    "duration": 1.95,
+    "sha256": "3a9ce7aca22d96a41d152eee30f586cbfae001c1b3a776f2900b26b338373934"
+  },
+  "voice_pick_cheer": {
+    "file": "voice_pick_cheer.m4a",
+    "source": "cheer.wav",
+    "sourceType": "OpenAI Sound, original English dialogue",
+    "script": "All right, team. With me!",
+    "cue": "pick",
+    "duration": 1.35,
+    "sha256": "87156aa4004627155a2d75948253f9c2d750b73cfdc189f1a9969fad9ff3f212"
+  },
+  "voice_act_cheer": {
+    "file": "voice_act_cheer.m4a",
+    "source": "cheer.wav",
+    "sourceType": "OpenAI Sound, original English dialogue",
+    "script": "Make some room!",
+    "cue": "act",
+    "duration": 0.73,
+    "sha256": "a92a8e639e11703baa980275aabae2ebf11d33bf315a6710dd91fd1693d346c1"
+  },
+  "voice_sigh_cheer": {
+    "file": "voice_sigh_cheer.m4a",
+    "source": "cheer.wav",
+    "sourceType": "OpenAI Sound, original English dialogue",
+    "script": "Shake it off, team.",
+    "cue": "sigh",
+    "duration": 1.07,
+    "sha256": "b031942f6e64851f2c0acef9ed8f4730ee9970ec17cbd888eab2338dc7162a39"
+  },
+  "voice_feature_cheer": {
+    "file": "voice_feature_cheer.m4a",
+    "source": "cheer.wav",
+    "sourceType": "OpenAI Sound, original English dialogue",
+    "script": "Keep it together till dawn.",
+    "cue": "feature",
+    "duration": 1.25,
+    "sha256": "6223c4fc5cddf3b48ef0c89d6acca16fd7ef44ed7c6da85fd31ecbae01723dbc"
+  },
+  "voice_dawn_cheer": {
+    "file": "voice_dawn_cheer.m4a",
+    "source": "cheer.wav",
+    "sourceType": "OpenAI Sound, original English dialogue",
+    "script": "Morning, team! We made it.",
+    "cue": "dawn",
+    "duration": 1.47,
+    "sha256": "14c478a945742ccc436a2775e755b35da201e4ae9e34bd6409072ff64969a66a"
+  },
+  "voice_win_cheer": {
+    "file": "voice_win_cheer.m4a",
+    "source": "cheer.wav",
+    "sourceType": "OpenAI Sound, original English dialogue",
+    "script": "Now that's a victory lap!",
+    "cue": "win",
+    "duration": 1.59,
+    "sha256": "b618b7e0ea498d60056448d7206faf534cd1e1c3d1b9f1088a76b836835e9255"
+  },
+  "voice_pick_courier": {
+    "file": "voice_pick_courier.m4a",
+    "source": "courier.wav",
+    "sourceType": "OpenAI Sound, original English dialogue",
+    "script": "Delivery for the rooftop?",
+    "cue": "pick",
+    "duration": 1.67,
+    "sha256": "cf6c63536c9c5e8101126ee58cc89312530e14194edfbdcd7c09e8209699a739"
+  },
+  "voice_act_courier": {
+    "file": "voice_act_courier.m4a",
+    "source": "courier.wav",
+    "sourceType": "OpenAI Sound, original English dialogue",
+    "script": "Heads up! Special delivery.",
+    "cue": "act",
+    "duration": 1.54,
+    "sha256": "90d5ca1149bebd00b6b961407862177cded42907564ef7dbafdf922475c5d68f"
+  },
+  "voice_sigh_courier": {
+    "file": "voice_sigh_courier.m4a",
+    "source": "courier.wav",
+    "sourceType": "OpenAI Sound, original English dialogue",
+    "script": "Okay. Next stop.",
+    "cue": "sigh",
+    "duration": 1.18,
+    "sha256": "5d6bdfc959de235f8cfd944d40fafced3042a14d96072066053973d4bee1b982"
+  },
+  "voice_feature_courier": {
+    "file": "voice_feature_courier.m4a",
+    "source": "courier.wav",
+    "sourceType": "OpenAI Sound, original English dialogue",
+    "script": "Guess this is an overnight shift.",
+    "cue": "feature",
+    "duration": 1.42,
+    "sha256": "95459589f7d8e65f4f9e92cbf2929d4d6dddc47eaea4ff768f08b48bed073ae7"
+  },
+  "voice_dawn_courier": {
+    "file": "voice_dawn_courier.m4a",
+    "source": "courier.wav",
+    "sourceType": "OpenAI Sound, original English dialogue",
+    "script": "Finally. Breakfast time.",
+    "cue": "dawn",
+    "duration": 1.44,
+    "sha256": "f2892422fb3f90585921c4c2716ed9193265a561d9b073032e654a20c8fd1481"
+  },
+  "voice_win_courier": {
+    "file": "voice_win_courier.m4a",
+    "source": "courier.wav",
+    "sourceType": "OpenAI Sound, original English dialogue",
+    "script": "Please tell me that was the last stop.",
+    "cue": "win",
+    "duration": 1.82,
+    "sha256": "0072ac90c04820c41cfa724d353efc57e25359263001d2fc555e0930003a9126"
+  }
+}

@@ -35,48 +35,6 @@ export const IDLE_AMPLITUDE = 0.009;
 /** One full breath, ms. Slow enough to read as breathing rather than flicker. */
 export const IDLE_PERIOD_MS = 2600;
 
-/**
- * A cell's own place in the breath, 0..2π.
- *
- * Two properties matter, and the gate checks both:
- *
- *  · **neighbours must be out of step** — including diagonals. Two cells beside
- *    each other rising and falling together is the block pulse this whole thing
- *    exists to avoid, and it is invisible in a screenshot: a still frame of a
- *    synchronised board looks exactly like a still frame of a scattered one.
- *  · **the phases must cover the circle** — twenty-five cells bunched into two
- *    clusters is a block pulse with extra steps.
- *
- * The obvious answer, the golden angle over a linear cell index, gets the second
- * property perfectly and fails the first: numbered row by row on this 5×5
- * board, the cell below is five index steps away, and five golden-angle steps
- * come back to 0.57 rad — about 230ms apart on a 2.6s breath, which is not
- * apart at all.
- *
- * So the phases are the twenty-five evenly spaced steps of 2π/25 (0.2513 rad,
- * 104 ms of the 2.6 s breath), and their ASSIGNMENT to cells is what was
- * searched (Hairpin Heat 2026-11-25; this board is 5×5 — the table it replaced
- * was a 5×4 one from three forks back, and the fifth row clamped onto the
- * fourth, so those two rows breathed together):
- *
- *  · neighbours are the eight around a cell, diagonals included (what the gate
- *    measures). An exhaustive search, one cell pinned to step 0 by rotational
- *    symmetry, proves 5 steps (1.2566 rad) is the most every neighbour pair can
- *    be apart on this board: 6 steps has no solution. This table is at 5.
- *  · of the 5-step assignments, this one puts the steps where the board needs
- *    them: rows are only 147 px apart against 224 px between reels, so every
- *    VERTICAL pair is at least 11 steps (2.76 rad, close to opposite), every
- *    diagonal at least 6, and the 5-step minimum falls only on 14 side-by-side
- *    pairs — the fewest of any 5-step table. (All vertical pairs at 12 is also
- *    reachable, but only as the pure lattice, every row a +5 march across the
- *    reels, which fires a symbol's acts along a row in a fixed sweep.)
- *
- * Written as steps rather than radians so the spacing is exact and readable.
- * Rows here are the five VISIBLE rows. The reel strip is padded — `symbolIndex`
- * runs 0..6 with a hidden row above and below — so padding rows clamp onto the
- * nearest visible one. They are never seen; what matters is that the visible
- * neighbourhood is the one the search optimised.
- */
 const PHASE_STEPS = 25;
 const PHASE_STEP_TABLE: number[][] = [
 	[6, 12, 17, 23, 3],

@@ -2,8 +2,8 @@
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
-		<title>Hero Squad</title>
-		<link rel="icon" type="image/png" href="%sveltekit.assets%/assets/sprites/heroSquad/symbols/H1.png" />
+		<title>Zombie Siege</title>
+		<link rel="icon" type="image/png" href="%sveltekit.assets%/assets/sprites/zombieSiege/symbols/ZO.png" />
 		<!-- This game uses Saira for stamped condensed lettering and for numbers (Orbitron retired 2026-10-12). -->
 		<link
 			rel="preload"
@@ -14,11 +14,19 @@
 		/>
 		<style>
 			@font-face {
-				font-family: 'Hero Squad Pixels';
-				src: url('%sveltekit.assets%/fonts/HeroSquadPixels.ttf') format('truetype');
+				font-family: 'Zombie Siege Pixels';
+				src: url('%sveltekit.assets%/fonts/ZombieSiegePixels.ttf') format('truetype');
 				font-style: normal;
 				font-weight: 700;
 				font-display: swap;
+			}
+			/* the glass bet bar's face (bar v5); OFL, static/fonts/Nunito-OFL.txt */
+			@font-face {
+				font-family: 'Nunito';
+				src: url('%sveltekit.assets%/fonts/Nunito.ttf') format('truetype');
+				font-weight: 200 1000;
+				font-style: normal;
+				font-display: block;
 			}
 			/*
 				Saira carries the body copy — the feature paragraphs on the opening
