@@ -1,5 +1,6 @@
 <script lang="ts">
- import { Assets, Container, Graphics, Mesh, MeshGeometry, Sprite, Texture } from 'pixi.js';
+ import { handheldTexture } from '../game/handheldAssets';
+	import { Assets, Container, Graphics, Mesh, MeshGeometry, Sprite, Texture } from 'pixi.js';
  import {untrack} from 'svelte';
  import {symbolGesture,symbolIdleGesture,symbolLandGesture} from '../game/SymbolGesture';
  import {warmSymbolRig} from '../game/warmSymbolRig';
@@ -53,7 +54,7 @@
     update();untrack(()=>props.onready(true));
     return;
    }
-   const textures=await Promise.all(files.map(f=>Assets.load<Texture>(prefix+f)));if(disposed)return;
+   const textures=await Promise.all(files.map(f=>Assets.load<Texture>(handheldTexture(prefix+f))));if(disposed)return;
    const sprite=(file:string,target:Container)=>{const s=new Sprite(textures[files.indexOf(file)]);s.tint=props.tint??0xffffff;s.blendMode=props.overlay?'add':'normal';target.addChild(s);return s;};
    sprite(rig.plate,holder);const content=new Container();content.pivot.set(256,480);content.position.set(256,480);holder.addChild(content);
    const spec=bodySpecs[id];const bodyIdx=spec?rig.parts.findIndex(p=>p.file.endsWith(spec.part)):-1;

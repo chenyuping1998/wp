@@ -46,8 +46,8 @@ const EXPECTED_SYMBOLS = [
 	'L1', 'L2', 'L3', 'L4', 'L5',
 	'W', 'S',
 ];
-// five plays x the two hostesses (proposals/MidnightBloom午夜花開/MIDNIGHT_數學需求單.md §5)
-const EXPECTED_MODES = ['base', 'bonus', 'hostess5', 'hostess10', 'boost'].flatMap((m) => [`${m}_vesper`, `${m}_isolde`]);
+// Each frontend choice maps to a separate mode for each hostess.
+const EXPECTED_MODES = ['base', 'bonus', 'bonus300', 'bonus500', 'hostess5', 'hostess10', 'boost'].flatMap((m) => [`${m}_vesper`, `${m}_isolde`]);
 
 if (!fs.existsSync(MATH_CONFIG)) {
 	console.error(`Math config not found: ${MATH_CONFIG}`);
@@ -56,7 +56,21 @@ if (!fs.existsSync(MATH_CONFIG)) {
 }
 
 const raw = JSON.parse(fs.readFileSync(MATH_CONFIG, 'utf8'));
+const publishDir = path.join(MATH_DIR, 'library/publish_files');
+const { modes: publishedModes } = JSON.parse(fs.readFileSync(path.join(publishDir, 'index.json'), 'utf8'));
+const published = new Map(publishedModes.map((mode) => [mode.name, mode]));
 const problems = [];
+if (publishedModes.length !== EXPECTED_MODES.length || published.size !== publishedModes.length) {
+	problems.push('Official publish index has missing, extra, or duplicate modes');
+}
+for (const key of EXPECTED_MODES) {
+	const mode = published.get(key);
+	if (!mode || mode.cost !== raw.betModes?.[key]?.cost) {
+		problems.push(`Official publish cost does not match the frontend config for ${key}`);
+	} else if (!['events', 'weights'].every((field) => fs.existsSync(path.join(publishDir, mode[field])))) {
+		problems.push(`Missing official books or lookup for ${key}`);
+	}
+}
 
 if (raw.gameID !== 'MidnightBloom') {
 	problems.push(`gameID is "${raw.gameID}", expected "MidnightBloom"`);
@@ -127,13 +141,27 @@ const readConst = (name) => {
 	return out;
 };
 
-const buySpins = readConst('BUY_SPINS');
-for (const hostess of ['vesper', 'isolde']) {
-	if (!buySpins[hostess]) {
-		console.error(`BUY_SPINS has no ${hostess}`);
-		process.exit(1);
+const buySpinsSource = mathSource.match(/^BUY_SPINS[ 	]*=[ 	]*(\{[\s\S]*?^\})/m);
+if (!buySpinsSource) throw new Error('Missing BUY_SPINS in game_config.py');
+const buySpins = JSON.parse(buySpinsSource[1].replace(/,\s*}/g, '}'));
+const startingWilds = readConst('STARTING_WILDS');
+const vineSpreadInterval = readConst('VINE_SPREAD_INTERVAL');
+const minPotionDrops = readConst('MIN_POTION_DROPS');
+for (const [key, mode] of Object.entries(raw.betModes)) {
+	if (!mode.buyBonus) continue;
+	const [kind, hostess] = key.split('_');
+	const spins = buySpins[kind]?.[hostess];
+	if (!Number.isInteger(spins) || spins <= 0) throw new Error(`Missing BUY_SPINS for ${key}`);
+	mode.spins = spins;
+	if (kind === 'bonus') continue;
+	if (hostess === 'vesper') {
+		if (!startingWilds[kind] || !vineSpreadInterval[kind]) throw new Error(`Missing Wild rules for ${key}`);
+		mode.startingWilds = startingWilds[kind];
+		mode.vineSpreadInterval = vineSpreadInterval[kind];
+	} else {
+		if (!minPotionDrops[kind]) throw new Error(`Missing Potion rules for ${key}`);
+		mode.minPotionDrops = minPotionDrops[kind];
 	}
-	raw.betModes[`bonus_${hostess}`].spins = buySpins[hostess];
 }
 const scatterSpins = readConst('SCATTER_SPINS');
 const potionValues = Object.keys(readConst('POTION_VALUE')).map(Number).sort((a, b) => a - b);

@@ -1,0 +1,8 @@
+IMAGE EDIT of the attached input sheet, keep the image size.
+
+The sheet is a grid of 3 rows x 4 cells on a flat pure green #00ff00 background, read left to right, top row first. Every cell shows the same finished pixel-art game symbol, the resting frame of a short looping idle, with empty room around it. Each art pixel is exactly 6x6 image pixels: keep that grid and the palette.
+Redraw each cell as one frame of the idle, like neighbouring frames of a hand-drawn pixel animation: the object MOVES as described, by whole art pixels. Same design in every cell: same parts, same size, same outline, same colours (only where a cell says lighter). Parts a cell does not mention stay exactly as in the input, pixel for pixel. The plain plate at the bottom stays completely blank and never moves.
+Cell 1: unchanged, the resting image. Cell 2: the yellow eyes half shut. Cell 3: the eyes shut: two dark curved lines. Cell 4: the eyes half open. Cell 5: the eyes open, both dark pupils looking left. Cell 6: still looking left, the head leaned 1 art pixel to the left. Cell 7: the pupils in the middle, the head straight. Cell 8: the pupils looking right. Cell 9: still looking right, the head leaned 1 pixel to the right. Cell 10: the head sinks 2 pixels behind the plate. Cell 11: the head comes back up, the gloved fingers lifted 1 pixel. Cell 12: unchanged, the resting image.
+No new parts, no sparkles, stars, glow, rays, motion lines or trails, no text, borders or shadows. Nothing leaves its cell. The background stays one flat colour everywhere.
+
+Object: the magenta wild tile with the peeking ski mask.

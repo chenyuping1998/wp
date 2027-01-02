@@ -33,7 +33,6 @@
 					<ModalSettingsSound bind:value={stateSound.volumeValueSoundEffect}>
 						{i18nDerived.soundEffectVolume()}
 					</ModalSettingsSound>
-					<!-- Hero Squad: open the pick cards again (looks only) -->
 					<button
 						class="hero-change"
 						onclick={() => {

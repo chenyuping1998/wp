@@ -1,0 +1,8 @@
+IMAGE EDIT of the attached input sheet, keep the image size.
+
+The sheet is a grid of 3 rows x 4 columns on a flat background, read left to right, top row first. Every cell shows the same finished pixel-art drawing, the resting frame of a short looping idle, with empty room around it. Each art pixel is exactly 8x8 image pixels: keep that grid and the palette.
+Redraw each cell as one frame of the idle, like neighbouring frames of a hand-drawn pixel animation: the drawing MOVES as described, by whole art pixels. Same design in every cell: same parts, same size, same outline, same colours. Parts a cell does not mention stay exactly as in the input, pixel for pixel. Both feet stay exactly where they are.
+Cell 1: unchanged, the resting image. Cell 2: head 1 art pixel lower in the collar. Cell 3: head 2 pixels lower. Cell 4: head 3 pixels lower, eyes half shut. Cell 5: eyes shut. Cell 6: eyes half open, head 2 pixels lower. Cell 7: eyes open, head 1 pixel lower. Cell 8: head back up, hatch ring 1 pixel up. Cell 9: hatch ring 2 pixels up. Cell 10: hatch ring 1 pixel up. Cell 11: fists 1 pixel up. Cell 12: unchanged, the resting image.
+No new parts, no sparkles, stars, glow, rays, motion lines or trails, no text, borders or shadows. Nothing leaves its cell. The background stays flat pure green #00ff00.
+
+Object: the friendly amber tortoise robot with a big dome shell, an ivory hatch ring on top, an ivory face in an ivory collar, ivory fists and a round glass window in the chest.

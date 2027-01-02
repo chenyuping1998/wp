@@ -1,23 +1,23 @@
 <script lang="ts" module>
 	import { sound, type MusicName, type SoundEffectName, type SoundName } from '../game/sound';
+	import type { HeroId } from '../game/featureRules';
 	import { musicClock } from '../game/musicClock';
+	import type { VoiceMoment } from '../game/crewVoice';
 
 	export type EmitterEventSound =
+		| { type: 'crewVoice'; hero: HeroId; line: VoiceMoment }
 		| { type: 'soundMusic'; name: MusicName }
 		| { type: 'soundOnce'; name: SoundEffectName; forcePlay?: boolean }
 		| { type: 'soundLoop'; name: SoundEffectName }
 		| { type: 'soundStop'; name: SoundName }
 		| { type: 'soundFade'; name: SoundName; from: number; to: number; duration: number }
 		| { type: 'soundFreeGameBell' }
-		| { type: 'soundBigWinBlast' }
-		| { type: 'soundFrameBigLand' }
-		// The transition sweep. Was 'soundGrenadeBlast' — GoBananas' name for it;
-		// 'soundMonkeyExpand' sat beside it and was never broadcast by anything.
+		// the lift doors
 		| { type: 'soundNeonZap' }
 		// `rate` is playbackRate on the drone loop, i.e. its pitch and speed.
 		// Broadcasting again while it is already running retunes it in place
 		// rather than restarting it, so the tension can climb reel by reel.
-		| { type: 'soundReelTensionStart'; rate?: number }
+		| { type: 'soundReelTensionStart'; rate?: number; volume?: number }
 		| { type: 'soundReelTensionStop' }
 		// Anticipation music duck: a lowpass closing over the music bed while a
 		// reel teases, and snapping back open when it resolves.
@@ -25,125 +25,92 @@
 		| { type: 'soundMusicRelease' }
 		| { type: 'soundScatterCounterIncrease' }
 		| { type: 'soundScatterCounterClear' }
-		// a cue by file name, on the timeline beat that owns it (CarRun, DuelReel,
-		// SlashReel, SlashMeter, bookEventHandlerMap, CastSpine's rig events)
-		| { type: 'soundCue'; name: CnSfxName; volume?: number; delay?: number; rate?: number };
+		// a cue by file name, on the timeline beat that owns it (HoldSpinStage, WinLines, CrewFigure)
+		| { type: 'soundCue'; name: SfxName; volume?: number; delay?: number; rate?: number; duration?: number };
 
-	// Hero Squad's own set (design/build_hero_squad_audio.py, 音效需求單 2026-12-11).
-	// hero_<part>_<knight|mage|archer>: charge / release / hit / pave / call / pick,
-	// one set per hero; HeroStage picks the performer's set. Licences:
-	// design/source/hero_squad_audio/LICENSES.json.
-	export type CnSfxName =
+	// Pixel Heist's own set (design/build_pixel_heist_audio.py; licences in design/source/pixel_heist_audio/LICENSES.json)
+	export type SfxName =
 		| 'btn'
 		| 'spin'
-		| 'reel_stop'
-		| 'reel_stop_block'
-		| 'multiplier_stamp'
-		| 'scatter_1'
-		| 'scatter_2'
-		| 'scatter_3'
-		| 'scatter_4'
-		| 'scatter_5'
-		| 'wild_charge'
-		| 'wild_release'
-		| 'board_number'
-		| 'plus_spins'
+		| 'hit_hacker' | 'hit_locksmith' | 'hit_demolition'
+		| 'act_gold' | 'act_ice' | 'act_watch' | 'act_case' | 'act_gem' | 'act_wild' | 'act_down'
+		| 'arc_data' | 'arc_brass' | 'arc_fuse' | 'bank_in'
+		| 'dial_heavy'
+		| 'ways_hit'
 		| 'line_win'
+		| 'preview'
+		| 'preview_big'
+		| 'trigger_alarm'
+		| 'trigger_lock'
 		| 'feature_bell'
-		| 'transition'
-		| 'fs_intro'
-		| 'fs_outro'
-		| 'win_tier_big'
-		| 'win_tier_super'
-		| 'win_tier_mega'
-		| 'win_tier_epic'
-		| 'win_tier_max'
-		| 'win_cap'
-		| 'coin_shimmer'
-		| 'reel_tension'
-		| 'clapper_1'
-		| 'clapper_2'
-		| 'clapper_3'
-		| 'clapper_4'
-		| 'clapper_5'
-		| 'volley_expand'
-		| 'volley_multiplier'
-		| 'wild_pop'
-		| 'duel_expand'
-		| 'duel_multiplier'
-		| 'duel_flash'
-		| 'sword_draw'
-		| 'sword_cut'
-		| 'duel_fall'
-		| 'duel_winner'
-		| 'door_slide'
-		| 'slash_startle'
-		| 'slash_cut'
-		| 'slash_multiplier'
-		| 'meter_fill'
-		| 'slash_unlock'
-		| 'score_preview'
-		| 'score_preview_big'
-		| 'poster_tear'
-		| 'cast_nod'
-		| 'cast_pump'
-		| 'cast_sigh'
-		| 'crest_flip'
-		| 'board_cheer'
-		| 'cast_land'
-		| 'multiplier_stamp_2'
-		| 'multiplier_stamp_3'
-		| 'mult_flip'
-		| 'hero_levelup'
-		| 'hero_walk'
-		| 'hero_exit'
-		| 'banner_open'
-		| 'banner_close'
-		| 'banner_fg_all'
-		| 'fs_chest'
-		| 'hero_charge_knight'
-		| 'hero_release_knight'
-		| 'hero_hit_knight'
-		| 'hero_pave_knight'
-		| 'hero_call_knight'
-		| 'hero_pick_knight'
-		| 'hero_charge_mage'
-		| 'hero_release_mage'
-		| 'hero_hit_mage'
-		| 'hero_pave_mage'
-		| 'hero_call_mage'
-		| 'hero_pick_mage'
-		| 'hero_charge_archer'
-		| 'hero_release_archer'
-		| 'hero_hit_archer'
-		| 'hero_pave_archer'
-		| 'hero_call_archer'
-		| 'hero_pick_archer'
-		| 'hero_windup_knight'
-		| 'hero_flourish_knight'
-		| 'hero_flourish_big_knight'
-		| 'hero_crouch_knight'
-		| 'hero_guard_knight'
-		| 'line_hit_knight'
-		| 'line_end_knight'
-		| 'hero_windup_mage'
-		| 'hero_flourish_mage'
-		| 'hero_flourish_big_mage'
-		| 'hero_crouch_mage'
-		| 'hero_guard_mage'
-		| 'line_hit_mage'
-		| 'line_end_mage'
-		| 'hero_windup_archer'
-		| 'hero_flourish_archer'
-		| 'hero_flourish_big_archer'
-		| 'hero_crouch_archer'
-		| 'hero_guard_archer'
-		| `hero_${'weapon_move' | 'weapon_set'}_${'knight' | 'mage' | 'archer'}`
-		| 'line_hit_archer'
-		| 'line_end_archer';
+		| 'lift'
+		| 'doors'
+		| 'board_number'
+		| 'stamp'
+		| 'vault_lock'
+		| 'cell_land'
+		| 'cell_stop'
+		| 'blast'
+		| 'double'
+		| 'key_pull'
+		| 'key_gain'
+		| 'lamp_on'
+		| 'lamp_off'
+		| 'heartbeat'
+		| 'siren'
+		| 'collect'
+		| 'crumble'
+		| 'door_run'
+		| 'door_shut'
+		| 'grand'
+		| 'win_big'
+		| 'win_super'
+		| 'win_mega'
+		| 'win_max'
+		| 'haul'
+		| 'cash_loop'
+		| 'tease_loop'
+		| 'menu_open'
+		| 'menu_close'
+		| 'buy_confirm'
+		| 'arm_heat'
+		| 'arm_inside'
+		| 'crew_cloth'
+		| 'crew_snap'
+		| 'crew_startle'
+		| 'crew_sigh'
+		| 'dial_1'
+		| 'dial_2'
+		| 'dial_3'
+		| 'dial_4'
+		| 'dial_5'
+		| 'latch_1'
+		| 'latch_2'
+		| 'latch_3'
+		| 'latch_4'
+		| 'latch_5'
+		| 'latch_6'
+		| 'crew_grab_hacker'
+		| 'crew_grab_locksmith'
+		| 'crew_grab_demolition'
+		| 'crew_press_hacker'
+		| 'crew_press_locksmith'
+		| 'crew_press_demolition'
+		| 'crew_unlock_hacker'
+		| 'crew_unlock_locksmith'
+		| 'crew_unlock_demolition'
+		| 'crew_pick_hacker'
+		| 'crew_pick_locksmith'
+		| 'crew_pick_demolition'
+		| 'crew_cheer_hacker'
+		| 'crew_cheer_locksmith'
+		| 'crew_cheer_demolition';
 </script>
 
 <script lang="ts">
+	import { createCrewVoice, linesOf } from '../game/crewVoice';
+	import { HERO_IDS } from '../game/featureRules';
+	import { heroPick } from '../game/heroPick.svelte';
 	import { onMount } from 'svelte';
 
 	import { waitForTimeout } from 'utils-shared/wait';
@@ -155,255 +122,148 @@
 
 	const context = getContext();
 
-	// ─── Hero Squad sound set (design/build_hero_squad_audio.py) ───
-	//
-	// Every file is new (音效需求單 2026-12-11): chip leads per hero (knight horn,
-	// mage harp, archer recorder) over CC0 recordings. The generator refuses a
-	// file byte-identical to Loot Knight's. Names Hero Squad no longer emits
-	// (duel / chest / car) point at the nearest new sound.
-	// Standalone Web Audio / HTML5 Audio; the howler sprite (sounds.json) is a
-	// silent stand-in, so a name missing here plays nothing rather than another
-	// game's sample (design/check_sounds.mjs fails the build on such a name).
-
-
-	const CN_SFX_FILES: Record<CnSfxName, string> = {
-		btn: 'hero_squad/sfx/btn.wav',
-		spin: 'hero_squad/sfx/spin.wav',
-		reel_stop: 'hero_squad/sfx/clapper_1.wav',
-		reel_stop_block: 'hero_squad/sfx/reel_stop_block.wav',
-		multiplier_stamp: 'hero_squad/sfx/multiplier_stamp_1.wav',
-		scatter_1: 'hero_squad/sfx/scatter_1.wav',
-		scatter_2: 'hero_squad/sfx/scatter_2.wav',
-		scatter_3: 'hero_squad/sfx/scatter_3.wav',
-		scatter_4: 'hero_squad/sfx/scatter_4.wav',
-		scatter_5: 'hero_squad/sfx/scatter_5.wav',
-		wild_charge: 'hero_squad/sfx/wild_charge.wav',
-		wild_release: 'hero_squad/sfx/wild_release.wav',
-		board_number: 'hero_squad/sfx/board_number.wav',
-		plus_spins: 'hero_squad/sfx/plus_spins.wav',
-		line_win: 'hero_squad/sfx/line_win.wav',
-		feature_bell: 'hero_squad/sfx/feature_bell.wav',
-		transition: 'hero_squad/sfx/transition.wav',
-		fs_intro: 'hero_squad/sfx/fs_intro.m4a',
-		fs_outro: 'hero_squad/sfx/fs_outro.m4a',
-		win_tier_big: 'hero_squad/sfx/win_tier_big.m4a',
-		win_tier_super: 'hero_squad/sfx/win_tier_super.m4a',
-		win_tier_mega: 'hero_squad/sfx/win_tier_mega.m4a',
-		win_tier_epic: 'hero_squad/sfx/win_tier_mega.m4a',
-		win_tier_max: 'hero_squad/sfx/win_tier_max.m4a',
-		win_cap: 'hero_squad/sfx/win_tier_max.m4a',
-		coin_shimmer: 'hero_squad/sfx/coin_shimmer.m4a',
-		reel_tension: 'hero_squad/sfx/reel_tension.m4a',
-		clapper_1: 'hero_squad/sfx/clapper_1.wav',
-		clapper_2: 'hero_squad/sfx/clapper_2.wav',
-		clapper_3: 'hero_squad/sfx/clapper_3.wav',
-		clapper_4: 'hero_squad/sfx/clapper_4.wav',
-		clapper_5: 'hero_squad/sfx/clapper_5.wav',
-		volley_expand: 'hero_squad/sfx/hero_walk.wav',
-		volley_multiplier: 'hero_squad/sfx/multiplier_stamp_1.wav',
-		wild_pop: 'hero_squad/sfx/mult_flip.wav',
-		duel_expand: 'hero_squad/sfx/banner_open.wav',
-		duel_multiplier: 'hero_squad/sfx/multiplier_stamp_2.wav',
-		duel_flash: 'hero_squad/sfx/transition.wav',
-		sword_draw: 'hero_squad/sfx/hero_charge_knight.wav',
-		sword_cut: 'hero_squad/sfx/hero_release_knight.wav',
-		duel_fall: 'hero_squad/sfx/hero_exit.wav',
-		duel_winner: 'hero_squad/sfx/fs_outro.m4a',
-		door_slide: 'hero_squad/sfx/banner_close.wav',
-		slash_startle: 'hero_squad/sfx/wild_charge.wav',
-		slash_cut: 'hero_squad/sfx/transition.wav',
-		slash_multiplier: 'hero_squad/sfx/multiplier_stamp_2.wav',
-		meter_fill: 'hero_squad/sfx/mult_flip.wav',
-		slash_unlock: 'hero_squad/sfx/hero_levelup.wav',
-		score_preview: 'hero_squad/sfx/score_preview.wav',
-		score_preview_big: 'hero_squad/sfx/score_preview_big.wav',
-		poster_tear: 'hero_squad/sfx/fs_chest.wav',
-		cast_nod: 'hero_squad/sfx/cast_nod.wav',
-		cast_pump: 'hero_squad/sfx/cast_pump.wav',
-		cast_sigh: 'hero_squad/sfx/cast_sigh.wav',
-		crest_flip: 'hero_squad/sfx/crest_flip.wav',
-		board_cheer: 'hero_squad/sfx/board_cheer.wav',
-		cast_land: 'hero_squad/sfx/cast_land.wav',
-		multiplier_stamp_2: 'hero_squad/sfx/multiplier_stamp_2.wav',
-		multiplier_stamp_3: 'hero_squad/sfx/multiplier_stamp_3.wav',
-		mult_flip: 'hero_squad/sfx/mult_flip.wav',
-		hero_levelup: 'hero_squad/sfx/hero_levelup.wav',
-		hero_walk: 'hero_squad/sfx/hero_walk.wav',
-		hero_exit: 'hero_squad/sfx/hero_exit.wav',
-		banner_open: 'hero_squad/sfx/banner_open.wav',
-		banner_close: 'hero_squad/sfx/banner_close.wav',
-		banner_fg_all: 'hero_squad/sfx/banner_fg_all.m4a',
-		fs_chest: 'hero_squad/sfx/fs_chest.wav',
-		hero_charge_knight: 'hero_squad/sfx/hero_charge_knight.wav',
-		hero_release_knight: 'hero_squad/sfx/hero_release_knight.wav',
-		hero_hit_knight: 'hero_squad/sfx/hero_hit_knight.wav',
-		hero_pave_knight: 'hero_squad/sfx/hero_pave_knight.wav',
-		hero_call_knight: 'hero_squad/sfx/hero_call_knight.wav',
-		hero_pick_knight: 'hero_squad/sfx/hero_pick_knight.wav',
-		hero_charge_mage: 'hero_squad/sfx/hero_charge_mage.wav',
-		hero_release_mage: 'hero_squad/sfx/hero_release_mage.wav',
-		hero_hit_mage: 'hero_squad/sfx/hero_hit_mage.wav',
-		hero_pave_mage: 'hero_squad/sfx/hero_pave_mage.wav',
-		hero_call_mage: 'hero_squad/sfx/hero_call_mage.wav',
-		hero_pick_mage: 'hero_squad/sfx/hero_pick_mage.wav',
-		hero_charge_archer: 'hero_squad/sfx/hero_charge_archer.wav',
-		hero_release_archer: 'hero_squad/sfx/hero_release_archer.wav',
-		hero_hit_archer: 'hero_squad/sfx/hero_hit_archer.wav',
-		hero_pave_archer: 'hero_squad/sfx/hero_pave_archer.wav',
-		// 12-12 音效對拍: the side hero's drawings (heroSoundCues.ts) and the scoring hits (WinLines)
-		hero_windup_knight: 'hero_squad/sfx/hero_windup_knight.wav',
-		hero_flourish_knight: 'hero_squad/sfx/hero_flourish_knight.wav',
-		hero_flourish_big_knight: 'hero_squad/sfx/hero_flourish_big_knight.wav',
-		hero_crouch_knight: 'hero_squad/sfx/hero_crouch_knight.wav',
-		hero_guard_knight: 'hero_squad/sfx/hero_guard_knight.wav',
-		line_hit_knight: 'hero_squad/sfx/line_hit_knight.wav',
-		line_end_knight: 'hero_squad/sfx/line_end_knight.wav',
-		hero_windup_mage: 'hero_squad/sfx/hero_windup_mage.wav',
-		hero_flourish_mage: 'hero_squad/sfx/hero_flourish_mage.wav',
-		hero_flourish_big_mage: 'hero_squad/sfx/hero_flourish_big_mage.wav',
-		hero_crouch_mage: 'hero_squad/sfx/hero_crouch_mage.wav',
-		hero_guard_mage: 'hero_squad/sfx/hero_guard_mage.wav',
-		line_hit_mage: 'hero_squad/sfx/line_hit_mage.wav',
-		line_end_mage: 'hero_squad/sfx/line_end_mage.wav',
-		hero_windup_archer: 'hero_squad/sfx/hero_windup_archer.wav',
-		hero_flourish_archer: 'hero_squad/sfx/hero_flourish_archer.wav',
-		hero_flourish_big_archer: 'hero_squad/sfx/hero_flourish_big_archer.wav',
-		hero_crouch_archer: 'hero_squad/sfx/hero_crouch_archer.wav',
-		hero_guard_archer: 'hero_squad/sfx/hero_guard_archer.wav',
-		hero_weapon_move_knight: 'hero_squad/sfx/hero_weapon_move_knight.wav',
-		hero_weapon_set_knight: 'hero_squad/sfx/hero_weapon_set_knight.wav',
-		hero_weapon_move_mage: 'hero_squad/sfx/hero_weapon_move_mage.wav',
-		hero_weapon_set_mage: 'hero_squad/sfx/hero_weapon_set_mage.wav',
-		hero_weapon_move_archer: 'hero_squad/sfx/hero_weapon_move_archer.wav',
-		hero_weapon_set_archer: 'hero_squad/sfx/hero_weapon_set_archer.wav',
-		line_hit_archer: 'hero_squad/sfx/line_hit_archer.wav',
-		line_end_archer: 'hero_squad/sfx/line_end_archer.wav',
-		hero_call_archer: 'hero_squad/sfx/hero_call_archer.wav',
-		hero_pick_archer: 'hero_squad/sfx/hero_pick_archer.wav',
+	// Pixel Heist's sounds play through Web Audio, with HTML5 Audio as the fallback. The howler sprite (sounds.json) is a
+	// silent stand-in: a name missing here plays nothing (design/check_sounds.mjs fails the build on such a name).
+	const SFX_FILES: Record<SfxName, string> = {
+		btn: 'pixel_heist/sfx/btn.wav',
+		spin: 'pixel_heist/sfx/spin.wav',
+		hit_hacker: 'pixel_heist/sfx/hit_hacker.wav',
+		hit_locksmith: 'pixel_heist/sfx/hit_locksmith.wav',
+		hit_demolition: 'pixel_heist/sfx/hit_demolition.wav',
+		act_gold: 'pixel_heist/sfx/act_gold.wav',
+		act_ice: 'pixel_heist/sfx/act_ice.wav',
+		act_watch: 'pixel_heist/sfx/act_watch.wav',
+		act_case: 'pixel_heist/sfx/act_case.wav',
+		act_gem: 'pixel_heist/sfx/act_gem.wav',
+		act_wild: 'pixel_heist/sfx/act_wild.wav',
+		act_down: 'pixel_heist/sfx/act_down.wav',
+		arc_data: 'pixel_heist/sfx/arc_data.wav',
+		arc_brass: 'pixel_heist/sfx/arc_brass.wav',
+		arc_fuse: 'pixel_heist/sfx/arc_fuse.wav',
+		bank_in: 'pixel_heist/sfx/bank_in.wav',
+		dial_heavy: 'pixel_heist/sfx/dial_heavy.wav',
+		ways_hit: 'pixel_heist/sfx/ways_hit.wav',
+		line_win: 'pixel_heist/sfx/line_win.wav',
+		preview: 'pixel_heist/sfx/preview.wav',
+		preview_big: 'pixel_heist/sfx/preview_big.m4a',
+		trigger_alarm: 'pixel_heist/sfx/trigger_alarm.m4a',
+		trigger_lock: 'pixel_heist/sfx/trigger_lock.m4a',
+		feature_bell: 'pixel_heist/sfx/feature_bell.wav',
+		lift: 'pixel_heist/sfx/lift.m4a',
+		doors: 'pixel_heist/sfx/doors.wav',
+		board_number: 'pixel_heist/sfx/board_number.m4a',
+		stamp: 'pixel_heist/sfx/stamp.wav',
+		vault_lock: 'pixel_heist/sfx/vault_lock.wav',
+		cell_land: 'pixel_heist/sfx/cell_land.wav',
+		cell_stop: 'pixel_heist/sfx/cell_stop.wav',
+		blast: 'pixel_heist/sfx/blast.m4a',
+		double: 'pixel_heist/sfx/double.wav',
+		key_pull: 'pixel_heist/sfx/key_pull.wav',
+		key_gain: 'pixel_heist/sfx/key_gain.wav',
+		lamp_on: 'pixel_heist/sfx/lamp_on.wav',
+		lamp_off: 'pixel_heist/sfx/lamp_off.wav',
+		heartbeat: 'pixel_heist/sfx/heartbeat.m4a',
+		siren: 'pixel_heist/sfx/siren.m4a',
+		collect: 'pixel_heist/sfx/collect.wav',
+		crumble: 'pixel_heist/sfx/crumble.wav',
+		door_run: 'pixel_heist/sfx/door_run.m4a',
+		door_shut: 'pixel_heist/sfx/door_shut.m4a',
+		grand: 'pixel_heist/sfx/grand.m4a',
+		win_big: 'pixel_heist/sfx/win_big.m4a',
+		win_super: 'pixel_heist/sfx/win_super.m4a',
+		win_mega: 'pixel_heist/sfx/win_mega.m4a',
+		win_max: 'pixel_heist/sfx/win_max.m4a',
+		haul: 'pixel_heist/sfx/haul.m4a',
+		cash_loop: 'pixel_heist/sfx/cash_loop.wav',
+		tease_loop: 'pixel_heist/sfx/tease_loop.wav',
+		menu_open: 'pixel_heist/sfx/menu_open.wav',
+		menu_close: 'pixel_heist/sfx/menu_close.wav',
+		buy_confirm: 'pixel_heist/sfx/buy_confirm.wav',
+		arm_heat: 'pixel_heist/sfx/arm_heat.wav',
+		arm_inside: 'pixel_heist/sfx/arm_inside.wav',
+		crew_cloth: 'pixel_heist/sfx/crew_cloth.wav',
+		crew_snap: 'pixel_heist/sfx/crew_snap.wav',
+		crew_startle: 'pixel_heist/sfx/crew_startle.wav',
+		crew_sigh: 'pixel_heist/sfx/crew_sigh.wav',
+		dial_1: 'pixel_heist/sfx/dial_1.wav',
+		dial_2: 'pixel_heist/sfx/dial_2.wav',
+		dial_3: 'pixel_heist/sfx/dial_3.wav',
+		dial_4: 'pixel_heist/sfx/dial_4.wav',
+		dial_5: 'pixel_heist/sfx/dial_5.wav',
+		latch_1: 'pixel_heist/sfx/latch_1.wav',
+		latch_2: 'pixel_heist/sfx/latch_2.wav',
+		latch_3: 'pixel_heist/sfx/latch_3.wav',
+		latch_4: 'pixel_heist/sfx/latch_4.wav',
+		latch_5: 'pixel_heist/sfx/latch_5.wav',
+		latch_6: 'pixel_heist/sfx/latch_6.wav',
+		crew_grab_hacker: 'pixel_heist/sfx/crew_grab_hacker.wav',
+		crew_grab_locksmith: 'pixel_heist/sfx/crew_grab_locksmith.wav',
+		crew_grab_demolition: 'pixel_heist/sfx/crew_grab_demolition.wav',
+		crew_press_hacker: 'pixel_heist/sfx/crew_press_hacker.wav',
+		crew_press_locksmith: 'pixel_heist/sfx/crew_press_locksmith.wav',
+		crew_press_demolition: 'pixel_heist/sfx/crew_press_demolition.wav',
+		crew_unlock_hacker: 'pixel_heist/sfx/crew_unlock_hacker.wav',
+		crew_unlock_locksmith: 'pixel_heist/sfx/crew_unlock_locksmith.wav',
+		crew_unlock_demolition: 'pixel_heist/sfx/crew_unlock_demolition.wav',
+		crew_pick_hacker: 'pixel_heist/sfx/crew_pick_hacker.wav',
+		crew_pick_locksmith: 'pixel_heist/sfx/crew_pick_locksmith.wav',
+		crew_pick_demolition: 'pixel_heist/sfx/crew_pick_demolition.wav',
+		crew_cheer_hacker: 'pixel_heist/sfx/crew_cheer_hacker.wav',
+		crew_cheer_locksmith: 'pixel_heist/sfx/crew_cheer_locksmith.wav',
+		crew_cheer_demolition: 'pixel_heist/sfx/crew_cheer_demolition.wav',
 	};
 
-
-	// Broadcast names → this set.
-	//
-	// `rate` sets playbackRate. Reel stops: one flat click for every ordinary
-	// reel, and a DIFFERENT, heavier sound for a merged block landing as one wide
-	// reel (SPEC §2.2 "大格停輪另一聲"). This game has no tease, so
-	// `sfx_reel_stop_tease` is only ever the block.
-	//
-	// Several names share a sound because their emitters share a name today
-	// (e.g. `sfx_multiplier_landing` is the point orbs, a merge frame lighting
-	// and the free-spin intro count slam). Splitting them needs new names at the
-	// broadcast sites, not new files here.
-	const SPRITE_TO_CN: Partial<
-		Record<SoundEffectName, { name: CnSfxName; volume?: number; rate?: number }>
-	> = {
+	// Broadcast names → this set. `rate` is playbackRate.
+	const SPRITE_TO_SFX: Partial<Record<SoundEffectName, { name: SfxName; volume?: number; rate?: number }>> = {
 		sfx_btn_general: { name: 'btn', volume: 0.7 },
-		sfx_btn_spin: { name: 'spin', volume: 0.9 },
-		// reel stops: the gear-lever clunk a semitone higher each reel (playReelStop picks clapper_N)
-		sfx_reel_stop: { name: 'reel_stop', volume: 0.6, rate: 1 },
-		sfx_reel_stop_tease: { name: 'reel_stop_block', volume: 0.6, rate: 1 },
-		sfx_scatter_stop_1: { name: 'scatter_1' },
-		sfx_scatter_stop_2: { name: 'scatter_2' },
-		sfx_scatter_stop_3: { name: 'scatter_3' },
-		sfx_scatter_stop_4: { name: 'scatter_4' },
-		sfx_scatter_stop_5: { name: 'scatter_5' },
-		// point orbs into the flask / a merge frame lighting / FS intro count slam
-		sfx_multiplier_landing: { name: 'multiplier_stamp', volume: 0.7 },
-		// WILD forecast at 0.4 s (bookEventHandlerMap reveal): the brew boils.
-		// This one-shot was unmapped and silent under the Hard Time set.
-		sfx_anticipation: { name: 'wild_charge', volume: 0.75 },
-		// trans_out (character leaps into the swarm) and the FG trigger frames
-		sfx_scatter_win_v2: { name: 'wild_release', volume: 0.85 },
-		// ladder step: flask bursts, giant X2
+		sfx_btn_spin: { name: 'spin', volume: 0.85 },
+		// Legacy sound names used outside the reel-brake event.
+		sfx_reel_stop: { name: 'dial_1', volume: 0.6, rate: 1 },
+		sfx_reel_stop_tease: { name: 'dial_heavy', volume: 0.65, rate: 1 },
+		sfx_multiplier_landing: { name: 'stamp', volume: 0.7 },
+		// Hold & Spin found: the alarm, then the bolts going home
+		sfx_scatter_win_v2: { name: 'trigger_alarm', volume: 0.75 },
+		sfx_superfreespin: { name: 'trigger_lock', volume: 0.85 },
+		sfx_winlevel_small: { name: 'line_win', volume: 0.7 },
 		sfx_winlevel_nice: { name: 'board_number', volume: 0.85 },
-		// +3 free spins, and the FG trigger right before the transition
-		sfx_superfreespin: { name: 'plus_spins', volume: 0.8 },
-		// once per winInfo: lines paid
-		sfx_winlevel_small: { name: 'line_win', volume: 0.72 },
-		sfx_winlevel_big: { name: 'win_tier_big', volume: 0.86 },
-		sfx_winlevel_superwin: { name: 'win_tier_super', volume: 0.88 },
-		sfx_winlevel_mega: { name: 'win_tier_mega', volume: 0.9 },
-		sfx_winlevel_epic: { name: 'win_tier_epic', volume: 0.92 },
-		sfx_winlevel_max: { name: 'win_tier_max', volume: 0.94 },
-		jng_intro_fs: { name: 'fs_intro' },
-		sfx_youwon_panel: { name: 'fs_outro' },
-		sfx_winlevel_end: { name: 'win_cap' },
-		// Not broadcast today; routed to the nearest sound so a future emitter
-		// lands on this set instead of the silent sprite.
-		sfx_anticipation_start: { name: 'wild_charge', volume: 0.5 },
-		sfx_wild_explode: { name: 'wild_release' },
-		sfx_scatter_win: { name: 'wild_release', volume: 0.7 },
-		sfx_multiplier_update: { name: 'board_number', volume: 0.7 },
-		sfx_winlevel_standard: { name: 'line_win', volume: 0.76 },
-		sfx_multiplier_win: { name: 'line_win', volume: 0.8 },
-		sfx_winlevel_substantial: { name: 'line_win', volume: 0.84 },
-		sfx_symbols_landing: { name: 'reel_stop', volume: 0.3 },
-		sfx_royals_landing: { name: 'reel_stop', volume: 0.3 },
+		sfx_winlevel_big: { name: 'win_big', volume: 0.86 },
+		sfx_winlevel_superwin: { name: 'win_super', volume: 0.88 },
+		sfx_winlevel_mega: { name: 'win_mega', volume: 0.9 },
+		sfx_winlevel_max: { name: 'win_max', volume: 0.94 },
+		sfx_youwon_panel: { name: 'haul', volume: 0.9 },
+		sfx_anticipation: { name: 'tease_loop', volume: 0.7 },
 	};
 
-	const cnSfxAudio: Partial<Record<CnSfxName, HTMLAudioElement>> = {};
+	const sfxAudio: Partial<Record<SfxName, HTMLAudioElement>> = {};
 
-	function getCnSfx(name: CnSfxName) {
-		let audio = cnSfxAudio[name];
+	function getSfx(name: SfxName) {
+		let audio = sfxAudio[name];
 		if (!audio) {
-			audio = new Audio(`${base}/assets/audio/${CN_SFX_FILES[name]}`);
+			audio = new Audio(`${base}/assets/audio/${SFX_FILES[name]}`);
 			audio.preload = 'auto';
-			cnSfxAudio[name] = audio;
+			sfxAudio[name] = audio;
 		}
 		return audio;
 	}
 
-	// ── voices ────────────────────────────────────────────────────────────────
-	//
-	// getCnSfx caches ONE element per file, and a one-shot cannot overlap itself
-	// on one element: `currentTime = 0` on an element that is still playing
-	// restarts it, so the second call replaces the first instead of sounding
-	// beside it.
-	//
-	// All reel stops are the SAME file (reel_stop.wav, ~0.2 s) — now at ONE
-	// rate, which makes them literally identical — so any two stops falling
-	// inside 105ms of each other collide:
-	// the second resets the first and the player hears one click instead of two.
-	// Turbo's stagger is 150ms — only 45ms of margin — so it takes very little
-	// jitter to lose clicks there, and a quick-stop collapses the gap entirely.
-	// That is the whole of "sometimes five, sometimes not".
-	//
-	// Measured before and after, by hooking HTMLAudioElement.prototype.play and
-	// recording whether the element was already playing at each call:
-	//
-	//   before   5 plays, 4 of them onto an element still playing
-	//   after    5 plays, 0 of them onto an element still playing
-	//
-	// (Both runs came out of the browser-pane harness, which freezes rAF while
-	// the pane is hidden and then resolves the pending reel animations in one
-	// frame — so the volley there is tighter than real play. It is a fair test of
-	// the collision, not a measurement of the real inter-reel gap.)
-	//
-	// multiplier_stamp (the source game's point orbs) has it worse — one per orb, several in the same
-	// millisecond.
-	//
-	// So a one-shot takes a free VOICE instead of the shared element. Six is past
-	// the point where more simultaneous copies of one short sample are separable
-	// anyway; beyond that the oldest is reused, which is what a hardware sampler
-	// does.
-	const CN_SFX_VOICES = 6;
-	const cnSfxPool: Partial<Record<CnSfxName, HTMLAudioElement[]>> = {};
+	const SFX_VOICES = 6;
+	const sfxPool: Partial<Record<SfxName, HTMLAudioElement[]>> = {};
 
-	function getCnSfxVoice(name: CnSfxName) {
-		let pool = cnSfxPool[name];
+	function getSfxVoice(name: SfxName) {
+		let pool = sfxPool[name];
 		if (!pool) {
 			// Seeded with the cached element so the first play still uses the one
-			// that has been preloading since getCnSfx created it.
-			pool = [getCnSfx(name)];
-			cnSfxPool[name] = pool;
+			// that has been preloading since getSfx created it.
+			pool = [getSfx(name)];
+			sfxPool[name] = pool;
 		}
-		// `loop` excludes the element playCnLoop is holding — reel_tension and
-		// coin_shimmer are loops only, but a one-shot must never steal a running
+		// `loop` excludes the element playLoop is holding — tease_loop and
+		// cash_loop are loops only, but a one-shot must never steal a running
 		// loop's element if a name is ever used both ways.
 		const free = pool.find((voice) => !voice.loop && (voice.paused || voice.ended));
 		if (free) return free;
-		if (pool.length < CN_SFX_VOICES) {
-			const voice = new Audio(`${base}/assets/audio/${CN_SFX_FILES[name]}`);
+		if (pool.length < SFX_VOICES) {
+			const voice = new Audio(`${base}/assets/audio/${SFX_FILES[name]}`);
 			voice.preload = 'auto';
 			pool.push(voice);
 			return voice;
@@ -414,33 +274,10 @@
 		return oldest;
 	}
 
-	// ── SFX through Web Audio ─────────────────────────────────────────────────
-	//
-	// The element path below is now only a fallback. HTMLAudioElement is the
-	// wrong tool for short one-shots that overlap:
-	//
-	//   · one element cannot play twice at once — `currentTime = 0` on a playing
-	//     element RESTARTS it, so the second call replaces the first
-	//   · a pool of elements fixes that on paper, but the extra voices are
-	//     created on first collision and have to fetch and decode before they can
-	//     sound, so the volley that needed them is exactly the one they miss
-	//   · every element carries its own network/decode/readyState machinery for
-	//     a 105ms click
-	//
-	// That mattered here because ALL FIVE reel stops are the same file
-	// (reel_stop.wav, 105ms) at one rate, and turbo's stop stagger is
-	// 150ms — 45ms of margin. Any jitter, or a quick-stop, and stops collide.
-	// The reported symptom was "sometimes five clicks, sometimes two or three".
-	//
-	// An AudioBufferSourceNode has none of that. The sample is decoded ONCE at
-	// mount; each play builds a throwaway source node over the shared buffer, so
-	// overlapping copies are free and start immediately. The AudioContext already
-	// exists in this file for the music duck (routeThroughFilter), so this adds
-	// a decode pass, not a second audio stack.
-	const sfxBuffers: Partial<Record<CnSfxName, AudioBuffer>> = {};
-	const sfxLoops: Partial<Record<CnSfxName, { source: AudioBufferSourceNode; gain: GainNode; scale: number }>> = {};
+	const sfxBuffers: Partial<Record<SfxName, AudioBuffer>> = {};
+	const sfxLoops: Partial<Record<SfxName, { source: AudioBufferSourceNode; gain: GainNode; scale: number }>> = {};
 	// the element fallback's own scale, for the same reason
-	const loopElementScale: Partial<Record<CnSfxName, number>> = {};
+	const loopElementScale: Partial<Record<SfxName, number>> = {};
 
 	/**
 	 * The shared context, created on demand. Constructing one before a user
@@ -470,16 +307,44 @@
 	const loadSfxBuffers = async () => {
 		const ctx = ensureAudioContext();
 		if (!ctx) return;
-		await Promise.all(
-			(Object.keys(CN_SFX_FILES) as CnSfxName[]).map(async (name) => {
-				try {
-					const response = await fetch(`${base}/assets/audio/${CN_SFX_FILES[name]}`);
-					sfxBuffers[name] = await ctx.decodeAudioData(await response.arrayBuffer());
-				} catch {
-					// leave it undefined; playCnSfx falls through to the element
-				}
-			}),
-		);
+		const early: SfxName[] = [
+			'crew_pick_hacker','crew_pick_locksmith','crew_pick_demolition',
+			'spin', 'dial_1', 'dial_2', 'dial_3', 'dial_4', 'dial_5', 'dial_heavy',
+			'latch_1', 'latch_2', 'latch_3', 'latch_4', 'latch_5', 'latch_6', 'cell_stop', 'tease_loop', 'btn', 'crew_cloth'];
+		const decode = async (name: SfxName) => {
+			try {
+				const response = await fetch(`${base}/assets/audio/${SFX_FILES[name]}`);
+				sfxBuffers[name] = await ctx.decodeAudioData(await response.arrayBuffer());
+			} catch {
+				// The element fallback handles a missing buffer.
+			}
+		};
+		const later = (Object.keys(SFX_FILES) as SfxName[]).filter((name) => !early.includes(name));
+		await Promise.all(early.map(decode));
+		await Promise.all(later.map(decode));
+	};
+
+	// Every effect goes through one bus: a soft limiter keeps a full board of locks, dings and a blast from clipping.
+	let masterGain: GainNode | null = null;
+	const masterOf = (ctx: AudioContext) => {
+		if (masterGain?.context === ctx) return masterGain;
+		const gain = ctx.createGain();
+		// Leave room when a music downbeat coincides with a full-board hit.
+		gain.gain.value = 0.68;
+		gain.connect(ctx.destination);
+		return (masterGain = gain);
+	};
+	let sfxBus: AudioNode | null = null;
+	const busOf = (ctx: AudioContext) => {
+		if (sfxBus && sfxBus.context === ctx) return sfxBus;
+		const limiter = ctx.createDynamicsCompressor();
+		limiter.threshold.value = -9;
+		limiter.knee.value = 6;
+		limiter.ratio.value = 8;
+		limiter.attack.value = 0.002;
+		limiter.release.value = 0.12;
+		limiter.connect(masterOf(ctx));
+		return (sfxBus = limiter);
 	};
 
 	const sfxVolume = (volumeScale: number) =>
@@ -499,18 +364,25 @@
 	// Costs nothing unless the flag is on.
 	const REELSTOP_DEBUG =
 		typeof window !== 'undefined' && /[?&]hmdebug=1(&|$)/.test(window.location.search);
+	const cueLog: { name: SfxName; ms: number; gain: number; buffer: boolean; duration?: number }[] = [];
 	const reelStopLog: { ctxTime: number; rate: number }[] = [];
 
-	function playCnSfx(name: CnSfxName, volumeScale = 1, rate = 1, delaySeconds = 0) {
+	function playSfx(name: SfxName, volumeScale = 1, rate = 1, delaySeconds = 0, duration?: number) {
 		const ctx = ensureAudioContext();
-		if (REELSTOP_DEBUG && (name === 'reel_stop' || name === 'reel_stop_block') && ctx) {
+		if (REELSTOP_DEBUG && /^dial_[1-5]$/.test(name) && ctx) {
 			reelStopLog.push({ ctxTime: ctx.currentTime + delaySeconds, rate });
 		}
 		const buffer = sfxBuffers[name];
+		const volume = sfxVolume(volumeScale);
+		giveCueSpace(name);
+		if (REELSTOP_DEBUG) {
+			if (cueLog.length >= 2048) cueLog.shift();
+			cueLog.push({ name, ms: performance.now() + delaySeconds * 1000, gain: volume, buffer: !!buffer, duration });
+		}
 		if (ctx && buffer) {
 			const gain = ctx.createGain();
-			gain.gain.value = sfxVolume(volumeScale);
-			gain.connect(ctx.destination);
+			gain.gain.value = volume;
+			gain.connect(busOf(ctx));
 			const source = ctx.createBufferSource();
 			source.buffer = buffer;
 			// playbackRate on a short percussive sample reads as pitch — this is
@@ -523,46 +395,50 @@
 				source.disconnect();
 				gain.disconnect();
 			};
-			source.start(ctx.currentTime + delaySeconds);
+			const start = ctx.currentTime + delaySeconds;
+			source.start(start);
+			if (duration !== undefined && duration < buffer.duration / rate) {
+				const end = start + duration;
+				gain.gain.setValueAtTime(volume, Math.max(start, end - 0.04));
+				gain.gain.linearRampToValueAtTime(0, end);
+				source.stop(end);
+			}
 			return;
 		}
 		if (delaySeconds > 0) {
-			window.setTimeout(() => playCnSfxElement(name, volumeScale, rate), delaySeconds * 1000);
+			window.setTimeout(() => playSfxElement(name, volumeScale, rate, duration), delaySeconds * 1000);
 		} else {
-			playCnSfxElement(name, volumeScale, rate);
+			playSfxElement(name, volumeScale, rate, duration);
 		}
 	}
 
-	// Natural 150ms reel staggers pass straight through. Quick-stop and browser
-	// frame catch-up can deliver several stop callbacks in one frame; schedule
-	// those on the audio clock 72ms apart so five identical clicks cannot collapse
-	// perceptually into one impact. The queue expires by itself between spins.
+	// A true reel index survives a long anticipation gap. Only closely spaced
+	// callbacks need a queue, so ordinary reel hits stay on the animation beat.
 	const REEL_STOP_MIN_GAP = 0.072;
+	const TURBO_STOP_MIN_GAP = 0.04;
 	let nextReelStopTime = 0;
-	// `name` is reel_stop for an ordinary reel or reel_stop_block for a merged
-	// block; both share the one queue so a block never lands on top of a reel.
-	let reelStopCount = 0;
-	let lastReelStopAt = 0;
-	function playReelStop(name: CnSfxName, volume: number, rate: number) {
+	const dialClicks = ['dial_1', 'dial_2', 'dial_3', 'dial_4', 'dial_5'] as const;
+	function playReelStop(reel: number, teased: boolean) {
+		const click = dialClicks[reel];
+		if (!click) return;
+		const turbo = stateBet.isTurbo;
+		const last = reel === dialClicks.length - 1;
 		const ctx = ensureAudioContext();
-		const now = ctx ? ctx.currentTime : performance.now() / 1000;
-		// a new spin starts the row again: reels of one spin stop well under 1 s apart
-		reelStopCount = now - lastReelStopAt > 1.0 ? 0 : Math.min(4, reelStopCount + 1);
-		lastReelStopAt = now;
-		if (name === 'reel_stop') name = `clapper_${reelStopCount + 1}` as CnSfxName;
-		if (!ctx) {
-			playCnSfx(name, volume, rate);
-			return;
+		const now = ctx?.currentTime ?? performance.now() / 1000;
+		const when = Math.max(now, nextReelStopTime);
+		nextReelStopTime = when + (turbo ? TURBO_STOP_MIN_GAP : REEL_STOP_MIN_GAP);
+		const delay = when - now;
+		playSfx(click, last ? 0.77 : teased ? 0.68 : 0.62, 1, delay, turbo ? 0.088 : 0.135);
+		if (teased || last) {
+			// The metallic body sits under the indexed click, at the same impact.
+			playSfx('dial_heavy', teased ? 0.41 : 0.31, 1, delay, turbo ? 0.16 : 0.26);
 		}
-		const when = Math.max(ctx.currentTime, nextReelStopTime);
-		nextReelStopTime = when + REEL_STOP_MIN_GAP;
-		playCnSfx(name, volume, rate, when - ctx.currentTime);
 	}
 
-	// `rate` mirrors playCnSfx: playbackRate, which on a sustained drone reads as
+	// `rate` mirrors playSfx: playbackRate, which on a sustained drone reads as
 	// pitch and speed together. The loop had no rate parameter at all, so
 	// soundReelTensionStart could not rise while the five reel-stop clicks
-	// already did (SPRITE_TO_CN above) — the tension bed was the one thing in the
+	// already did (SPRITE_TO_SFX above) — the tension bed was the one thing in the
 	// spin that stayed flat all the way to the payoff.
 	//
 	// Retunes rather than restarts when the loop is already playing: a tease
@@ -570,15 +446,16 @@
 	// drone into pieces instead of bending it upward.
 	// `fadeIn` (s): a loop starts mid-waveform, so a bed that comes in on its own
 	// (the tease) ramps up instead of clicking in.
-	function playCnLoop(name: CnSfxName, volumeScale = 1, rate = 1, fadeIn = 0) {
+	function playLoop(name: SfxName, volumeScale = 1, rate = 1, fadeIn = 0) {
 		const ctx = ensureAudioContext();
 		const buffer = sfxBuffers[name];
 		if (ctx && buffer) {
 			const running = sfxLoops[name];
 			if (running) {
 				running.scale = volumeScale;
-				running.gain.gain.value = sfxVolume(volumeScale);
-				running.source.playbackRate.value = rate;
+				running.gain.gain.cancelScheduledValues(ctx.currentTime);
+				running.gain.gain.setTargetAtTime(sfxVolume(volumeScale), ctx.currentTime, 0.04);
+				running.source.playbackRate.setTargetAtTime(rate, ctx.currentTime, 0.06);
 				return;
 			}
 			const gain = ctx.createGain();
@@ -587,7 +464,7 @@
 				gain.gain.setValueAtTime(0, ctx.currentTime);
 				gain.gain.linearRampToValueAtTime(sfxVolume(volumeScale), ctx.currentTime + fadeIn);
 			}
-			gain.connect(ctx.destination);
+			gain.connect(busOf(ctx));
 			const source = ctx.createBufferSource();
 			source.buffer = buffer;
 			source.loop = true;
@@ -597,14 +474,14 @@
 			sfxLoops[name] = { source, gain, scale: volumeScale };
 			return;
 		}
-		playCnLoopElement(name, volumeScale, rate);
+		playLoopElement(name, volumeScale, rate);
 	}
 
-	function stopCnSfx(name: CnSfxName) {
+	function stopSfx(name: SfxName) {
 		const running = sfxLoops[name];
 		if (running) {
 			// A ~60 ms fade, not a hard cut: stopping a loop mid-waveform left a tick at
-			// the end of every big-win banner (coin_shimmer, win sounds v2, 2026-11-13).
+			// the end of every big-win banner (cash_loop, win sounds v2, 2026-11-13).
 			delete sfxLoops[name];
 			const ctx = running.gain.context;
 			const now = ctx.currentTime;
@@ -623,7 +500,7 @@
 			}, (FADE + 0.05) * 1000);
 		}
 		// the fallback element, if this name ever played through it
-		const audio = cnSfxAudio[name];
+		const audio = sfxAudio[name];
 		if (audio) {
 			audio.pause();
 			audio.currentTime = 0;
@@ -633,8 +510,11 @@
 	// ── element fallback ──────────────────────────────────────────────────────
 	// Used only when there is no AudioContext, or when a sample failed to decode.
 
-	function playCnSfxElement(name: CnSfxName, volumeScale = 1, rate = 1) {
-		const audio = getCnSfxVoice(name);
+	const stopElementAt = new WeakMap<HTMLAudioElement, number>();
+	function playSfxElement(name: SfxName, volumeScale = 1, rate = 1, duration?: number) {
+		const audio = getSfxVoice(name);
+		window.clearTimeout(stopElementAt.get(audio));
+		stopElementAt.delete(audio);
 		audio.loop = false;
 		audio.volume = sfxVolume(volumeScale);
 		// Always assign, never skip when rate is 1: a voice is reused across
@@ -643,10 +523,16 @@
 		audio.playbackRate = rate;
 		audio.currentTime = 0;
 		audio.play().catch(() => {});
+		if (duration !== undefined) {
+			stopElementAt.set(audio, window.setTimeout(() => {
+				if (!audio.loop) audio.pause();
+				stopElementAt.delete(audio);
+			}, duration * 1000));
+		}
 	}
 
-	function playCnLoopElement(name: CnSfxName, volumeScale = 1, rate = 1) {
-		const audio = getCnSfx(name);
+	function playLoopElement(name: SfxName, volumeScale = 1, rate = 1) {
+		const audio = getSfx(name);
 		const alreadyRunning = audio.loop && !audio.paused;
 		audio.loop = true;
 		loopElementScale[name] = volumeScale;
@@ -657,27 +543,9 @@
 		audio.play().catch(() => {});
 	}
 
-	// ─── the anticipation duck ────────────────────────────────────────────────
-	//
-	// A lowpass filter closing over the MUSIC while a reel teases, and opening
-	// again when it resolves. From the Hacksaw spec the user supplied: their
-	// anticipation is three things at once — the reel slows to half speed, its
-	// strip is swapped for a scatter-dense one, and the music bus gets a lowpass
-	// that takes 0.7s to close to 150Hz and only 0.3s to snap back to 20kHz.
-	//
-	// The asymmetry is the whole trick and it is worth stating: closing slowly is
-	// tension arriving without being announced, opening fast is the release. A
-	// symmetrical fade reads as a volume dip and nothing more.
-	//
-	// This needs Web Audio, because an HTMLAudioElement has no filter. The graph
-	// is built lazily around whichever element playBgm has just created —
-	// createMediaElementSource can only be called once per element, so it is
-	// created there and remembered here. Everything is guarded: if the browser
-	// has no AudioContext, or it refuses to resume, the game simply plays with no
-	// duck rather than with no music.
-	const DUCK_HZ = 150;
+	const DUCK_HZ = 520;
 	const OPEN_HZ = 20000;
-	const DUCK_CLOSE_S = 0.7;
+	const DUCK_CLOSE_S = 0.24;
 	const DUCK_OPEN_S = 0.3;
 	let audioContext: AudioContext | null = null;
 	let musicFilter: BiquadFilterNode | null = null;
@@ -686,6 +554,7 @@
 	// muted on an iPhone (Engine [107], self-check 2026-11-12). Elements that
 	// could not be routed (no Web Audio) still use element.volume.
 	let musicGain: GainNode | null = null;
+	let musicAccentGain: GainNode | null = null;
 	let filteredElement: HTMLAudioElement | null = null;
 	const isRouted = (element: HTMLAudioElement | null) => !!element && element === filteredElement && !!musicGain;
 	const applyMusicVolume = () => {
@@ -710,7 +579,9 @@
 				musicGain = audioContext.createGain();
 				musicGain.gain.value = stateSoundDerived.volumeMusic();
 				musicFilter.connect(musicGain);
-				musicGain.connect(audioContext.destination);
+				musicAccentGain = audioContext.createGain();
+				musicGain.connect(musicAccentGain);
+				musicAccentGain.connect(masterOf(audioContext));
 			}
 			// One source node per element, and a new element arrives on every track
 			// change. Reconnecting an element that already has a source throws.
@@ -735,14 +606,88 @@
 		musicFilter.frequency.exponentialRampToValueAtTime(Math.max(40, hz), now + seconds);
 	};
 
+	// ─── the crew's lines (game/crewVoice.ts decides, design/build_crew_voices.py records) ───
+	const askCrew = createCrewVoice();
+	const voiceBuffers: Record<string, AudioBuffer | 'loading' | undefined> = {};
+	let talkingUntil = 0;
+	let talking: { source: AudioBufferSourceNode; gain: GainNode } | null = null;
+	/** the greetings of all three first, then everything the picked one may say: the other two stay on the server */
+	const loadVoices = async (ids: string[]) => {
+		const ctx = ensureAudioContext();
+		if (!ctx) return;
+		await Promise.all(ids.map(async (id) => {
+			if (voiceBuffers[id]) return;
+			voiceBuffers[id] = 'loading';
+			try {
+				const response = await fetch(`${base}/assets/audio/pixel_heist/voice/${id}.m4a`);
+				voiceBuffers[id] = await ctx.decodeAudioData(await response.arrayBuffer());
+			} catch {
+				// a line that did not arrive is silence; it is asked for again with the next change of crew
+				voiceBuffers[id] = undefined;
+			}
+		}));
+	};
+	let voicesWanted = $state(false);
+	$effect(() => {
+		if (voicesWanted) void loadVoices(linesOf(heroPick.hero));
+	});
+	const say = (hero: HeroId, line: VoiceMoment) => {
+		const ctx = ensureAudioContext();
+		const volume = sfxVolume(1);
+		if (!ctx || !volume) return;
+		const now = performance.now();
+		const spoken = askCrew(hero, line, now, stateBet.isTurbo);
+		const buffer = spoken && voiceBuffers[spoken.id];
+		if (!buffer || buffer === 'loading') return;
+		if (talking) {
+			// a more important line takes the floor
+			talking.gain.gain.setTargetAtTime(0, ctx.currentTime, 0.015);
+			talking.source.stop(ctx.currentTime + 0.08);
+		}
+		const start = ctx.currentTime + spoken.lead;
+		// Preserve the actors' pace even during Turbo and leave a breath after each read.
+		talkingUntil = now + (spoken.lead + spoken.length) * 1000 + 160;
+		const gain = ctx.createGain();
+		gain.gain.value = volume;
+		gain.connect(busOf(ctx));
+		const source = ctx.createBufferSource();
+		source.buffer = buffer;
+		source.connect(gain);
+		const mine = (talking = { source, gain });
+		source.onended = () => {
+			source.disconnect();
+			gain.disconnect();
+			if (talking === mine) talking = null;
+		};
+		source.start(start);
+		if (REELSTOP_DEBUG) cueLog.push({ name: `voice_${spoken.id}` as SfxName, ms: now + spoken.lead * 1000, gain: volume, buffer: true });
+		const music = musicAccentGain?.gain;
+		if (!music) return;
+		music.cancelScheduledValues(ctx.currentTime);
+		music.setTargetAtTime(0.42, start, 0.016);
+		music.setTargetAtTime(1, start + spoken.length, 0.13);
+	};
+
+	const giveCueSpace = (name: SfxName) => {
+		const gain = musicAccentGain?.gain;
+		if (!audioContext || !gain || !sfxVolume(1)) return;
+		const now = audioContext.currentTime;
+		// the music is already down for whoever is speaking
+		if (performance.now() < talkingUntil) return;
+		const major = name === 'grand' || name === 'win_max' || name === 'win_mega' || name === 'win_super' || name === 'win_big';
+		if (!major && name !== 'blast' && name !== 'key_gain' && name !== 'line_win' && !name.startsWith('arc_') && name !== 'bank_in') return;
+		gain.cancelScheduledValues(now);
+		gain.setTargetAtTime(major ? 0.5 : 0.74, now, 0.018);
+		gain.setTargetAtTime(1, now + (major ? 0.65 : 0.18), 0.1);
+	};
+
 	// ─── BGM (both loops are standalone HTML5 Audio) ───
 	let bgmAudio: HTMLAudioElement | null = null;
-	// Hero Squad's loops: camp G major 120 bpm, crystal cave E minor 132 (FG),
-	// dragon lair C minor 144 (SFG). AAC keeps the download small.
+	// F minor 104 in the bank, F minor 116 with a ticking clock for HOLD & SPIN, A flat minor 120 for the richer two
 	const BGM_FILES = {
-		base: 'hero_squad/bgm_base.m4a',
-		freespin: 'hero_squad/bgm_feature.m4a',
-		super: 'hero_squad/bgm_super.m4a',
+		base: 'pixel_heist/bgm_base.m4a',
+		freespin: 'pixel_heist/bgm_hold.m4a',
+		super: 'pixel_heist/bgm_vault.m4a',
 	} as const;
 	let currentBgm: keyof typeof BGM_FILES | null = null;
 
@@ -778,7 +723,7 @@
 	});
 
 	// A loop's gain was set once, when it started. Muting (or turning effects
-	// down) during a tease or a big win left reel_tension and coin_shimmer
+	// down) during a tease or a big win left tease_loop and cash_loop
 	// playing at the old level until they stopped — Engine guideline 107 wants
 	// every sound to follow the setting immediately. No ramp: a mute is a mute.
 	$effect(() => {
@@ -790,7 +735,7 @@
 			node.gain.gain.setValueAtTime(Math.min(1, vol * node.scale), ctx.currentTime);
 		}
 		for (const [name, scale] of Object.entries(loopElementScale)) {
-			const audio = cnSfxAudio[name as CnSfxName];
+			const audio = sfxAudio[name as SfxName];
 			if (audio?.loop) audio.volume = Math.min(1, vol * (scale ?? 1));
 		}
 	});
@@ -803,20 +748,20 @@
 		// the purchase is acknowledged before the reels start.
 		soundBetMode: async ({ betModeKey }) => {
 			if (betModeKey !== 'BASE') {
-				playCnSfx('plus_spins', 0.7);
+				playSfx(betModeKey === 'HEAT' ? 'arm_heat' : betModeKey === 'INSIDE' ? 'arm_inside' : 'buy_confirm', 0.8);
 				await waitForTimeout(SECOND);
 			}
 			playBgm('base');
 		},
-		soundPressGeneral: () => playCnSfx('btn', 0.7),
-		soundPressBet: () => playCnSfx('spin', 0.9),
+		soundPressGeneral: () => playSfx('btn', 0.7),
+		soundPressBet: () => playSfx('spin', 0.9),
 		// scatterCounter
 		soundScatterCounterIncrease: () => (context.stateGame.scatterCounter = context.stateGame.scatterCounter + 1), // prettier-ignore
 		soundScatterCounterClear: () => {
 			context.stateGame.scatterCounter = 0;
 			// broadcast once every reel of the board has stopped (reveal): the tease bed can never
 			// outlive the spin, even if Anticipations' own soundStop were missed
-			stopCnSfx('reel_tension');
+			stopSfx('tease_loop');
 		},
 		// game
 		soundMusic: ({ name }) => {
@@ -833,47 +778,43 @@
 		},
 		soundLoop: ({ name }) => {
 			if (name === 'sfx_bigwin_coinloop') {
-				playCnLoop('coin_shimmer', 0.8);
+				playLoop('cash_loop', 0.8);
 			} else if (name === 'sfx_anticipation') {
 				// Anticipations: a teased reel starts spinning; soundStop sfx_anticipation (below) ends it when the
 				// last teased reel stops (or a quick-stop lands it), and soundScatterCounterClear after the spin
-				playCnLoop('reel_tension', 0.7, 1, 0.6);
+				playLoop('tease_loop', 0.7, 1, 0.6);
 			} else {
 				sound.players?.loop.play({ name });
 			}
 		},
 		soundOnce: ({ name, forcePlay }) => {
-			const mapped = SPRITE_TO_CN[name];
+			const mapped = SPRITE_TO_SFX[name];
 			if (mapped) {
-				if (name === 'sfx_reel_stop' || name === 'sfx_reel_stop_tease') {
-					playReelStop(mapped.name, mapped.volume ?? 1, mapped.rate ?? 1);
-				} else {
-					playCnSfx(mapped.name, mapped.volume ?? 1, mapped.rate ?? 1);
-				}
+				playSfx(mapped.name, mapped.volume ?? 1, mapped.rate ?? 1);
 			} else {
 				sound.players?.once.play({ name, forcePlay });
 			}
 		},
-		soundCue: ({ name, volume, delay, rate }) => playCnSfx(name, volume ?? 1, rate ?? 1, delay ?? 0),
-		// SLASH SPIN has its own loop; the free-game loop comes back after the board
-		slashSpinStart: () => playBgm('super'),
-		soundFreeGameBell: () => playCnSfx('feature_bell'),
-		// never broadcast today; kept on the nearest sound of this set
-		soundBigWinBlast: () => playCnSfx('win_tier_big'),
-		soundFrameBigLand: () => playCnSfx('reel_stop_block'),
+		crewVoice: ({ hero, line }) => say(hero, line),
+		soundCue: ({ name, volume, delay, rate, duration }) => playSfx(name, volume ?? 1, rate ?? 1, delay ?? 0, duration),
+		soundFreeGameBell: () => playSfx('feature_bell'),
 		// the scene wipe (TransitionAnimation, also the loading reveal)
-		soundNeonZap: () => playCnSfx('transition'),
-		soundReelTensionStart: ({ rate }) => playCnLoop('reel_tension', 0.8, rate ?? 1),
-		soundReelTensionStop: () => stopCnSfx('reel_tension'),
+		soundNeonZap: () => playSfx('doors', 0.8),
+		reelBrake: ({ reel, teased }) => playReelStop(reel, teased),
+		winDeposit: ({ turbo }) => {
+			playSfx('bank_in', 0.75, musicClock.stepRate(0), 0, turbo ? 0.16 : 0.26);
+		},
+		soundReelTensionStart: ({ rate, volume }) => playLoop('tease_loop', volume ?? 0.65, rate ?? 1, 0.20),
+		soundReelTensionStop: () => stopSfx('tease_loop'),
 		soundMusicDuck: () => rampFilter(DUCK_HZ, DUCK_CLOSE_S),
 		soundMusicRelease: () => rampFilter(OPEN_HZ, DUCK_OPEN_S),
 		soundStop: ({ name }) => {
 			if (name === 'bgm_main' || name === 'bgm_freespin') {
 				stopBgm();
 			} else if (name === 'sfx_bigwin_coinloop') {
-				stopCnSfx('coin_shimmer');
+				stopSfx('cash_loop');
 			} else if (name === 'sfx_anticipation') {
-				stopCnSfx('reel_tension');
+				stopSfx('tease_loop');
 				sound.stop({ name });
 			} else {
 				sound.stop({ name });
@@ -883,11 +824,6 @@
 	});
 
 	onMount(() => {
-		// The duck is the one part of the presentation with no visual trace at
-		// all: a probe can screenshot a slowed reel and a scatter-dense strip, but
-		// a lowpass on the music is only observable from inside. Behind the same
-		// ?hmdebug=1 flag as the other hooks (game/stateGame.svelte.ts), so a
-		// submission build does not carry it.
 		if (/[?&]hmdebug=1(&|$)/.test(window.location.search)) {
 			(
 				window as unknown as { __HM_REELSTOP__: (clear?: boolean) => unknown }
@@ -904,6 +840,7 @@
 				return out;
 			};
 
+			(window as unknown as { __HM_CUES__: () => unknown }).__HM_CUES__ = () => cueLog.slice();
 			(window as unknown as { __HM_AUDIO__: () => unknown }).__HM_AUDIO__ = () => ({
 				context: audioContext?.state ?? 'none',
 				filtered: !!filteredElement,
@@ -912,42 +849,43 @@
 		}
 
 		// Decode the one-shot sfx up front. This is what makes overlapping plays
-		// possible at all — see the Web Audio note above playCnSfx — and it also
+		// possible at all — see the Web Audio note above playSfx — and it also
 		// means the first play is in sync rather than stalling on a fetch.
 		//
 		// Only if there is no AudioContext do we fall back to preloading elements,
 		// so the samples are fetched once, not twice.
 		if (ensureAudioContext()) {
-			void loadSfxBuffers();
+			void loadVoices(HERO_IDS.flatMap((hero) => linesOf(hero, 'pick')));
+			void loadSfxBuffers().then(() => (voicesWanted = true));
 		} else {
-			(Object.keys(CN_SFX_FILES) as CnSfxName[]).forEach(getCnSfx);
+			(Object.keys(SFX_FILES) as SfxName[]).forEach(getSfx);
 		}
 
 		playBgm('base');
 
 		return () => {
-			for (const name of Object.keys(sfxLoops) as CnSfxName[]) stopCnSfx(name);
+			for (const name of Object.keys(sfxLoops) as SfxName[]) stopSfx(name);
 			if (bgmAudio) {
 				bgmAudio.pause();
 				bgmAudio.src = '';
 				bgmAudio = null;
 			}
-			for (const name of Object.keys(cnSfxAudio) as CnSfxName[]) {
-				const audio = cnSfxAudio[name];
+			for (const name of Object.keys(sfxAudio) as SfxName[]) {
+				const audio = sfxAudio[name];
 				if (audio) {
 					audio.pause();
 					audio.src = '';
-					delete cnSfxAudio[name];
+					delete sfxAudio[name];
 				}
 			}
-			// The extra voices too: they are held by cnSfxPool, not cnSfxAudio, so
+			// The extra voices too: they are held by sfxPool, not sfxAudio, so
 			// the loop above frees the first of each pool and leaks the rest.
-			for (const name of Object.keys(cnSfxPool) as CnSfxName[]) {
-				for (const voice of cnSfxPool[name] ?? []) {
+			for (const name of Object.keys(sfxPool) as SfxName[]) {
+				for (const voice of sfxPool[name] ?? []) {
 					voice.pause();
 					voice.src = '';
 				}
-				delete cnSfxPool[name];
+				delete sfxPool[name];
 			}
 		};
 	});

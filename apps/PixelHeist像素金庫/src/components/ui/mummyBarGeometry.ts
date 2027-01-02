@@ -1,12 +1,3 @@
-/**
- * Bet bar v3 (MummyBar.svelte) geometry for Wild Alchemy — the template's
- * tables (Mummy Mayhem → Hypno Monkey → Dragon Tide, 2026-11-09/11) plus a fit
- * this game needs and the siblings did not: the board keeps its size here
- * (uiTheme.barHeight still sizes it, game/stateGame.svelte.ts boardLayout), and
- * at 16:9 its housing reaches down to 87.5% of the screen, so the bar is fitted
- * into what the board and the side figure leave free instead of the board being
- * shrunk to make room for the bar.
- */
 
 // ── geometry (group units; the group's floor is the screen floor) ──────────
 //
@@ -22,19 +13,11 @@
 // of their own above it, at sizes a thumb can hit.
 const FLOOR_LIFT = 8; // WIDE: the template's 40-unit floor gap, minus this
 const Y = (y1080: number) => y1080 - 1080 + FLOOR_LIFT; // design y (1080 box) -> group y
-// Bounty Blade (Stone 2026-11-15, "the bar is too short, the buttons run past it"): this
-// game's console is a drawn plate (hud/bar_plate.png) with bolted end caps ~54 units wide
-// at this height. On the sibling's flat console the menu glyph and the auto / turbo buttons
-// stood on the plate's last 54 units, i.e. on the caps here. So everything right of the buy
-// tile moves 30 right and the plate grows to 1414: every control stands on the indigo field,
-// clear of both caps, like the siblings' v3 bars (Pickle Panic, Wild Alchemy).
 export const WIDE = {
 	W: 1614,
 	BUY: { x: 0, y: Y(882), w: 174, h: 172, r: 22 },
 	PANEL: { x: 200, y: Y(898), w: 1414, h: 142, r: 16 },
 	MID: Y(969),
-	// Hairpin Heat (1123C): the plate's round caps are 146 px of 263 (~79 units here) with a bolt ~43
-	// units in; the menu glyph moved 16 right so it clears the bolt
 	MENU_X: 263,
 	HERO: { x: 392, y: Y(969), w: 154, h: 106 },
 	BAL_X: 490,
@@ -53,7 +36,7 @@ export const PORTRAIT = {
 	BUY: { x: 30, y: -386, w: 156, h: 154, r: 20 },
 	PANEL: { x: 0, y: -156, w: 1040, h: 132, r: 16 },
 	MID: -90,
-	MENU_X: 98, // clear of the plate's left cap and its bolt (~40 units in at this height; 1123C)
+	MENU_X: 98,
 	HERO: { x: 291, y: -309, w: 166, h: 126 },
 	BAL_X: 154,
 	BETBOX: { x: 636, y: -146, w: 164, h: 110, r: 8 },
@@ -127,14 +110,6 @@ const pieces = (G: BarGeometry) => [
 	{ x0: G.TURBO.x - G.SMALL_R, x1: G.TURBO.x + G.SMALL_R, top: G.TURBO.y - G.SMALL_H / 2 },
 ];
 
-/**
- * Where the bar's group stands in the standard box: centred; its floor is the
- * SCREEN's bottom — the box's floor plus the spare under a letterboxed box
- * (16:10, phones) — not the box's (house rule D2 item 6: v3 floated in mid-air
- * on 16:10 and phones). Scaled down only as far as it must be: to fit the box's
- * width, and (Wild Alchemy) until no piece reaches into a keep-out zone — the
- * board's housing and the side figure's feet.
- */
 export function barGroup(canvas: Size, box: Box, keepOut: BarKeepOut[] = [], replaySummary = false) {
 	const portrait = box.height > box.width;
 	const G: BarGeometry = portrait ? (replaySummary ? PORTRAIT_REPLAY : PORTRAIT) : WIDE;

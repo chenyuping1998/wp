@@ -1,0 +1,12 @@
+h1.png
+size:768,378
+filter:Linear,Linear
+pma:false
+base
+bounds:2,2,374,374
+wr
+bounds:380,2,122,373
+wl
+bounds:506,2,117,368
+glow
+bounds:627,2,128,128

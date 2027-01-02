@@ -18,7 +18,7 @@ class Context{
  advance(t){while(true){const candidates=this.sources.filter(s=>s.started!==null&&!s.finished).map(s=>({s,end:Math.min(s.stopped,s.loop?Infinity:s.started+s.buffer.duration/s.playbackRate.value)})).filter(x=>x.end<=t).sort((a,b)=>a.end-b.end);if(!candidates.length)break;const {s,end}=candidates[0];this.currentTime=end;s.finished=true;s.onended?.();}this.currentTime=t;}
 }
 const root=process.argv[2]?path.dirname(path.resolve(process.argv[2])):'E:/stake/wp/apps';
-const selected=process.argv[2]?[[process.argv[3],path.basename(path.resolve(process.argv[2]))]]:[['fjord','FjordSaga維京長屋'],['gallery','GalleryNight夜博物館'],['spray','SprayMonkey塗鴉猴']];
+const selected=process.argv[2]?[[process.argv[3],path.basename(path.resolve(process.argv[2]))]]:[['gallery','GalleryNight夜博物館'],['spray','SprayMonkey塗鴉猴']];
 for(const [theme,app] of selected){
  const dir=path.join(root,app,'static/assets/audio/wild_alchemy/sfx');const buffers={};
  for(const file of fs.readdirSync(dir).filter(f=>f.endsWith('.wav'))){const b=fs.readFileSync(path.join(dir,file));buffers[file.slice(0,-4)]={name:file.slice(0,-4),duration:(b.length-44)/(44100*4)};}

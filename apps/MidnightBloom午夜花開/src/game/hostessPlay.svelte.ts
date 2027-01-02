@@ -5,7 +5,7 @@ import { stateGame } from './stateGame.svelte';
 /**
  * Midnight Bloom (2026-12-20 math, proposals/MidnightBloom午夜花開/MIDNIGHT_數學需求單.md §5): the hostess the player
  * picks decides the GAMEPLAY, so each play exists twice in the maths — base_vesper / base_isolde, bonus_*, hostess5_*,
- * hostess10_*, boost_* (ten modes, all 96%).
+ * hostess10_*, boost_*, bonus300_* and bonus500_*.
  *
  * The shared packages only know one base key: the bet bar, autoplay, the buy confirm and the end of a bought round
  * all set stateBet.activeBetModeKey = 'BASE'. So the client works in LOGICAL keys (BASE, BONUS, HOSTESS5, HOSTESS10,
@@ -20,7 +20,7 @@ export const HOSTESS_NAME: Record<HostessId, string> = { vesper: 'VESPER', isold
 export const HOSTESS_FEATURE: Record<HostessId, string> = { vesper: 'CREEPING VINES', isolde: 'POISON BREW' };
 
 const SUFFIX = /_(VESPER|ISOLDE)$/i;
-export const LOGICAL_KEYS = ['BASE', 'BONUS', 'HOSTESS5', 'HOSTESS10', 'BOOST'] as const;
+export const LOGICAL_KEYS = ['BASE', 'BONUS', 'BONUS300', 'BONUS500', 'HOSTESS5', 'HOSTESS10', 'BOOST'] as const;
 
 /** BASE_ISOLDE -> BASE; BASE -> BASE */
 export const logicalKey = (key: string) => key.toUpperCase().replace(SUFFIX, '');

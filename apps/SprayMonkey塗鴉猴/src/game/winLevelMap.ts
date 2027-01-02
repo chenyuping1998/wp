@@ -1,5 +1,8 @@
 import { BOOK_AMOUNT_MULTIPLIER } from 'constants-shared/bet';
 import { SECOND } from 'constants-shared/time';
+import { stateBet } from 'state-shared';
+
+import config from './config';
 
 // Five levels from the math (game_config.get_win_level, SPEC §2.7): the shared
 // big-win thresholds of the reference family, in bet multiples.
@@ -78,8 +81,11 @@ export type WinLevel = keyof typeof winLevelMap;
 export type WinLevelData = WinLevelMap[WinLevel];
 export type WinLevelAlias = WinLevelData['alias'];
 
-/** The max-win cap in bet multiples (config.betModes[*].max_win is the same for every mode). */
-export const MAX_WIN_MULTIPLE = 20000;
+/** The cap of the mode being played, in bet multiples: 20,000x, or 1,000x in the SPRAY modes. */
+export const maxWinMultiple = () => {
+	const key = `${stateBet.activeBetModeKey || 'BASE'}`.toLowerCase() as keyof typeof config.betModes;
+	return (config.betModes[key] ?? config.betModes.base).max_win;
+};
 
 /**
  * A level-5 win that reaches the cap is MAX WIN. The math only emits 1-5, so
@@ -87,7 +93,7 @@ export const MAX_WIN_MULTIPLE = 20000;
  * family makes on its own top banner.
  */
 export const withMaxWin = (winLevelData: WinLevelData, bookEventAmount: number): WinLevelData =>
-	winLevelData?.level === 5 && bookEventAmount / BOOK_AMOUNT_MULTIPLIER >= MAX_WIN_MULTIPLE
+	winLevelData?.level === 5 && bookEventAmount / BOOK_AMOUNT_MULTIPLIER >= maxWinMultiple()
 		? winLevelMap[6]
 		: winLevelData;
 

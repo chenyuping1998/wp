@@ -27,6 +27,10 @@
 	/** jazzGroove's authored beat (design/build_jazz_performance.mjs) and where its stroke peaks */
 	const GROOVE_BEAT = 0.58;
 	const GROOVE_PEAK = GROOVE_BEAT / 4;
+	/** the tap dancer's acts are written on whole beats of the free game (design/build_dancer_acts.mjs) */
+	const ACT_BEAT = 0.375;
+	const ACTS = ['cheer', 'jazzFinale', 'tada', 'conduct', 'nod', 'jazzListen'];
+	const { dancer = false }: { dancer?: boolean } = $props();
 	const GAIN = 1.2; // speed correction per second of phase error
 	const MAX_NUDGE = 0.25;
 	const SPEED_EASE_SECONDS = 0.10;
@@ -37,7 +41,8 @@
 	const lock = (dt: number) => {
 		const entry = spine.state.tracks[0];
 		const name = entry?.animation?.name;
-		if (!entry || (name !== 'jazzIdle' && name !== 'jazzGroove')) return;
+		const act = dancer && !!name && ACTS.includes(name);
+		if (!entry || (name !== 'jazzIdle' && name !== 'jazzGroove' && !act)) return;
 		const blend = 1 - Math.exp(-dt / SPEED_EASE_SECONDS);
 		const beats = beatsHeard();
 		if (beats < 0) {
@@ -52,6 +57,11 @@
 			tempo = length / (n * beatS);
 			span = length;
 			want = (wrap(beats, n) / n) * length;
+		} else if (act) {
+			// an act has to be on the beat by its first accent, one beat in: it may hurry or wait harder than a loop
+			tempo = ACT_BEAT / beatS;
+			span = ACT_BEAT;
+			want = wrap(beats, 1) * ACT_BEAT;
 		} else {
 			tempo = GROOVE_BEAT / beatS;
 			span = GROOVE_BEAT;
@@ -65,7 +75,8 @@
 		}
 		const now = wrap(entry.trackTime, span);
 		const error = wrap(want - now + span / 2, span) - span / 2;
-		const target = tempo * (1 + Math.max(-MAX_NUDGE, Math.min(MAX_NUDGE, GAIN * error)));
+		const reach = act ? 0.5 : MAX_NUDGE;
+		const target = tempo * (1 + Math.max(-reach, Math.min(reach, (act ? 8 : GAIN) * error)));
 		entry.timeScale += (target - entry.timeScale) * blend;
 	};
 

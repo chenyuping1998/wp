@@ -7,23 +7,26 @@
 
 	export type EmitterEventSound =
 		| { type: 'soundMusic'; name: MusicName }
-		| { type: 'soundOnce'; name: SoundEffectName; forcePlay?: boolean }
+		// at: performance.now() at which it is to be heard (a reel's landing); omitted = now
+		| { type: 'soundOnce'; name: SoundEffectName; forcePlay?: boolean; at?: number }
+		| { type: 'soundReelStop'; reel: number; last: boolean; accent: boolean; at?: number }
 		| { type: 'soundLoop'; name: SoundEffectName }
 		| { type: 'soundStop'; name: SoundName }
 		| { type: 'soundFade'; name: SoundName; from: number; to: number; duration: number }
 		| { type: 'soundFreeGameBell' }
 		| { type: 'soundBigWinBlast' }
 		| { type: 'soundWinTier'; tier: string }
-		| { type: 'soundLadderUp'; level: number }
-		| { type: 'soundChefSlice' }
-		| { type: 'soundChefChop' }
-		| { type: 'soundStamp' }
+		| { type: 'soundLadderUp'; level: number; at?: number }
+		| { type: 'soundTapStep'; at?: number }
+		| { type: 'soundChefSlice'; at?: number }
+		| { type: 'soundChefChop'; at?: number }
+		| { type: 'soundStamp'; at?: number }
 		| { type: 'soundMonkeyExpand' }
 		// the collection's own moments
-		| { type: 'soundSackLand' }
+		| { type: 'soundSackLand'; at?: number }
 		| { type: 'soundCollectGrab' }
-		| { type: 'soundCoinIn'; index: number }
-		| { type: 'soundCollectStamp' }
+		| { type: 'soundCoinIn'; index: number; count?: number; at?: number }
+		| { type: 'soundCollectStamp'; at?: number }
 		| { type: 'soundShutterDown' }
 		// the transition's curtain
 		| { type: 'soundDoorSlide' }
@@ -56,7 +59,8 @@
 	import { base } from '$app/paths';
 
 	import { getContext } from '../game/context';
-	import { setMusicClock, nextGridTime, barPhase, musicBpm, chordToneRate } from '../game/musicClock';
+	import { setMusicClock, nextGridTime, barPhase, musicBpm, chordRootRate, chordToneRate, ctxAt } from '../game/musicClock';
+	import { masterBus } from '../game/masterBus';
 
 	const context = getContext();
 
@@ -69,6 +73,8 @@
 		| 'btn'
 		| 'spin'
 		| 'reel_stop'
+		| 'reel_close'
+		| 'tap_step'
 		| 'scatter_1'
 		| 'scatter_2'
 		| 'scatter_3'
@@ -125,6 +131,8 @@
 		btn: 'swing/btn.wav',
 		spin: 'swing/spin.wav',
 		reel_stop: 'swing/reel_stop.wav',
+		reel_close: 'swing/reel_close.wav',
+		tap_step: 'swing/tap_step.wav',
 		scatter_1: 'swing/scatter_1.wav',
 		scatter_2: 'swing/scatter_2.wav',
 		scatter_3: 'swing/scatter_3.wav',
@@ -246,9 +254,6 @@
 		sfx_anticipation: null,
 		sfx_bigwin_coinloop: null,
 	};
-	const REEL_STOP_INDEX: Partial<Record<SoundEffectName, number>> = {
-		sfx_reel_stop_1: 0, sfx_reel_stop_2: 1, sfx_reel_stop_3: 2, sfx_reel_stop_4: 3, sfx_reel_stop_5: 4,
-	};
 
 	// ─── one-shots: Web Audio voices, with <audio> only as a fallback ───
 	//
@@ -262,7 +267,7 @@
 	//
 	// Cues are monophonic per name unless listed in POLY.
 	const POLY = new Set<CnSfxName>([
-		'reel_stop', 'coin_in', 'dial_tick', 'btn', 'sack_land', 'bandit_land',
+		'reel_stop', 'tap_step', 'coin_in', 'dial_tick', 'btn', 'sack_land', 'bandit_land',
 		'scatter_1', 'scatter_2', 'scatter_3', 'scatter_4', 'scatter_5', 'win_wake', 'ambient_scene',
 		'inst_sax', 'inst_bass', 'inst_snare', 'inst_banjo_maj6', 'inst_banjo_dom7', 'inst_banjo_min7',
 	]);
@@ -334,7 +339,7 @@
 		const src = ctx.createBufferSource();
 		src.buffer = buffer;
 		src.playbackRate.value = rate;
-		src.connect(gain).connect(ctx.destination);
+		src.connect(gain).connect(masterBus(ctx));
 		const voice: Voice = { name, src, gain, scale: volumeScale, ended: false };
 		src.onended = () => {
 			voice.ended = true;
@@ -369,6 +374,16 @@
 		if (document.hidden) return;
 		if (playVoice(name, volumeScale, rate, nextGridTime(perBeat, withinMs) ?? undefined, true)) return;
 		playCnSfxLayered(name, volumeScale, rate);
+	}
+
+	/** the context time of a moment planned in performance.now(); undefined = now */
+	const when = (at?: number) => (at === undefined ? undefined : ctxAt(at));
+
+	/** the same, started at an exact context time (undefined = now) */
+	function playCnSfxAt(name: CnSfxName, volumeScale = 1, rate = 1, start?: number) {
+		if (document.hidden) return;
+		if (playVoice(name, volumeScale, rate, start)) return;
+		playCnSfx(name, volumeScale, rate);
 	}
 
 	// Overlapping copies of one clip, whatever POLY says.
@@ -527,7 +542,7 @@
 			src.playbackRate.value = musicBpm() / LOOP_BPM;
 			offset = phase * buffer.duration;
 		}
-		src.connect(gain).connect(ctx.destination);
+		src.connect(gain).connect(masterBus(ctx));
 		src.start(ctx.currentTime, offset);
 		loopNodes[name] = { src, gain, scale: volumeScale };
 	}
@@ -673,7 +688,7 @@
 		if (request !== bgmRequest) return;
 		const master = ctx.createGain();
 		master.gain.value = stateSoundDerived.volumeMusic();
-		master.connect(ctx.destination);
+		master.connect(masterBus(ctx));
 		const grooveMix = ctx.createGain();
 		grooveMix.connect(master);
 		// one instant for both, a little ahead so neither starts late
@@ -822,31 +837,38 @@
 				// covered by the drum roll (soundReelTensionStart)
 			}
 		},
-		soundOnce: ({ name, forcePlay }) => {
+		// each reel lands on the next chord tone of the bar the band is in, on the beat it was planned for: the row
+		// plays a little line in the band's harmony, leaning on its beats
+		soundReelStop: ({ reel, at, accent, last }) => {
+			const start = when(at);
+			playCnSfxAt('reel_stop', accent ? 1 : 0.78, chordToneRate(reel, start), start);
+			// the last one: the rhythm section closes the row, on the chord of that bar
+			if (last) playCnSfxAt('reel_close', 1, chordRootRate(start), start);
+		},
+		soundOnce: ({ name, forcePlay, at }) => {
 			void forcePlay;
-			const reel = REEL_STOP_INDEX[name];
-			if (reel !== undefined) {
-				// each reel lands on the next chord tone of the bar the band is in:
-				// a spin settling plays a little line in the band's harmony
-				playCnSfx('reel_stop', 0.95, chordToneRate(reel));
-				return;
-			}
 			const mapped = SPRITE_TO_CN[name];
-			if (mapped) playCnSfx(mapped.name, mapped.volume ?? 1, mapped.rate ?? 1);
+			if (mapped) playCnSfxAt(mapped.name, mapped.volume ?? 1, mapped.rate ?? 1, when(at));
 		},
 		soundFreeGameBell: () => playCnSfxOnGrid('alarm_bell', 1, 1, 2, 60),
 		soundBigWinBlast: () => playCnSfx('bigwin_slam'),
-		soundChefSlice: () => playCnSfx('fg_level_windup', 0.78),
-		soundChefChop: () => playCnSfx('fg_level_impact', 0.86),
-		soundStamp: () => playCnSfx('collect_stamp', 0.74),
-		soundLadderUp: ({ level }) =>
-			playCnSfx('fg_level_reveal', Math.min(.88, .72 + .08 * (level - 1)), 1 + .04 * (level - 1)),
-		soundSackLand: () => playCnSfx('sack_land', 0.55),
+		// the level-up is planned on the beat (BanditMeter): each cue brings its time
+		soundTapStep: ({ at }) => playCnSfxAt('tap_step', 0.9, 1, when(at)),
+		soundChefSlice: ({ at }) => playCnSfxAt('fg_level_windup', 0.85, 1, when(at)),
+		soundChefChop: ({ at }) => playCnSfxAt('fg_level_impact', 1, 1, when(at)),
+		soundStamp: ({ at }) => playCnSfxAt('collect_stamp', 0.95, 1, when(at)),
+		// on the chord of the bar, a little louder each rung
+		soundLadderUp: ({ level, at }) =>
+			playCnSfxAt('fg_level_reveal', Math.min(1, .82 + .08 * (level - 1)), chordRootRate(when(at)), when(at)),
+		soundSackLand: ({ at }) => playCnSfxAt('sack_land', 0.55, 1, when(at)),
 		soundCollectGrab: () => playCnSfx('collect_grab', 0.8),
 		// each record into the collector a chord tone higher, so a long collect
 		// plays an arpeggio up the band's chord instead of a pitch creeping up
-		soundCoinIn: ({ index }) => playCnSfxLayered('coin_in', 0.62, chordToneRate(index)),
-		soundCollectStamp: () => playCnSfx('collect_stamp', 0.9),
+		soundCoinIn: ({ index, count = 1, at }) => {
+			const start = when(at);
+			playCnSfxAt('coin_in', 0.62 + 0.3 * (index / count), chordToneRate(index, start), start);
+		},
+		soundCollectStamp: ({ at }) => playCnSfxAt('collect_stamp', 1, 1, when(at)),
 		soundSpinCut: () => cutSpinSounds(),
 		soundGroove: ({ reason, on }) => setGroove(reason, on),
 		// up the chord reel by reel, snapped to the sixteenth grid

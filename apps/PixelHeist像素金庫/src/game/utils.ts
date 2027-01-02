@@ -17,33 +17,6 @@ import type { RawSymbol, SymbolState } from './types';
 // general utils
 export const { getEmptyBoard } = createGetEmptyPaddedBoard({ reelsDimensions: BOARD_DIMENSIONS });
 
-// ── round tracing ───────────────────────────────────────────────────────────
-// Opt-in per-event timing, off unless something sets `window.__HM_TRACE__`.
-//
-// It exists because a single base spin was measured at over 110 seconds in the
-// local play shell and two rounds of reading the code produced two confident
-// explanations that both turned out to be wrong — a Pixi v8 gradient-fill
-// theory, and the anticipated-reel padding arithmetic (which works out to about
-// ten seconds, not a hundred). The lesson is the one already written at the top
-// of the handoff: measure the thing, do not reason about the thing.
-//
-// Each handler is wrapped rather than timing the whole round, because the whole
-// round being slow is exactly what is already known. What is needed is which
-// handler owns the seconds.
-//
-//     window.__HM_TRACE__ = []   // then spin; each entry is [type, ms]
-//     console.table(window.__HM_TRACE__)
-//
-// Cheap enough to leave in: when the flag is unset this is one `if` per book
-// event, and a round has tens of them.
-// Entry AND exit, as a pair. The first version of this only wrote in `finally`,
-// which meant a handler that never returns left NO row at all — and that was
-// exactly the case being investigated. An empty trace could then mean either
-// "the probe is broken" or "the handler never finished", and the data could not
-// tell those apart; it took a separate signal (the stub's round counter) to
-// distinguish them. A row on entry makes the stuck handler name itself: an
-// `enter` with no matching `exit` is the culprit, and the probe proves it is
-// alive at the same time.
 type TraceRow = { i: number; type: string; phase: 'enter' | 'exit'; t: number; ms?: number };
 let traceSeq = 0;
 const traced = Object.fromEntries(
@@ -69,30 +42,8 @@ export const { playBookEvent, playBookEvents } = createPlayBookUtils({
 	bookEventHandlerMap: traced,
 });
 
-// ── idle win-line replay ────────────────────────────────────────────────────
-// Once the round is over the board sits still until the player spins again, and
-// the win lines have long since been cleared. Anyone who glanced away during the
-// volley has no way to see what paid. While idle the round's lines are drawn
-// again on a loop, with a real gap between passes so it reads as a repeat rather
-// than a stutter.
-//
-// This drives the existing winLinesShow/Hide events rather than a private replay
-// path, so everything that already reacts to them — the symbol win animations,
-// the locked-reel highlight in ExpandingWilds — comes along for free. The round's
-// sounds are fired by the winInfo handler, not by winLinesShow, so replaying does
-// not re-trigger them.
 const REPLAY_GAP_MS = 1600;
 
-// Incremented to cancel: a loop only continues while it still holds the current
-// token, so starting a spin invalidates any pass already in flight.
-//
-// WHO calls the stopper matters, and getting it wrong is what produced win lines
-// drawn over spinning reels. `playBet` stops the replay, but playBet does not run
-// at the press — it runs when the book comes back from the RGS. Between the press
-// and that reply there is the pre-spin recoil plus a network round trip, and a
-// replay pass that fell in that window drew last round's lines (and lit last
-// round's symbols) across a board that had already started moving. So the actor's
-// onNewGameStart stops it as well, at the press itself.
 let replayToken = 0;
 
 export const stopWinLineReplay = () => {
@@ -144,11 +95,9 @@ export const playBet = async (bet: Bet) => {
 
 // resume bet: what createBonusSnapshot needs to rebuild a free game in progress
 const BOOK_EVENT_TYPES_TO_RESERVE_FOR_SNAPSHOT = [
-	'freeSpinTrigger',
-	'updateFreeSpin',
-	'freeSpinRetrigger',
+	'holdSpinTrigger',
+	'respin',
 	'setTotalWin',
-	'duelProgress',
 ];
 
 export const convertTorResumableBet = (betToResume: Bet) => {

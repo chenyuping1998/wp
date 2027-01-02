@@ -54,7 +54,8 @@
 	// SPEC §3.3: CONGRATULATIONS / YOU HAVE WON / <amount> / IN N FREE SPINS, hint BACK
 	const title = canvasLine(gameText('congratulations'));
 	const lead = canvasLine(gameText('youHaveWon'));
-	const inSpins = $derived(canvasLine(gameText('inFreeSpins', { n: stateUi.freeSpinCounterTotal })));
+	// spins PLAYED: a round that reaches its maximum win ends before the counter's total
+	const inSpins = $derived(canvasLine(gameText('inFreeSpins', { n: stateUi.freeSpinCounterCurrent || stateUi.freeSpinCounterTotal })));
 	// The amount's line on the card's cream field, as a fraction of its height
 	// (FreeSpinAnimation centres the children on that field).
 	const SUMMARY_AMOUNT_Y = 0.07;

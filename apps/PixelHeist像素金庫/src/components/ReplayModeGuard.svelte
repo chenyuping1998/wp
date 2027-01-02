@@ -2,7 +2,7 @@
 	import type { Snippet } from 'svelte';
 	import { stateBet, stateModal, stateUrlDerived } from 'state-shared';
 
-	import { BOUNTY_BLADE_BET_MODE_META } from '../game/betModeMeta';
+	import { BET_MODE_META } from '../game/betModeMeta';
 
 	/**
 	 * A replay link names its mode in the URL (?mode=…). The shared lookup
@@ -22,7 +22,7 @@
 
 	if (stateUrlDerived.replay()) {
 		const key = stateBet.activeBetModeKey ?? '';
-		const known = key.toUpperCase() in BOUNTY_BLADE_BET_MODE_META || key.toLowerCase() in BOUNTY_BLADE_BET_MODE_META;
+		const known = key.toUpperCase() in BET_MODE_META || key.toLowerCase() in BET_MODE_META;
 		if (!known) {
 			console.error(`replay: unknown mode "${key}"`);
 			stateBet.activeBetModeKey = 'BASE';

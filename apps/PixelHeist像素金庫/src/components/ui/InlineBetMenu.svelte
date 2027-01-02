@@ -1,14 +1,4 @@
 <script lang="ts">
-	// The stake list bar v3 opens beside its BET box (Mummy Mayhem's inline menu,
-	// via Hypno Monkey / Pickle Panic / Dragon Tide), in place of the full-screen
-	// bet menu (ui/ModalBetMenu.svelte, still in the tree, no longer mounted).
-	//
-	// Wild Alchemy (2026-11-11): the manuscript dress — a sepia panel with an
-	// ochre rule, amounts on sepia chips edged in verdigris, the chosen amount on
-	// ochre; Saira (the game's face); every word in the player's language
-	// (game/i18nText.ts), socialTerms-safe English in social play. The chosen chip
-	// is marked with `.on`, not `.selected` (house-rules D2 item 8: `.selected`
-	// is also a global class in ui/Modals.svelte's popup skin).
 	import { tick } from 'svelte';
 	import { stateBet, stateBetDerived, stateConfig, stateModal, stateUrlDerived } from 'state-shared';
 	import { numberToCurrencyString } from 'utils-shared/amount';
@@ -82,10 +72,6 @@
 			} else panel?.focus();
 		});
 	});
-	// 1126L (QA 1126K, Engine [219]): an amount never breaks inside its number (at 400x225
-	// "MX$1,000,000.00" wrapped to "…000.0" / "0" under `overflow-wrap: anywhere`). Every chip keeps one
-	// line; when the widest amount does not fit its chip, the whole list's type shrinks together (one
-	// size for every chip, never below AMT_MIN_PX).
 	const AMT_PX = 18;
 	const AMT_MIN_PX = 11;
 	const fitAmounts = (list: HTMLElement) => {
@@ -100,10 +86,6 @@
 		}
 		if (scale < 1) list.style.setProperty('--amt-size', `${Math.max(AMT_MIN_PX, Math.floor(AMT_PX * scale * 10) / 10)}px`);
 	};
-	// the amounts' ink on their chips' centres, one shared offset for the whole
-	// list (self-check 2026-11-17 H12: from 1,000.00 up the comma's tail put the
-	// ink 1.3 px low); re-run when the list, the language's font or the size changes.
-	// The type is fitted first (1126L): the ink is measured at the size it is drawn.
 	$effect(() => {
 		if (!open || !grid) return;
 		void amounts.length;
@@ -136,7 +118,6 @@
 			}
 		}
 	};
-	// Loot Knight 12-05: the pixel frames the buy menu wears (design/build_loot_knight_art.py ui_plates)
 	const frameSrc = (key: string) => `url("${(assets as unknown as Record<string, { src?: string }>)[key]?.src ?? ''}")`;
 </script>
 
@@ -146,11 +127,11 @@
 		<button class="bet-backdrop" aria-label={L.close} onclick={close}></button>
 		<div
 			class="bet-panel"
-			style:--panel={frameSrc('lkFramePanel')}
-			style:--btn={frameSrc('lkBtnGold')}
-			style:--btn-lit={frameSrc('lkBtnGoldLit')}
-			style:--btn-stone={frameSrc('lkBtnStone')}
-			style:--btn-stone-lit={frameSrc('lkBtnStoneLit')}
+			style:--panel={frameSrc('phFramePanel')}
+			style:--btn={frameSrc('phBtnGold')}
+			style:--btn-lit={frameSrc('phBtnGoldLit')}
+			style:--btn-steel={frameSrc('phBtnSteel')}
+			style:--btn-steel-lit={frameSrc('phBtnSteelLit')}
 			bind:this={panel}
 			role="dialog"
 			aria-modal="true"
@@ -194,8 +175,8 @@
 		position: fixed;
 		inset: 0;
 		pointer-events: none;
-		font-family: var(--hs-type-title-font, 'Saira', 'Arial Narrow', Arial, sans-serif);
-		color: var(--hs-ui-bone);
+		font-family: var(--ph-type-title-font, 'Saira', 'Arial Narrow', Arial, sans-serif);
+		color: var(--ph-ui-bone);
 	}
 	.bet-backdrop {
 		position: absolute;
@@ -228,10 +209,10 @@
 	}
 	h2 {
 		margin: 0;
-		font: 700 21px/1.2 var(--hs-type-title-font, 'Saira', Arial, sans-serif);
-		color: var(--hs-ui-gold-light);
+		font: 700 21px/1.2 var(--ph-type-title-font, 'Saira', Arial, sans-serif);
+		color: var(--ph-ui-gold-light);
 		letter-spacing: 0.08em;
-		text-shadow: 2px 2px 0 var(--hs-ui-ink-deep);
+		text-shadow: 2px 2px 0 var(--ph-ui-ink-deep);
 	}
 	:global([dir='rtl']) h2 {
 		letter-spacing: 0;
@@ -249,13 +230,13 @@
 	.bet-close svg {
 		width: 18px;
 		height: 18px;
-		stroke: var(--hs-ui-bone);
+		stroke: var(--ph-ui-bone);
 		stroke-width: 2.6;
 		stroke-linecap: square;
 		fill: none;
 	}
 	.bet-close:hover svg {
-		stroke: var(--hs-ui-gold-light);
+		stroke: var(--ph-ui-gold-light);
 	}
 	.bet-current {
 		display: flex;
@@ -265,17 +246,17 @@
 		margin: 8px 0 12px;
 		font-size: 13px;
 		font-weight: 600;
-		color: var(--hs-ui-parchment);
+		color: var(--ph-ui-steel);
 	}
 	.bet-current strong {
 		font-size: 24px;
-		text-shadow: 2px 2px 0 var(--hs-ui-ink-deep);
-		color: var(--hs-ui-gold-light);
+		text-shadow: 2px 2px 0 var(--ph-ui-ink-deep);
+		color: var(--ph-ui-gold-light);
 		font-variant-numeric: tabular-nums;
 	}
 	.bet-total {
 		font-size: 13px;
-		color: var(--hs-ui-parchment);
+		color: var(--ph-ui-steel);
 		margin: -4px 0 10px;
 	}
 	.bet-amount-grid {
@@ -289,43 +270,41 @@
 		overscroll-behavior: contain;
 		touch-action: pan-y;
 		scrollbar-width: thin;
-		scrollbar-color: var(--hs-ui-gold) var(--hs-ui-ink-deep);
+		scrollbar-color: var(--ph-ui-gold) var(--ph-ui-ink-deep);
 		padding: 2px 6px 2px 2px;
 	}
 	.bet-amount-grid button {
 		border: 9px solid transparent;
-		border-image: var(--btn-stone) 32 fill / 9px stretch;
+		border-image: var(--btn-steel) 32 fill / 9px stretch;
 		image-rendering: pixelated;
 		background: none;
-		color: var(--hs-ui-bone);
+		color: var(--ph-ui-bone);
 		min-height: 52px;
 		padding: 5px 2px 3px;
-		font: 700 var(--amt-size, 18px) / 1.2 var(--hs-type-number-font, 'Saira', Arial, sans-serif);
+		font: 700 var(--amt-size, 18px) / 1.2 var(--ph-type-number-font, 'Saira', Arial, sans-serif);
 		font-variant-numeric: tabular-nums;
-		/* one line, never broken inside the number (1126L; was overflow-wrap: anywhere): the script
-		   shrinks the list's type when the widest amount does not fit (fitAmounts) */
 		white-space: nowrap;
 		cursor: pointer;
 	}
 	.bet-amount-grid button.on {
 		border-image-source: var(--btn);
-		color: var(--hs-ui-ink-deep);
+		color: var(--ph-ui-ink-deep);
 	}
 	.bet-amount-grid button:focus-visible,
 	.bet-done:focus-visible,
 	.bet-close:focus-visible {
-		outline: 2px solid var(--hs-ui-gold-light);
+		outline: 2px solid var(--ph-ui-gold-light);
 		outline-offset: -3px;
 	}
 	/* hover warms a chip toward ochre, never a grey (house-rules D4) */
 	@media (hover: hover) {
 		.bet-amount-grid button:hover {
-			border-image-source: var(--btn-stone-lit);
-			color: var(--hs-ui-gold-light);
+			border-image-source: var(--btn-steel-lit);
+			color: var(--ph-ui-gold-light);
 		}
 		.bet-amount-grid button.on:hover {
 			border-image-source: var(--btn-lit);
-			color: var(--hs-ui-ink-deep);
+			color: var(--ph-ui-ink-deep);
 		}
 		.bet-done:hover {
 			border-image-source: var(--btn-lit);
@@ -342,7 +321,7 @@
 	footer span {
 		font-size: 11px;
 		letter-spacing: 0.04em;
-		color: var(--hs-ui-sand, #d4c4a9);
+		color: var(--ph-ui-sand, #fca968);
 	}
 	.bet-done {
 		border: 9px solid transparent;
@@ -351,8 +330,8 @@
 		padding: 2px 16px;
 		background: none;
 		letter-spacing: 0.08em;
-		color: var(--hs-ui-ink-deep);
-		font: 700 16px var(--hs-type-title-font, 'Saira', Arial, sans-serif);
+		color: var(--ph-ui-ink-deep);
+		font: 700 16px var(--ph-type-title-font, 'Saira', Arial, sans-serif);
 		min-height: 44px;
 		cursor: pointer;
 	}

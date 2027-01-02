@@ -8,20 +8,6 @@
 	import { popupGhost } from './popupGhost';
 	import { gameText } from '../../game/i18nText';
 
-	/**
-	 * The plain notification (insufficient balance, loss / single-win limit),
-	 * raised by the shared bet machines as stateModal.modal = { name: 'message' }.
-	 *
-	 * This app never mounted one, so the insufficient-balance press set a modal
-	 * that drew nothing: no notice on screen ([222]), and the invisible modal kept
-	 * the space-hold bet disabled until something cleared it.
-	 *
-	 * Local rather than the shared ModalMessage so it wears this game's parchment
-	 * card (bbPanel, hud/panel.png, nine-sliced with its own parchment fill) instead of a white
-	 * hairline box on the sepia scrim. The copy is the shared i18nDerived strings —
-	 * the 16 real-money translations, and Stake's social wording ("balance",
-	 * "amount", never "funds" / "bet") when ?social=true — so the two cannot drift.
-	 */
 	const messageMap = $derived({
 		lossLimitReached: i18nDerived.lossLimitReached(),
 		singleWinLimitReached: i18nDerived.singleWinLimitReached(),
@@ -41,7 +27,7 @@
 			dir={rtl}
 			role="alertdialog"
 			aria-labelledby="wa-msg-title"
-			style:--frame={`url("${src('bbPanel')}")`}
+			style:--frame={`url("${src('phMessage')}")`}
 		>
 			<h2 id="wa-msg-title">{i18nDerived.notification()}</h2>
 			<p data-test="message-content">{messageMap[stateModal.modal.message]}</p>
@@ -66,8 +52,7 @@
 		border-width: 30px;
 		border-image: var(--frame) 75 fill stretch;
 		image-rendering: pixelated;
-		/* hud/panel.png is the dark slate plate now: parchment text on it */
-		color: var(--hs-ui-parchment);
+		color: var(--ph-ui-steel);
 		text-align: center;
 		font-family: var(--gb-body-font);
 		filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.5));
@@ -75,11 +60,11 @@
 
 	h2 {
 		margin: 0;
-		font-family: var(--hs-type-title-font, var(--gb-display-font));
+		font-family: var(--ph-type-title-font, var(--gb-display-font));
 		font-size: 1.35rem;
 		letter-spacing: 0.08em;
-		color: var(--hs-ui-gold-light);
-		text-shadow: 2px 2px 0 var(--hs-ui-ink-deep);
+		color: var(--ph-ui-gold-light);
+		text-shadow: 2px 2px 0 var(--ph-ui-ink-deep);
 	}
 
 	p {
@@ -95,13 +80,13 @@
 		min-width: 7rem;
 		padding: 0 1.2rem;
 		border: 12px solid transparent;
-		border-image: var(--hs-px-btn-gold) 32 fill / 12px stretch;
+		border-image: var(--ph-px-btn-gold) 32 fill / 12px stretch;
 		border-radius: 0;
 		image-rendering: pixelated;
 		background: none;
 		box-shadow: none;
-		color: var(--hs-ui-ink-deep);
-		font-family: var(--hs-type-title-font, var(--gb-display-font));
+		color: var(--ph-ui-ink-deep);
+		font-family: var(--ph-type-title-font, var(--gb-display-font));
 		font-size: 1.05rem;
 		font-weight: 700;
 		letter-spacing: 0.08em;
@@ -109,7 +94,7 @@
 
 		&:hover,
 		&:focus-visible {
-			border-image-source: var(--hs-px-btn-gold-lit);
+			border-image-source: var(--ph-px-btn-gold-lit);
 			outline: none;
 		}
 	}

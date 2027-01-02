@@ -1,0 +1,57 @@
+{
+ "source": "Kokoro 82M v1.0 synthetic voice, shaped by design/build_mecha_voices.py",
+ "url": "https://github.com/thewh1teagle/kokoro-onnx",
+ "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+ "cast": {
+  "striker": {
+   "af_bella": 0.5,
+   "af_sky": 0.5
+  },
+  "scout": {
+   "am_puck": 0.6,
+   "am_eric": 0.4
+  },
+  "mechanic": {
+   "bm_george": 0.5,
+   "am_onyx": 0.5
+  }
+ },
+ "seconds": {
+  "striker_pick_1": 0.51,
+  "striker_pick_2": 0.52,
+  "scout_pick_1": 0.58,
+  "scout_pick_2": 0.46,
+  "mechanic_pick_1": 0.66,
+  "mechanic_pick_2": 0.61,
+  "striker_act_1": 0.37,
+  "striker_act_2": 0.41,
+  "striker_act_3": 0.45,
+  "scout_act_1": 0.36,
+  "scout_act_2": 0.38,
+  "scout_act_3": 0.39,
+  "mechanic_act_1": 0.61,
+  "mechanic_act_2": 0.62,
+  "mechanic_act_3": 0.54,
+  "striker_sigh_1": 0.64,
+  "striker_sigh_2": 0.59,
+  "scout_sigh_1": 0.54,
+  "scout_sigh_2": 0.5,
+  "mechanic_sigh_1": 0.81,
+  "mechanic_sigh_2": 0.78,
+  "striker_scout_1": 0.45,
+  "striker_scout_2": 0.6,
+  "scout_scout_1": 0.45,
+  "scout_scout_2": 0.5,
+  "mechanic_scout_1": 1.12,
+  "mechanic_scout_2": 0.97,
+  "striker_feature_1": 0.59,
+  "scout_feature_1": 0.6,
+  "mechanic_feature_1": 1.53,
+  "striker_win_1": 0.63,
+  "striker_win_2": 0.76,
+  "scout_win_1": 0.62,
+  "scout_win_2": 0.46,
+  "mechanic_win_1": 1.44,
+  "mechanic_win_2": 0.92
+ }
+}

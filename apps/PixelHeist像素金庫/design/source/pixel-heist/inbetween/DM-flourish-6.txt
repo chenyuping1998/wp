@@ -1,0 +1,8 @@
+IMAGE EDIT, keep the image size. The image is three equal panels side by side. The left panel and the right panel are two key frames of one pixel-art animation; do not change a single pixel of them. Draw ONLY the empty middle panel: the in-between pose exactly halfway from the left key to the right key.
+
+First key: hugs it to her chest in relief.
+Last key: hooks it back on the belt.
+
+Character: a strong adult woman, a demolition expert, side view facing RIGHT. An orange hard hat, clear goggles, a black face mask, a dark curly ponytail, a gold hoop earring, a grey work jacket with rolled sleeves over an orange top, a tool belt with an orange detonator box, orange knee pads and heavy boots with orange toe caps.
+
+Same design, same scale, same pixel grid as the keys (every art pixel is a 6x6 block of image pixels), the same colours only, the same dark outline. The in-between must sit between the two keys, never beyond either of them. Feet on the same ground line as the keys unless both keys leave the ground. Let the curly ponytail trail a little behind the body. The red rim light stays only on the right-hand edges. No motion lines, no blur, no glow, no sparkles, no effects, no text. The background stays flat pure green #00ff00.

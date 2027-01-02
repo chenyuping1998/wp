@@ -4,16 +4,6 @@ import type { getSocialTerms } from './socialTerms';
 import type { RulesLang } from './rulesCommon';
 type Terms = ReturnType<typeof getSocialTerms>;
 
-/**
- * Pixel Heist's own sentences for the rules page, the pay table and the feature cards, in every UI language
- * (rewritten 2026-12-18 for ways + Hold & Spin; was Hero Squad's). Every figure is a {placeholder} filled from
- * the math's figures below, featureTextVars and modeText.ts MODE_FIGURES, so a math change never needs a hunt
- * through sixteen languages. Feature names (FEATURE_NAMES), WILD, GRAND and the special cells' role stay the
- * same in every language as on the board.
- *
- * English is the master and what social play reads, so it avoids the restricted words (no bet / buy / pay /
- * cost / cash): awards and values only (design/check_social_words.mjs rule 6 scans it).
- */
 export type RulesSection = { title: string; body: readonly string[] };
 export type GameText = {
 	/** the WILD section's text */
@@ -21,7 +11,7 @@ export type GameText = {
 	/** feature sections of the rules page, in reading order */
 	sections: readonly RulesSection[];
 	/** the trigger line (pay table and intro card) */
-	scatter: (n?: number) => string;
+	trigger: (n?: number) => string;
 	/** one line per buy card: HOLD & SPIN, BIG VAULT, CENTRAL BANK */
 	tiers: readonly [string, string, string];
 	/** how long the feature can run */
@@ -33,8 +23,8 @@ export type GameText = {
 	pickTitle: string;
 	ptFoot: (max: string) => string;
 	/** ways game: the "how to play" paragraph and the pay-table note (the shared ones talk about lines) */
-	how?: (rtpRange: string) => string;
-	ptNote?: string;
+	how: (rtpRange: string) => string;
+	ptNote: string;
 };
 
 /** The math's figures (math-sdk/games/PixelHeist像素金庫/game_config.py): change them together. */
@@ -494,7 +484,7 @@ export const gameRulesText = (lang: RulesLang, T: Terms, social: boolean): GameT
 			{ title: N.buy3, body: [t[10]] },
 			{ title: t[13], body: [t[14]] },
 		],
-		scatter: () => t[12],
+		trigger: () => t[12],
 		tiers: [t[15], t[9], t[10]],
 		limits: t[16],
 		special: { V: t[12] },

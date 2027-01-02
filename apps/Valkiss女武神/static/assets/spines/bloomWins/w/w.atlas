@@ -1,0 +1,16 @@
+w.png
+size:768,981
+filter:Linear,Linear
+pma:false
+base
+bounds:2,2,366,374
+edge
+bounds:372,2,366,374
+ring
+bounds:2,380,347,347
+ringhot
+bounds:353,380,347,347
+figure
+bounds:2,731,240,248
+flash
+bounds:246,731,240,248

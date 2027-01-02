@@ -30,7 +30,8 @@
 	import { getContext } from '../game/context';
 	import { GAME_FONT, GAME_FONT_WEIGHT } from '../game/fonts';
 	import laughTiming from '../game/laughTiming.json';
-	import { mascotMix } from '../game/mascotMotion';
+	import { mascotAccent, mascotMix } from '../game/mascotMotion';
+	import { msForAccent, msToBeat } from '../game/musicClock';
 
 	const context = getContext();
 
@@ -54,8 +55,8 @@
 		basegame: {
 			key: 'gbBandit',
 			art: { height: 882, width: 520 },
-			// the remote's button at the press (design/arms/build_saucer_acting.mjs)
-			release: { x: -215, y: 458 },
+			// the remote held up as the signal leaves, 0.52 s into 'throwit' (design/cast_v2/acts.mjs)
+			release: { x: -255, y: 549 },
 			impact: { right: { x: 187, y: 318 }, left: { x: -182, y: 350 } },
 			// his 'chestbeat' is a laugh (design/cast_motions.mjs): the beats pop
 			// HA! off his head instead of stars off his fists
@@ -66,7 +67,7 @@
 			key: 'gbLookout',
 			art: { height: 882, width: 520 },
 			// the torch's lens, held up and lit
-			release: { x: -152, y: 577 },
+			release: { x: -300, y: 502 },
 			impact: { right: { x: 214, y: 367 }, left: { x: -208, y: 364 } },
 			// Apprentice laughs on the same six voice beats, with her own body motion.
 			beatFx: 'laugh',
@@ -82,6 +83,8 @@
 	const castShadow = [
 		new DropShadowFilter({ offset: { x: 7, y: 6 }, color: 0x141a33, alpha: 0.72, blur: 0, quality: 1 }),
 	];
+	// pixi-filters draws at resolution 1 unless told otherwise, which softened him on every high-density screen
+	(castShadow[0] as { resolution: number | 'inherit' }).resolution = 'inherit';
 
 	const cast = $derived(context.stateGame.gameType === 'freegame' ? CASTS.freegame : CASTS.basegame);
 	const ART = $derived(cast.art);
@@ -113,12 +116,16 @@
 		// One scale, not a width and a height: setting both on a pixi container
 		// sets scale.x and scale.y independently, and any rounding between the two
 		// squashes him. Fit to whichever of the two limits bites first.
-		const maxWidth = gapWidth * 0.86;
+		const maxWidth = gapWidth * 0.835;
 		const maxHeight = (layout.height - barHeight) * 0.94;
 		const height = Math.min(maxHeight, (maxWidth * ART.height) / ART.width);
 
+		// A little left of the gap's middle: the frame itself ends well inside gapLeft, while an arm thrown out to
+		// the other side runs into the edge of the screen (design/cast_v2/build_acts.mjs, EDGE).
+		const x = gapLeft + gapWidth * 0.447;
+
 		return {
-			x: gapLeft + gapWidth / 2,
+			x,
 			// Standing on the same line the board frame sits on, so he shares its
 			// ground plane instead of floating at his own height. Clamped off the
 			// bet bar, which on a short layout the frame's own foot reaches into.
@@ -127,8 +134,8 @@
 			// the strip he may perform in, in skeleton units about his origin:
 			// anything he draws (the laugh's HA!s) stays inside it, so no part of
 			// a performance ever lands on the board (user rule, 2026-10-04)
-			minX: (gapLeft + 16 - (gapLeft + gapWidth / 2)) / (height / ART.height),
-			maxX: (layout.width - 10 - (gapLeft + gapWidth / 2)) / (height / ART.height),
+			minX: (gapLeft + 16 - x) / (height / ART.height),
+			maxX: (layout.width - 10 - x) / (height / ART.height),
 		};
 	});
 
@@ -403,8 +410,8 @@
 	// THE PERFORMANCE (2026-11-22, after Stake's "character animations feel
 	// clunky … refined easing curves, crossfades and secondary motion"; Volt
 	// Monster's state machine on this rig). The skeleton carries a library of
-	// moves (wp/tools/build_cast_mesh.py for the body, design/swing/ for the
-	// hands, the costume on baked physics); what makes them read as a character
+	// moves (design/cast_v2: layered rigs, acted from poses through a spring
+	// chain, hips first and hands last); what makes them read as a character
 	// rather than a clip player is decided here:
 	//  - idle is short; every 4–8 s ONE idle break plays (user, 2026-11-22: more often), drawn
 	//    from a bag so the same one never comes twice running, and he stands
@@ -429,7 +436,10 @@
 	// a reaction in this set is not cut short by a lesser one
 	const LOCKED = new Set(['cheer', 'chestbeat', 'throwit', 'taDa', 'dance', 'bow']);
 	// the small things he does on his own: anything may take over from these
-	const QUIET = new Set(['idle', 'anticipation', 'ping', 'zap', 'nod', 'glance', 'alert', 'flinch', 'lookout', 'peek', 'weightShift', 'headBob', 'stretch', 'nodOff', 'sigh', 'shakeHead']);
+	const QUIET = new Set([
+		'idle', 'anticipation', 'ping', 'zap', 'nod', 'glance', 'alert', 'flinch', 'lookout', 'peek', 'weightShift', 'headBob', 'stretch', 'nodOff', 'sigh', 'shakeHead',
+		'salute', 'checkRemote', 'tapHelmet', 'heroPose', 'capeSwirl', 'floaty', 'wave', 'scratchHead', 'potSlip', 'skySearch', 'shiver', 'netSwing',
+	]);
 	const between = (a: number, b: number) => a + Math.random() * (b - a);
 	/** draw without replacement; a fresh bag never opens on the move that closed the last */
 	function bag<T>(items: T[]) {
@@ -441,13 +451,28 @@
 			return last;
 		};
 	}
-	const idleBreak = bag(['glance', 'lookout', 'weightShift', 'headBob', 'peek', 'glance', 'weightShift', 'lookout']);
-	const boredBreak = bag(['stretch', 'nodOff', 'headBob', 'weightShift']);
-	const smallWin = bag(['nod', 'nod', 'glance', 'headBob']);
-	const mediumWin = bag(['hopHop', 'wiggle', 'headBob', 'hopHop']);
-	// 'cheer' is his call to the saucer, remote thrust at the sky
-	const largeWin = bag(['cheer', 'taDa', 'hopHop', 'cheer', 'wiggle']);
-	const letDown = bag(['sigh', 'shakeHead', 'sigh']);
+	// Each of them has his own (2026-12-26, the layered rigs of design/cast_v2): the captain shows off with his
+	// remote, helmet and cape; the kid watches the sky, and his pot and net have a life of their own.
+	const REPERTOIRE = {
+		basegame: {
+			idleBreak: bag(['glance', 'checkRemote', 'lookout', 'tapHelmet', 'weightShift', 'salute', 'headBob', 'capeSwirl', 'peek', 'heroPose']),
+			boredBreak: bag(['stretch', 'nodOff', 'floaty', 'headBob', 'checkRemote']),
+			smallWin: bag(['nod', 'salute', 'fistPump', 'nod', 'glance']),
+			mediumWin: bag(['hopHop', 'fistPump', 'wiggle', 'heroPose', 'capeSwirl']),
+			largeWin: bag(['cheer', 'taDa', 'floaty', 'hopHop', 'cheer', 'wiggle']),
+			letDown: bag(['sigh', 'shakeHead', 'checkRemote']),
+		},
+		freegame: {
+			idleBreak: bag(['skySearch', 'glance', 'scratchHead', 'lookout', 'potSlip', 'weightShift', 'wave', 'headBob', 'netSwing', 'peek', 'shiver']),
+			boredBreak: bag(['stretch', 'nodOff', 'potSlip', 'headBob', 'skySearch']),
+			smallWin: bag(['nod', 'wave', 'fistPump', 'nod', 'glance']),
+			mediumWin: bag(['hopHop', 'fistPump', 'netSwing', 'wiggle']),
+			largeWin: bag(['cheer', 'taDa', 'hopHop', 'netSwing', 'cheer', 'wiggle']),
+			letDown: bag(['sigh', 'shakeHead', 'scratchHead']),
+		},
+	};
+	const feature = () => context.stateGame.gameType === 'freegame';
+	const pick = (kind: keyof (typeof REPERTOIRE)['basegame']) => REPERTOIRE[feature() ? 'freegame' : 'basegame'][kind]();
 	let lastSpin = Date.now();
 	let lastAction = Date.now();
 	let lastReact = 0;
@@ -457,7 +482,7 @@
 	// bigger win's reaction follows it (settle)
 	let afterZap: string | null = null;
 	let zapTimer = 0;
-	/** the button lights this long into 'zap' (design/arms/build_saucer_acting.mjs) */
+	/** the button lights this long into 'zap' (design/cast_v2/acts.mjs) */
 	const ZAP_PRESS_MS = 570;
 	// sooner in the free game, and sooner still as the meter climbs
 	const breakGap = () => {
@@ -468,13 +493,32 @@
 	};
 	const watching = () => context.stateGame.board.some((reel) => reel.reelState.anticipating);
 
+	/** wait so that the move's accent falls on the music (at most half a beat; a beat for a groove), then play it */
+	let cueTimer = 0;
+	let startAt = $state<number | undefined>(undefined);
+	const playOnBeat = (name: string, options: { force?: boolean } = {}) => {
+		const { at, beats } = mascotAccent(name, msToBeat(feature()).beat / 1000);
+		const wait = msForAccent(at * 1000, beats ? 1 : 2, feature());
+		if (wait < 24) { play(name, options); return; }
+		const from = animationName;
+		clearTimeout(cueTimer);
+		cueTimer = setTimeout(() => { if (animationName === from) play(name, options); }, wait) as unknown as number;
+	};
+	onDestroy(() => clearTimeout(cueTimer));
+
 	/** play a move; a lesser move never cuts into a LOCKED one unless forced */
 	const play = (name: string, options: { force?: boolean } = {}) => {
 		if (LOCKED.has(animationName) && animationName !== name && !options.force) return false;
 		// The HA!s belong to the laugh, not to a clock: anything that takes him
 		// out of 'chestbeat' takes the captions with it.
 		if (name !== 'chestbeat') stopImpacts();
+		clearTimeout(cueTimer);
 		mix = mascotMix(name);
+		// a groove joins the bar where the music is, so its dips stay on the beat
+		if (name === 'dance' || name === 'control') {
+			const { beat, left } = msToBeat(feature());
+			startAt = (beat - left) / 1000;
+		} else startAt = undefined;
 		animationName = name;
 		loop = LOOPS.has(name);
 		lastAction = Date.now();
@@ -487,7 +531,8 @@
 		if (afterZap && animationName === 'zap' && !celebrating) {
 			const next = afterZap;
 			afterZap = null;
-			play(next, { force: true });
+			play('idle', { force: true });
+			playOnBeat(next, { force: true });
 			return;
 		}
 		afterZap = null;
@@ -497,7 +542,7 @@
 
 	const breakTimer = setInterval(() => {
 		if (!placement || animationName !== 'idle' || Date.now() < nextBreak) return;
-		play(Date.now() - lastSpin > 30000 ? boredBreak() : idleBreak());
+		playOnBeat(pick(Date.now() - lastSpin > 30000 ? 'boredBreak' : 'idleBreak'));
 	}, 500);
 	onDestroy(() => clearInterval(breakTimer));
 	onDestroy(() => clearTimeout(zapTimer));
@@ -550,7 +595,7 @@
 		soundStop: ({ name }) => {
 			if (name !== 'sfx_bigwin_coinloop' || !celebrating) return;
 			celebrating = false;
-			if (animationName === 'dance') play('bow', { force: true });
+			if (animationName === 'dance') playOnBeat('bow', { force: true });
 		},
 		mascotChestBeat: () => beatChest(),
 		// through the whole collection he is FLYING the saucer (2026-10-23):
@@ -576,47 +621,44 @@
 			voiceTimer = setTimeout(() => say('effort'), 520) as unknown as number;
 		},
 
-		// An ordinary win, answered by its size (amounts are hundredths of the
-		// bet). In the free game the kid's pot aerial pings on every paying spin
-		// ('ping': small and quick, the score's own effect) and only a win worth
-		// noticing, at most every 4 s, gets a bigger move.
-		winLinesShow: ({ wins, replay }) => {
-			// the base game is answered by mascotZap (timed to the beat)
-			if (context.stateGame.gameType !== 'freegame') return;
-			if (replay || celebrating || !QUIET.has(animationName) || animationName === 'anticipation') return;
-			const total = wins.reduce((sum, w) => sum + w.win, 0);
-			const now = Date.now();
-			if (total < 100 || now - lastReact < 4000) {
-				play('ping');
-				return;
-			}
-			lastReact = now;
-			if (total >= 500) play(largeWin());
-			else if (total >= 150) play(mediumWin());
-			else play(smallWin());
-		},
-
 		// THE CAPTAIN SENDS THE SIGNAL (2026-12-05, Stake: "The character could
 		// be more interactive"). He aims the remote at the board and presses on
 		// the first scoring beat; the winning symbols' rings and the neon trace
 		// (WinLight) are his signal landing. Most small wins get the zap alone;
 		// a bigger one carries on into its size reaction after it.
+		// In the free game the kid's pot aerial pings on every paying spin ('ping': the score's own effect), and
+		// only a win worth noticing, at most every 4 s, gets a bigger move. Both are timed to the first scoring
+		// beat; the idle replay of an old win never comes through here. Amounts are hundredths of the bet.
 		mascotZap: ({ at, total }) => {
-			if (context.stateGame.gameType === 'freegame') return;
 			if (celebrating || !QUIET.has(animationName) || animationName === 'anticipation') return;
-			lastReact = Date.now();
+			const cue = (name: string, accentMs: number) => {
+				clearTimeout(zapTimer);
+				zapTimer = setTimeout(() => {
+					if (celebrating || !QUIET.has(animationName)) { afterZap = null; return; }
+					play(name);
+				}, Math.max(0, at - accentMs - performance.now())) as unknown as number;
+			};
+			const accentOf = (name: string) => mascotAccent(name, msToBeat(feature()).beat / 1000).at * 1000;
+			afterZap = null;
 			const small = total < 150;
-			if (small && Math.random() < 0.25) {
-				play(smallWin());
+			if (feature()) {
+				const now = Date.now();
+				let name = 'ping';
+				if (total >= 100 && now - lastReact >= 4000) {
+					lastReact = now;
+					name = total >= 500 ? pick('largeWin') : small ? pick('smallWin') : pick('mediumWin');
+				}
+				cue(name, accentOf(name));
 				return;
 			}
-			afterZap = total >= 500 ? largeWin() : small ? null : mediumWin();
-			clearTimeout(zapTimer);
-			const wait = Math.max(0, at - ZAP_PRESS_MS - performance.now());
-			zapTimer = setTimeout(() => {
-				if (celebrating || !QUIET.has(animationName)) { afterZap = null; return; }
-				play('zap', { force: animationName === 'anticipation' });
-			}, wait) as unknown as number;
+			lastReact = Date.now();
+			if (small && Math.random() < 0.3) {
+				const name = pick('smallWin');
+				cue(name, accentOf(name));
+				return;
+			}
+			cue('zap', ZAP_PRESS_MS);
+			afterZap = total >= 500 ? pick('largeWin') : small ? null : pick('mediumWin');
 		},
 
 		// A rung up the meter: he takes notice and leans in.
@@ -656,7 +698,7 @@
 			clearTimeout(letDownTimer);
 			letDownTimer = setTimeout(() => {
 				if (animationName !== 'anticipation' && animationName !== 'peek') return;
-				if (scattersInView() < 3 && Math.random() < 0.7) play(letDown(), { force: true });
+				if (scattersInView() < 3 && Math.random() < 0.7) play(pick('letDown'), { force: true });
 				else play('idle', { force: true });
 			}, 250) as unknown as number;
 		}
@@ -693,6 +735,7 @@
 				 * is just long enough to cover the pop.
 				 */
 				mixDuration: mix,
+				trackTime: startAt,
 			}}
 			listener={{
 				complete: (entry) => {
@@ -703,10 +746,9 @@
 				},
 			}}
 		/>
-		<!-- TRACK 1, ALWAYS: the banana chewing and the pocket tube rocking
-		     (`flutter`, design/generate_monkey_spine.mjs). It keys only those two
-		     bones, so it layers over whatever track 0 plays; the physics on the
-		     banana, the helmet and the tube adds the follow-through. -->
+		<!-- TRACK 1, ALWAYS: his breath and the tail's own mind (`flutter`,
+		     design/cast_v2/acts.mjs), on bones no act keys. The cape, the aerials,
+		     the net and the tail's root hang on the runtime's physics. -->
 		<SpineTrack trackIndex={1} animationName="flutter" loop />
 	</SpineProvider>
 	</Container>

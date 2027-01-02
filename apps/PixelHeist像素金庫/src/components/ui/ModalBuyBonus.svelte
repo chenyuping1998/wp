@@ -52,14 +52,14 @@
 	type TierArt = { icon: string; corner?: string; scene: string; crop: string; accent: string; symbol: boolean; summary: string; rank: number };
 	// Pixel Heist: price-ordered buys; colour from the bar palette, the window shows the scene the buy opens
 	const TIER_ART = $derived<Record<string, TierArt>>({
-		BONUS: { icon: src('bbBuyIconFg'), scene: src('bbSceneFg'), crop: '6% 55%', accent: '#4ad0ff', symbol: false, summary: buySummary('BONUS'), rank: 1 },
-		SUPER_BONUS: { icon: src('bbBuyIconSfg'), corner: src('bbBuyIconFg'), scene: src('bbSceneSfg'), crop: '92% 70%', accent: '#ff5ac8', symbol: false, summary: buySummary('SUPER_BONUS'), rank: 2 },
-		MEGA_BONUS: { icon: src('bbBuyIconSfg'), corner: src('bbBuyIconSfg'), scene: src('bbSceneSfg'), crop: '50% 60%', accent: '#fca912', symbol: false, summary: buySummary('MEGA_BONUS'), rank: 3 },
+		BONUS: { icon: src('phBuyBonus'), scene: src('phSceneHs'), crop: '6% 55%', accent: '#4ad0ff', symbol: false, summary: buySummary('BONUS'), rank: 1 },
+		SUPER_BONUS: { icon: src('phBuySuper'), scene: src('phSceneHs'), crop: '92% 70%', accent: '#ff5ac8', symbol: false, summary: buySummary('SUPER_BONUS'), rank: 2 },
+		MEGA_BONUS: { icon: src('phBuyMega'), scene: src('phSceneCb'), crop: '50% 60%', accent: '#fca912', symbol: false, summary: buySummary('MEGA_BONUS'), rank: 3 },
 	});
-	/** the active modes' icons (placeholders until the art lands: one vault, two vaults) */
+	/** the active modes' icons */
 	const ACTIVE_ART: Record<string, { icons: string[]; accent: string }> = $derived({
-		HEAT: { icons: [src('bbBuyIconFg')], accent: '#ff4a3a' },
-		INSIDE: { icons: [src('bbBuyIconFg'), src('bbBuyIconFg')], accent: '#4ad0ff' },
+		HEAT: { icons: [src('phBuyHeat')], accent: '#ff4a3a' },
+		INSIDE: { icons: [src('phBuyInside')], accent: '#4ad0ff' },
 	});
 	const activeOf = (mode: string) => ACTIVE_MODES.find((a) => a.mode === mode);
 	const isOn = (mode: string) => `${stateBet.activeBetModeKey ?? ''}`.toUpperCase() === mode;
@@ -117,12 +117,12 @@
 			dir={rtl}
 			bind:this={root}
 			class:scroll
-			style:--panel={`url("${src('lkFramePanel')}")`}
-			style:--card={`url("${src('lkFrameCard')}")`}
-			style:--card-top={`url("${src('lkFrameCardTop')}")`}
-			style:--card-lit={`url("${src('lkFrameCardLit')}")`}
-			style:--btn={`url("${src('lkBtnGold')}")`}
-			style:--btn-lit={`url("${src('lkBtnGoldLit')}")`}
+			style:--panel={`url("${src('phFramePanel')}")`}
+			style:--card={`url("${src('phFrameCard')}")`}
+			style:--card-top={`url("${src('phFrameCardTop')}")`}
+			style:--card-lit={`url("${src('phFrameCardLit')}")`}
+			style:--btn={`url("${src('phBtnGold')}")`}
+			style:--btn-lit={`url("${src('phBtnGoldLit')}")`}
 		>
 			<div class="fit" bind:this={fit} style:zoom={zoom === 1 ? undefined : zoom}>
 			<header>
@@ -235,7 +235,7 @@
 		border: 24px solid transparent;
 		border-image: var(--panel) 32 fill / 24px stretch;
 		image-rendering: pixelated;
-		color: var(--hs-ui-bone);
+		color: var(--ph-ui-bone);
 		font-family: var(--gb-body-font);
 	}
 
@@ -247,16 +247,16 @@
 			display: inline-block;
 			margin: 0 0 0.3rem;
 			padding: 0.1rem 1.2rem;
-			font-family: var(--hs-type-title-font);
+			font-family: var(--ph-type-title-font);
 			font-weight: 700;
 			font-size: 1.7rem;
 			letter-spacing: 0.08em;
-			color: var(--hs-ui-gold-light);
-			text-shadow: 3px 3px 0 var(--hs-ui-ink-deep);
-			background: var(--hs-ui-ink-deep);
+			color: var(--ph-ui-gold-light);
+			text-shadow: 3px 3px 0 var(--ph-ui-ink-deep);
+			background: var(--ph-ui-ink-deep);
 			box-shadow:
-				inset 0 0 0 3px var(--hs-ui-gold-dark),
-				inset 0 0 0 6px var(--hs-ui-ink-deep),
+				inset 0 0 0 3px var(--ph-ui-gold-dark),
+				inset 0 0 0 6px var(--ph-ui-ink-deep),
 				0 4px 0 #000;
 		}
 
@@ -265,7 +265,7 @@
 			max-width: 40rem;
 			font-size: 0.8rem;
 			line-height: 1.3;
-			color: var(--hs-ui-parchment);
+			color: var(--ph-ui-steel);
 		}
 	}
 
@@ -279,15 +279,15 @@
 		margin-bottom: 0.35rem;
 
 		b {
-			font-family: var(--hs-type-title-font);
+			font-family: var(--ph-type-title-font);
 			font-size: 0.95rem;
 			letter-spacing: 0.08em;
 			color: #ffd04a;
-			text-shadow: 2px 2px 0 var(--hs-ui-ink-deep);
+			text-shadow: 2px 2px 0 var(--ph-ui-ink-deep);
 		}
 		span {
 			font-size: 0.7rem;
-			color: var(--hs-ui-parchment);
+			color: var(--ph-ui-steel);
 			opacity: 0.9;
 		}
 	}
@@ -308,7 +308,7 @@
 		padding: 0.35rem 0.45rem;
 		background: rgba(0, 0, 0, 0.5);
 		box-shadow:
-			inset 0 0 0 3px var(--hs-ui-ink-deep),
+			inset 0 0 0 3px var(--ph-ui-ink-deep),
 			inset 0 0 0 5px color-mix(in srgb, var(--accent) 55%, #000),
 			0 3px 0 #000;
 		transition: box-shadow 0.1s steps(2);
@@ -316,7 +316,7 @@
 		&.on {
 			background: color-mix(in srgb, var(--accent) 22%, rgba(0, 0, 0, 0.6));
 			box-shadow:
-				inset 0 0 0 3px var(--hs-ui-ink-deep),
+				inset 0 0 0 3px var(--ph-ui-ink-deep),
 				inset 0 0 0 5px var(--accent),
 				0 0 10px color-mix(in srgb, var(--accent) 60%, transparent),
 				0 3px 0 #000;
@@ -361,19 +361,19 @@
 		flex-wrap: wrap;
 
 		b {
-			font-family: var(--hs-type-title-font);
+			font-family: var(--ph-type-title-font);
 			font-size: 0.85rem;
 			letter-spacing: 0.05em;
-			color: var(--hs-ui-gold-light);
-			text-shadow: 2px 2px 0 var(--hs-ui-ink-deep);
+			color: var(--ph-ui-gold-light);
+			text-shadow: 2px 2px 0 var(--ph-ui-ink-deep);
 		}
 		i {
 			font-style: normal;
-			font-family: var(--hs-type-number-font);
+			font-family: var(--ph-type-number-font);
 			font-weight: 700;
 			font-size: 0.72rem;
 			padding: 0 0.3rem;
-			color: var(--hs-ui-ink-deep);
+			color: var(--ph-ui-ink-deep);
 			background: var(--accent);
 		}
 	}
@@ -381,15 +381,15 @@
 	.act-gives {
 		font-size: 0.64rem;
 		line-height: 1.25;
-		color: var(--hs-ui-parchment);
+		color: var(--ph-ui-steel);
 	}
 
 	.act-money {
-		font-family: var(--hs-type-number-font);
+		font-family: var(--ph-type-number-font);
 		font-weight: 700;
 		font-size: 0.9rem;
 		color: #fff;
-		text-shadow: 2px 2px 0 var(--hs-ui-ink-deep);
+		text-shadow: 2px 2px 0 var(--ph-ui-ink-deep);
 	}
 
 	.act-go {
@@ -400,11 +400,11 @@
 		image-rendering: pixelated;
 		background: none;
 		cursor: pointer;
-		font-family: var(--hs-type-title-font);
+		font-family: var(--ph-type-title-font);
 		font-weight: 700;
 		font-size: 0.78rem;
 		letter-spacing: 0.06em;
-		color: var(--hs-ui-ink-deep);
+		color: var(--ph-ui-ink-deep);
 
 		&:hover:not(:disabled),
 		&:focus-visible {
@@ -425,8 +425,8 @@
 			box-shadow:
 				inset 0 -3px 0 rgba(0, 0, 0, 0.3),
 				inset 0 3px 0 rgba(255, 255, 255, 0.4),
-				0 0 0 3px var(--hs-ui-ink-deep);
-			animation: torch 1.4s steps(2) infinite;
+				0 0 0 3px var(--ph-ui-ink-deep);
+			animation: lamp 1.4s steps(2) infinite;
 		}
 	}
 
@@ -439,7 +439,7 @@
 	}
 
 	.card {
-		--accent: var(--hs-ui-gold);
+		--accent: var(--ph-ui-gold);
 		position: relative;
 		display: flex;
 		flex-direction: column;
@@ -456,7 +456,7 @@
 			/* the dearer buys glow, two hard steps (no smooth pulse on pixel art) */
 			animation:
 				rise 0.36s steps(4) both,
-				torch 1.4s steps(2) 0.5s infinite;
+				lamp 1.4s steps(2) 0.5s infinite;
 		}
 
 		&:hover:not(.off),
@@ -479,17 +479,17 @@
 		transform: translateX(-50%);
 		z-index: 2;
 		padding: 0.05rem 0.65rem 0.1rem;
-		font-family: var(--hs-type-number-font);
+		font-family: var(--ph-type-number-font);
 		font-weight: 700;
 		font-size: 1.15rem;
 		line-height: 1.1;
 		white-space: nowrap;
-		color: var(--hs-ui-ink-deep);
+		color: var(--ph-ui-ink-deep);
 		background: var(--accent);
 		box-shadow:
 			inset 0 -3px 0 rgba(0, 0, 0, 0.3),
 			inset 0 3px 0 rgba(255, 255, 255, 0.35),
-			0 0 0 3px var(--hs-ui-ink-deep),
+			0 0 0 3px var(--ph-ui-ink-deep),
 			0 4px 0 3px #000;
 	}
 
@@ -523,12 +523,12 @@
 		align-items: center;
 		justify-content: center;
 		background:
-			radial-gradient(ellipse at 50% 58%, transparent 30%, rgba(var(--hs-ui-ink-deep-rgb), 0.75) 100%),
+			radial-gradient(ellipse at 50% 58%, transparent 30%, rgba(var(--ph-ui-ink-deep-rgb), 0.75) 100%),
 			var(--scene) var(--crop) / 260% auto no-repeat,
-			var(--hs-ui-ink-deep);
+			var(--ph-ui-ink-deep);
 		image-rendering: pixelated;
 		box-shadow:
-			inset 0 0 0 3px var(--hs-ui-ink-deep),
+			inset 0 0 0 3px var(--ph-ui-ink-deep),
 			inset 0 0 0 6px color-mix(in srgb, var(--accent) 75%, #000),
 			inset 0 0 0 9px rgba(0, 0, 0, 0.45);
 		clip-path: polygon(
@@ -545,7 +545,7 @@
 		place-items: center;
 		width: 58%;
 		aspect-ratio: 1;
-		background: radial-gradient(circle, rgba(var(--hs-ui-ink-deep-rgb), 0.7) 0 55%, transparent 72%);
+		background: radial-gradient(circle, rgba(var(--ph-ui-ink-deep-rgb), 0.7) 0 55%, transparent 72%);
 	}
 
 	.icon {
@@ -580,14 +580,14 @@
 
 	.title {
 		margin-top: 0.1rem;
-		font-family: var(--hs-type-title-font);
+		font-family: var(--ph-type-title-font);
 		font-weight: 700;
 		font-size: clamp(0.72rem, 1.05vw, 0.95rem);
 		line-height: 1.1;
 		letter-spacing: 0.05em;
 		text-align: center;
-		color: var(--hs-ui-gold-light);
-		text-shadow: 2px 2px 0 var(--hs-ui-ink-deep);
+		color: var(--ph-ui-gold-light);
+		text-shadow: 2px 2px 0 var(--ph-ui-ink-deep);
 	}
 
 	.title.long {
@@ -602,21 +602,21 @@
 		background: rgba(0, 0, 0, 0.6);
 		box-shadow:
 			inset 3px 3px 0 #000,
-			inset -3px -3px 0 var(--hs-px-stone);
+			inset -3px -3px 0 var(--ph-px-steel);
 	}
 
 	.money {
 		display: block;
-		font-family: var(--hs-type-number-font);
+		font-family: var(--ph-type-number-font);
 		font-weight: 700;
 		font-size: clamp(1rem, 1.7vw, 1.45rem);
 		line-height: 1.1;
 		color: #fff;
-		text-shadow: 2px 2px 0 var(--hs-ui-ink-deep);
+		text-shadow: 2px 2px 0 var(--ph-ui-ink-deep);
 	}
 
 	.card.top .money {
-		color: var(--hs-ui-gold-light);
+		color: var(--ph-ui-gold-light);
 	}
 
 	.gives {
@@ -628,7 +628,7 @@
 		/* takes the slack so every card's BUY button stands on one line */
 		flex: 1 0 auto;
 		text-align: center;
-		color: var(--hs-ui-parchment);
+		color: var(--ph-ui-steel);
 		opacity: 0.92;
 	}
 
@@ -641,11 +641,11 @@
 		image-rendering: pixelated;
 		background: none;
 		cursor: pointer;
-		font-family: var(--hs-type-title-font);
+		font-family: var(--ph-type-title-font);
 		font-weight: 700;
 		font-size: 0.95rem;
 		letter-spacing: 0.08em;
-		color: var(--hs-ui-ink-deep);
+		color: var(--ph-ui-ink-deep);
 
 		&:hover:not(:disabled),
 		&:focus-visible {
@@ -665,7 +665,7 @@
 		margin: 0.45rem 0 0;
 		font-size: 0.68rem;
 		text-align: center;
-		color: var(--hs-ui-gold-light);
+		color: var(--ph-ui-gold-light);
 	}
 
 	footer {
@@ -682,9 +682,9 @@
 		flex-direction: column;
 		align-items: center;
 		padding: 0.3rem 1.1rem;
-		background: var(--hs-ui-ink-deep);
+		background: var(--ph-ui-ink-deep);
 		box-shadow:
-			inset 0 0 0 3px color-mix(in srgb, var(--hs-ui-gold) 60%, #000),
+			inset 0 0 0 3px color-mix(in srgb, var(--ph-ui-gold) 60%, #000),
 			0 3px 0 #000;
 
 		span {
@@ -693,9 +693,9 @@
 			opacity: 0.8;
 		}
 		b {
-			font-family: var(--hs-type-number-font);
+			font-family: var(--ph-type-number-font);
 			font-size: 1.1rem;
-			color: var(--hs-ui-bone);
+			color: var(--ph-ui-bone);
 		}
 	}
 
@@ -803,13 +803,13 @@
 		}
 	}
 
-	@keyframes torch {
+	@keyframes lamp {
 		0%,
 		100% {
-			filter: drop-shadow(0 0 6px rgba(var(--hs-ui-gold-rgb), 0.45));
+			filter: drop-shadow(0 0 6px rgba(var(--ph-ui-gold-rgb), 0.45));
 		}
 		50% {
-			filter: drop-shadow(0 0 12px rgba(var(--hs-ui-gold-rgb), 0.75));
+			filter: drop-shadow(0 0 12px rgba(var(--ph-ui-gold-rgb), 0.75));
 		}
 	}
 

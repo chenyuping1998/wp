@@ -30,6 +30,7 @@
 </script>
 
 <script lang="ts">
+	import { isHandheld } from '../game/handheldAssets';
  import sampleLoopWindows from '../game/audioLoopWindows.json';
  import {SampledVoicePool,SFX_HEADROOM,COUNTER_RELEASE_SECONDS,musicDuckFactor,rampGain} from '../game/SampledVoicePool';
  const loopWindows=sampleLoopWindows as Record<string,{start:number;end:number}>;
@@ -604,7 +605,9 @@
   if(bgmBuffers[type])return Promise.resolve(bgmBuffers[type]!);
   return bgmLoading[type]??=(async()=>{
    try{const response=await fetch(`${base}/assets/audio/${BGM_FILES[type]}`);if(!response.ok)throw Error('Music HTTP '+response.status);
-    const buffer=await ctx.decodeAudioData(await response.arrayBuffer());bgmBuffers[type]=buffer;return buffer;
+    const buffer=await ctx.decodeAudioData(await response.arrayBuffer());
+    if(!isHandheld&&!disposed)bgmBuffers[type]=buffer;
+    return buffer;
    }finally{delete bgmLoading[type];}
   })();
  }
@@ -636,6 +639,10 @@
   if(ctx){
    try{
     const buffer=await loadBgm(type,ctx);if(disposed||request!==bgmRequest)return;
+    if(isHandheld){
+     delete bgmBuffers[type==='base'?'freespin':'base'];
+     bgmBuffers[type]=buffer;
+    }
     retireMusic(.12);requestedBgm=null;currentBgm=type;musicFadeScale=1;musicFadeUntil=-Infinity;
     if(!musicFilter){musicFilter=ctx.createBiquadFilter();musicFilter.type='lowpass';musicFilter.frequency.value=OPEN_HZ;musicFilter.connect(masterBus(ctx));}
     const gain=ctx.createGain();gain.gain.value=0;gain.connect(musicFilter);
@@ -829,7 +836,7 @@
 		// so the samples are fetched once, not twice.
 		if (ensureAudioContext()) {
 			void loadSfxBuffers();
-            const ctx=ensureAudioContext();if(ctx)void loadBgm('freespin',ctx).catch(()=>{});
+            const ctx=ensureAudioContext();if(ctx&&!isHandheld)void loadBgm('freespin',ctx).catch(()=>{});
 		} else {
 			(Object.keys(CN_SFX_FILES) as CnSfxName[]).forEach(getCnSfx);
 		}

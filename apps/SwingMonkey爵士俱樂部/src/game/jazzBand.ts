@@ -59,16 +59,39 @@ export type PhrasePlan = {
 	/** real length of the act */
 	totalMs: number;
 	notes: JazzNote[];
+	/** real ms since the act started at which each hit is heard */
+	hits: number[];
+	/** the hits stand on the running music's beats (false: the authored timing, at the bet speed) */
+	onBand: boolean;
 };
 
-// ─── one heard copy per symbol per presentation ─────────────────────────────
+// ─── one heard copy per symbol, and one downbeat, per presentation ─────────
 let phrasesOpen = false;
 const claimed = new Set<string>();
-/** WinWays, as a presentation starts: audible for the first showing, not for idle replays. */
-export const openPhrases = (audible: boolean) => {
+/** context time of the beat every winning symbol comes in on */
+let downbeat: number | null = null;
+/** performance.now() at which the last act of the presentation is back at rest */
+let actsEnd = 0;
+/**
+ * WinWays, as a presentation starts: audible for the first showing, not for idle replays. `leadMs` is the wake: the
+ * reels light one after another, a pick-up, and the whole board comes in TOGETHER on the first beat after it
+ * (2026-12-26). Each symbol used to look for a beat of its own from the moment its reel lit, so one win hit on two.
+ */
+export const openPhrases = (audible: boolean, leadMs?: number) => {
 	phrasesOpen = audible;
 	claimed.clear();
+	actsEnd = 0;
+	downbeat = null;
+	if (leadMs === undefined || !musicLive()) return;
+	const now = ctxNow();
+	const hearing = heardPerf(now) - performance.now();
+	downbeat = beatAtOrAfter(now + (leadMs - hearing) / 1000);
 };
+export const claimActEnd = (perf: number) => {
+	actsEnd = Math.max(actsEnd, perf);
+};
+/** ms until every act of this presentation has finished */
+export const msToActsEnd = () => Math.max(0, actsEnd - performance.now());
 export const claimPhrase = (symbol: string) => {
 	if (!phrasesOpen || claimed.has(symbol)) return false;
 	claimed.add(symbol);
@@ -100,12 +123,18 @@ export const INSTRUMENTS = ['H1', 'H2', 'H3', 'H4'];
  * Plan one act. `startedPerf` is the act's performance.now() start, `speed`
  * the bet speed it would otherwise run at.
  */
-export const planPhrase = (symbol: string, durationMs: number, speed: number, startedPerf: number): PhrasePlan => {
-	const hits = JAZZ_HITS[symbol] ?? [];
-	const beats = jazzBeats(symbol, musicSwing());
+export const planPhrase = (
+	symbol: string, durationMs: number, speed: number, startedPerf: number,
+	/** a score of its own (the royals' steps: SwingLetterAct), instead of the symbol's */
+	own?: { hits: number[]; beats: (swing: number) => number[] },
+): PhrasePlan => {
+	const hits = own?.hits ?? JAZZ_HITS[symbol] ?? [];
+	const beats = own ? own.beats(musicSwing()) : jazzBeats(symbol, musicSwing());
 	const plain = (): PhrasePlan => ({
 		authored: (r) => Math.min(durationMs, r * speed),
 		totalMs: durationMs / speed,
+		hits: hits.map((h) => h / speed),
+		onBand: false,
 		notes: INSTRUMENTS.includes(symbol)
 			? notesFor(symbol, hits.map(() => null), hits.map((h) => Math.max(0, startedPerf + h / speed - performance.now())))
 			: [],
@@ -115,16 +144,19 @@ export const planPhrase = (symbol: string, durationMs: number, speed: number, st
 	const nowCtx = ctxNow();
 	const nowPerf = performance.now();
 	const heardOffset = heardPerf(nowCtx) - nowPerf; // ms between scheduling and hearing
-	// the first hit no earlier than 60% of its authored lead-in, then onto the beat
-	const earliestPerf = startedPerf + 0.6 * hits[0];
-	const g0 = beatAtOrAfter(nowCtx + (earliestPerf - nowPerf - heardOffset) / 1000);
-	if (g0 === null) return plain();
+	// the board's downbeat (openPhrases); a cell that lights after it comes in on the next one. On its own, a symbol
+	// waits no less than 60% of its authored lead-in, then for the beat
 	const beat = 60 / musicBpm();
+	const shared = downbeat !== null && heardPerf(downbeat) - startedPerf > -60;
+	const earliestPerf = startedPerf + 0.6 * hits[0];
+	const g0 = shared ? downbeat : beatAtOrAfter(nowCtx + (earliestPerf - nowPerf - heardOffset) / 1000);
+	if (g0 === null) return plain();
 	const hitsCtx = beats.map((b) => g0 + b * beat);
 	const hitsReal = hitsCtx.map((t) => heardPerf(t) - startedPerf);
 
-	// anchors (real ms, authored ms), strictly increasing in both
-	const anchors: [number, number][] = [[0, 0]];
+	// anchors (real ms, authored ms), strictly increasing in both; the last reel may light ON the downbeat, and its act
+	// then opens on its first hit
+	const anchors: [number, number][] = hitsReal[0] > 40 ? [[0, 0]] : [];
 	hits.forEach((h, i) => anchors.push([hitsReal[i], h]));
 	const last = anchors[anchors.length - 1];
 	anchors.push([last[0] + (durationMs - last[1]), durationMs]);
@@ -132,6 +164,8 @@ export const planPhrase = (symbol: string, durationMs: number, speed: number, st
 	return {
 		authored: (r) => sampleMotion(segments, r),
 		totalMs: anchors[anchors.length - 1][0],
+		hits: hitsReal,
+		onBand: true,
 		notes: INSTRUMENTS.includes(symbol)
 			? notesFor(symbol, hitsCtx, hitsCtx.map((t) => Math.max(0, heardPerf(t) - performance.now())))
 			: [],

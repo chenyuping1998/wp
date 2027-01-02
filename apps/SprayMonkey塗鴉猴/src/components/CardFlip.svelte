@@ -1,4 +1,5 @@
 <script lang="ts" module>
+	import { handheldTexture } from '../game/handheldAssets';
 	import { Assets, Rectangle, Texture } from 'pixi.js';
 
 	/**
@@ -17,7 +18,7 @@
 	export const loadFlip = (person: string): Promise<Texture[]> => {
 		let p = cache.get(person);
 		if (!p) {
-			p = Assets.load<Texture>(`${import.meta.env.BASE_URL}assets/sprites/wildAlchemyFx/cardmorph_${person}.webp`).then((atlas) =>
+			p = Assets.load<Texture>(handheldTexture(`${import.meta.env.BASE_URL}assets/sprites/wildAlchemyFx/cardmorph_${person}.webp`)).then((atlas) =>
 				Array.from({ length: FLIP_FRAMES }, (_, f) => new Texture({ source: atlas.source, frame: new Rectangle((f % COLS) * PX, Math.floor(f / COLS) * PX, PX, PX) })),
 			);
 			cache.set(person, p);

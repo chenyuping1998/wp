@@ -375,6 +375,13 @@
 	   GoBananas, which tinted every panel's surround green. */
 	:global(.blur-layer) {
 		background-color: rgba(var(--capo-ink-deep-rgb), 0.78) !important;
+		/* No backdrop blur over the live WebGL canvas, and none on the panel's fade-in below: each makes
+		   iOS Safari keep extra screen-sized buffers (Fang Frenzy crashed on iPhone 12, 2026-12-19). */
+		backdrop-filter: none !important;
+		-webkit-backdrop-filter: none !important;
+	}
+	:global(.pop-up-wrap .top-layer) {
+		filter: none !important;
 	}
 
 	/* Content wrapper in modals (Buy Bonus, Bet Menu, Auto Spin, Settings…) */

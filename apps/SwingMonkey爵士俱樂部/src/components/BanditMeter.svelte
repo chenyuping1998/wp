@@ -10,13 +10,14 @@
 </script>
 
 <script lang="ts">
-	import InkNumber from './InkNumber.svelte';
 	import { onDestroy } from 'svelte';
 	import { MainContainer } from 'components-layout';
 	import { Container, Graphics, Rectangle, Sprite, Text } from 'pixi-svelte';
 	import { CanvasTextMetrics, TextStyle, type Graphics as PixiGraphics } from 'pixi.js';
 	import { getContext } from '../game/context';
 	import PropMesh from './PropMesh.svelte';
+	import CollectFx, { type CollectFxPlan } from './CollectFx.svelte';
+	import { beatMs, msToHeardBeat, musicSwing } from '../game/musicClock';
 	import { CUTIN } from '../game/meshWin';
 	import { GAME_FONT, GAME_FONT_WEIGHT, NUMBER_FONT } from '../game/fonts';
 	import { gameText } from '../game/i18nText';
@@ -24,8 +25,13 @@
 	import config from '../game/config';
 
 	const context = getContext();
-	const PAPER = 0xf3e9d2, INK = 0x161412, PINK = 0xc2185b, ORANGE = 0xd9342b;
-	const LEAD = 360, STEP = 2200, CUT = 950, HOLD = 1200, OUT = 380;
+	const PAPER = 0xf3e9d2, INK = 0x161412, PINK = 0x9c2433, ORANGE = 0xd9342b, GOLD = 0xe9a93a;
+	// ON THE BAND (2026-12-26): a step is six beats. The two tap steps fall on beat one and its swung half, the record hits
+	// the card on beat three, the new card is in place a beat and a half later, and the stamp comes down on a beat of its own.
+	const HOLD = 1200, OUT = 380, STAMP_FALL = 190, PLATE_IN = 290;
+	let beat = $state(375), swing = $state(0.6), LEAD = $state(360), taps = $state<number[]>([]);
+	const STEP = $derived(beat * 6), CUT = $derived(beat * 3), REVEAL = $derived(CUT + beat * (1 + swing));
+	let fx = $state<CollectFxPlan | null>(null);
 	let active = $state(false), elapsed = $state(0), level = $state(0), spins = $state(0);
 	let steps = $state<number[]>([]);
 	let opening = $state(false);
@@ -45,27 +51,30 @@
 	const RUNG_Y = $derived(H * .28);
 	const index = $derived(Math.min(steps.length - 1, Math.max(0, Math.floor((elapsed - LEAD) / STEP))));
 	const phase = $derived(Math.max(0, elapsed - LEAD - index * STEP));
+	// the first card and the dancer come on while the band runs up to the beat; later ones on their own step
+	const enter = $derived(index === 0 ? elapsed : phase);
 	const split = $derived(clamp((phase - CUT - 65) / 600));
 	const splitDrift = $derived(1 - (1 - split) ** 3);
-	const plate = $derived(clamp((phase - CUT - 260) / 390));
+	const plate = $derived(clamp((phase - REVEAL + PLATE_IN) / 390));
 	const resultAt = $derived(LEAD + steps.length * STEP);
-	const duration = $derived(resultAt + HOLD + OUT);
+	const stampAt = $derived(resultAt + beat);
+	const duration = $derived(stampAt + HOLD + OUT);
 	const alpha = $derived(Math.min(clamp(elapsed / 150), 1 - clamp((elapsed - duration + OUT) / OUT)));
 	const cutLabel = $derived(removedLabelAtLevel(steps[index] ?? level));
 	const cutSymbolKey = $derived(`gb${config.banditMeter.replacements[(steps[index] ?? level) - 1] ?? 'L5'}`);
 	const shake = $derived(phase >= CUT && phase < CUT + 180 ? Math.sin((phase - CUT) * .16) * 11 * (1 - (phase - CUT) / 180) : 0);
 	const tap = (t: number, at: number, width = 165) => Math.max(0, 1 - Math.abs(t - at) / width);
-	const tapBounce = $derived(1 - .1 * tap(phase, 270) - .13 * tap(phase, 490));
+	const tapBounce = $derived(1 - .1 * tap(phase, taps[0]) - .13 * tap(phase, taps[1]));
 	// THE RECORD THROW (2026-10-18). The cane that used to poke out and slash the
 	// card read as "a stick suddenly appears" (user); now the dancer slides in
 	// with a record on the open palm, rocks back, and frisbees it into the card:
 	// it spins across on a low arc, smashes the card at CUT and ricochets off,
 	// spinning, up and away — the way the cast used to throw at the board.
-	const RELEASE = CUT - 260;
-	const wind = $derived(Math.sin(Math.PI * .5 * clamp((phase - 420) / (RELEASE - 420))) * (phase < RELEASE ? 1 : 0));
+	const RELEASE = $derived(CUT - 260);
+	const wind = $derived(Math.sin(Math.PI * .5 * clamp((phase - taps[1]) / (RELEASE - taps[1]))) * (phase < RELEASE ? 1 : 0));
 	const fling = $derived(phase < RELEASE ? 0 : Math.sin(Math.PI * clamp((phase - RELEASE) / 520)) * Math.exp(-Math.max(0, phase - RELEASE) / 900));
-	const dancerSwing = $derived(.05 * Math.sin(phase / 115) * (1 - clamp((phase - 420) / 200)) + .15 * wind - .27 * fling);
-	const dancerX = $derived(W*.24 + W*.2*(1-clamp(phase/400)) + W*.035*wind - W*.07*fling);
+	const dancerSwing = $derived(.05 * Math.sin(phase / 115) * (1 - clamp((phase - taps[1]) / 200)) + .15 * wind - .27 * fling);
+	const dancerX = $derived(W*.24 + W*.2*(1-clamp(index===0 ? elapsed/(LEAD+beat) : phase/beat)) + W*.035*wind - W*.07*fling);
 	const dancerY = $derived(DANCER_Y + (1-tapBounce)*H*.12);
 	// the open palm on the cut-in art (chef_cut_in.png 1024², at 240,464),
 	// carried through the figure's swing and bounce: drawn W*.48 wide
@@ -80,7 +89,7 @@
 		if (phase < RELEASE) {
 			// on the palm, a little above it, tipped back with the wind-up
 			const p = hand(dancerX, dancerY, dancerSwing, tapBounce);
-			return { x: p.x, y: p.y - size * .3, rotation: .25 + .5 * wind, size, alpha: clamp(phase / 160) };
+			return { x: p.x, y: p.y - size * .3, rotation: .25 + .5 * wind, size, alpha: clamp(enter / 160) };
 		}
 		if (phase < CUT) {
 			const k = (phase - RELEASE) / (CUT - RELEASE);
@@ -106,7 +115,7 @@
 		};
 	});
 	const result = $derived(elapsed >= resultAt);
-	const stampAge = $derived(elapsed - resultAt);
+	const stampAge = $derived(elapsed - stampAt + STAMP_FALL);
 	const currentRung = $derived(steps[index] ?? level);
 	const rungRevealed = (rung: number) => result ? rung <= level : rung < currentRung || (rung === currentRung && plate > .75);
 	const replacementLabel = $derived(`${removedLabelsAtLevel(level)} →`);
@@ -114,13 +123,11 @@
 	const replacementTextWidth = $derived(CanvasTextMetrics.measureText(replacementLabel,replacementStyle).width);
 	const replacementRowWidth = $derived(replacementTextWidth + W*.025 + W*.11);
 	const resultHeadline = $derived(opening ? gameText('plateUpgrade') : `+${spins} ${gameText('extraSpins')}`);
-	// the smash: a ring off the impact and a few short ink strike lines, gone
-	// in under 300ms (the card's two halves and the shards carry the rest)
+	// the smash: a few short ink strike lines, gone in under 300ms (the ink splash, the card's two halves and the scraps
+	// carry the rest)
 	const drawCut = (g: PixiGraphics) => {
 		g.clear();
 		if (phase < CUT || phase > CUT + 300) return;
-		const ring = clamp((phase-CUT)/290);
-		g.circle(TARGET.x,TARGET.y,W*(.045+.17*ring)).stroke({color:PINK,width:W*.008,alpha:1-ring});
 		const burst = clamp((phase-CUT)/200);
 		for (let i = 0; i < 8; i++) {
 			const a = i * Math.PI / 4 + .3;
@@ -132,7 +139,7 @@
 	const drawFootfalls = (g: PixiGraphics) => {
 		g.clear();
 		if (result) return;
-		for (const [i,at] of [270,490, CUT].entries()) {
+		for (const [i,at] of [...taps, CUT].entries()) {
 			const pulse = tap(phase,at,145);
 			if (pulse <= 0) continue;
 			const x = W*(.1+i*.105), y = H*.13;
@@ -155,16 +162,19 @@
 		for (let i = 0; i < 14; i++) {
 			const a = i*2.399, r = splitDrift*W*(.09+(i%4)*.032);
 			const x = -W*.16 + Math.cos(a)*r, y = -H*.13+Math.sin(a)*r + split*split*H*.12;
-			const s = W*(.004+(i%3)*.0025)*(1-split);
+			const s = W*(.006+(i%3)*.0035)*(1-split*.6), turn = a + split*(i%2?9:-7);
 			if (i%3 === 0) {
 				g.ellipse(x,y,s*1.8,s).fill({color:PINK,alpha:1-split});
 				g.moveTo(x+s*1.4,y).lineTo(x+s*1.4,y-s*4).stroke({color:INK,width:2,alpha:1-split});
 			} else {
-				g.poly([x,y-s,x+s*2,y,x,y+s,x-s*2,y]).fill({color:i%2?ORANGE:INK,alpha:1-split});
+				// a scrap of the card, torn crooked and tumbling
+				const flat = Math.abs(Math.cos(turn*.8))*.8+.2;
+				g.poly([[-1.7,-.8],[1.3,-1.1],[1.8,.7],[-1.2,1.2]].flatMap(([u,v]) => [x+(u*Math.cos(turn)-v*flat*Math.sin(turn))*s, y+(u*Math.sin(turn)+v*flat*Math.cos(turn))*s]))
+					.fill({color:i%2?PAPER:ORANGE,alpha:1-split}).stroke({color:INK,width:2,alpha:1-split});
 			}
 		}
 	};
-	const stop = () => { cancelAnimationFrame(raf); active = false; const done = finish; finish = undefined; done?.(); };
+	const stop = () => { cancelAnimationFrame(raf); active = false; fx = null; const done = finish; finish = undefined; done?.(); };
 	onDestroy(stop);
 	context.eventEmitter.subscribeOnMount({
 		banditLevelUp: (event) => new Promise<void>((resolve) => {
@@ -172,22 +182,39 @@
 			level=event.level; spins=event.spinsAdded; opening=event.opening ?? false;
 			const gained=Math.min(event.level,Math.max(1,event.levelsGained ?? 1));
 			steps=Array.from({length:gained},(_,i)=>event.level-gained+i+1);
+			beat=beatMs(); swing=musicSwing();
+			LEAD=msToHeardBeat(); while(LEAD<360) LEAD+=beat;
+			taps=[beat,beat*(1+swing)];
 			elapsed=0; active=true; finish=resolve;
-			let previous=performance.now();
-			const windups=new Set<number>(), chops=new Set<number>(), reveals=new Set<number>();
-			let stamped=false;
+			// `zero` is where the act began; a page that was away moves it, so nothing is skipped
+			let zero=performance.now(), previous=zero;
+			// everything heard is handed to the audio clock a little early, for its exact time
+			const EARLY=90;
+			const cues: { at: number; early: number; fire: (at: number) => void }[]=[];
+			const cue=(at: number, fire: (at: number) => void, early=EARLY) => cues.push({at,early,fire});
+			const send=context.eventEmitter.broadcast;
+			const splashes: CollectFxPlan['splashes']=[], blares: CollectFxPlan['blares']=[];
+			steps.forEach((rung,i) => {
+				const start=LEAD+i*STEP;
+				for(const t of taps) cue(start+t,(at)=>send({type:'soundTapStep',at}));
+				cue(start+CUT-320,(at)=>send({type:'soundChefSlice',at}));
+				cue(start+CUT,(at)=>send({type:'soundChefChop',at}));
+				cue(start+CUT,()=>send({type:'boardFrameImpact',strength:1.5}),0);
+				cue(start+REVEAL,(at)=>send({type:'soundLadderUp',level:rung,at}));
+				const hit=zero+start+CUT;
+				splashes.push({at:hit,x:TARGET.x,y:TARGET.y,size:card*2,kind:i%3,tint:GOLD},{at:hit+45,x:TARGET.x-card*.72,y:TARGET.y+card*.42,size:card*.6,kind:(i+1)%3,tint:GOLD},
+					{at:hit+70,x:TARGET.x+card*.74,y:TARGET.y-card*.4,size:card*.5,kind:(i+2)%3,tint:GOLD});
+				blares.push({at:zero+start+REVEAL,x:TARGET.x,y:TARGET.y});
+			});
+			if(!opening){
+				cue(stampAt,(at)=>send({type:'soundStamp',at}));
+				splashes.push({at:zero+stampAt,x:W*.29,y:-H*.04,size:W*.5,kind:1,tint:GOLD});
+			}
+			fx={flights:[],splashes,blares};
 			const tick=(now:number) => {
-				elapsed+=Math.min(80,Math.max(0,now-previous)); previous=now;
-				for (let i=0;i<steps.length;i++) {
-					const local=elapsed-LEAD-i*STEP;
-					if(local>=CUT-310&&!windups.has(i)){windups.add(i);context.eventEmitter.broadcast({type:'soundChefSlice'});}
-					if(local>=CUT&&!chops.has(i)){
-						chops.add(i);context.eventEmitter.broadcast({type:'soundChefChop'});
-						context.eventEmitter.broadcast({type:'boardFrameImpact',strength:1.5});
-					}
-					if(local>=CUT+560&&!reveals.has(i)){reveals.add(i);context.eventEmitter.broadcast({type:'soundLadderUp',level:steps[i]});}
-				}
-				if(!opening && !stamped && elapsed>=resultAt+190){stamped=true;context.eventEmitter.broadcast({type:'soundStamp'});}
+				if(now-previous>400) zero+=now-previous-16;
+				previous=now; elapsed=Math.max(0,now-zero);
+				for(const c of cues) if(elapsed>=c.at-c.early){c.early=-1e9;c.fire(zero+c.at);}
 				if(elapsed>=duration){stop();return;}
 				raf=requestAnimationFrame(tick);
 			};
@@ -207,7 +234,7 @@
 				<PropMesh spec={CUTIN} env={{ t: phase, pushT: -1 }} anchor={0.5} width={W*.48} height={W*.48}/>
 			</Container>
 			<Graphics draw={drawFootfalls}/>
-			<Container x={-W*.16} y={-H*.13} scale={.55+.45*back(clamp(phase/450))}>
+			<Container x={-W*.16} y={-H*.13} scale={.55+.45*back(clamp(enter/450))}>
 				{#each [-1,1] as side (side)}
 					<Container x={side*splitDrift*card*.68} y={splitDrift*card*.32} rotation={side*splitDrift*.52} alpha={1-clamp((split-.35)/.65)}>
 						<Graphics isMask draw={(g)=>{g.clear();const s=card*.6;g.poly(side===-1?[-s,-s,s,-s,-s,s]:[s,-s,s,s,-s,s]).fill(0xffffff);}}/>
@@ -222,6 +249,7 @@
 					</Container>
 				{/if}
 			</Container>
+			<Container>{#if fx}<CollectFx plan={fx}/>{/if}</Container>
 			<Graphics draw={drawDebris}/>
 			<Graphics draw={drawCut}/>
 			{#if disc}
@@ -241,8 +269,8 @@
 			{#if result && !opening}
 				<Container x={W*.29} y={-H*.04-H*.06*(1-clamp(stampAge/260))} rotation={-.07-.08*(1-clamp(stampAge/260))} scale={back(clamp(stampAge/320))}>
 					<Sprite key="v8Stamp" anchor={.5} width={Math.max(W*.32,200/layout.scale)} height={Math.max(W*.32,200/layout.scale)}/>
-					<InkNumber text={`+${spins}`} fontSize={W*.095} role="plate" y={-W*.025}/>
-					<Text text="SPINS" anchor={.5} y={W*.055} style={{fontFamily:GAME_FONT,fontSize:W*.045,fill:INK}}/>
+					<Text text={`+${spins}`} anchor={.5} y={-W*.025} style={{fontFamily:GAME_FONT,fontSize:W*.098,fill:PAPER,stroke:{color:INK,width:W*.013,join:'round'}}}/>
+					<Text text="SPINS" anchor={.5} y={W*.057} style={{fontFamily:GAME_FONT,fontSize:W*.045,fill:PAPER,stroke:{color:INK,width:W*.008,join:'round'}}}/>
 				</Container>
 			{/if}
 			{#if result}

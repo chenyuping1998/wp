@@ -1,0 +1,1816 @@
+{
+ "key": "E minor",
+ "sampleRate": 44100,
+ "cues": {
+  "bgm_main": {
+   "file": "west/bgm_main.ogg",
+   "seconds": 76.8,
+   "frames": 3386880,
+   "loop": true,
+   "important": false,
+   "sources": [
+    "bass",
+    "bell",
+    "cymbal",
+    "nylon",
+    "psaltery",
+    "shaker",
+    "tamb",
+    "twang",
+    "violin",
+    "whistle",
+    "wood"
+   ],
+   "sha256": "2bb561a22e789f2b2e87fb7e6b6c38586b6d19e7b0589ba465f240e22a22feeb",
+   "bpm": 100,
+   "loopBeats": 128
+  },
+  "bgm_fs_scarlett": {
+   "file": "west/bgm_fs_scarlett.ogg",
+   "seconds": 60.95238,
+   "frames": 2688000,
+   "loop": true,
+   "important": false,
+   "sources": [
+    "bass",
+    "bigdrum",
+    "clap",
+    "clap2",
+    "cymbal",
+    "handdrum",
+    "horn",
+    "pizz",
+    "snare",
+    "steel",
+    "tamb",
+    "trumpet",
+    "twang",
+    "violin",
+    "whistle",
+    "wood"
+   ],
+   "sha256": "852b0015aaa084847e5bb52bc819fb5a503ef6ce129e3b2158535179824f37b3",
+   "bpm": 126,
+   "loopBeats": 128
+  },
+  "bgm_fs_delilah": {
+   "file": "west/bgm_fs_delilah.ogg",
+   "seconds": 71.11111,
+   "frames": 3136000,
+   "loop": true,
+   "important": false,
+   "sources": [
+    "bass",
+    "bell",
+    "chain",
+    "handdrum",
+    "nylon",
+    "pizz",
+    "shaker",
+    "twang",
+    "violin",
+    "whistle"
+   ],
+   "sha256": "189870a1527ccafab3e87c484ab71f6524f08deaeaf5a2bee007511b9c94506b",
+   "bpm": 108,
+   "loopBeats": 128
+  },
+  "bgm_main_drive": {
+   "file": "west/bgm_main_drive.ogg",
+   "seconds": 9.6,
+   "frames": 423360,
+   "loop": true,
+   "important": false,
+   "sources": [
+    "handdrum",
+    "plank",
+    "shaker",
+    "snare",
+    "tamb",
+    "wood"
+   ],
+   "sha256": "44998c75884dc2d1e5e01620ec3d8a8cfe12ea5ad3d1dd4ad537b57b147287c1",
+   "bpm": 100,
+   "loopBeats": 16
+  },
+  "bgm_fs_scarlett_drive": {
+   "file": "west/bgm_fs_scarlett_drive.ogg",
+   "seconds": 7.61905,
+   "frames": 336000,
+   "loop": true,
+   "important": false,
+   "sources": [
+    "bigdrum",
+    "clap",
+    "clap2",
+    "handdrum",
+    "snare",
+    "tamb"
+   ],
+   "sha256": "499634b0c8959de448526379e4503b715ac3cc480b9099c78dbb7f4a997f6027",
+   "bpm": 126,
+   "loopBeats": 16
+  },
+  "bgm_fs_delilah_drive": {
+   "file": "west/bgm_fs_delilah_drive.ogg",
+   "seconds": 8.88889,
+   "frames": 392000,
+   "loop": true,
+   "important": false,
+   "sources": [
+    "boots",
+    "chain",
+    "clap",
+    "clap2",
+    "handdrum",
+    "shaker"
+   ],
+   "sha256": "37794ad3f7765218b0e9a96a6b7bc5c74b090e62af3d952a0d8ff54050a9d384",
+   "bpm": 108,
+   "loopBeats": 16
+  },
+  "btn": {
+   "file": "west/btn.ogg",
+   "seconds": 0.12,
+   "frames": 5292,
+   "loop": false,
+   "important": true,
+   "sources": [
+    "gunshut",
+    "wood"
+   ],
+   "sha256": "7c25f7b2253f0e8a8ca8eb9d5aba29e8460e1612b4bc9bff98057204f24dcb2d"
+  },
+  "ui_chip": {
+   "file": "west/ui_chip.ogg",
+   "seconds": 0.16,
+   "frames": 7056,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "chip",
+    "metalhit"
+   ],
+   "sha256": "3f710056b61e87be7a0014c0b04d6b31e82f090fec3f58c5fead61ccc935b703"
+  },
+  "ui_buy": {
+   "file": "west/ui_buy.ogg",
+   "seconds": 0.72,
+   "frames": 31752,
+   "loop": false,
+   "important": true,
+   "sources": [
+    "gunopen",
+    "gunshut",
+    "pouch",
+    "steel"
+   ],
+   "sha256": "24b895e0353f84a8a24da3da29a37a1a6fe7eb54f5ef6744b55f4d19f7e32bbd"
+  },
+  "spin": {
+   "file": "west/spin.ogg",
+   "seconds": 0.42,
+   "frames": 18522,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "saddle",
+    "tick",
+    "whip",
+    "wood"
+   ],
+   "sha256": "8d10364c44bac27da49738e335f5d5362b382e18baaa5f8f9d37c97341e4710b"
+  },
+  "reel_stop_1": {
+   "file": "west/reel_stop_1.ogg",
+   "seconds": 0.2,
+   "frames": 8820,
+   "loop": false,
+   "important": true,
+   "sources": [
+    "gunshut",
+    "plank",
+    "steel"
+   ],
+   "sha256": "34edf5de896d42ecfb0137677f725e7330b366ce731f7cf3fd5a9d2c69584f0c"
+  },
+  "reel_stop_2": {
+   "file": "west/reel_stop_2.ogg",
+   "seconds": 0.2,
+   "frames": 8820,
+   "loop": false,
+   "important": true,
+   "sources": [
+    "gunshut",
+    "plank",
+    "steel"
+   ],
+   "sha256": "adef97ae06d6424b849348385a698499abfcc00bc002fe0cfc0eab662f245c50"
+  },
+  "reel_stop_3": {
+   "file": "west/reel_stop_3.ogg",
+   "seconds": 0.2,
+   "frames": 8820,
+   "loop": false,
+   "important": true,
+   "sources": [
+    "gunshut",
+    "plank",
+    "steel"
+   ],
+   "sha256": "3d6256be42af2fb2f63d82242cb77d7da6563dd5e622dc24e68640425720565a"
+  },
+  "reel_stop_4": {
+   "file": "west/reel_stop_4.ogg",
+   "seconds": 0.2,
+   "frames": 8820,
+   "loop": false,
+   "important": true,
+   "sources": [
+    "gunshut",
+    "plank",
+    "steel"
+   ],
+   "sha256": "4ab58e2b63256f32e94b690697ff1b3efb3ef0d908a972cb0170793d6a8cab58"
+  },
+  "reel_stop_5": {
+   "file": "west/reel_stop_5.ogg",
+   "seconds": 0.42,
+   "frames": 18522,
+   "loop": false,
+   "important": true,
+   "sources": [
+    "gunshut",
+    "handdrum",
+    "plank",
+    "steel",
+    "woodhit"
+   ],
+   "sha256": "ba56b4d61f14bccb3c96b89c6a8f7d9952b98011a8b6e891527dc000225ccd41"
+  },
+  "wild_land": {
+   "file": "west/wild_land.ogg",
+   "seconds": 0.95,
+   "frames": 41895,
+   "loop": false,
+   "important": true,
+   "sources": [
+    "bigdrum",
+    "chip",
+    "crunch",
+    "keys",
+    "metalhit",
+    "steel",
+    "woodhit"
+   ],
+   "sha256": "5f2b1ba2fb2e88812229864407db1f39567dd8cda977105c84705bc7649cdb23"
+  },
+  "poster_land": {
+   "file": "west/poster_land.ogg",
+   "seconds": 0.42,
+   "frames": 18522,
+   "loop": false,
+   "important": true,
+   "sources": [
+    "bigdrum",
+    "crunch",
+    "metalhit",
+    "page",
+    "woodhit"
+   ],
+   "sha256": "851feb58143bdae2ad68c2952e33bd87d8e2ad058a4d345de27e92b30d093075"
+  },
+  "scatter_1": {
+   "file": "west/scatter_1.ogg",
+   "seconds": 1.1,
+   "frames": 48510,
+   "loop": false,
+   "important": true,
+   "sources": [
+    "anvil",
+    "bell",
+    "bigdrum",
+    "crunch",
+    "keys",
+    "woodhit"
+   ],
+   "sha256": "7317738f27e7cf4be445babc3ec9e28ac37f52485af94c87a7e11efb372574a2"
+  },
+  "scatter_2": {
+   "file": "west/scatter_2.ogg",
+   "seconds": 1.2,
+   "frames": 52920,
+   "loop": false,
+   "important": true,
+   "sources": [
+    "anvil",
+    "bell",
+    "bigdrum",
+    "boomlow",
+    "canyon",
+    "crunch",
+    "keys",
+    "wave",
+    "woodhit"
+   ],
+   "sha256": "27706a472974e1abc01aaa1374eef1a52dbf61c7622e55bc365e54c9380dee3b"
+  },
+  "scatter_3": {
+   "file": "west/scatter_3.ogg",
+   "seconds": 1.3,
+   "frames": 57330,
+   "loop": false,
+   "important": true,
+   "sources": [
+    "anvil",
+    "bell",
+    "bigdrum",
+    "boomlow",
+    "canyon",
+    "crunch",
+    "keys",
+    "steel",
+    "wave",
+    "woodhit"
+   ],
+   "sha256": "83cb7a1c8d521aff95e6ba616d2d9d9393191711e6b541e0cdffb9bf31674eb2"
+  },
+  "scatter_4": {
+   "file": "west/scatter_4.ogg",
+   "seconds": 1.4,
+   "frames": 61740,
+   "loop": false,
+   "important": true,
+   "sources": [
+    "anvil",
+    "bell",
+    "bigdrum",
+    "boomlow",
+    "canyon",
+    "crunch",
+    "keys",
+    "steel",
+    "wave",
+    "woodhit"
+   ],
+   "sha256": "5078eddd004be12cc081baadaf385b306b0a8c4a3911740014ee5cd485549367"
+  },
+  "scatter_5": {
+   "file": "west/scatter_5.ogg",
+   "seconds": 1.5,
+   "frames": 66150,
+   "loop": false,
+   "important": true,
+   "sources": [
+    "anvil",
+    "bell",
+    "bigdrum",
+    "boomlow",
+    "canyon",
+    "crunch",
+    "keys",
+    "steel",
+    "wave",
+    "woodhit"
+   ],
+   "sha256": "63833b214992c16dcbb6e80472e29e545a146162b0d7e8fe7de36ebb43f9f612"
+  },
+  "reel_tension": {
+   "file": "west/reel_tension.ogg",
+   "seconds": 2.4,
+   "frames": 105840,
+   "loop": true,
+   "important": false,
+   "sources": [
+    "handdrum",
+    "tick",
+    "violin"
+   ],
+   "sha256": "96ad3221d8389ba485a02db1fd8bc7ce7ae4eb494938efa1e1cb41cfe04c475b"
+  },
+  "line_draw": {
+   "file": "west/line_draw.ogg",
+   "seconds": 0.3,
+   "frames": 13230,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "grit",
+    "steel"
+   ],
+   "sha256": "8379e2c72477d31222245dfa88f6b7b4268280c8f42778517f5c102f8c0f4f1c"
+  },
+  "line_bullet": {
+   "file": "west/line_bullet.ogg",
+   "seconds": 0.46,
+   "frames": 20286,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "ricochet2",
+    "whiz"
+   ],
+   "sha256": "1e10101576183576e6e4e0dda90c8330dc3dfdd3542b354c19d3da46ed6a25be"
+  },
+  "win_small": {
+   "file": "west/win_small.ogg",
+   "seconds": 0.75,
+   "frames": 33075,
+   "loop": false,
+   "important": true,
+   "sources": [
+    "coincount",
+    "steel"
+   ],
+   "sha256": "47e6ab64e0deaee2bd5420a773e1b53ddc22f14b108195af915565c79c5817d6"
+  },
+  "win_medium": {
+   "file": "west/win_medium.ogg",
+   "seconds": 1.15,
+   "frames": 50715,
+   "loop": false,
+   "important": true,
+   "sources": [
+    "clap",
+    "coins",
+    "steel"
+   ],
+   "sha256": "0f53f5d2b88d0199d5e44985482535c0fb3353931b98f33d900010d470204f5f"
+  },
+  "win_rollup_loop": {
+   "file": "west/win_rollup_loop.ogg",
+   "seconds": 1.2,
+   "frames": 52920,
+   "loop": true,
+   "important": false,
+   "sources": [
+    "chip",
+    "coincount",
+    "steel"
+   ],
+   "sha256": "34acd7a44fd31c273cfbcb485576f5217f9520573870c70341fbfe31dc6cf53d"
+  },
+  "win_riser": {
+   "file": "west/win_riser.ogg",
+   "seconds": 1.25,
+   "frames": 55125,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "cymbal",
+    "handdrum",
+    "snare",
+    "violin"
+   ],
+   "sha256": "64aed97b296a068c34c27eb14056074f29d81657d398190da75c43fc36f0d340"
+  },
+  "win_build": {
+   "file": "west/win_build.ogg",
+   "seconds": 1.85,
+   "frames": 81585,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "bigdrum",
+    "boots",
+    "cymbal",
+    "handdrum",
+    "snare",
+    "steel",
+    "violin"
+   ],
+   "sha256": "356ef672eae72a11fec23b5d2c8a1c6f3cdef0363d5720c5b3b0ed2b132b3eff"
+  },
+  "win_rollup_loop_126": {
+   "file": "west/win_rollup_loop_126.ogg",
+   "seconds": 0.95238,
+   "frames": 42000,
+   "loop": true,
+   "important": false,
+   "sources": [
+    "chip",
+    "coincount",
+    "steel"
+   ],
+   "sha256": "d2c1182654eaaf04d1094a41f45c23737af2492c0f28cb9964411b04f3c97279"
+  },
+  "win_riser_126": {
+   "file": "west/win_riser_126.ogg",
+   "seconds": 1.00238,
+   "frames": 44205,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "cymbal",
+    "handdrum",
+    "snare",
+    "violin"
+   ],
+   "sha256": "3792badd5b7f60df2e050b94c7926c15901fe110495789bb3df2301b634a7667"
+  },
+  "win_build_126": {
+   "file": "west/win_build_126.ogg",
+   "seconds": 1.47857,
+   "frames": 65205,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "bigdrum",
+    "boots",
+    "cymbal",
+    "handdrum",
+    "snare",
+    "steel",
+    "violin"
+   ],
+   "sha256": "ab8207b9951bf84ca21f58acea52b14e6b88efc73c5c498c88c9a0b2e16bf390"
+  },
+  "win_rollup_loop_108": {
+   "file": "west/win_rollup_loop_108.ogg",
+   "seconds": 1.11111,
+   "frames": 49000,
+   "loop": true,
+   "important": false,
+   "sources": [
+    "chip",
+    "coincount",
+    "steel"
+   ],
+   "sha256": "0b0a2198d7a6ff376fadd211de47ed72695525e9c4a0fb759c649cdd5feadb37"
+  },
+  "win_riser_108": {
+   "file": "west/win_riser_108.ogg",
+   "seconds": 1.16111,
+   "frames": 51205,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "cymbal",
+    "handdrum",
+    "snare",
+    "violin"
+   ],
+   "sha256": "0b6831e691f7eb680e6f806bb183ff598176f35fbb86db9eb35b3b5b06769a3f"
+  },
+  "win_build_108": {
+   "file": "west/win_build_108.ogg",
+   "seconds": 1.71667,
+   "frames": 75705,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "bigdrum",
+    "boots",
+    "cymbal",
+    "handdrum",
+    "snare",
+    "steel",
+    "violin"
+   ],
+   "sha256": "a394ddb9987ba5b65b91700516d92ea8272333fd4cd39a982988140a1f3f3e92"
+  },
+  "tease_run": {
+   "file": "west/tease_run.ogg",
+   "seconds": 2.4,
+   "frames": 105840,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "bigdrum",
+    "handdrum",
+    "snare",
+    "wood"
+   ],
+   "sha256": "0ee933ea2c659ace569e6576cc7776eb70d7d7d32a00ece188664d1ac627b7ff"
+  },
+  "standoff": {
+   "file": "west/standoff.ogg",
+   "seconds": 1.2,
+   "frames": 52920,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "bass",
+    "bigdrum",
+    "crunch",
+    "gunopen",
+    "tick",
+    "twang",
+    "violin",
+    "woodhit"
+   ],
+   "sha256": "c5014b79286fea9ea9201d0b6d7945d4d59aa14aca57570c8c3b30bc542be8d0"
+  },
+  "win_rollup_end": {
+   "file": "west/win_rollup_end.ogg",
+   "seconds": 0.7,
+   "frames": 30870,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "pouch",
+    "steel"
+   ],
+   "sha256": "aa3ea41055ae6694c228ad3fab12b2ccdf6f5bbe792d24b66bbabf41010d53ec"
+  },
+  "coin_shimmer": {
+   "file": "west/coin_shimmer.ogg",
+   "seconds": 1.1,
+   "frames": 48510,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "coins",
+    "purse"
+   ],
+   "sha256": "5c143e314d65335cb026d6d42bfa067fc378012343e9969498494a0df532304f"
+  },
+  "bigwin_hit": {
+   "file": "west/bigwin_hit.ogg",
+   "seconds": 1.7,
+   "frames": 74970,
+   "loop": false,
+   "important": true,
+   "sources": [
+    "anvil",
+    "bigdrum",
+    "boomlow",
+    "canyon",
+    "crunch",
+    "cymbal",
+    "revolver",
+    "steel",
+    "wave",
+    "woodhit"
+   ],
+   "sha256": "4b3cbb31a4d2e050b1e4c24d7ba15d9990aaa820c08f94d251350734a322bf05"
+  },
+  "win_big": {
+   "file": "west/win_big.ogg",
+   "seconds": 1.77,
+   "frames": 78057,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "bigdrum",
+    "coins",
+    "cymbal",
+    "horn",
+    "steel",
+    "tamb",
+    "timp",
+    "trumpet"
+   ],
+   "sha256": "33608fb3f22f67c07069ca1da2ec20b68c29ce820bb225e7c046e44d9672c35d"
+  },
+  "win_big_126": {
+   "file": "west/win_big_126.ogg",
+   "seconds": 1.40476,
+   "frames": 61950,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "bigdrum",
+    "coins",
+    "cymbal",
+    "horn",
+    "steel",
+    "tamb",
+    "timp",
+    "trumpet"
+   ],
+   "sha256": "cf4329841ac10fc3cd9bd124d592b02ad18ce938c1fe1c13531bb5ce6c919674"
+  },
+  "win_big_108": {
+   "file": "west/win_big_108.ogg",
+   "seconds": 1.63889,
+   "frames": 72275,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "bigdrum",
+    "coins",
+    "cymbal",
+    "horn",
+    "steel",
+    "tamb",
+    "timp",
+    "trumpet"
+   ],
+   "sha256": "db53ee1ca00f248ad13b776dc0a17ee16cbc149a0f0ed1dd6231333f8865fff0"
+  },
+  "win_super": {
+   "file": "west/win_super.ogg",
+   "seconds": 2.19,
+   "frames": 96579,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "bigdrum",
+    "coins",
+    "cymbal",
+    "horn",
+    "revolver",
+    "steel",
+    "tamb",
+    "timp",
+    "trumpet"
+   ],
+   "sha256": "2cfdc72736219d6a3fa6a142dc1629bd2d6a5e450bbf6c2b009f87a6078259f4"
+  },
+  "win_super_126": {
+   "file": "west/win_super_126.ogg",
+   "seconds": 1.7381,
+   "frames": 76650,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "bigdrum",
+    "coins",
+    "cymbal",
+    "horn",
+    "revolver",
+    "steel",
+    "tamb",
+    "timp",
+    "trumpet"
+   ],
+   "sha256": "3c0e1630454460b002e6698158999bf7b8a2cea4e7ac611b7317ba5716187405"
+  },
+  "win_super_108": {
+   "file": "west/win_super_108.ogg",
+   "seconds": 2.02778,
+   "frames": 89425,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "bigdrum",
+    "coins",
+    "cymbal",
+    "horn",
+    "revolver",
+    "steel",
+    "tamb",
+    "timp",
+    "trumpet"
+   ],
+   "sha256": "0e6243f9f2da405d7bf63d9b9c94e248851a6909e20120d170ade49ffe74cae0"
+  },
+  "win_mega": {
+   "file": "west/win_mega.ogg",
+   "seconds": 2.49,
+   "frames": 109809,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "bigdrum",
+    "coins",
+    "cymbal",
+    "horn",
+    "revolver",
+    "revolver2",
+    "steel",
+    "tamb",
+    "timp",
+    "trumpet"
+   ],
+   "sha256": "52562e4c953f6cb78dcc635c7db1089053eeea6dfa8ce9a1d23d384e72d2265a"
+  },
+  "win_mega_126": {
+   "file": "west/win_mega_126.ogg",
+   "seconds": 1.97619,
+   "frames": 87150,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "bigdrum",
+    "coins",
+    "cymbal",
+    "horn",
+    "revolver",
+    "revolver2",
+    "steel",
+    "tamb",
+    "timp",
+    "trumpet"
+   ],
+   "sha256": "be5624484f411c9a5f8a38c35c8f56bc91be11f71303e56c3af6662284d11f74"
+  },
+  "win_mega_108": {
+   "file": "west/win_mega_108.ogg",
+   "seconds": 2.30556,
+   "frames": 101675,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "bigdrum",
+    "coins",
+    "cymbal",
+    "horn",
+    "revolver",
+    "revolver2",
+    "steel",
+    "tamb",
+    "timp",
+    "trumpet"
+   ],
+   "sha256": "d45ff9fb49060ee621aa788d30d5dea8b5059580c387575fe03a5ac61883d912"
+  },
+  "win_epic": {
+   "file": "west/win_epic.ogg",
+   "seconds": 2.85,
+   "frames": 125685,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "bigdrum",
+    "coins",
+    "cymbal",
+    "horn",
+    "revolver",
+    "revolver2",
+    "rifle",
+    "steel",
+    "tamb",
+    "timp",
+    "trumpet"
+   ],
+   "sha256": "044759415e6aa4dcc605d4639d3b014c1d11d277795b1cb5c82419facb904443"
+  },
+  "win_epic_126": {
+   "file": "west/win_epic_126.ogg",
+   "seconds": 2.2619,
+   "frames": 99750,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "bigdrum",
+    "coins",
+    "cymbal",
+    "horn",
+    "revolver",
+    "revolver2",
+    "rifle",
+    "steel",
+    "tamb",
+    "timp",
+    "trumpet"
+   ],
+   "sha256": "a9422c9e88b1b36e02eb33bd552465d4051b829e3dcc2920199d55293478d85a"
+  },
+  "win_epic_108": {
+   "file": "west/win_epic_108.ogg",
+   "seconds": 2.63889,
+   "frames": 116375,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "bigdrum",
+    "coins",
+    "cymbal",
+    "horn",
+    "revolver",
+    "revolver2",
+    "rifle",
+    "steel",
+    "tamb",
+    "timp",
+    "trumpet"
+   ],
+   "sha256": "6cf6c2415c517c436c918b4078e18e8d180c3856fea9207cb6d641fb2a8d6139"
+  },
+  "win_max": {
+   "file": "west/win_max.ogg",
+   "seconds": 3.33,
+   "frames": 146853,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "bigdrum",
+    "coins",
+    "cymbal",
+    "horn",
+    "revolver",
+    "revolver2",
+    "rifle",
+    "steel",
+    "tamb",
+    "timp",
+    "trumpet"
+   ],
+   "sha256": "3ad89d1dee54ff8637dec2711c70e74a2102cf3a311f65f7c723e3ae16dfc4eb"
+  },
+  "win_max_126": {
+   "file": "west/win_max_126.ogg",
+   "seconds": 2.64286,
+   "frames": 116550,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "bigdrum",
+    "coins",
+    "cymbal",
+    "horn",
+    "revolver",
+    "revolver2",
+    "rifle",
+    "steel",
+    "tamb",
+    "timp",
+    "trumpet"
+   ],
+   "sha256": "6138357237f724a3a374e9d7e4f940cec73f94b3dbd8959d421f3f56da3137b9"
+  },
+  "win_max_108": {
+   "file": "west/win_max_108.ogg",
+   "seconds": 3.08333,
+   "frames": 135975,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "bigdrum",
+    "coins",
+    "cymbal",
+    "horn",
+    "revolver",
+    "revolver2",
+    "rifle",
+    "steel",
+    "tamb",
+    "timp",
+    "trumpet"
+   ],
+   "sha256": "2cb837061bedef779726d93551916fe7e503ff7b5295708e87388fd396fca894"
+  },
+  "win_panel": {
+   "file": "west/win_panel.ogg",
+   "seconds": 1.1,
+   "frames": 48510,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "page",
+    "steel",
+    "woodhit"
+   ],
+   "sha256": "2adfd79ef5b0e7747a860ad178219e558ef45c7f4cabe4ababb3a18eceaea3d1"
+  },
+  "win_cap": {
+   "file": "west/win_cap.ogg",
+   "seconds": 3.2,
+   "frames": 141120,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "bell",
+    "cymbal",
+    "horn",
+    "revolver",
+    "revolver2",
+    "steel",
+    "timp",
+    "trumpet"
+   ],
+   "sha256": "2ff2249281520da9a463328e9f8c379c60d93318b10db8ef87a5d55a5072b0c4"
+  },
+  "fg_trigger": {
+   "file": "west/fg_trigger.ogg",
+   "seconds": 3.1,
+   "frames": 136710,
+   "loop": false,
+   "important": true,
+   "sources": [
+    "anvil",
+    "bell",
+    "bigdrum",
+    "boomlow",
+    "canyon",
+    "crunch",
+    "cymbal",
+    "horn",
+    "steel",
+    "timp",
+    "trumpet",
+    "wave",
+    "whinny",
+    "woodhit"
+   ],
+   "sha256": "07b1ddf3e5c3955abad2f229df2f92b4a18df183300b968eb9fa22a1cb574294"
+  },
+  "fg_intro_126": {
+   "file": "west/fg_intro_126.ogg",
+   "seconds": 2.09524,
+   "frames": 92400,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "bell",
+    "bigdrum",
+    "boomlow",
+    "canyon",
+    "chain",
+    "crunch",
+    "cymbal",
+    "horn",
+    "keys",
+    "page",
+    "plank",
+    "steel",
+    "trumpet",
+    "twang",
+    "wave",
+    "woodhit"
+   ],
+   "sha256": "c75795787c9395ebbe9e26038bd0439bd46defbac87adc568419deb3ea326e81"
+  },
+  "fg_intro_108": {
+   "file": "west/fg_intro_108.ogg",
+   "seconds": 2.44444,
+   "frames": 107800,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "bell",
+    "bigdrum",
+    "boomlow",
+    "canyon",
+    "chain",
+    "crunch",
+    "cymbal",
+    "horn",
+    "keys",
+    "page",
+    "plank",
+    "steel",
+    "trumpet",
+    "twang",
+    "wave",
+    "woodhit"
+   ],
+   "sha256": "81bca386aeb44a9a32ae94774881163f5daa58fbad229a3e7cca84c74b09b681"
+  },
+  "storm": {
+   "file": "west/storm.ogg",
+   "seconds": 2.3,
+   "frames": 101430,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "blast",
+    "boomlow",
+    "dust",
+    "grit",
+    "gust",
+    "sand"
+   ],
+   "sha256": "469fd5ee1971d5542eb537c60e2943753f77080a0a63e13ce561edf8cf89fb0e"
+  },
+  "doors": {
+   "file": "west/doors.ogg",
+   "seconds": 2.0,
+   "frames": 88200,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "boots",
+    "hinge",
+    "keys",
+    "wood",
+    "woodhit"
+   ],
+   "sha256": "cc01edfefcd985cceffa7919fdc41cfaa81b6225fbb420ef961439d5643a1ddf"
+  },
+  "reel_hold": {
+   "file": "west/reel_hold.ogg",
+   "seconds": 1.5,
+   "frames": 66150,
+   "loop": false,
+   "important": true,
+   "sources": [
+    "bell",
+    "bigdrum",
+    "boomlow",
+    "canyon",
+    "chain",
+    "crunch",
+    "leather",
+    "twang",
+    "wave",
+    "woodhit"
+   ],
+   "sha256": "0a3956dfef151c6b4019a58de8047dba847cc680be50b030f6648bb9d73f0e7f"
+  },
+  "reel_respin": {
+   "file": "west/reel_respin.ogg",
+   "seconds": 0.62,
+   "frames": 27342,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "bigdrum",
+    "crunch",
+    "gunopen",
+    "tick",
+    "whip",
+    "woodhit"
+   ],
+   "sha256": "dda0dd453349ad21a9a4691475f1388c7dc40f436e61a8427081b2ad44af0bf9"
+  },
+  "poster_nail_1": {
+   "file": "west/poster_nail_1.ogg",
+   "seconds": 0.6,
+   "frames": 26460,
+   "loop": false,
+   "important": true,
+   "sources": [
+    "bigdrum",
+    "crunch",
+    "metalhit",
+    "page",
+    "woodhit"
+   ],
+   "sha256": "b5646d97f3d49c0cffa965b2ebd1714682bc1efa5c0575d2e6b338de146a0cc1"
+  },
+  "poster_nail_2": {
+   "file": "west/poster_nail_2.ogg",
+   "seconds": 0.6,
+   "frames": 26460,
+   "loop": false,
+   "important": true,
+   "sources": [
+    "bigdrum",
+    "crunch",
+    "metalhit",
+    "page",
+    "woodhit"
+   ],
+   "sha256": "eb68aa6f04eebf663889424b08b2914a9ec788ab65dd04db14e386463016cf45"
+  },
+  "poster_nail_3": {
+   "file": "west/poster_nail_3.ogg",
+   "seconds": 0.6,
+   "frames": 26460,
+   "loop": false,
+   "important": true,
+   "sources": [
+    "bigdrum",
+    "crunch",
+    "metalhit",
+    "page",
+    "woodhit"
+   ],
+   "sha256": "8d7882fa9f9090a1cf332e8842e43c7c33cf6e5b701b767612ff43fe635bb9ec"
+  },
+  "heroine_land": {
+   "file": "west/heroine_land.ogg",
+   "seconds": 1.6,
+   "frames": 70560,
+   "loop": false,
+   "important": true,
+   "sources": [
+    "bigdrum",
+    "boomlow",
+    "boots",
+    "canyon",
+    "crunch",
+    "dust",
+    "horn",
+    "keys",
+    "plank",
+    "steel",
+    "trumpet",
+    "wave",
+    "woodhit"
+   ],
+   "sha256": "393d5dec85c63b74cde7953288bed32099cf8212901173142ac53511d405fcf5"
+  },
+  "shot_scarlett_1": {
+   "file": "west/shot_scarlett_1.ogg",
+   "seconds": 0.62,
+   "frames": 27342,
+   "loop": false,
+   "important": true,
+   "sources": [
+    "bigdrum",
+    "crunch",
+    "revolver",
+    "revolver3",
+    "ricochet2",
+    "splinter",
+    "woodhit"
+   ],
+   "sha256": "32e3f36517abca19e084e43022b63544c295200fce45e104de0c0f6dc1da6b31"
+  },
+  "shot_delilah_1": {
+   "file": "west/shot_delilah_1.ogg",
+   "seconds": 0.95,
+   "frames": 41895,
+   "loop": false,
+   "important": true,
+   "sources": [
+    "bigdrum",
+    "boomlow",
+    "canyon",
+    "crunch",
+    "ricochet",
+    "rifle",
+    "rifle2",
+    "wave",
+    "woodhit"
+   ],
+   "sha256": "82cb7b9c69366842731c6d30530d98f387ef922758a88163de97eaa5e7b3d2a1"
+  },
+  "shot_scarlett_2": {
+   "file": "west/shot_scarlett_2.ogg",
+   "seconds": 0.62,
+   "frames": 27342,
+   "loop": false,
+   "important": true,
+   "sources": [
+    "bigdrum",
+    "crunch",
+    "revolver",
+    "revolver3",
+    "ricochet2",
+    "splinter",
+    "woodhit"
+   ],
+   "sha256": "ae0ec6f0f467c98329aff7dc3423cbcff1c810254831e404b9e7a8de10804ca1"
+  },
+  "shot_delilah_2": {
+   "file": "west/shot_delilah_2.ogg",
+   "seconds": 0.95,
+   "frames": 41895,
+   "loop": false,
+   "important": true,
+   "sources": [
+    "bigdrum",
+    "boomlow",
+    "canyon",
+    "crunch",
+    "ricochet",
+    "rifle",
+    "rifle2",
+    "wave",
+    "woodhit"
+   ],
+   "sha256": "82ee366e893309e2addd7bc5915cce6d187250a33c301cc209959be22c01745d"
+  },
+  "shot_scarlett_3": {
+   "file": "west/shot_scarlett_3.ogg",
+   "seconds": 0.62,
+   "frames": 27342,
+   "loop": false,
+   "important": true,
+   "sources": [
+    "bigdrum",
+    "crunch",
+    "revolver",
+    "revolver3",
+    "ricochet2",
+    "splinter",
+    "woodhit"
+   ],
+   "sha256": "001c781a86d64a5161a5b6b1c59099d74cc51bbc369ed6d9d656d47d816c05f3"
+  },
+  "shot_delilah_3": {
+   "file": "west/shot_delilah_3.ogg",
+   "seconds": 0.95,
+   "frames": 41895,
+   "loop": false,
+   "important": true,
+   "sources": [
+    "bigdrum",
+    "boomlow",
+    "canyon",
+    "crunch",
+    "ricochet",
+    "rifle",
+    "rifle2",
+    "wave",
+    "woodhit"
+   ],
+   "sha256": "f67649aa9aced24e3f0fe09fed49578d2f690f8863f85ca4e9fe554aec2e6175"
+  },
+  "gun_up": {
+   "file": "west/gun_up.ogg",
+   "seconds": 0.5,
+   "frames": 22050,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "gunshut",
+    "leather"
+   ],
+   "sha256": "20e5377ad5933adc12df3b410e53eaa52cc7c5aeac124c6fd43b6b4d34852d85"
+  },
+  "poster_catch": {
+   "file": "west/poster_catch.ogg",
+   "seconds": 0.45,
+   "frames": 19845,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "chip",
+    "steel",
+    "tear"
+   ],
+   "sha256": "ceb64b9d495cd1b56b8258429e1b814735fa23ec68f5343474679f2976b47042"
+  },
+  "coin_in": {
+   "file": "west/coin_in.ogg",
+   "seconds": 0.5,
+   "frames": 22050,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "chip",
+    "coincount",
+    "steel",
+    "woodhit"
+   ],
+   "sha256": "4e715cac7d5af49b12612671be87eb3753614f9cdf89a329a6629506373b2343"
+  },
+  "cylinder_throw": {
+   "file": "west/cylinder_throw.ogg",
+   "seconds": 0.62,
+   "frames": 27342,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "gunshut",
+    "tick",
+    "whiz"
+   ],
+   "sha256": "1810703f504694f7116cb6be5f74af857de29e6a19875b448b933bb3ee1f736f"
+  },
+  "tally_multiply": {
+   "file": "west/tally_multiply.ogg",
+   "seconds": 1.2,
+   "frames": 52920,
+   "loop": false,
+   "important": true,
+   "sources": [
+    "anvil",
+    "bigdrum",
+    "boomlow",
+    "canyon",
+    "coincount",
+    "crunch",
+    "horn",
+    "steel",
+    "trumpet",
+    "wave",
+    "woodhit"
+   ],
+   "sha256": "9424c85b8a62a783abf94b2410d3f925726afbadb63e5e4ec161b0dd428ffefd"
+  },
+  "tally_total": {
+   "file": "west/tally_total.ogg",
+   "seconds": 2.0,
+   "frames": 88200,
+   "loop": false,
+   "important": true,
+   "sources": [
+    "bigdrum",
+    "boomlow",
+    "canyon",
+    "coins",
+    "crunch",
+    "cymbal",
+    "horn",
+    "revolver2",
+    "steel",
+    "timp",
+    "trumpet",
+    "wave",
+    "woodhit"
+   ],
+   "sha256": "27693db29d3d36ec8750b74e242510860a7f27112d99e129597cda880c1456c4"
+  },
+  "bullet_load": {
+   "file": "west/bullet_load.ogg",
+   "seconds": 0.36,
+   "frames": 15876,
+   "loop": false,
+   "important": true,
+   "sources": [
+    "bigdrum",
+    "crunch",
+    "gunshut",
+    "metalhit",
+    "tick",
+    "woodhit"
+   ],
+   "sha256": "c867d590fae26ab15f422ebd292ebd9a6d5a1770f0848d3f8c831e705802c2e0"
+  },
+  "cylinder_up_2": {
+   "file": "west/cylinder_up_2.ogg",
+   "seconds": 1.5,
+   "frames": 66150,
+   "loop": false,
+   "important": true,
+   "sources": [
+    "bigdrum",
+    "boomlow",
+    "canyon",
+    "crunch",
+    "gunshut",
+    "horn",
+    "steel",
+    "tick",
+    "timp",
+    "trumpet",
+    "wave",
+    "woodhit"
+   ],
+   "sha256": "9da05e5fabf3a2c079dc5357aa179590e459b6333a8b3557b7a1be46a120a4a2"
+  },
+  "cylinder_up_3": {
+   "file": "west/cylinder_up_3.ogg",
+   "seconds": 1.7,
+   "frames": 74970,
+   "loop": false,
+   "important": true,
+   "sources": [
+    "bigdrum",
+    "boomlow",
+    "canyon",
+    "crunch",
+    "gunshut",
+    "horn",
+    "steel",
+    "tick",
+    "timp",
+    "trumpet",
+    "wave",
+    "woodhit"
+   ],
+   "sha256": "21e53542848c5699eaeeccf40320e087ddd057f4fd49570c113adc712ffca2b6"
+  },
+  "cylinder_up_5": {
+   "file": "west/cylinder_up_5.ogg",
+   "seconds": 1.9,
+   "frames": 83790,
+   "loop": false,
+   "important": true,
+   "sources": [
+    "anvil",
+    "bell",
+    "bigdrum",
+    "boomlow",
+    "canyon",
+    "crunch",
+    "gunshut",
+    "horn",
+    "steel",
+    "tick",
+    "timp",
+    "trumpet",
+    "wave",
+    "woodhit"
+   ],
+   "sha256": "8c4e86a60ea39bd2d566ca61e84fc8b70ff609355d789ca551f0c2d143741169"
+  },
+  "cylinder_up_10": {
+   "file": "west/cylinder_up_10.ogg",
+   "seconds": 2.1,
+   "frames": 92610,
+   "loop": false,
+   "important": true,
+   "sources": [
+    "anvil",
+    "bell",
+    "bigdrum",
+    "boomlow",
+    "canyon",
+    "crunch",
+    "gunshut",
+    "horn",
+    "steel",
+    "tick",
+    "timp",
+    "trumpet",
+    "wave",
+    "woodhit"
+   ],
+   "sha256": "01c2636a6a8dd74b687f8787c2ef888facc78a6e11b429e4902d540f2a9af8fa"
+  },
+  "second_shot": {
+   "file": "west/second_shot.ogg",
+   "seconds": 1.7,
+   "frames": 74970,
+   "loop": false,
+   "important": true,
+   "sources": [
+    "bigdrum",
+    "boomlow",
+    "canyon",
+    "crunch",
+    "lever",
+    "rifle",
+    "rifle2",
+    "wave",
+    "woodhit"
+   ],
+   "sha256": "72ded2a64e8f671a94fdde6d238904281d5fc32ac07b396a84404246dd60568a"
+  },
+  "holster": {
+   "file": "west/holster.ogg",
+   "seconds": 0.42,
+   "frames": 18522,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "holster",
+    "leather"
+   ],
+   "sha256": "c2ff94f3759c29ac2f38c26802d21b48f0dbee1ebf8c5d10732a987f6a85f1b9"
+  },
+  "blow": {
+   "file": "west/blow.ogg",
+   "seconds": 0.9,
+   "frames": 39690,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "gust"
+   ],
+   "sha256": "da0fb76355cad52ff6883ec460f78d8dcec513fe911a1e8f2a2d0aa1bd80ef3c"
+  },
+  "pick_scarlett": {
+   "file": "west/pick_scarlett.ogg",
+   "seconds": 0.95,
+   "frames": 41895,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "clap",
+    "gunshut",
+    "steel",
+    "tick"
+   ],
+   "sha256": "d775d89aec08b841a76f6dba598f42a7bc4eb2c8f9ed99158f958bad85f8c5a2"
+  },
+  "pick_delilah": {
+   "file": "west/pick_delilah.ogg",
+   "seconds": 1.1,
+   "frames": 48510,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "keys",
+    "lever",
+    "nylon"
+   ],
+   "sha256": "6f4bdf4f292ff81931613dc89e42451ba99db45fb039c160d111641e4e1dbe9a"
+  },
+  "act_scarlett": {
+   "file": "west/act_scarlett.ogg",
+   "seconds": 0.5,
+   "frames": 22050,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "gunshut",
+    "holster",
+    "leather"
+   ],
+   "sha256": "9896721cc3152ffc47577a18c7006c13206d68e6b30488c29d92dd8f84bb00d3"
+  },
+  "act_delilah": {
+   "file": "west/act_delilah.ogg",
+   "seconds": 0.5,
+   "frames": 22050,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "lever",
+    "saddle"
+   ],
+   "sha256": "a3d0d025fa974450b3518a542c909707b3e21c7c35bcc6f83f3e25856cce9d9c"
+  },
+  "hostess_win_scarlett": {
+   "file": "west/hostess_win_scarlett.ogg",
+   "seconds": 0.8,
+   "frames": 35280,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "clap",
+    "clap2",
+    "steel"
+   ],
+   "sha256": "37181da1d88e1302144ecf83d0edf264f1d17ea767290a46ecc968f572d87cfb"
+  },
+  "hostess_win_delilah": {
+   "file": "west/hostess_win_delilah.ogg",
+   "seconds": 0.9,
+   "frames": 39690,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "keys",
+    "nylon"
+   ],
+   "sha256": "5dcf33c155df1cbde3bd7d109190fe04c6d58b9398f7a4b58950884094d14c55"
+  },
+  "act_h1": {
+   "file": "west/act_h1.ogg",
+   "seconds": 0.75,
+   "frames": 33075,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "gunshut",
+    "steel",
+    "tick"
+   ],
+   "sha256": "44fedcc0bad48776ce709f190a5cda04b72d11e9c990ad2aee9398cb5130bc08"
+  },
+  "act_h2": {
+   "file": "west/act_h2.ogg",
+   "seconds": 0.7,
+   "frames": 30870,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "chain",
+    "metalhit",
+    "steel"
+   ],
+   "sha256": "024cb142886d72f18b700ae3cc760a4e9dd145978c22d910e68ecd02e019f46c"
+  },
+  "act_h3": {
+   "file": "west/act_h3.ogg",
+   "seconds": 0.7,
+   "frames": 30870,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "cork",
+    "glasshit",
+    "steel"
+   ],
+   "sha256": "5db22e2d223a7ba750a54508895cd8a78e051dc383d22cb32fc31d12ecee69fa"
+  },
+  "act_h4": {
+   "file": "west/act_h4.ogg",
+   "seconds": 0.7,
+   "frames": 30870,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "boots",
+    "keys",
+    "steel"
+   ],
+   "sha256": "8a90c3ce0b8bc1ba61d1969b44896d5b35599b64a0d1a58737b2253ece352984"
+  },
+  "act_w_scarlett": {
+   "file": "west/act_w_scarlett.ogg",
+   "seconds": 0.8,
+   "frames": 35280,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "horn",
+    "revolver3",
+    "steel",
+    "trumpet"
+   ],
+   "sha256": "d366a2c5a475de17e289c33cc74fdbf0075b6561b86c52aa6033025472e25ce6"
+  },
+  "act_w_delilah": {
+   "file": "west/act_w_delilah.ogg",
+   "seconds": 0.9,
+   "frames": 39690,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "lever",
+    "twang"
+   ],
+   "sha256": "f17ac848b4d0408adc3cee399fecdc798f2a55682d4fdebb87e8c23253ad0c0b"
+  },
+  "act_s": {
+   "file": "west/act_s.ogg",
+   "seconds": 0.85,
+   "frames": 37485,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "anvil",
+    "bell"
+   ],
+   "sha256": "1ef89f33b06f184dba916c983dcc5d540ab0deb0d7ff44bb900193723706613d"
+  },
+  "act_low": {
+   "file": "west/act_low.ogg",
+   "seconds": 0.45,
+   "frames": 19845,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "nylon",
+    "wood"
+   ],
+   "sha256": "2354a25fe25b56fa8371e5663afc4e3651e251138eae0eca0897022d56adfe40"
+  },
+  "amb_horse": {
+   "file": "west/amb_horse.ogg",
+   "seconds": 1.7,
+   "frames": 74970,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "chain",
+    "snort",
+    "step"
+   ],
+   "sha256": "227e8b2b619a1c7238bd1ab74d4eb1c777124cc215cdfc76059bfd6d1f589405"
+  },
+  "amb_sign": {
+   "file": "west/amb_sign.ogg",
+   "seconds": 2.3,
+   "frames": 101430,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "gate",
+    "hinge"
+   ],
+   "sha256": "f8c7e6d7eb1b9b177f451689436db6f7dba638f4506a334c51e8acb91afef448"
+  },
+  "amb_raven": {
+   "file": "west/amb_raven.ogg",
+   "seconds": 1.8,
+   "frames": 79380,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "raven"
+   ],
+   "sha256": "72006f7f021d3155c0bc82b704cebdca565b0e9904e7837512bfe3f02382f036"
+  },
+  "amb_bell": {
+   "file": "west/amb_bell.ogg",
+   "seconds": 3.2,
+   "frames": 141120,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "bell"
+   ],
+   "sha256": "ca7ba0fa6e33846ef79fd928a9c35891cfb6007148ce2493ff21cde3f6c58a93"
+  },
+  "amb_steps": {
+   "file": "west/amb_steps.ogg",
+   "seconds": 2.2,
+   "frames": 97020,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "boots",
+    "keys"
+   ],
+   "sha256": "2c6a195225bc08100afda1f1068a010242dcc5161906d1791233e412206891d1"
+  },
+  "amb_gust": {
+   "file": "west/amb_gust.ogg",
+   "seconds": 2.8,
+   "frames": 123480,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "dust",
+    "sand"
+   ],
+   "sha256": "101b73d549720c736f19b49e24555f7cbd66d94007ac445af0eaba194a461b05"
+  },
+  "amb_owl": {
+   "file": "west/amb_owl.ogg",
+   "seconds": 2.4,
+   "frames": 105840,
+   "loop": false,
+   "important": false,
+   "sources": [
+    "owl"
+   ],
+   "sha256": "9c63a332b80d0945a5046c8c95c060d4bcf7910eab55c3590a8e63b2a4026cd3"
+  },
+  "amb_bed": {
+   "file": "west/amb_bed.ogg",
+   "seconds": 24.0,
+   "frames": 1058400,
+   "loop": true,
+   "important": false,
+   "sources": [
+    "fire",
+    "insects",
+    "wind"
+   ],
+   "sha256": "584d5312f0d6726b6203be0fb6bf4d9688e88888525119541eeb8d4f7e6bb4bb"
+  }
+ }
+}

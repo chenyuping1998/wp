@@ -1,0 +1,14 @@
+s@0.5x.webp
+size:640,496
+filter:Linear,Linear
+pma:false
+base
+bounds:2,2,374,360
+fire
+bounds:380,2,32,278
+dl
+bounds:416,2,108,277
+dr
+bounds:528,2,107,273
+glow
+bounds:2,366,128,128

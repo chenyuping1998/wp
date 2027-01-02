@@ -44,8 +44,8 @@ for (const [symbol, hits] of Object.entries(JAZZ_HITS)) {
 			if (t >= 1440) assert.equal(methods.size, 0, `${symbol}: stale accent after phrase`);
 		}
 	}
-	methods.clear(); drawInstrumentAccents(pen, symbol, hits[0] + 80);
-	const expected = { H1: 'arc', H2: 'quadraticCurveTo', H3: 'ellipse', H4: 'circle', S: 'arc', W: 'lineTo' }[symbol];
+	methods.clear(); drawInstrumentAccents(pen, symbol, hits[0] + 80, true);
+	const expected = { H1: 'arc', H2: 'quadraticCurveTo', H3: 'ellipse', H4: 'arc', S: 'arc', W: 'lineTo' }[symbol];
 	if (expected) assert.ok(methods.has(expected), `${symbol}: missing instrument-specific gesture`);
 }
 assert.equal(JAZZ_HITS.H3.length, 6, 'The final drum flam needs both strokes');

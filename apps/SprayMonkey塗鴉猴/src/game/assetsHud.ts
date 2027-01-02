@@ -1,3 +1,5 @@
+import { handheldTexture } from './handheldAssets';
+
 // Wild Alchemy HUD / bet-bar / big-win art (design/build_hud_assets.py from
 // new-games/wild-alchemy/art/game-ready-1110/keyed, a/b picks per its manifest).
 // Merged into game/assets.ts. Background, board frame, logo and transitions
@@ -40,16 +42,16 @@ export default {
 	waIconDecrease: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/icon_decrease.png', import.meta.url).href, preload: true },
 
 	// ── big-win scenes (Win.svelte): BG plate, FG left/right, shared title ────
-	waWinBigBg: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/win_big_bg.jpg', import.meta.url).href },
+	waWinBigBg: { type: 'sprite', src: handheldTexture(new URL('../../assets/sprites/wildAlchemyHud/win_big_bg.jpg', import.meta.url).href) },
 	waWinBigFgL: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/win_big_fg_l.png', import.meta.url).href },
 	waWinBigFgR: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/win_big_fg_r.png', import.meta.url).href },
-	waWinSuperBg: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/win_super_bg.jpg', import.meta.url).href },
+	waWinSuperBg: { type: 'sprite', src: handheldTexture(new URL('../../assets/sprites/wildAlchemyHud/win_super_bg.jpg', import.meta.url).href) },
 	waWinSuperFgL: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/win_super_fg_l.png', import.meta.url).href },
 	waWinSuperFgR: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/win_super_fg_r.png', import.meta.url).href },
-	waWinMegaBg: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/win_mega_bg.jpg', import.meta.url).href },
+	waWinMegaBg: { type: 'sprite', src: handheldTexture(new URL('../../assets/sprites/wildAlchemyHud/win_mega_bg.jpg', import.meta.url).href) },
 	waWinMegaFgL: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/win_mega_fg_l.png', import.meta.url).href },
 	waWinMegaFgR: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/win_mega_fg_r.png', import.meta.url).href },
-	waWinEpicBg: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/win_epic_bg.jpg', import.meta.url).href },
+	waWinEpicBg: { type: 'sprite', src: handheldTexture(new URL('../../assets/sprites/wildAlchemyHud/win_epic_bg.jpg', import.meta.url).href) },
 	waWinEpicFgL: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/win_epic_fg_l.png', import.meta.url).href },
 	waWinEpicFgR: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/win_epic_fg_r.png', import.meta.url).href },
 	waWinTitlePlate: { type: 'sprite', src: new URL('../../assets/sprites/wildAlchemyHud/win_title_plate.png', import.meta.url).href, preload: true },

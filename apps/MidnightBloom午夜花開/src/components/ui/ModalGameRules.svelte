@@ -5,6 +5,7 @@
 	import { stateModal, LEGAL_NOTICE } from 'state-shared';
 
 	import config from '../../game/config';
+	import { BUY_TIERS, buyEnhancement, type ModeMath } from '../../game/betModeMeta';
 	import assets from '../../game/assets';
 	import { getSocialTerms } from '../../game/socialTerms';
 	import { liteUrl } from '../../game/liteTextures';
@@ -62,18 +63,17 @@
 	// Awarded spins by scatter count, straight from the maths' SCATTER_SPINS
 	// (design/sync_math_config.mjs lifts it into config).
 	const scatterTable = (config.scatterSpins ?? { 3: 10, 4: 12, 5: 15 }) as Record<string, number>;
-	const scatterSpins = Object.values(scatterTable).join(', ');
 	const scatterSteps = Object.entries(scatterTable).map(([count, spins]) => ({ count, spins }));
 	const potionValues = (config.potionValues ?? [2, 3, 5]) as number[];
 	const potionList = potionValues.map((v) => `${v}×`).join(', ');
 
 	// 2026-12-20: every play exists once per hostess (base_vesper / base_isolde ...); the table lists both.
-	type BetMode = { cost?: number; rtp?: number; max_win?: number; spins?: number };
+	type BetMode = ModeMath;
 	const modeOf = (key: string) => (config.betModes as Record<string, BetMode | undefined>)[key];
 	const modeRows = (
 		[
 			['Base game', 'base'],
-			['Free Spins', 'bonus'],
+			...BUY_TIERS.map(({ label, kind }) => [label, kind] as const),
 			['Hostess Spin', 'hostess5'],
 			['Hostess Sure Win', 'hostess10'],
 			['Moon Boost', 'boost'],
@@ -86,7 +86,7 @@
 				entry:
 					key === 'base'
 						? 'Normal spin'
-						: key === 'bonus'
+						: key.startsWith('bonus')
 							? `${entryVerb} for ${mode?.cost}× ${T.bet}`
 							: `${mode?.cost}× ${T.bet} per spin`,
 				rtp: mode?.rtp !== undefined ? `${(mode.rtp * 100).toFixed(2)}%` : rtpPct,
@@ -94,7 +94,7 @@
 			};
 		}),
 	);
-	const buySpins = { vesper: modeOf('bonus_vesper')?.spins ?? 15, isolde: modeOf('bonus_isolde')?.spins ?? 10 };
+
 
 	// ── pictures: the game's own art, nothing drawn for this page ────────────
 	const src = (key: keyof typeof assets) => (assets[key] as { src?: string } | undefined)?.src ?? '';
@@ -190,25 +190,25 @@
 			</section>
 
 			<section class="fi-card" data-chapter="freespins">
-				<h3>Free Spins</h3>
+				<h3>Free Spins from Scatters</h3>
 				<div class="fi-cells">
 					{#each scatterSteps as step (step.count)}
 						<div class="fi-cell"><small>{step.count} Scatters</small><b>{step.spins} Free Spins</b></div>
 					{/each}
 				</div>
 				<p>
-					3, 4 or 5 Scatters award {scatterSpins} Free Spins, played as your hostess's feature. The hostess
-					does not act during Free Spins and there is no Moon Respin; sticky Wilds and Potions are cleared
-					when the feature ends.
+					These awards apply to Scatters that land in the base game or after a Moon Respin, for either hostess.
+					Feature menu entries have their own fixed spin awards. During Free Spins there are no base-game hostess
+					actions or Moon Respins. Sticky Wilds and Potions are cleared when the feature ends.
 				</p>
 				<div class="fi-split">
 					<img class="fi-art" src={buyArt('bonus')} alt="" />
 					<p>
 						<strong>Vesper &middot; Creeping Vines.</strong> Every Wild that lands
-						<strong>sticks</strong> until the feature ends. Before each spin from the second on, every
+						<strong>sticks</strong> until the feature ends. In the regular feature, before each spin from the second on, every
 						sticky Wild grows a vine into one neighbouring cell (up, down, left or right) that is not a
 						sticky Wild yet, and that cell becomes a sticky Wild too. At most {config.stickyLimit} sticky
-						Wilds; after that no more grow or stick. Wins {T.pay} as normal.
+						Wilds; after that no more grow or stick. For Grand and Royal Free Spins, see the feature menu rules below. Wins {T.pay} as normal.
 					</p>
 				</div>
 				<div class="fi-split">
@@ -251,18 +251,23 @@
 
 			<section class="fi-card" data-chapter="features">
 				<h3>Feature menu</h3>
-				<p>Opened with {T.buyBonusName}. Every option plays as your chosen hostess. The {T.cost} is shown before you confirm.</p>
+				<p>
+					Open with {T.buyBonusName}. Each Free Spins option starts directly with the fixed number of spins listed
+					below for your chosen hostess. No Scatters are required. The {T.cost} is shown before you confirm.
+				</p>
 				<ul class="features">
-					<li>
-						<img class="fi-art" src={buyArt('bonus')} alt="" />
-						<div>
-							<span class="feature-name">Free Spins <span class="fi-chip">{modeOf('bonus_vesper')?.cost}&times;</span></span>
-							<span class="feature-text"
-								>Straight into your hostess's Free Spins: {buySpins.vesper} spins of Creeping Vines with Vesper,
-								{buySpins.isolde} spins of Poison Brew with Isolde.</span
-							>
-						</div>
-					</li>
+					{#each BUY_TIERS as tier (tier.key)}
+						{@const vesper = modeOf(`${tier.kind}_vesper`)}
+						{@const isolde = modeOf(`${tier.kind}_isolde`)}
+						<li>
+							<img class="fi-art" src={buyArt('bonus')} alt="" />
+							<div>
+								<span class="feature-name">{tier.label} <span class="fi-chip">{vesper?.cost}&times;</span></span>
+								<span class="feature-text">Vesper gets {vesper?.spins} spins of Creeping Vines. {buyEnhancement(vesper)}
+									Isolde gets {isolde?.spins} spins of Poison Brew. {buyEnhancement(isolde)}</span>
+							</div>
+						</li>
+					{/each}
 				</ul>
 				<p>
 					<strong>Activations</strong> stay on, charging their multiple of the {T.bet} every spin,

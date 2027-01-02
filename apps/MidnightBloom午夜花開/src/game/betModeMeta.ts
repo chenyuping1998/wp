@@ -6,7 +6,7 @@ import config from './config';
 import { stateGame } from './stateGame.svelte';
 import { HOSTESS_FEATURE, HOSTESS_NAME } from './hostessPlay.svelte';
 
-// Midnight Bloom (2026-12-20 math): five plays, each played as the chosen hostess's maths mode (base_vesper /
+// Midnight Bloom (2026-12-20 math): seven plays, each played as the chosen hostess's maths mode (base_vesper /
 // base_isolde ...; game/hostessPlay.svelte.ts turns the logical key into that name for the request only). The keys
 // here are the LOGICAL ones the shared bar and menus use, plus the hostess-suffixed names as aliases, because a
 // resumed or replayed round arrives with the maths name and stateBet looks the meta up by whatever is set.
@@ -27,8 +27,16 @@ const emptyAssets = {
 };
 
 const MAX_WIN = '10,000×';
-const RTP = `${(config.rtp * 100).toFixed(0)}%`;
-type Modes = Record<string, { cost: number; max_win: number; spins?: number }>;
+export type ModeMath = {
+	cost: number;
+	max_win: number;
+	rtp: number;
+	spins?: number;
+	startingWilds?: number;
+	vineSpreadInterval?: number;
+	minPotionDrops?: number;
+};
+type Modes = Record<string, ModeMath>;
 const modes = config.betModes as Modes;
 const who = () => stateGame.hostess;
 const name = () => HOSTESS_NAME[who()];
@@ -76,6 +84,49 @@ const activation = (a: {
 	},
 });
 
+export const BUY_TIERS = [
+	{ key: 'BONUS', kind: 'bonus', label: 'Free Spins' },
+	{ key: 'BONUS300', kind: 'bonus300', label: 'Grand Free Spins' },
+	{ key: 'BONUS500', kind: 'bonus500', label: 'Royal Free Spins' },
+] as const;
+
+export const buyEnhancement = (mode: ModeMath | undefined): string => {
+	if (mode?.startingWilds) return `Start with ${mode.startingWilds} sticky Wilds. Vines spread to at most one neighbouring cell every ${mode.vineSpreadInterval} spins.`;
+	if (mode?.minPotionDrops) return `At least ${mode.minPotionDrops} Potions land every spin.`;
+	return '';
+};
+
+const buyMode = ({ key, kind, label }: (typeof BUY_TIERS)[number]): BetModeData => ({
+	mode: key,
+	costMultiplier: modes[`${kind}_vesper`].cost,
+	type: 'buy',
+	parent: '',
+	children: '',
+	maxWin: modes[`${kind}_vesper`].max_win,
+	assets: { ...emptyAssets },
+	text: {
+		get title() {
+			return key === 'BONUS' ? pick('BUY FREE SPINS', 'FREE SPINS') : label;
+		},
+		get dialog() {
+			const mode = mathMode(kind);
+			const enhancement = buyEnhancement(mode);
+			const rules = mode.startingWilds
+				? `${enhancement} Wilds that land stick for the feature, up to ${config.stickyLimit} sticky Wilds.`
+				: `In this feature ${featureRule()}.${enhancement ? ` ${enhancement}` : ''}`;
+			return `Enter ${name()}'s ${HOSTESS_FEATURE[who()]} for ${mode.cost}× your ${word('bet')}. This option starts directly with a fixed award of ${mode.spins} Free Spins. No Scatters are required. RTP ${(mode.rtp * 100).toFixed(2)}%. ${rules} Maximum win: ${MAX_WIN} your ${word('bet')}.`;
+		},
+		get description() {
+			const mode = mathMode(kind);
+			return `${mode.cost}× ${word('bet').toUpperCase()} · ${mode.spins} FREE SPINS`;
+		},
+		get button() { return `${pick('BUY', 'PLAY')} ${mathMode(kind).cost}×`; },
+		get tickerIdle() { return pick('PLACE YOUR BET', 'READY TO PLAY'); },
+		tickerSpin: 'FREE SPINS ACTIVATED',
+		bannerText: '',
+	},
+});
+
 const META: Record<string, BetModeData> = {
 	BASE: {
 		mode: 'BASE',
@@ -98,38 +149,7 @@ const META: Record<string, BetModeData> = {
 		},
 	},
 
-	BONUS: {
-		mode: 'BONUS',
-		costMultiplier: 100,
-		type: 'buy',
-		parent: '',
-		children: '',
-		maxWin: 10000,
-		assets: { ...emptyAssets },
-		text: {
-			get title() {
-				return pick('BUY FREE SPINS', 'FREE SPINS');
-			},
-			get dialog() {
-				const spins = mathMode('bonus').spins;
-				return `Enter ${name()}'s ${HOSTESS_FEATURE[who()]}: ${spins} FREE SPINS for 100× your ${word('bet')}, at the same ${RTP} RTP as ${pick('base play', 'normal play')}. In this feature ${featureRule()}. Maximum win: ${MAX_WIN} your ${word('bet')}.`;
-			},
-			get description() {
-				const spins = mathMode('bonus').spins;
-				return pick(`100× BET → ${spins} FREE SPINS: ${HOSTESS_FEATURE[who()]}`, `100× AMOUNT → ${spins} FREE SPINS: ${HOSTESS_FEATURE[who()]}`);
-			},
-			get button() {
-				return pick('BUY 100×', 'PLAY 100×');
-			},
-			get tickerIdle() {
-				return pick('PLACE YOUR BET', 'READY TO PLAY');
-			},
-			get tickerSpin() {
-				return pick('BONUS BUY ACTIVATED', 'BONUS ACTIVATED');
-			},
-			bannerText: '',
-		},
-	},
+	...Object.fromEntries(BUY_TIERS.map((tier) => [tier.key, buyMode(tier)])),
 
 	HOSTESS5: activation({
 		mode: 'HOSTESS5',

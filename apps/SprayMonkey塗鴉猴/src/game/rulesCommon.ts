@@ -149,11 +149,11 @@ const english = (T: Terms, social: boolean): CommonText => ({
 	controls: {
 		buy: [
 			T.buyBonusName,
-			`The gold tile at the lower left, marked with a spray can. Opens the feature menu, where either of the two free-spin features can be ${T.bought} outright for the stated multiple of your ${T.bet}; the ${T.cost} is shown before you confirm, and the ${T.bet} can still be changed at the top of that menu. It is dimmed while a round is playing and hidden during free spins.`,
+			`The tile at the lower left, marked with a spray can. Opens the feature menu: each of the two free-spin features can be ${T.bought} once for the stated multiple of your ${T.bet}; the four SPRAY modes stay on for every spin until you switch them off with this same tile. The ${T.cost} is shown before you confirm, and the ${T.bet} can still be changed in that menu. It is dimmed while a round is playing and hidden during free spins.`,
 		],
 		menu: [
 			'Menu',
-			'The three bars at the left of the console. Opens a panel with {info}, {paytable} and {settings}, and two volume sliders. While the panel is open the bars show an X: press it again, press anywhere else or press Esc to close it.',
+			'The three bars at the left of the console. Opens a panel with {info} and {settings}, and two volume sliders. While the panel is open the bars show an X: press it again, press anywhere else or press Esc to close it.',
 		],
 		info: ['Info', 'Opens these game rules.'],
 		settings: [
@@ -190,7 +190,7 @@ const english = (T: Terms, social: boolean): CommonText => ({
 		],
 		turbo: [
 			'Turbo',
-			'The lower small button at the right end of the console. Press it to turn turbo on (the button turns dark with a gold bolt): shorter spins and win presentations. Press it again to turn it off.',
+			'The lower small button at the right end of the console. First press: Turbo 1 (one lit bolt), shorter spins and win presentations. Second press: Turbo 2 (two bolts), where all winning lines are also shown at once. Press it again to turn it off.',
 		],
 	},
 	skipNote: 'While a big win is being counted up, tapping anywhere skips to the final amount.',
@@ -209,8 +209,8 @@ const english = (T: Terms, social: boolean): CommonText => ({
 	entry: (v) =>
 		`Instead of waiting for Scatters, each feature can be ${T.bought} directly with the ${T.buyBonusName} button, for the ${T.cost} shown in the table above. Each mode's RTP is shown there alongside its ${T.cost}; ${v.rtpLow === v.rtpHigh ? `it is ${v.rtpLow} in every mode` : `across all modes it ranges from ${v.rtpLow} to ${v.rtpHigh}`}.`,
 	maxTitle: 'Max Win',
-	max: (v) =>
-		`The maximum ${T.payout} is capped at ${v.maxWin}× the ${T.baseBet} in every mode. Once the cap is reached the round ends immediately and the maximum win is awarded.`,
+	max: () =>
+		`Each mode has its own maximum win, as a multiple of the ${T.baseBet}, listed below. Once it is reached the round ends immediately and the maximum win is awarded.`,
 	foot: `${T.disclaimerOpening} A consistent internet connection is required. In the event of a disconnection, reload the game to finish any uncompleted rounds. The expected return is calculated over many plays. The game display is not representative of any physical device and is for illustrative purposes only. Winnings are settled according to the amount received from the Remote Game Server and not from events within the web browser.`,
 	payTableTitle: T.payTableUpper,
 	ptNote: (lines) =>
@@ -236,11 +236,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'Bonus kaufen',
-				'Die Pergamentkachel am linken Ende der Leiste mit dem Kolben. Öffnet das Feature-Menü, in dem jedes der beiden Freispiel-Features direkt zum angegebenen Vielfachen Ihres Einsatzes gekauft werden kann; der Preis wird vor der Bestätigung angezeigt, und der Einsatz lässt sich oben im Menü noch ändern. Während einer Runde ist sie abgeblendet, in Freispielen ausgeblendet.',
+				'Die Kachel unten links mit der Sprühdose. Öffnet das Feature-Menü: Die beiden Freispiel-Features werden einmalig zum angegebenen Vielfachen Ihres Einsatzes gekauft; die vier SPRAY-Modi bleiben für jeden Spin aktiv, bis Sie sie mit derselben Kachel ausschalten. Der Preis wird vor der Bestätigung angezeigt, und der Einsatz lässt sich im Menü noch ändern. Während einer Runde ist sie abgeblendet, in Freispielen ausgeblendet.',
 			],
 			menu: [
 				'Menü',
-				'Die drei Balken links auf der Konsole. Öffnet ein Feld mit {info}, {paytable} und {settings} sowie zwei Lautstärkereglern. Solange es offen ist, zeigen die Balken ein X: erneut drücken, irgendwo anders drücken oder Esc schließt es.',
+				'Die drei Balken links auf der Konsole. Öffnet ein Feld mit {info} und {settings} sowie zwei Lautstärkereglern. Solange es offen ist, zeigen die Balken ein X: erneut drücken, irgendwo anders drücken oder Esc schließt es.',
 			],
 			info: ['Info', 'Öffnet diese Spielregeln.'],
 			settings: [
@@ -277,7 +277,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			turbo: [
 				'Turbo',
-				'Die untere kleine Taste am rechten Ende der Konsole. Ein Druck schaltet Turbo ein (die Taste wird dunkel mit goldenem Blitz): kürzere Drehungen und Gewinnanimationen. Ein weiterer Druck schaltet ihn aus.',
+				'Die untere kleine Taste am rechten Ende der Konsole. Erster Druck: Turbo 1 (ein leuchtender Blitz), kürzere Drehungen und Gewinnanimationen. Zweiter Druck: Turbo 2 (zwei Blitze), alle Gewinnlinien werden zusätzlich gleichzeitig gezeigt. Ein weiterer Druck schaltet Turbo aus.',
 			],
 		},
 		skipNote:
@@ -298,8 +298,8 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		entry: (v) =>
 			`Statt auf Scatter zu warten, kann jedes Feature direkt über die Schaltfläche „${v.buyName}“ gekauft werden – zum Preis aus der Tabelle oben. Dort steht neben dem Preis auch der RTP jedes Modus; ${v.rtpLow === v.rtpHigh ? `in allen Modi beträgt er ${v.rtpLow}` : `über alle Modi liegt er zwischen ${v.rtpLow} und ${v.rtpHigh}`}.`,
 		maxTitle: 'Maximalgewinn',
-		max: (v) =>
-			`Die maximale Auszahlung ist in jedem Modus auf das ${v.maxWin}-Fache des Grundeinsatzes begrenzt. Sobald die Obergrenze erreicht ist, endet die Runde sofort und der Maximalgewinn wird ausgezahlt.`,
+		max: () =>
+			'Jeder Modus hat seinen eigenen Maximalgewinn als Vielfaches des Grundeinsatzes, unten aufgeführt. Sobald er erreicht ist, endet die Runde sofort und der Maximalgewinn wird ausgezahlt.',
 		foot: 'Bei Fehlfunktionen werden alle Auszahlungen und Spiele ungültig. Eine stabile Internetverbindung ist erforderlich. Laden Sie das Spiel nach einem Verbindungsabbruch neu, um nicht abgeschlossene Runden zu beenden. Die erwartete Auszahlung wird über sehr viele Spiele berechnet. Die Spieldarstellung entspricht keinem physischen Gerät und dient nur der Veranschaulichung. Gewinne werden nach dem Betrag abgerechnet, den der Remote Game Server übermittelt, nicht nach Ereignissen im Webbrowser.',
 		payTableTitle: plate('PAYTABLE'),
 		ptNote: (lines) =>
@@ -320,11 +320,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'Comprar bono',
-				'La ficha de pergamino del extremo izquierdo de la barra, con un matraz. Abre el menú de funciones, donde cualquiera de las dos funciones de giros gratis puede comprarse directamente por el múltiplo indicado de tu apuesta; el coste se muestra antes de confirmar y la apuesta aún puede cambiarse en la parte superior de ese menú. Se atenúa mientras se juega una ronda y se oculta durante los giros gratis.',
+				'La ficha de abajo a la izquierda, con un bote de spray. Abre el menú de funciones: las dos funciones de giros gratis se compran una sola vez por el múltiplo indicado de tu apuesta; los cuatro modos SPRAY siguen activos en cada giro hasta que los desactivas con la misma ficha. El coste se muestra antes de confirmar y la apuesta aún puede cambiarse en ese menú. Se atenúa mientras se juega una ronda y se oculta durante los giros gratis.',
 			],
 			menu: [
 				'Menú',
-				'Las tres barras a la izquierda de la consola. Abre un panel con {info}, {paytable} y {settings}, y dos controles de volumen. Mientras está abierto, las barras muestran una X: púlsala de nuevo, pulsa en cualquier otro lugar o pulsa Esc para cerrarlo.',
+				'Las tres barras a la izquierda de la consola. Abre un panel con {info} y {settings}, y dos controles de volumen. Mientras está abierto, las barras muestran una X: púlsala de nuevo, pulsa en cualquier otro lugar o pulsa Esc para cerrarlo.',
 			],
 			info: ['Info', 'Abre estas reglas del juego.'],
 			settings: [
@@ -361,7 +361,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			turbo: [
 				'Turbo',
-				'El botón pequeño inferior del extremo derecho de la consola. Púlsalo para activar el turbo (el botón se oscurece con un rayo dorado): giros y presentaciones de ganancias más cortos. Púlsalo de nuevo para desactivarlo.',
+				'El botón pequeño inferior del extremo derecho de la consola. Primera pulsación: turbo 1 (un rayo iluminado), giros y presentaciones de ganancias más cortos. Segunda pulsación: turbo 2 (dos rayos), además todas las líneas ganadoras se muestran a la vez. Otra pulsación lo desactiva.',
 			],
 		},
 		skipNote: 'Mientras se cuenta una gran ganancia, tocar en cualquier lugar salta al importe final.',
@@ -381,8 +381,8 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		entry: (v) =>
 			`En lugar de esperar a los Scatters, cada función puede comprarse directamente con el botón ${v.buyName}, por el coste indicado en la tabla de arriba. Allí también figura el RTP de cada modo junto a su coste; ${v.rtpLow === v.rtpHigh ? `en todos los modos es del ${v.rtpLow}` : `entre todos los modos va de ${v.rtpLow} a ${v.rtpHigh}`}.`,
 		maxTitle: 'Ganancia máxima',
-		max: (v) =>
-			`El pago máximo está limitado a ${v.maxWin}× la apuesta base en todos los modos. Al alcanzar el límite, la ronda termina de inmediato y se otorga la ganancia máxima.`,
+		max: () =>
+			'Cada modo tiene su propia ganancia máxima, como múltiplo de la apuesta base, indicada aquí abajo. Al alcanzarla, la ronda termina de inmediato y se otorga la ganancia máxima.',
 		foot: 'Un mal funcionamiento anula todos los pagos y jugadas. Se requiere una conexión a internet estable. En caso de desconexión, vuelve a cargar el juego para terminar las rondas pendientes. El retorno esperado se calcula sobre muchas jugadas. La pantalla del juego no representa ningún dispositivo físico y es solo ilustrativa. Las ganancias se liquidan según el importe recibido del servidor remoto de juego (Remote Game Server) y no según lo que ocurra en el navegador.',
 		payTableTitle: plate('PAYTABLE'),
 		ptNote: (lines) =>
@@ -404,11 +404,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'Acheter bonus',
-				'La tuile de parchemin à l\'extrémité gauche de la barre, marquée d\'un flacon. Ouvre le menu des fonctions, où l\'une ou l\'autre des deux fonctions de tours gratuits peut être achetée directement pour le multiple indiqué de votre mise ; le coût s\'affiche avant de confirmer, et la mise peut encore être modifiée en haut de ce menu. Elle est atténuée pendant une partie et masquée pendant les tours gratuits.',
+				'La tuile en bas à gauche, marquée d’une bombe de peinture. Ouvre le menu des fonctions : les deux fonctions de tours gratuits s’achètent une seule fois pour le multiple indiqué de votre mise ; les quatre modes SPRAY restent actifs à chaque tour jusqu’à ce que vous les désactiviez avec la même tuile. Le coût s’affiche avant de confirmer, et la mise peut encore être modifiée dans ce menu. Elle est atténuée pendant une partie et masquée pendant les tours gratuits.',
 			],
 			menu: [
 				'Menu',
-				'Les trois barres à gauche de la console. Ouvre un panneau avec {info}, {paytable} et {settings}, et deux curseurs de volume. Tant qu\'il est ouvert, les barres affichent un X : appuyez de nouveau dessus, appuyez ailleurs ou appuyez sur Échap pour le fermer.',
+				'Les trois barres à gauche de la console. Ouvre un panneau avec {info} et {settings}, et deux curseurs de volume. Tant qu\'il est ouvert, les barres affichent un X : appuyez de nouveau dessus, appuyez ailleurs ou appuyez sur Échap pour le fermer.',
 			],
 			info: ['Info', 'Ouvre ces règles du jeu.'],
 			settings: [
@@ -445,7 +445,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			turbo: [
 				'Turbo',
-				'Le petit bouton du bas à l\'extrémité droite de la console. Un appui active le turbo (le bouton devient sombre avec un éclair doré) : tours et présentations des gains plus courts. Un nouvel appui le désactive.',
+				'Le petit bouton du bas à l’extrémité droite de la console. Premier appui : turbo 1 (un éclair allumé), tours et présentations des gains plus courts. Deuxième appui : turbo 2 (deux éclairs), toutes les lignes gagnantes s’affichent en plus en même temps. Un nouvel appui le désactive.',
 			],
 		},
 		skipNote: 'Pendant le décompte d’un gros gain, toucher n’importe où passe directement au montant final.',
@@ -465,8 +465,8 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		entry: (v) =>
 			`Au lieu d’attendre les Scatters, chaque fonction peut être achetée directement avec le bouton ${v.buyName}, au coût indiqué dans le tableau ci-dessus. Le RTP de chaque mode y figure à côté de son coût ; ${v.rtpLow === v.rtpHigh ? `il est de ${v.rtpLow} dans tous les modes` : `tous modes confondus, il va de ${v.rtpLow} à ${v.rtpHigh}`}.`,
 		maxTitle: 'Gain maximal',
-		max: (v) =>
-			`Le paiement maximal est plafonné à ${v.maxWin}× la mise de base dans tous les modes. Une fois le plafond atteint, la partie se termine immédiatement et le gain maximal est attribué.`,
+		max: () =>
+			'Chaque mode a son propre gain maximal, en multiple de la mise de base, indiqué ci-dessous. Dès qu’il est atteint, la partie se termine immédiatement et le gain maximal est attribué.',
 		foot: 'Tout dysfonctionnement annule tous les paiements et toutes les parties. Une connexion Internet stable est nécessaire. En cas de déconnexion, rechargez le jeu pour terminer les parties inachevées. Le retour attendu est calculé sur un grand nombre de parties. L’affichage du jeu ne représente aucun appareil physique et n’est fourni qu’à titre d’illustration. Les gains sont réglés selon le montant reçu du serveur de jeu distant (Remote Game Server) et non selon les événements du navigateur.',
 		payTableTitle: plate('PAYTABLE'),
 		ptNote: (lines) =>
@@ -488,11 +488,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'Comprar bônus',
-				'O bloco de pergaminho na ponta esquerda da barra, com um frasco. Abre o menu de recursos, onde qualquer um dos dois recursos de rodadas grátis pode ser comprado diretamente pelo múltiplo indicado da sua aposta; o custo aparece antes de confirmar, e a aposta ainda pode ser alterada no topo desse menu. Fica esmaecido durante uma rodada e oculto durante as rodadas grátis.',
+				'O bloco no canto inferior esquerdo, com uma lata de spray. Abre o menu de recursos: os dois recursos de rodadas grátis são comprados uma única vez pelo múltiplo indicado da sua aposta; os quatro modos SPRAY ficam ativos em todas as rodadas até você desligá-los no mesmo bloco. O custo aparece antes de confirmar, e a aposta ainda pode ser alterada nesse menu. Fica esmaecido durante uma rodada e oculto durante as rodadas grátis.',
 			],
 			menu: [
 				'Menu',
-				'As três barras à esquerda do console. Abre um painel com {info}, {paytable} e {settings}, além de dois controles de volume. Enquanto o painel está aberto, as barras mostram um X: toque nele de novo, toque em qualquer outro lugar ou pressione Esc para fechar.',
+				'As três barras à esquerda do console. Abre um painel com {info} e {settings}, além de dois controles de volume. Enquanto o painel está aberto, as barras mostram um X: toque nele de novo, toque em qualquer outro lugar ou pressione Esc para fechar.',
 			],
 			info: ['Info', 'Abre estas regras do jogo.'],
 			settings: [
@@ -529,7 +529,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			turbo: [
 				'Turbo',
-				'O botão pequeno de baixo na ponta direita do console. Toque para ligar o turbo (o botão fica escuro com um raio dourado): giros e apresentações de ganhos mais curtos. Toque de novo para desligar.',
+				'O botão pequeno de baixo na ponta direita do console. Primeiro toque: turbo 1 (um raio aceso), giros e apresentações de ganhos mais curtos. Segundo toque: turbo 2 (dois raios), além disso todas as linhas vencedoras aparecem ao mesmo tempo. Outro toque desliga.',
 			],
 		},
 		skipNote: 'Enquanto um grande ganho é contado, tocar em qualquer lugar pula para o valor final.',
@@ -549,8 +549,8 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		entry: (v) =>
 			`Em vez de esperar pelos Scatters, cada recurso pode ser comprado diretamente com o botão ${v.buyName}, pelo custo mostrado na tabela acima. Lá também aparece o RTP de cada modo ao lado do custo; ${v.rtpLow === v.rtpHigh ? `em todos os modos, ele é de ${v.rtpLow}` : `entre todos os modos, ele vai de ${v.rtpLow} a ${v.rtpHigh}`}.`,
 		maxTitle: 'Ganho máximo',
-		max: (v) =>
-			`O pagamento máximo é limitado a ${v.maxWin}× a aposta base em todos os modos. Ao atingir o limite, a rodada termina na hora e o ganho máximo é concedido.`,
+		max: () =>
+			'Cada modo tem o seu próprio ganho máximo, como múltiplo da aposta base, indicado abaixo. Ao atingi-lo, a rodada termina na hora e o ganho máximo é concedido.',
 		foot: 'Defeitos anulam todos os pagamentos e jogadas. É necessária uma conexão estável com a internet. Em caso de desconexão, recarregue o jogo para concluir as rodadas pendentes. O retorno esperado é calculado sobre muitas jogadas. A tela do jogo não representa nenhum aparelho físico e é apenas ilustrativa. Os ganhos são liquidados conforme o valor recebido do servidor remoto de jogo (Remote Game Server), e não por eventos no navegador.',
 		payTableTitle: plate('PAYTABLE'),
 		ptNote: (lines) =>
@@ -572,11 +572,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'Kup bonus',
-				'Pergaminowy kafelek na lewym końcu paska, z kolbą. Otwiera menu funkcji, w którym każdą z dwóch funkcji darmowych obrotów można kupić bezpośrednio za podaną wielokrotność zakładu; koszt jest widoczny przed potwierdzeniem, a zakład można jeszcze zmienić u góry tego menu. Podczas rundy jest przyciemniony, a w darmowych obrotach ukryty.',
+				'Kafelek w lewym dolnym rogu, z puszką sprayu. Otwiera menu funkcji: dwie funkcje darmowych obrotów kupuje się jednorazowo za podaną wielokrotność zakładu; cztery tryby SPRAY pozostają włączone w każdym obrocie, aż wyłączysz je tym samym kafelkiem. Koszt jest widoczny przed potwierdzeniem, a zakład można jeszcze zmienić w tym menu. Podczas rundy jest przyciemniony, a w darmowych obrotach ukryty.',
 			],
 			menu: [
 				'Menu',
-				'Trzy paski po lewej stronie konsoli. Otwiera panel z {info}, {paytable} i {settings} oraz dwoma suwakami głośności. Gdy panel jest otwarty, paski zmieniają się w X: naciśnij go ponownie, naciśnij w innym miejscu lub naciśnij Esc, aby go zamknąć.',
+				'Trzy paski po lewej stronie konsoli. Otwiera panel z {info} i {settings} oraz dwoma suwakami głośności. Gdy panel jest otwarty, paski zmieniają się w X: naciśnij go ponownie, naciśnij w innym miejscu lub naciśnij Esc, aby go zamknąć.',
 			],
 			info: ['Info', 'Otwiera te zasady gry.'],
 			settings: [
@@ -613,7 +613,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			turbo: [
 				'Turbo',
-				'Dolny mały przycisk na prawym końcu konsoli. Naciśnięcie włącza turbo (przycisk ciemnieje i ma złotą błyskawicę): krótsze obroty i prezentacje wygranych. Kolejne naciśnięcie je wyłącza.',
+				'Dolny mały przycisk na prawym końcu konsoli. Pierwsze naciśnięcie: turbo 1 (jedna świecąca błyskawica), krótsze obroty i prezentacje wygranych. Drugie naciśnięcie: turbo 2 (dwie błyskawice), dodatkowo wszystkie wygrywające linie pokazują się jednocześnie. Kolejne naciśnięcie je wyłącza.',
 			],
 		},
 		skipNote:
@@ -634,8 +634,8 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		entry: (v) =>
 			`Zamiast czekać na symbole Scatter, każdą funkcję można kupić bezpośrednio przyciskiem ${v.buyName} za koszt podany w tabeli powyżej. Obok kosztu znajduje się tam też RTP każdego trybu; ${v.rtpLow === v.rtpHigh ? `we wszystkich trybach wynosi ${v.rtpLow}` : `we wszystkich trybach wynosi od ${v.rtpLow} do ${v.rtpHigh}`}.`,
 		maxTitle: 'Maksymalna wygrana',
-		max: (v) =>
-			`Maksymalna wypłata jest ograniczona do ${v.maxWin}× zakładu podstawowego w każdym trybie. Po osiągnięciu limitu runda natychmiast się kończy i przyznawana jest maksymalna wygrana.`,
+		max: () =>
+			'Każdy tryb ma własną maksymalną wygraną jako wielokrotność zakładu podstawowego, podaną poniżej. Po jej osiągnięciu runda natychmiast się kończy i przyznawana jest maksymalna wygrana.',
 		foot: 'Awaria unieważnia wszystkie wypłaty i gry. Wymagane jest stabilne połączenie z internetem. W razie rozłączenia wczytaj grę ponownie, aby dokończyć nieukończone rundy. Oczekiwany zwrot jest obliczany na podstawie bardzo wielu gier. Obraz gry nie przedstawia żadnego fizycznego urządzenia i ma charakter wyłącznie poglądowy. Wygrane są rozliczane według kwoty otrzymanej z serwera gry (Remote Game Server), a nie według zdarzeń w przeglądarce.',
 		payTableTitle: plate('PAYTABLE'),
 		ptNote: (lines) =>
@@ -657,11 +657,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'Купить бонус',
-				'Пергаментная плитка на левом конце панели, с колбой. Открывает меню функций, где любую из двух функций бесплатных вращений можно купить сразу за указанный множитель ставки; стоимость показывается до подтверждения, а ставку ещё можно изменить вверху этого меню. Во время раунда плитка приглушена, во время бесплатных вращений скрыта.',
+				'Плитка слева внизу с баллончиком краски. Открывает меню функций: две функции бесплатных вращений покупаются один раз за указанный множитель ставки; четыре режима SPRAY остаются включёнными в каждом вращении, пока вы не выключите их той же плиткой. Стоимость показывается до подтверждения, а ставку ещё можно изменить в этом меню. Во время раунда плитка приглушена, во время бесплатных вращений скрыта.',
 			],
 			menu: [
 				'Меню',
-				'Три полоски в левой части консоли. Открывают панель с {info}, {paytable} и {settings}, а также двумя ползунками громкости. Пока панель открыта, полоски превращаются в X: нажмите на него ещё раз, нажмите в любом другом месте или нажмите Esc, чтобы закрыть её.',
+				'Три полоски в левой части консоли. Открывают панель с {info} и {settings}, а также двумя ползунками громкости. Пока панель открыта, полоски превращаются в X: нажмите на него ещё раз, нажмите в любом другом месте или нажмите Esc, чтобы закрыть её.',
 			],
 			info: ['Инфо', 'Открывает эти правила игры.'],
 			settings: [
@@ -698,7 +698,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			turbo: [
 				'Турбо',
-				'Нижняя маленькая кнопка на правом краю консоли. Нажатие включает турбо (кнопка темнеет, на ней золотая молния): вращения и показ выигрышей короче. Повторное нажатие выключает его.',
+				'Нижняя маленькая кнопка на правом краю консоли. Первое нажатие: турбо 1 (одна светящаяся молния), вращения и показ выигрышей короче. Второе нажатие: турбо 2 (две молнии), кроме того, все выигрышные линии показываются одновременно. Ещё одно нажатие выключает его.',
 			],
 		},
 		skipNote: 'Пока подсчитывается крупный выигрыш, нажатие в любом месте сразу показывает итоговую сумму.',
@@ -718,8 +718,8 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		entry: (v) =>
 			`Вместо того чтобы ждать Scatter, любую функцию можно купить сразу кнопкой «${v.buyName}» по стоимости из таблицы выше. Там же рядом со стоимостью указан RTP каждого режима; ${v.rtpLow === v.rtpHigh ? `во всех режимах он составляет ${v.rtpLow}` : `по всем режимам он составляет от ${v.rtpLow} до ${v.rtpHigh}`}.`,
 		maxTitle: 'Максимальный выигрыш',
-		max: (v) =>
-			`Максимальная выплата во всех режимах ограничена ${v.maxWin}× базовой ставки. При достижении лимита раунд сразу завершается и выплачивается максимальный выигрыш.`,
+		max: () =>
+			'У каждого режима свой максимальный выигрыш, кратный базовой ставке; он указан ниже. При его достижении раунд сразу завершается и выплачивается максимальный выигрыш.',
 		foot: 'Неисправность аннулирует все выплаты и игры. Требуется стабильное интернет-соединение. При разрыве соединения перезагрузите игру, чтобы завершить незаконченные раунды. Ожидаемый возврат рассчитывается на большом количестве игр. Изображение игры не соответствует какому-либо физическому устройству и служит только для иллюстрации. Выигрыши рассчитываются по сумме, полученной от удалённого игрового сервера (Remote Game Server), а не по событиям в браузере.',
 		payTableTitle: plate('PAYTABLE'),
 		ptNote: (lines) =>
@@ -741,11 +741,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'Bonus satın al',
-				'Çubuğun sol ucundaki, üzerinde bir şişe olan parşömen karo. Özellik menüsünü açar; iki ücretsiz dönüş özelliğinden herhangi biri bahsinizin belirtilen katı karşılığında doğrudan satın alınabilir. Tutar onaylamadan önce gösterilir ve bahis o menünün üstünden hâlâ değiştirilebilir. Tur oynanırken soluklaşır, ücretsiz dönüşlerde gizlenir.',
+				'Sol alttaki, üzerinde sprey kutusu olan karo. Özellik menüsünü açar: iki ücretsiz dönüş özelliği bahsinizin belirtilen katı karşılığında bir kez satın alınır; dört SPRAY modu ise aynı karoyla kapatılana kadar her dönüşte açık kalır. Tutar onaylamadan önce gösterilir ve bahis o menüde hâlâ değiştirilebilir. Tur oynanırken soluklaşır, ücretsiz dönüşlerde gizlenir.',
 			],
 			menu: [
 				'Menü',
-				'Konsolun solundaki üç çubuk. {info}, {paytable} ve {settings} ile iki ses kaydırıcısı içeren bir panel açar. Panel açıkken çubuklar X olur: kapatmak için ona yeniden basın, başka bir yere basın ya da Esc tuşuna basın.',
+				'Konsolun solundaki üç çubuk. {info} ve {settings} ile iki ses kaydırıcısı içeren bir panel açar. Panel açıkken çubuklar X olur: kapatmak için ona yeniden basın, başka bir yere basın ya da Esc tuşuna basın.',
 			],
 			info: ['Bilgi', 'Bu oyun kurallarını açar.'],
 			settings: ['Ayarlar', 'Ses kontrollerini açar: ana ses, müzik ve ses efektleri ayrı ayrı ayarlanır.'],
@@ -779,7 +779,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			turbo: [
 				'Turbo',
-				'Konsolun sağ ucundaki alttaki küçük düğme. Basınca turbo açılır (düğme koyulaşır, üzerinde altın bir şimşek olur): dönüşler ve kazanç gösterimleri kısalır. Yeniden basınca kapanır.',
+				'Konsolun sağ ucundaki alttaki küçük düğme. İlk basış: turbo 1 (yanan bir şimşek), dönüşler ve kazanç gösterimleri kısalır. İkinci basış: turbo 2 (iki şimşek), ayrıca kazanan tüm çizgiler aynı anda gösterilir. Bir daha basınca kapanır.',
 			],
 		},
 		skipNote: 'Büyük bir kazanç sayılırken herhangi bir yere dokunmak doğrudan son tutara geçer.',
@@ -799,8 +799,8 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		entry: (v) =>
 			`Scatter’ları beklemek yerine her özellik, yukarıdaki tabloda gösterilen maliyet karşılığında ${v.buyName} düğmesiyle doğrudan satın alınabilir. Her modun RTP’si orada maliyetinin yanında gösterilir; ${v.rtpLow === v.rtpHigh ? `tüm modlarda aynıdır: ${v.rtpLow}` : `tüm modlarda ${v.rtpLow} ile ${v.rtpHigh} arasındadır`}.`,
 		maxTitle: 'Maksimum kazanç',
-		max: (v) =>
-			`Maksimum ödeme, her modda temel bahsin ${v.maxWin} katıyla sınırlıdır. Sınıra ulaşıldığında tur hemen sona erer ve maksimum kazanç verilir.`,
+		max: () =>
+			'Her modun, temel bahsin katı olarak kendi maksimum kazancı vardır; aşağıda belirtilmiştir. Bu kazanca ulaşıldığında tur hemen sona erer ve maksimum kazanç verilir.',
 		foot: 'Arıza durumunda tüm ödemeler ve oyunlar geçersizdir. Kesintisiz bir internet bağlantısı gerekir. Bağlantı kesilirse tamamlanmamış turları bitirmek için oyunu yeniden yükleyin. Beklenen getiri çok sayıda oyun üzerinden hesaplanır. Oyun ekranı herhangi bir fiziksel cihazı temsil etmez ve yalnızca görsel amaçlıdır. Kazançlar, web tarayıcısındaki olaylara göre değil, Uzak Oyun Sunucusu’ndan (Remote Game Server) alınan tutara göre ödenir.',
 		payTableTitle: plate('PAYTABLE'),
 		ptNote: (lines) =>
@@ -821,11 +821,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'Osta bonus',
-				'Palkin vasemmassa päässä oleva pergamenttilaatta, jossa on pullo. Avaa ominaisuusvalikon, josta kumman tahansa kahdesta ilmaiskierrosominaisuudesta voi ostaa suoraan ilmoitetulla panoksen kerrannaisella; hinta näytetään ennen vahvistusta, ja panosta voi yhä muuttaa valikon yläosassa. Laatta himmenee kierroksen ajaksi ja piiloutuu ilmaiskierroksilla.',
+				'Vasemman alakulman laatta, jossa on spraypurkki. Avaa ominaisuusvalikon: kaksi ilmaiskierrosominaisuutta ostetaan kerran ilmoitetulla panoksen kerrannaisella; neljä SPRAY-tilaa pysyvät päällä joka kierroksella, kunnes sammutat ne samasta laatasta. Hinta näytetään ennen vahvistusta, ja panosta voi yhä muuttaa valikossa. Laatta himmenee kierroksen ajaksi ja piiloutuu ilmaiskierroksilla.',
 			],
 			menu: [
 				'Valikko',
-				'Konsolin vasemman reunan kolme palkkia. Avaa paneelin, jossa ovat {info}, {paytable} ja {settings} sekä kaksi äänenvoimakkuuden liukusäädintä. Kun paneeli on auki, palkit näkyvät X:nä: sulje paneeli painamalla sitä uudelleen, painamalla muualle tai painamalla Esc.',
+				'Konsolin vasemman reunan kolme palkkia. Avaa paneelin, jossa ovat {info} ja {settings} sekä kaksi äänenvoimakkuuden liukusäädintä. Kun paneeli on auki, palkit näkyvät X:nä: sulje paneeli painamalla sitä uudelleen, painamalla muualle tai painamalla Esc.',
 			],
 			info: ['Info', 'Avaa nämä pelisäännöt.'],
 			settings: [
@@ -862,7 +862,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			turbo: [
 				'Turbo',
-				'Konsolin oikean reunan alempi pieni painike. Painallus kytkee turbon päälle (painike tummuu ja siihen tulee kultainen salama): lyhyemmät pyöräytykset ja voittoesitykset. Uusi painallus kytkee sen pois.',
+				'Konsolin oikean reunan alempi pieni painike. Ensimmäinen painallus: turbo 1 (yksi hehkuva salama), lyhyemmät pyöräytykset ja voittoesitykset. Toinen painallus: turbo 2 (kaksi salamaa), lisäksi kaikki voittolinjat näytetään yhtä aikaa. Uusi painallus kytkee sen pois.',
 			],
 		},
 		skipNote: 'Kun suurta voittoa lasketaan, napautus mihin tahansa siirtyy suoraan loppusummaan.',
@@ -882,8 +882,8 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		entry: (v) =>
 			`Scattereita odottamatta jokaisen ominaisuuden voi ostaa suoraan ${v.buyName}-painikkeella yllä olevan taulukon hintaan. Taulukossa näkyy myös kunkin tilan RTP hinnan vieressä; ${v.rtpLow === v.rtpHigh ? `kaikissa tiloissa se on ${v.rtpLow}` : `kaikissa tiloissa se on ${v.rtpLow}–${v.rtpHigh}`}.`,
 		maxTitle: 'Maksimivoitto',
-		max: (v) =>
-			`Suurin mahdollinen voitonmaksu on kaikissa tiloissa rajattu ${v.maxWin}-kertaiseen peruspanokseen. Kun raja saavutetaan, kierros päättyy heti ja maksimivoitto maksetaan.`,
+		max: () =>
+			'Jokaisella tilalla on oma maksimivoittonsa peruspanoksen kerrannaisena; se on lueteltu alla. Kun se saavutetaan, kierros päättyy heti ja maksimivoitto maksetaan.',
 		foot: 'Toimintahäiriö mitätöi kaikki voitot ja pelit. Vakaa internetyhteys on välttämätön. Jos yhteys katkeaa, lataa peli uudelleen keskeneräisten kierrosten loppuun viemiseksi. Odotettu palautus lasketaan hyvin suuren pelimäärän perusteella. Pelinäkymä ei kuvaa mitään fyysistä laitetta, ja se on vain havainnollistava. Voitot tilitetään etäpelipalvelimelta (Remote Game Server) saadun summan mukaan, ei selaimessa tapahtuvien asioiden perusteella.',
 		payTableTitle: plate('PAYTABLE'),
 		ptNote: (lines) =>
@@ -904,11 +904,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'Beli bonus',
-				'Ubin perkamen di ujung kiri bilah, bergambar labu kaca. Membuka menu fitur, tempat salah satu dari dua fitur putaran gratis dapat dibeli langsung seharga kelipatan taruhan yang tertera; biayanya ditampilkan sebelum Anda mengonfirmasi, dan taruhan masih bisa diubah di bagian atas menu itu. Ubin ini meredup selama ronde berjalan dan disembunyikan selama putaran gratis.',
+				'Ubin di kiri bawah, bergambar kaleng semprot. Membuka menu fitur: dua fitur putaran gratis dibeli satu kali seharga kelipatan taruhan yang tertera; empat mode SPRAY tetap aktif di setiap putaran sampai Anda mematikannya dengan ubin yang sama. Biayanya ditampilkan sebelum Anda mengonfirmasi, dan taruhan masih bisa diubah di menu itu. Ubin ini meredup selama ronde berjalan dan disembunyikan selama putaran gratis.',
 			],
 			menu: [
 				'Menu',
-				'Tiga garis di kiri konsol. Membuka panel berisi {info}, {paytable}, dan {settings}, serta dua penggeser volume. Selama panel terbuka, garis-garis itu menjadi X: tekan lagi, tekan di tempat lain, atau tekan Esc untuk menutupnya.',
+				'Tiga garis di kiri konsol. Membuka panel berisi {info} dan {settings}, serta dua penggeser volume. Selama panel terbuka, garis-garis itu menjadi X: tekan lagi, tekan di tempat lain, atau tekan Esc untuk menutupnya.',
 			],
 			info: ['Info', 'Membuka aturan permainan ini.'],
 			settings: [
@@ -945,7 +945,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			turbo: [
 				'Turbo',
-				'Tombol kecil bawah di ujung kanan konsol. Tekan untuk menyalakan turbo (tombol menjadi gelap dengan petir emas): putaran dan tampilan kemenangan lebih singkat. Tekan lagi untuk mematikannya.',
+				'Tombol kecil bawah di ujung kanan konsol. Tekanan pertama: turbo 1 (satu petir menyala), putaran dan tampilan kemenangan lebih singkat. Tekanan kedua: turbo 2 (dua petir), semua garis kemenangan juga ditampilkan sekaligus. Tekan lagi untuk mematikannya.',
 			],
 		},
 		skipNote: 'Saat kemenangan besar sedang dihitung, mengetuk di mana saja langsung menampilkan jumlah akhir.',
@@ -965,8 +965,8 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		entry: (v) =>
 			`Daripada menunggu Scatter, setiap fitur dapat dibeli langsung dengan tombol ${v.buyName} seharga biaya di tabel di atas. RTP setiap mode juga tercantum di sana di samping biayanya; ${v.rtpLow === v.rtpHigh ? `di semua mode sebesar ${v.rtpLow}` : `di semua mode berkisar dari ${v.rtpLow} hingga ${v.rtpHigh}`}.`,
 		maxTitle: 'Kemenangan maksimum',
-		max: (v) =>
-			`Pembayaran maksimum dibatasi ${v.maxWin}× taruhan dasar di setiap mode. Setelah batas tercapai, ronde langsung berakhir dan kemenangan maksimum diberikan.`,
+		max: () =>
+			'Setiap mode memiliki kemenangan maksimum sendiri sebagai kelipatan taruhan dasar, tercantum di bawah ini. Setelah tercapai, ronde langsung berakhir dan kemenangan maksimum diberikan.',
 		foot: 'Kerusakan membatalkan semua pembayaran dan permainan. Diperlukan koneksi internet yang stabil. Jika koneksi terputus, muat ulang permainan untuk menyelesaikan ronde yang belum selesai. Pengembalian yang diharapkan dihitung dari banyak permainan. Tampilan permainan tidak mewakili perangkat fisik apa pun dan hanya untuk ilustrasi. Kemenangan diselesaikan berdasarkan jumlah yang diterima dari Remote Game Server, bukan dari kejadian di peramban web.',
 		payTableTitle: plate('PAYTABLE'),
 		ptNote: (lines) =>
@@ -987,11 +987,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'Mua thưởng',
-				'Ô giấy da ở đầu trái thanh điều khiển, có hình bình thủy tinh. Mở menu tính năng, nơi có thể mua ngay một trong hai tính năng vòng quay miễn phí với bội số tiền cược đã ghi; chi phí hiện trước khi bạn xác nhận, và vẫn có thể đổi mức cược ở đầu menu đó. Ô này mờ đi khi đang chơi một ván và ẩn đi trong vòng quay miễn phí.',
+				'Ô ở góc dưới bên trái, có hình bình xịt sơn. Mở menu tính năng: hai tính năng vòng quay miễn phí được mua một lần với bội số tiền cược đã ghi; bốn chế độ SPRAY được giữ bật ở mọi vòng quay cho đến khi bạn tắt bằng chính ô này. Chi phí hiện trước khi bạn xác nhận, và vẫn có thể đổi mức cược trong menu đó. Ô này mờ đi khi đang chơi một ván và ẩn đi trong vòng quay miễn phí.',
 			],
 			menu: [
 				'Menu',
-				'Ba vạch ở bên trái bảng điều khiển. Mở một bảng gồm {info}, {paytable} và {settings}, cùng hai thanh trượt âm lượng. Khi bảng đang mở, ba vạch thành dấu X: nhấn lại, nhấn vào chỗ khác hoặc nhấn Esc để đóng.',
+				'Ba vạch ở bên trái bảng điều khiển. Mở một bảng gồm {info} và {settings}, cùng hai thanh trượt âm lượng. Khi bảng đang mở, ba vạch thành dấu X: nhấn lại, nhấn vào chỗ khác hoặc nhấn Esc để đóng.',
 			],
 			info: ['Thông tin', 'Mở luật chơi này.'],
 			settings: [
@@ -1028,7 +1028,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			turbo: [
 				'Turbo',
-				'Nút nhỏ phía dưới ở đầu phải bảng điều khiển. Nhấn để bật turbo (nút chuyển tối với tia chớp vàng): vòng quay và phần trình diễn thắng ngắn hơn. Nhấn lần nữa để tắt.',
+				'Nút nhỏ phía dưới ở đầu phải bảng điều khiển. Nhấn lần đầu: turbo 1 (một tia chớp sáng), vòng quay và phần trình diễn thắng ngắn hơn. Nhấn lần hai: turbo 2 (hai tia chớp), mọi đường thắng còn được hiện cùng lúc. Nhấn lần nữa để tắt.',
 			],
 		},
 		skipNote: 'Khi một khoản thắng lớn đang được đếm, chạm vào bất kỳ đâu sẽ chuyển ngay đến số tiền cuối cùng.',
@@ -1048,8 +1048,8 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		entry: (v) =>
 			`Thay vì chờ Scatter, mỗi tính năng có thể được mua trực tiếp bằng nút ${v.buyName} với chi phí ghi trong bảng phía trên. RTP của từng chế độ cũng có ở đó, cạnh chi phí; ${v.rtpLow === v.rtpHigh ? `trên mọi chế độ, RTP đều là ${v.rtpLow}` : `trên mọi chế độ, RTP nằm trong khoảng ${v.rtpLow} đến ${v.rtpHigh}`}.`,
 		maxTitle: 'Thắng tối đa',
-		max: (v) =>
-			`Khoản trả tối đa được giới hạn ở ${v.maxWin}× mức cược cơ bản trong mọi chế độ. Khi chạm mức trần, lượt chơi kết thúc ngay và khoản thắng tối đa được trao.`,
+		max: () =>
+			'Mỗi chế độ có mức thắng tối đa riêng, tính theo bội số mức cược cơ bản, ghi bên dưới. Khi đạt mức đó, lượt chơi kết thúc ngay và khoản thắng tối đa được trao.',
 		foot: 'Lỗi trục trặc làm vô hiệu mọi khoản trả và lượt chơi. Cần có kết nối internet ổn định. Nếu mất kết nối, hãy tải lại trò chơi để hoàn tất các lượt chưa xong. Mức hoàn trả kỳ vọng được tính trên rất nhiều lượt chơi. Hình ảnh trò chơi không đại diện cho bất kỳ thiết bị vật lý nào và chỉ mang tính minh họa. Tiền thắng được thanh toán theo số tiền nhận từ máy chủ trò chơi từ xa (Remote Game Server), không theo các sự kiện trong trình duyệt.',
 		payTableTitle: plate('PAYTABLE'),
 		ptNote: (lines) =>
@@ -1070,11 +1070,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'ボーナス購入',
-				'バーの左端にある、フラスコの描かれた羊皮紙のタイル。フィーチャーメニューを開き、2種類のフリースピン機能のどちらでも、表示されたベット倍率で直接購入できます。確定前に費用が表示され、メニュー上部でベット額を変更することもできます。ラウンド中は薄く表示され、フリースピン中は非表示になります。',
+				'左下にある、スプレー缶の描かれたタイル。フィーチャーメニューを開きます。2種類のフリースピン機能は、表示されたベット倍率で1回ごとに購入します。4種類のSPRAYモードは、同じタイルでオフにするまで毎スピン有効です。確定前に費用が表示され、メニュー内でベット額を変更することもできます。ラウンド中は薄く表示され、フリースピン中は非表示になります。',
 			],
 			menu: [
 				'メニュー',
-				'コンソール左側の3本線。{info}、{paytable}、{settings}と2つの音量スライダーがあるパネルを開きます。パネルが開いている間は3本線が×になります。もう一度押すか、ほかの場所を押すか、Escキーで閉じます。',
+				'コンソール左側の3本線。{info}、{settings}と2つの音量スライダーがあるパネルを開きます。パネルが開いている間は3本線が×になります。もう一度押すか、ほかの場所を押すか、Escキーで閉じます。',
 			],
 			info: ['情報', 'このゲームルールを開きます。'],
 			settings: ['設定', '音量設定を開きます。全体音量、音楽、効果音をそれぞれ個別に調整できます。'],
@@ -1105,7 +1105,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			turbo: [
 				'ターボ',
-				'コンソール右端の下の小さなボタン。押すとターボがオンになり（ボタンが暗くなり金色の稲妻になります）、スピンと獲得演出が短くなります。もう一度押すとオフになります。',
+				'コンソール右端の下の小さなボタン。1回押すとターボ1（光る稲妻1つ）になり、スピンと獲得演出が短くなります。2回目でターボ2（稲妻2つ）になり、さらにすべての当選ラインが同時に表示されます。もう一度押すとオフになります。',
 			],
 		},
 		skipNote: 'ビッグウィンのカウント中は、どこかをタップすると最終金額までスキップします。',
@@ -1125,8 +1125,8 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		entry: (v) =>
 			`スキャッターを待たずに、各フィーチャーは「${v.buyName}」ボタンから上の表に記載の費用で直接購入できます。各モードのRTPも費用と並べて表に記載しており、${v.rtpLow === v.rtpHigh ? `全モード共通で${v.rtpLow}です` : `全モードで${v.rtpLow}～${v.rtpHigh}です`}。`,
 		maxTitle: '最大配当',
-		max: (v) =>
-			`最大配当はすべてのモードでベースベットの${v.maxWin}倍が上限です。上限に達するとラウンドは直ちに終了し、最大配当が支払われます。`,
+		max: () =>
+			'最大配当はモードごとに決まっており、ベースベットに対する倍率で下に記載しています。最大配当に達するとラウンドは直ちに終了し、最大配当が支払われます。',
 		foot: '誤作動が発生した場合、すべての配当とプレイは無効となります。安定したインターネット接続が必要です。接続が切れた場合は、ゲームを再読み込みして未完了のラウンドを完了してください。期待還元率は多数のプレイを通じて算出されます。ゲーム画面は実在の機器を表すものではなく、説明のためのイメージです。配当はウェブブラウザ上の出来事ではなく、リモートゲームサーバー（Remote Game Server）から受信した金額に基づいて確定します。',
 		payTableTitle: plate('PAYTABLE'),
 		ptNote: (lines) =>
@@ -1147,11 +1147,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'보너스 구매',
-				'바 왼쪽 끝에 있는 플라스크가 그려진 양피지 타일. 기능 메뉴를 열며, 두 가지 무료 스핀 기능 중 하나를 표시된 베팅 배수로 바로 구매할 수 있습니다. 확인 전에 비용이 표시되며, 메뉴 상단에서 베팅액을 바꿀 수도 있습니다. 라운드 진행 중에는 흐리게, 무료 스핀 중에는 숨겨집니다.',
+				'왼쪽 아래에 있는 스프레이 캔이 그려진 타일. 기능 메뉴를 엽니다. 두 가지 무료 스핀 기능은 표시된 베팅 배수로 한 번씩 구매하며, 네 가지 SPRAY 모드는 같은 타일로 끌 때까지 매 스핀 계속 적용됩니다. 확인 전에 비용이 표시되며, 메뉴에서 베팅액을 바꿀 수도 있습니다. 라운드 진행 중에는 흐리게, 무료 스핀 중에는 숨겨집니다.',
 			],
 			menu: [
 				'메뉴',
-				'콘솔 왼쪽의 세 줄. {info}, {paytable}, {settings}와 볼륨 슬라이더 두 개가 있는 패널을 엽니다. 패널이 열려 있는 동안 세 줄은 X로 바뀝니다. 다시 누르거나, 다른 곳을 누르거나, Esc를 눌러 닫습니다.',
+				'콘솔 왼쪽의 세 줄. {info}, {settings}와 볼륨 슬라이더 두 개가 있는 패널을 엽니다. 패널이 열려 있는 동안 세 줄은 X로 바뀝니다. 다시 누르거나, 다른 곳을 누르거나, Esc를 눌러 닫습니다.',
 			],
 			info: ['정보', '이 게임 규칙을 엽니다.'],
 			settings: ['설정', '볼륨 조절을 엽니다. 전체 볼륨, 음악, 효과음을 각각 따로 설정합니다.'],
@@ -1182,7 +1182,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			turbo: [
 				'터보',
-				'콘솔 오른쪽 끝의 아래쪽 작은 버튼. 누르면 터보가 켜집니다(버튼이 어두워지고 금색 번개가 표시됨): 스핀과 당첨 연출이 짧아집니다. 다시 누르면 꺼집니다.',
+				'콘솔 오른쪽 끝의 아래쪽 작은 버튼. 한 번 누르면 터보 1(빛나는 번개 하나): 스핀과 당첨 연출이 짧아집니다. 두 번째 누르면 터보 2(번개 두 개): 모든 당첨 라인도 동시에 표시됩니다. 다시 누르면 꺼집니다.',
 			],
 		},
 		skipNote: '빅 윈 금액이 올라가는 동안 아무 곳이나 탭하면 최종 금액으로 바로 넘어갑니다.',
@@ -1202,8 +1202,8 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		entry: (v) =>
 			`스캐터를 기다리는 대신 ${v.buyName} 버튼으로 위 표에 나온 비용에 각 기능을 바로 구매할 수 있습니다. 각 모드의 RTP도 비용 옆에 표시되며, ${v.rtpLow === v.rtpHigh ? `모든 모드에서 ${v.rtpLow}입니다` : `모든 모드에서 ${v.rtpLow}~${v.rtpHigh}입니다`}.`,
 		maxTitle: '최대 당첨',
-		max: (v) =>
-			`최대 지급액은 모든 모드에서 기본 베팅의 ${v.maxWin}배로 제한됩니다. 상한에 도달하면 라운드가 즉시 종료되고 최대 당첨이 지급됩니다.`,
+		max: () =>
+			'모드마다 최대 당첨이 다르며, 기본 베팅의 배수로 아래에 표시되어 있습니다. 최대 당첨에 도달하면 라운드가 즉시 종료되고 최대 당첨이 지급됩니다.',
 		foot: '오작동 시 모든 지급과 플레이는 무효가 됩니다. 안정적인 인터넷 연결이 필요합니다. 연결이 끊기면 게임을 다시 불러와 완료되지 않은 라운드를 마치세요. 기대 환수율은 매우 많은 플레이를 기준으로 계산됩니다. 게임 화면은 실제 기기를 나타내지 않으며 설명을 위한 것입니다. 당첨금은 웹 브라우저 내 이벤트가 아니라 원격 게임 서버(Remote Game Server)에서 받은 금액에 따라 정산됩니다.',
 		payTableTitle: plate('PAYTABLE'),
 		ptNote: (lines) =>
@@ -1224,11 +1224,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'購買獎勵',
-				'左下角畫著噴漆罐的金色方塊。開啟特色功能選單，兩種免費遊戲功能都可按標示的押注倍數直接購買；確認前會先顯示費用，選單上方也還能調整押注。一手進行中會變淡，免費遊戲期間隱藏。',
+				'左下角畫著噴漆罐的方塊。開啟特色功能選單：兩種免費遊戲功能按標示的押注倍數單次購買；四種 SPRAY 模式開啟後每局都有效，直到用同一個方塊關閉為止。確認前會先顯示費用，選單內也還能調整押注。一手進行中會變淡，免費遊戲期間隱藏。',
 			],
 			menu: [
 				'選單',
-				'主控台左側的三條橫線。開啟一個面板，內有{info}、{paytable}、{settings}與兩個音量滑桿。面板開著時三條線會變成 X：再按一次、按其他地方或按 Esc 即可關閉。',
+				'主控台左側的三條橫線。開啟一個面板，內有{info}、{settings}與兩個音量滑桿。面板開著時三條線會變成 X：再按一次、按其他地方或按 Esc 即可關閉。',
 			],
 			info: ['資訊', '開啟本遊戲規則。'],
 			settings: ['設定', '開啟音量控制：主音量、音樂與音效可分別調整。'],
@@ -1259,7 +1259,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			turbo: [
 				'加速',
-				'主控台右端下方的小圓鈕。按一下開啟加速（按鈕變深色並顯示金色閃電）：旋轉與贏分演出變短。再按一次關閉。',
+				'主控台右端下方的小圓鈕。按第一下為加速 1（一道亮起的閃電）：旋轉與贏分演出變短。按第二下為加速 2（兩道閃電）：所有得獎線再改為同時顯示。再按一次關閉。',
 			],
 		},
 		skipNote: '大獎贏分跳數時，點畫面任一處即可直接顯示最終金額。',
@@ -1277,7 +1277,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		entry: (v) =>
 			`不必等待分散符號，每個特色功能都可用「${v.buyName}」按鈕，以上表所列費用直接購買。各模式的 RTP 也列在表中費用旁；${v.rtpLow === v.rtpHigh ? `所有模式皆為 ${v.rtpLow}` : `所有模式介於 ${v.rtpLow} 至 ${v.rtpHigh}`}。`,
 		maxTitle: '最高贏分',
-		max: (v) => `各模式的最高派彩上限皆為基本押注的 ${v.maxWin} 倍。達到上限時該手立即結束，並支付最高贏分。`,
+		max: () => '各模式有各自的最高贏分，以基本押注的倍數計，列於下方。達到最高贏分時該手立即結束，並支付最高贏分。',
 		foot: '如遇故障，所有派彩與遊戲一律無效。需要穩定的網路連線。如連線中斷，請重新載入遊戲以完成未結束的回合。預期回報是以大量遊戲次數計算。遊戲畫面不代表任何實體設備，僅供示意。贏分以遠端遊戲伺服器（Remote Game Server）傳回的金額結算，而非依網頁瀏覽器中的事件。',
 		payTableTitle: plate('PAYTABLE'),
 		ptNote: (lines) => `賠付以基本押注的倍數表示。連線贏分在 ${lines} 條固定賠付線上由左至右計算。`,
@@ -1298,11 +1298,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'شراء المكافأة',
-				'البلاطة الرَّقّية في الطرف الأيسر من الشريط، وعليها دورق. تفتح قائمة الميزات، حيث يمكن شراء أيٍّ من ميزتَي الدورات المجانية مباشرة بالمضاعف المحدد من رهانك؛ تظهر التكلفة قبل التأكيد، ويمكن تغيير الرهان من أعلى تلك القائمة. تَبهت أثناء الجولة وتُخفى أثناء الدورات المجانية.',
+				'البلاطة في أسفل اليسار وعليها علبة رش. تفتح قائمة الميزات: تُشترى ميزتا الدورات المجانية مرة واحدة بالمضاعف المحدد من رهانك؛ أما أوضاع SPRAY الأربعة فتبقى مفعّلة في كل دورة حتى توقفها بالبلاطة نفسها. تظهر التكلفة قبل التأكيد، ويمكن تغيير الرهان من تلك القائمة. تَبهت أثناء الجولة وتُخفى أثناء الدورات المجانية.',
 			],
 			menu: [
 				'القائمة',
-				'الخطوط الثلاثة في يسار لوحة التحكم. تفتح لوحة فيها {info} و{paytable} و{settings} ومنزلقان للصوت. أثناء فتح اللوحة تتحول الخطوط إلى X: اضغط عليها مجددًا أو اضغط في أي مكان آخر أو اضغط Esc لإغلاقها.',
+				'الخطوط الثلاثة في يسار لوحة التحكم. تفتح لوحة فيها {info} و{settings} ومنزلقان للصوت. أثناء فتح اللوحة تتحول الخطوط إلى X: اضغط عليها مجددًا أو اضغط في أي مكان آخر أو اضغط Esc لإغلاقها.',
 			],
 			info: ['معلومات', 'تفتح قواعد اللعبة هذه.'],
 			settings: ['الإعدادات', 'تفتح التحكم في مستوى الصوت: الصوت العام والموسيقى والمؤثرات الصوتية، كلٌّ على حدة.'],
@@ -1333,7 +1333,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			turbo: [
 				'تيربو',
-				'الزر الصغير السفلي في الطرف الأيمن للوحة التحكم. اضغطه لتشغيل التيربو (يصبح الزر داكنًا وعليه برق ذهبي): دورات وعروض أرباح أقصر. اضغطه مجددًا لإيقافه.',
+				'الزر الصغير السفلي في الطرف الأيمن للوحة التحكم. الضغطة الأولى: تيربو 1 (برق واحد مضيء)، دورات وعروض أرباح أقصر. الضغطة الثانية: تيربو 2 (برقان)، وتظهر كل الخطوط الفائزة معًا أيضًا. اضغطه مجددًا لإيقافه.',
 			],
 		},
 		skipNote: 'أثناء احتساب ربح كبير، يؤدي الضغط في أي مكان إلى الانتقال مباشرة إلى المبلغ النهائي.',
@@ -1353,8 +1353,8 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		entry: (v) =>
 			`بدلًا من انتظار رموز Scatter، يمكن شراء كل ميزة مباشرة بزر «${v.buyName}» مقابل التكلفة الموضحة في الجدول أعلاه. تظهر هناك أيضًا نسبة العائد لكل وضع بجانب تكلفته؛ ${v.rtpLow === v.rtpHigh ? `وهي ${v.rtpLow} في جميع الأوضاع` : `وتتراوح في جميع الأوضاع بين ${v.rtpLow} و${v.rtpHigh}`}.`,
 		maxTitle: 'أقصى ربح',
-		max: (v) =>
-			`الحد الأقصى للدفع هو ${v.maxWin} ضعف الرهان الأساسي في كل الأوضاع. عند بلوغ الحد تنتهي الجولة فورًا ويُمنح أقصى ربح.`,
+		max: () =>
+			'لكل وضع حد أقصى خاص للربح كمضاعف للرهان الأساسي، وهو مذكور أدناه. عند بلوغه تنتهي الجولة فورًا ويُمنح أقصى ربح.',
 		foot: 'أي عطل يُلغي جميع المدفوعات وجولات اللعب. يلزم اتصال مستقر بالإنترنت. في حال انقطاع الاتصال، أعد تحميل اللعبة لإكمال أي جولات غير مكتملة. يُحسب العائد المتوقع على عدد كبير جدًا من الجولات. لا تمثل شاشة اللعبة أي جهاز فعلي وهي لأغراض التوضيح فقط. تُسوّى الأرباح وفق المبلغ المستلم من خادم اللعب البعيد (Remote Game Server) وليس وفق ما يحدث داخل متصفح الويب.',
 		payTableTitle: plate('PAYTABLE'),
 		ptNote: (lines) =>
@@ -1375,11 +1375,11 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		controls: {
 			buy: [
 				'बोनस खरीदें',
-				'बार के बाएँ सिरे पर फ्लास्क वाली चर्मपत्र टाइल। फ़ीचर मेनू खोलती है, जहाँ दोनों फ्री स्पिन फ़ीचर में से कोई भी आपके दांव के बताए गए गुणक पर सीधे खरीदा जा सकता है; पुष्टि से पहले कीमत दिखती है, और उस मेनू के ऊपर से दांव अब भी बदला जा सकता है। राउंड चलते समय यह धुंधली रहती है और फ्री स्पिन के दौरान छिपी रहती है।',
+				'नीचे बाईं ओर स्प्रे कैन वाली टाइल। फ़ीचर मेनू खोलती है: दोनों फ्री स्पिन फ़ीचर आपके दांव के बताए गए गुणक पर एक बार के लिए खरीदे जाते हैं; चारों SPRAY मोड हर स्पिन में चालू रहते हैं, जब तक आप उन्हें इसी टाइल से बंद न करें। पुष्टि से पहले कीमत दिखती है, और उस मेनू में दांव अब भी बदला जा सकता है। राउंड चलते समय यह धुंधली रहती है और फ्री स्पिन के दौरान छिपी रहती है।',
 			],
 			menu: [
 				'मेनू',
-				'कंसोल के बाईं ओर की तीन लकीरें। {info}, {paytable} और {settings} तथा दो वॉल्यूम स्लाइडर वाला पैनल खोलती हैं। पैनल खुला रहने पर लकीरें X बन जाती हैं: बंद करने के लिए उसे फिर दबाएँ, कहीं और दबाएँ या Esc दबाएँ।',
+				'कंसोल के बाईं ओर की तीन लकीरें। {info} और {settings} तथा दो वॉल्यूम स्लाइडर वाला पैनल खोलती हैं। पैनल खुला रहने पर लकीरें X बन जाती हैं: बंद करने के लिए उसे फिर दबाएँ, कहीं और दबाएँ या Esc दबाएँ।',
 			],
 			info: ['जानकारी', 'ये खेल नियम खोलता है।'],
 			settings: ['सेटिंग्स', 'वॉल्यूम नियंत्रण खोलता है: मुख्य वॉल्यूम, संगीत और ध्वनि प्रभाव, हर एक अलग से।'],
@@ -1410,7 +1410,7 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 			],
 			turbo: [
 				'टर्बो',
-				'कंसोल के दाएँ सिरे पर नीचे वाला छोटा बटन। दबाने पर टर्बो चालू होता है (बटन गहरा हो जाता है और उस पर सुनहरी बिजली दिखती है): स्पिन और जीत की प्रस्तुति छोटी होती है। फिर दबाने पर बंद होता है।',
+				'कंसोल के दाएँ सिरे पर नीचे वाला छोटा बटन। पहली बार दबाने पर टर्बो 1 (एक चमकती बिजली): स्पिन और जीत की प्रस्तुति छोटी होती है। दूसरी बार दबाने पर टर्बो 2 (दो बिजलियाँ): सभी जीतने वाली लाइनें भी एक साथ दिखती हैं। फिर दबाने पर बंद होता है।',
 			],
 		},
 		skipNote: 'जब बड़ी जीत गिनी जा रही हो, कहीं भी टैप करने से सीधे अंतिम राशि दिखती है।',
@@ -1430,8 +1430,8 @@ const TEXT: Record<Exclude<RulesLang, 'en'>, () => CommonText> = {
 		entry: (v) =>
 			`स्कैटर का इंतज़ार करने के बजाय, हर फ़ीचर को ${v.buyName} बटन से ऊपर की तालिका में दी गई लागत पर सीधे खरीदा जा सकता है। हर मोड का RTP भी वहीं उसकी लागत के साथ दिया गया है; ${v.rtpLow === v.rtpHigh ? `सभी मोड में यह ${v.rtpLow} है` : `सभी मोड में यह ${v.rtpLow} से ${v.rtpHigh} तक है`}।`,
 		maxTitle: 'अधिकतम जीत',
-		max: (v) =>
-			`अधिकतम भुगतान हर मोड में बेस दांव के ${v.maxWin}× तक सीमित है। सीमा पहुँचते ही राउंड तुरंत समाप्त हो जाता है और अधिकतम जीत दी जाती है।`,
+		max: () =>
+			'हर मोड की अपनी अधिकतम जीत है, जो बेस दांव के गुणक में नीचे दी गई है। उस तक पहुँचते ही राउंड तुरंत समाप्त हो जाता है और अधिकतम जीत दी जाती है।',
 		foot: 'खराबी होने पर सभी भुगतान और खेल रद्द हो जाते हैं। स्थिर इंटरनेट कनेक्शन आवश्यक है। कनेक्शन टूटने पर अधूरे राउंड पूरे करने के लिए खेल को फिर से लोड करें। अपेक्षित रिटर्न बहुत सारे खेलों के आधार पर गणना किया जाता है। खेल का प्रदर्शन किसी भौतिक उपकरण का प्रतिनिधित्व नहीं करता और केवल उदाहरण के लिए है। जीत का निपटान वेब ब्राउज़र की घटनाओं से नहीं, बल्कि रिमोट गेम सर्वर (Remote Game Server) से प्राप्त राशि के अनुसार होता है।',
 		payTableTitle: plate('PAYTABLE'),
 		ptNote: (lines) =>

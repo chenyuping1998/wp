@@ -31,7 +31,7 @@ APP = os.path.abspath(os.path.join(HERE, '../..'))
 OUT = os.path.join(APP, 'static/assets/sprites/castDrawn')
 JSON_OUT = os.path.join(APP, 'src/game/castDrawnData.json')
 REST = 'D:/stake-tmp/swing-cast/rest/out'
-TMP = 'D:/stake-tmp/swingframes/cast'
+TMP = 'D:/AI-work/temp/swing/cast_work'
 CAND = sys.argv[1] if len(sys.argv) > 1 else 'a'
 PX = 0.8                      # atlas px per rig unit (the figure shows at ~0.5-0.6 of rig size)
 COLS = 5
@@ -63,9 +63,21 @@ def sheet_drawings(path, n=4):
         c = int(w * i / n); r = int(w * 0.09)
         cuts.append(c - r + int(np.argmin(cover[c - r:c + r])))
     cuts.append(w)
+    # a piece belongs whole to the drawing that holds its middle: a straight cut took the fingertips off cheer 4
+    piece, k = ndi.label(vis)
+    size = ndi.sum(vis, piece, range(1, k + 1)) if k else []
+    mid = [c[1] for c in ndi.center_of_mass(vis, piece, range(1, k + 1))] if k else []
+    span = ndi.find_objects(piece)
+    owner = np.zeros((h, w), int) - 1
+    for i in range(n): owner[:, cuts[i]:cuts[i + 1]] = i
+    for j in range(k):
+        if span[j][1].stop - span[j][1].start < 1.25 * w / n:
+            owner[piece == j + 1] = int(np.searchsorted(cuts, mid[j], 'right')) - 1
     out = []
+    PADX = int(w * 0.06)
     for i in range(n):
-        part = a[:, cuts[i]:cuts[i + 1]].copy(); mm = part[..., 3] > 20
+        lo, hi = max(0, cuts[i] - PADX), min(w, cuts[i + 1] + PADX)
+        part = a[:, lo:hi].copy(); part[owner[:, lo:hi] != i] = 0; mm = part[..., 3] > 20
         lab, k = ndi.label(mm)
         if k > 1:
             # the hat may be in the air: keep every sizeable piece
@@ -79,7 +91,7 @@ def sheet_drawings(path, n=4):
         bx0, by0, bx1, by1 = bbox(body)
         fm = body.copy(); fm[: by1 - int((by1 - by0) * 0.08)] = False
         fxs = np.where(fm.any(0))[0]
-        out.append({'img': part, 'box': (x0, y0, x1, y1), 'cut': cuts[i], 'cell_c': (i + 0.5) * w / n - cuts[i],
+        out.append({'img': part, 'box': (x0, y0, x1, y1), 'cut': lo, 'cell_c': (i + 0.5) * w / n - lo,
                     'feet_x': (fxs.min() + fxs.max() + 1) / 2, 'feet_y': by1, 'body_h': by1 - by0})
     return out
 

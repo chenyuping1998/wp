@@ -1,19 +1,18 @@
 /**
- * Hero Squad 12-12: the playing BGM's beat grid, so the win presentation lands on the music (音效對拍).
+ * The playing music's beat grid, so hits, collects and wins land on the music.
  *
- * Sound.svelte registers the <audio> element it plays and which track it is; the tracks are written by
- * design/build_hero_squad_audio.py at fixed tempos, bar 1 at t = 0, looping whole bars, so the beat is
- * currentTime / beat. The key table gives the pitches the scoring hits step through: G major pentatonic is also
- * E minor pentatonic (base camp G major, crystal cave E minor); the dragon lair is C minor.
+ * Sound.svelte registers the <audio> element it plays; the tracks are written by design/build_pixel_heist_audio.py at
+ * fixed tempos, bar 1 at t = 0, looping whole bars, so the beat is currentTime / beat. Pitched cues are rooted on F and
+ * step through the playing key's minor pentatonic: F minor in the bank and HOLD & SPIN, A flat minor in the richer two.
  */
 export type MusicTrack = 'base' | 'freespin' | 'super';
 
-const BPM: Record<MusicTrack, number> = { base: 120, freespin: 132, super: 144 };
-/** semitones above G for the scoring hits' steps (line_hit_* is rendered on G) */
+const BPM: Record<MusicTrack, number> = { base: 104, freespin: 116, super: 120 };
+/** semitones above F */
 const STEPS: Record<MusicTrack, readonly number[]> = {
-	base: [0, 2, 4, 7, 9, 12, 14],
-	freespin: [0, 2, 4, 7, 9, 12, 14],
-	super: [0, 3, 5, 8, 10, 12, 15],
+	base: [0, 3, 5, 7, 10, 12, 15],
+	freespin: [0, 3, 5, 7, 10, 12, 15],
+	super: [-2, 1, 3, 6, 8, 10, 13],
 };
 
 let audio: HTMLAudioElement | null = null;
@@ -43,7 +42,14 @@ export const musicClock = {
 		// already on the grid (within 12 ms): go now
 		return left > step - 0.012 ? 0 : left;
 	},
-	/** playback rate that puts a G-rooted sample on the `i`-th scale step of the playing track's key */
+	/** Signed correction for a future contact. Quantize the image and sound together. */
+	snapMs(aheadMs: number, division: number) {
+		if (!audio || audio.paused || !Number.isFinite(audio.currentTime)) return 0;
+		const step = this.beat() * 1000 / division;
+		const at = audio.currentTime * 1000 + aheadMs;
+		return Math.round(at/step)*step-at;
+	},
+	/** playback rate that puts an F-rooted sample on the `i`-th scale step of the playing track's key */
 	stepRate(i: number) {
 		const steps = STEPS[track];
 		const semis = steps[Math.min(Math.max(0, i), steps.length - 1)];

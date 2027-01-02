@@ -185,8 +185,6 @@
 		justify-content: center;
 		padding: 1rem;
 		background: rgba(6, 5, 4, 0.86);
-		backdrop-filter: blur(8px);
-		-webkit-backdrop-filter: blur(8px);
 		overflow-y: auto;
 	}
 

@@ -22,35 +22,31 @@
 
 	const context = getContext();
 
-	// brass plaque left of the board (fs_counter_panel.png, 824×622)
+	// Keep the larger plaque clear of the reels across the side rail and portrait header.
 	const PANEL_RATIO = 824 / 622;
-	const panelWidth = $derived(SYMBOL_SIZE * 2.1);
-	const panelSizes = $derived({ width: panelWidth, height: panelWidth / PANEL_RATIO });
-	const isPortrait = $derived(context.stateLayoutDerived.layoutType() === 'portrait');
-	const position = $derived(
-		isPortrait
-			? {
-					// portrait: centered above the board (no room at the side)
-					x: context.stateGameDerived.boardLayout().x - panelSizes.width * 0.5,
-					y:
-						context.stateGameDerived.boardLayout().y -
-						context.stateGameDerived.boardLayout().height * 0.5 -
-						panelSizes.height * 1.28 -
-						SYMBOL_SIZE * 0.3,
-				}
-			: {
-					x:
-						context.stateGameDerived.boardLayout().x -
-						context.stateGameDerived.boardLayout().width * 0.5 -
-						panelSizes.width -
-						SYMBOL_SIZE * 0.6,
-					// Pinned near the top of the screen rather than to the board's top
-					// edge. With the side-rail UI the Buy Bonus button is centred in
-					// the left rail, and the board now fills 94% of the height — the
-					// old board-relative position put this plaque straight through it.
-					y: context.stateLayoutDerived.mainLayout().height * 0.05,
-				},
-	);
+	const PANEL_MARGIN = 16;
+	const layoutType = $derived(context.stateLayoutDerived.layoutType());
+	const panel = $derived.by(() => {
+		const board = context.stateGameDerived.boardLayout();
+		const isPortrait = layoutType === 'portrait';
+		const isTablet = layoutType === 'tablet';
+		// The decorative frame is 1.28 times the reel area in BoardFrame.
+		const frameTop = board.y - board.height * board.scale * 0.64;
+		// In the square layout use the top-left corner above and beside the reels.
+		const railWidth = board.x - board.width * board.scale * (isTablet ? 0.5 : 0.64);
+		const width = isPortrait
+			? Math.min(SYMBOL_SIZE * 3, (frameTop - PANEL_MARGIN * 2) * PANEL_RATIO)
+			: Math.min(SYMBOL_SIZE * 2.65, railWidth - PANEL_MARGIN * 2);
+		const height = width / PANEL_RATIO;
+		return {
+			width,
+			height,
+			x: isPortrait ? board.x - width / 2 : (railWidth - width) / 2,
+			y: isPortrait ? frameTop - height - PANEL_MARGIN
+				: isTablet ? PANEL_MARGIN : context.stateLayoutDerived.mainLayout().height * 0.05,
+		};
+	});
+	const panelSizes = $derived({ width: panel.width, height: panel.height });
 
 	let show = $state(false);
 	// `current` = spins USED + 1 (set by the updateFreeSpin handler); `total` = window size
@@ -135,7 +131,7 @@
 </script>
 
 <MainContainer>
-	<FadeContainer {show} {...position}>
+	<FadeContainer {show} x={panel.x} y={panel.y}>
 		<!-- drawn through its mesh (game/meshWin/fsCounter.ts), same box -->
 		<PropMesh spec={COUNTER} env={counterEnv} {...panelSizes} />
 
@@ -143,11 +139,11 @@
 
 		<GoldText
 			x={panelSizes.width * 0.5}
-			y={panelSizes.height * .446}
+			y={panelSizes.height * .428}
 			text={title}
-			fontSize={panelSizes.height * .12}
-			maxWidth={panelSizes.width * .59}
-			maxHeight={panelSizes.height * .088}
+			fontSize={panelSizes.height * .14}
+			maxWidth={panelSizes.width * .66}
+			maxHeight={panelSizes.height * .11}
 			fill={0xffe9bf}
 		/>
 
@@ -168,11 +164,11 @@
 			<!-- free game: current spin of total -->
 			<GoldText
 				x={panelSizes.width * 0.5}
-				y={panelSizes.height * .549}
+				y={panelSizes.height * .572}
 				text={`${Math.min(current, total)} / ${total}`}
-				fontSize={panelSizes.height * .17}
-				maxWidth={panelSizes.width * .60}
-				maxHeight={panelSizes.height * .106}
+				fontSize={panelSizes.height * .22}
+				maxWidth={panelSizes.width * .68}
+				maxHeight={panelSizes.height * .15}
 				fill={[0xfff6e0, 0xffc45a, 0xc07a14]}
 				stroke={0x2a2016}
 			/>

@@ -1,0 +1,8 @@
+IMAGE EDIT, keep the image size. The image is three equal panels side by side. The left and right panels are the two key frames of one pixel-art animation; do not change a single pixel of them. Draw ONLY the empty middle panel: the in-between pose exactly halfway from the first key to the last key.
+
+First key: deep crouch, fists on the ground.
+Last key: rises straight up, legs together, both fists pointing down, wings straight down.
+
+Object: the giant combined robot: a red rhino chest and two huge ivory fists, a small teal falcon head with an amber beak, two wing panels behind the shoulders, a round amber shell on the back, heavy amber feet, a short ivory horn on the chest and a big round glass window.
+
+Same design, same scale, same pixel grid as the keys (every art pixel is a 3x3 block of image pixels), the same colours only, the same dark outline. An in-between sits between its two neighbouring keys, never beyond either of them. Every part and prop that is in both keys is also in the in-between, exactly once. Feet on the same ground line as the keys unless the keys leave the ground. Let the two wing panels trail a little behind the body. Hands stay empty and the chest window stays plain glass. No motion lines, no blur, no glow, no sparkles, no effects, no text. The background stays flat pure magenta #ff00ff.

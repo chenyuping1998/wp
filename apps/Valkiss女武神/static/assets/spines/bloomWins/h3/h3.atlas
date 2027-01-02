@@ -1,0 +1,12 @@
+h3.png
+size:1024,328
+filter:Linear,Linear
+pma:false
+base
+bounds:2,2,374,324
+cord
+bounds:380,2,319,213
+glow
+bounds:703,2,128,128
+call
+bounds:835,2,106,111

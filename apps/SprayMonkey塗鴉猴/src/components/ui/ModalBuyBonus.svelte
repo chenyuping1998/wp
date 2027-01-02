@@ -11,7 +11,7 @@
 	import { popupGhost } from './popupGhost';
 	import BetStepper from './BetStepper.svelte';
 	import { gameRulesText } from '../../game/rulesText';
-	import { rulesLang } from '../../game/rulesCommon';
+	import { commonText, numberIn, rulesLang } from '../../game/rulesCommon';
 	import { stateUrlDerived } from 'state-shared';
 	import { getSocialTerms } from '../../game/socialTerms';
 	import { gameText, gameTextEn } from '../../game/i18nText';
@@ -48,9 +48,12 @@
 	/** Per-tier art, keyed by the maths mode so it cannot drift from betModeMeta. */
 	const G = $derived(gameRulesText(rulesLang(), T, stateUrlDerived.social()));
 	const TIER_ART = $derived<Record<string, { backdrop: string; crop: string; accent: string; glow: string; lights: number; givesLabel: string; scatters: number; rank: number }>>({
-		BONUS: { backdrop: src('waSceneFgBase'), crop: '50% 0%', accent: '#c8973a', glow: 'rgba(200,151,58,.55)', lights: 1, givesLabel: G.tiers[0], scatters: FEATURE_RULES.triggerCells, rank: 1 },
+		BONUS: { backdrop: new URL('../../../assets/sprites/wildAlchemyScene/fg/00_base.jpg', import.meta.url).href, crop: '50% 0%', accent: '#c8973a', glow: 'rgba(200,151,58,.55)', lights: 1, givesLabel: G.tiers[0], scatters: FEATURE_RULES.triggerCells, rank: 1 },
 		SUPER_BONUS: { backdrop: src('waWinSuperBg'), crop: '50% 45%', accent: '#ead2a0', glow: 'rgba(63,138,110,.6)', lights: 2, givesLabel: G.tiers[1], scatters: 0, rank: 2 },
 	});
+
+	// each mode's own maximum win on its card (2026-12-22, user: must be clearly marked)
+	const maxLabel = $derived(commonText(rulesLang(), T, social).modesHead[3]);
 
 	const costOf = (multiplier: number) => stateBet.betAmount * multiplier;
 	const affordable = (multiplier: number) =>
@@ -119,6 +122,7 @@
 							<b>{numberToCurrencyString(cost)}</b>
 						</div>
 						<p class="desc">{kind === 'buy' ? art?.givesLabel : a ? activeSummary(a) : ''}</p>
+						<p class="max">{maxLabel} <b>{numberIn(rulesLang(), betMode.maxWin ?? 0)}×</b></p>
 						<button type="button" disabled={!canBuy || on} onclick={() => choose(betMode.mode)}>
 							{on ? (social ? gameTextEn('activeOn') : gameText('activeOn')) : betMode.text.button}
 						</button>
@@ -384,6 +388,23 @@
 		line-clamp: 5;
 		-webkit-box-orient: vertical;
 		overflow: hidden;
+	}
+
+	/* the mode's own maximum win: 20,000x, or 1,000x for the SPRAY modes */
+	.max {
+		width: 100%;
+		margin: 0 0 0.5rem;
+		padding: 0.2rem 0.15rem;
+		border-top: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+		font-size: 0.66rem;
+		line-height: 1.25;
+
+		b {
+			display: inline-block;
+			font-family: var(--hm-title-font);
+			font-size: 0.86rem;
+			color: var(--accent);
+		}
 	}
 
 	button {

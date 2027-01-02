@@ -1,0 +1,30 @@
+{
+ "note": "hero -> moment -> what is said. File id: <hero>_<moment>_<n>. Recorded by design/build_crew_voices.py.",
+ "hacker": {
+  "pick": ["I'm online.", "Patch me in.", "The cameras are mine."],
+  "hit": ["Got it!", "Hacked!", "Too easy!", "Cracked it!", "Bypassed!"],
+  "open": ["Access granted.", "Firewall is down.", "We're in the system."],
+  "cheer": ["Download complete!", "All systems green!", "Look at that!", "Beautiful!"],
+  "tease": ["Wait for it...", "I've got a signal."],
+  "sigh": ["Connection lost.", "Ugh, locked out."],
+  "big": ["That's a new record!", "System overload!", "Now that's a score!"]
+ },
+ "locksmith": {
+  "pick": ["Nice and easy.", "Every lock talks.", "Leave it to me."],
+  "hit": ["Click!", "There we go.", "Open up!", "Smooth.", "Like butter."],
+  "open": ["We're in.", "After you.", "The door is ours."],
+  "cheer": ["What a haul!", "Lovely work!", "Music to my ears!", "Oh, that's pretty!"],
+  "tease": ["Quiet now, listen.", "One more turn..."],
+  "sigh": ["So close.", "Stubborn thing."],
+  "big": ["A masterpiece!", "Fill the bags!", "Straight to the museum!"]
+ },
+ "demolition": {
+  "pick": ["Everybody, stand back!", "Light it up!", "Who ordered a boom?"],
+  "hit": ["Make some noise!", "Kaboom!", "Blast it!", "Knock knock!", "Fire in the hole!"],
+  "open": ["Door's open!", "What door?", "Coming through!"],
+  "cheer": ["Ha ha! Yes!", "Now that's a bang!", "Again! Again!", "Loud and lovely!"],
+  "tease": ["The fuse is lit!", "Here it comes!"],
+  "sigh": ["Aw, a dud.", "No spark today."],
+  "big": ["Boom goes the vault!", "Biggest bang ever!", "Bring the truck!"]
+ }
+}

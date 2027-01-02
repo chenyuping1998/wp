@@ -140,6 +140,19 @@ const CONVERSION_POSES: readonly (readonly number[])[] = [
 	[7, 7, -38, -48, 0, 0],
 ];
 
+/**
+ * One whole-page texture per atlas source, shared by every player. A Texture hooks its source's `resize`
+ * and pixi's destroy() never unhooks it, so a new one per player stayed in memory for good, and every
+ * symbol act builds its own player (2026-12-22). The heap still grows about 3 MB per free game after this
+ * fix, so another holder remains to be found.
+ */
+const PAGE_TEXTURES = new WeakMap<Texture['source'], Texture>();
+const pageTexture = (source: Texture['source']) => {
+	let page = PAGE_TEXTURES.get(source);
+	if (!page || page.destroyed) PAGE_TEXTURES.set(source, (page = new Texture({ source })));
+	return page;
+};
+
 export class CastSpine43 {
 	readonly view = new Container();
 	readonly skeleton: Skeleton;
@@ -247,7 +260,7 @@ export class CastSpine43 {
 			if (!frame) throw new Error(`Missing cast texture ${name}`);
 			// One texture per atlas page; the UVs pick the frame out of it.
 			let page = sources.get(frame.source);
-			if (!page) sources.set(frame.source, (page = new Texture({ source: frame.source })));
+			if (!page) sources.set(frame.source, (page = pageTexture(frame.source)));
 			const { x, y, width, height } = frame.frame;
 			const toPage = (unit: ArrayLike<number>) => {
 				const uvs = new Float32Array(unit.length);

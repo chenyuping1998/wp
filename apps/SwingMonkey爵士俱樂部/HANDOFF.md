@@ -202,3 +202,37 @@ E:\stake\tools\node-v22.23.1-win-x64\corepack.cmd pnpm build
   - 遊戲：`components/BandAct.svelte`，第 1 格常駐、中獎時（winLinesShow audible）與安靜時 16–26 秒一次播 2–7 格，對齊下一拍；FG 用 tint 0xffecd9。`BG_CYMBAL` 網格已移除。載入畫面也掛了靜止樂隊（載入完才掛）。
 - 人物：`process_cast.py`（每張 sheet 依自己的休息圖定比例；中間張取平均；腳在格內的位移＋地線高度保留跳躍）→ `static/assets/sprites/castDrawn/`＋`src/game/castDrawnData.json`。`components/CastDrawn.svelte` 掛在 Mascot 的 SpineProvider 裡（只有 gbBandit）：cheer/jazzFinale 播放時 `spine.renderable=false`、依 trackTime 換手繪格，第 1、12 格就是骨架休息算繪圖。從非 idle 混入時等混完才換。
 - 新增約 2.4MB（獎圖 1.2MB、人物 0.9MB、樂隊 0.3MB）。build 過（`design/build_20261205_frames.log`），**沒有上機看過**。
+
+## 2026-12-26 動態、節奏、音效全面加強（Claude）
+
+使用者要求照夜博物館的優化方式做一輪。內部名稱（sushi*、chef*、bandit*）照舊，只看玩家看得到的文字。
+
+**獎圖**
+- 逐格圖去掉洋紅殘邊與被吃掉的酒紅色（`design/逐格_20261205/process_symbols.py`）。
+- 中間格：`inbetween.py`、`export_cast_moves.py` 用形變對位，到一半才換成下一張畫，不做透明混合，所以沒有雙重影像。改圖後兩支都要重跑。
+- 七款高獎與特殊圖的中獎／落地／待機在 `symbolFrameAct.ts`，低獎字母在 `SwingLetterAct.svelte`（2026-12-19 起）。
+
+**人物**
+- 主遊戲團長：`castActs.ts`（以拍子寫的動作譜）＋`CastDrawn.svelte`（單一網格、手套軌跡）。先前大獎時人物整個不見，是在 onMount 用 `addToParent` 加不上去，現在直接 `parent.parent.addChild`。
+- 免費遊戲踢踏舞猴：`design/build_dancer_acts.mjs` 重寫七支動作（nod、cheer、jazzFinale、tada、conduct、jazzListen、jazzGroove）。重建骨架或重跑 `build_jazz_performance.mjs`／`add_bow_clip.mjs` 之後要再跑一次。關節角度以 `check_cast_flow.mjs` 能過為上限；有跳躍的動作把尾巴物理降到 0.12，不然尾巴網格會翻面。
+- `MascotBeatLock.svelte` 讓這些動作的每一拍落在樂隊的拍子上。
+
+**轉輪**
+- `reelBeat.ts` 先排好整排的停輪拍點，五軸收在正拍上；`design/check_reel_beat.mjs` 驗 12000 種情況，已進 build。
+- 最後一軸 `heavyLanding` 的重擊在下壓最低點，所以落地時間提前 `reelOvershootMotion().peakMs`。
+
+**特色演出**
+- 唱片收集（`BanditCollect.svelte`＋`CollectFx.svelte`）：唱片拖著樂譜紙帶飛，八分音符或十六分音符進喇叭，最後蓋章落在正拍。
+- 升級（`BanditMeter.svelte`）：踏步第 1 拍與後半拍、唱片砸卡第 3 拍、換卡、蓋章都在拍上，拿掉硬邊圓環。
+- 墨漬與聲波取自 Effekseer（`design/build_swing_ink.py` → `swingInk.webp`，出處 `design/CREDITS_EFFEKSEER.md`）。
+- 觸發免費遊戲：SHOWTIME 只出一次、麥克風演兩遍（原本兩次與三遍）。
+
+**音效**
+- 重擊類改疊真實錄音（鼓、低音提琴、小號，CC0，`design/swing_samples.py`、`design/CREDITS_SOUND_SAMPLES.md`）；新增 `reel_close`（最後一軸收尾，跟和弦）與 `tap_step`。
+- 停輪、收集、升級的聲音都排到音訊時鐘的精確時間（`playCnSfxAt`）；全部走 `masterBus.ts`。
+- 只重跑有改的：`python design/generate_swing_audio_v2.py reel_stop reel_close …`。
+
+**圖層陷阱**：pixi-svelte 晚掛載的 `{#if}` 會加到最上層，每一層外面要有永遠存在的 `<Container>`。
+- 落地聲（P／W／S）改在 `onReelStopping` 跟停輪聲一起發，原本由 `onSymbolLand` 發會晚約 50 ms。
+- `Symbol.svelte` 的底卡外包固定 `<Container>`：同一格從字母直接換成圖案時，晚掛載的底卡會蓋住圖案。
+- `check_jazz_phrases.mjs` 的呼叫補上 `showStrike`，H4 預期改成 `arc`（檢查腳本過期，不是演出壞掉）。

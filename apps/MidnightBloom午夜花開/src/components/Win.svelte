@@ -77,7 +77,9 @@
 	let amount = $state(0);
 	let winLevelData = $state<WinLevelData>();
 	let oncomplete = $state(() => {});
-	let onCountUpComplete = $state(() => {});
+	let presentation = $state(0);
+	let countSkipped = $state(false);
+	let canDismissAt = 0;
 
 	// camera shake as the presentation slams in
 	let shake = $state({ x: 0, y: 0 });
@@ -176,6 +178,9 @@
  stopBannerFx();
 		},
 		winUpdate: async (emitterEvent) => {
+			presentation += 1;
+			countSkipped = false;
+			canDismissAt = 0;
 			amount = emitterEvent.amount;
 			winLevelData = emitterEvent.winLevelData;
 			if (emitterEvent.winLevelData.type === 'big') {
@@ -192,20 +197,25 @@
 	{#if winLevelData}
 		{@const isBigWin = winLevelData.type === 'big'}
 		{@const duration = winLevelData.presentDuration}
-		<WinCountUpProvider {amount} {duration} oncomplete={() => onCountUpComplete()}>
+		{#key presentation}
+		<WinCountUpProvider {amount} {duration} oncomplete={() => {}}>
 			{#snippet children({ countUpAmount, startCountUp, finishCountUp, countUpCompleted })}
+				{@const settled = countSkipped || countUpCompleted}
+				{@const shownAmount = settled ? amount : countUpAmount}
 				{#if isBigWin}
 					<CanvasSizeRectangle backgroundColor={0x000000} backgroundAlpha={0.5} />
 				{/if}
 
 				<OnMount
 					onmount={async () => {
+						const currentPresentation = presentation;
 						// impact hold: freeze a few frames under the white flash before
 						// the numbers start rolling
 						if (isBigWin) await waitForTimeout(90);
-						await startCountUp();
+						if (currentPresentation !== presentation || !show) return;
+						if (!countSkipped) await startCountUp();
 						await waitForTimeout(isBigWin ? 1300 : 300);
-						oncomplete();
+						if (currentPresentation === presentation && show) oncomplete();
 					}}
 				/>
 
@@ -227,7 +237,7 @@
 						scale={punch}
 					>
 						{#if isBigWin}
-							{@const alias = climbAlias(countUpAmount, countUpCompleted, winLevelData)}
+							{@const alias = climbAlias(shownAmount, settled, winLevelData)}
 							{@const fx = TIER_FX[alias] ?? TIER_FX.big}
 							{@const bannerKey = BANNER_KEY[alias] ?? BANNER_KEY.big}
 							{@const bw = SYMBOL_SIZE * 5.2}
@@ -244,19 +254,20 @@
 									height={bh * 1.8}
 									alpha={bannerPose.glow}
 								/>
-								<!-- the plaque as a mesh: jelly on the slam, the title bulging with
-								     each flare, a squash when the count lands (meshWin/banner.ts).
-								     Its additive flare copy rides the same geometry. -->
-								{#key bannerKey}
-									<BannerMesh key={bannerKey} width={bw} height={bh} blink={bannerPose.blink} landed={countUpCompleted} />
-								{/key}
-								<!-- amount rolls in the plate's velvet centre (12-20 Midnight Bloom plate; the tier word is on the ribbon) -->
-								<WinAmountFlare y={bh * 0.04} width={bw * 0.82} />
+								<!-- Keep a stable draw order while Pixi appends newly mounted meshes and flare frames. -->
+								<Container label="Win plaque">
+									{#key bannerKey}
+										<BannerMesh key={bannerKey} width={bw} height={bh} blink={bannerPose.blink} landed={settled} />
+									{/key}
+								</Container>
+								<Container label="Win amount flare">
+									<WinAmountFlare y={bh * 0.04} width={bw * 0.82} />
+								</Container>
 								<GoldText
 									y={bh * 0.04}
 									maxWidth={bw * .64}
 									maxHeight={bh * .19}
-									text={bookEventAmountToCountUpString(countUpAmount, amount)}
+									text={bookEventAmountToCountUpString(shownAmount, amount)}
 									fontSize={bh * 0.24}
 								/>
 							</Container>
@@ -268,14 +279,14 @@
 							<GoldText
 								maxWidth={context.stateLayoutDerived.canvasSizes().width /
 									context.stateLayoutDerived.mainLayout().scale}
-								text={bookEventAmountToCountUpString(countUpAmount, amount)}
+								text={bookEventAmountToCountUpString(shownAmount, amount)}
 								fontSize={SYMBOL_SIZE}
 							/>
 						{/if}
 					</Container>
 				</MainContainer>
 
-				<WinCoins emit={!countUpCompleted} levelAlias={winLevelData?.alias} />
+				<WinCoins emit={!settled} levelAlias={winLevelData?.alias} />
 
 				{#if flash > 0}
 					<CanvasSizeRectangle backgroundColor={0x7fe0d8} backgroundAlpha={flash} />
@@ -284,9 +295,20 @@
 				<PressToContinue
 					showLabel={isBigWin}
 					position="betweenBoardAndBottom"
-					onpress={() => (countUpCompleted ? oncomplete() : finishCountUp())}
+					onpress={() => {
+						if (!show) return;
+						if (countSkipped || countUpCompleted) {
+							if (performance.now() >= canDismissAt) oncomplete();
+							return;
+						}
+						// Set the displayed amount even during the entrance hold, before the tween starts.
+						countSkipped = true;
+						canDismissAt = performance.now() + 180;
+						finishCountUp();
+					}}
 				/>
 			{/snippet}
 		</WinCountUpProvider>
+		{/key}
 	{/if}
 </FadeContainer>

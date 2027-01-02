@@ -1,5 +1,21 @@
 # SaucerMonkey飛碟農場 交接
 
+## 2026-12-26 照夜博物館做法優化：人物重做、停輪落拍、獎圖與音效（Claude）
+
+使用者：「參照另一個 session 對博物館做的優化方式，來優化飛碟，特別是人物動作要更多樣、流暢、自然」。
+
+- **人物骨架整個換掉**（兩位都是，key 不變 `gbBandit`／`gbLookout`）：`design/cast_v2/`。`cut_mg.py`／`cut_fg.py` 從定稿切件並補畫關節底圖 → `build_rig.py`（上臂、前臂、手、大腿、小腿、尾巴、披風、天線、網子分開；腿用 IK；披風／天線／網子／尾根走 Spine 物理）→ `acts.mjs`（動作內容）＋`flow.mjs`（姿勢 → 單調曲線 → 逐關節彈簧，髖先手後）→ `build_acts.mjs --ship`。一鍵：`npm run cast:build`（系統 python）。貼圖比舊的小（每位約 6 MB，舊的約 26 MB）。
+- **每位 33 支動作**：共用 27 支；艦長專屬 salute、checkRemote、tapHelmet、heroPose、floaty、capeSwirl；小猴專屬 wave、scratchHead、potSlip、skySearch、shiver、netSwing。`Mascot.svelte` 的 `REPERTOIRE` 分兩位各自的待機／無聊／小中大獎／落空袋子。
+- **動作對拍**：`mascotMotion.ts` `mascotAccent` 記每支動作的打點秒數，`playOnBeat` 等到打點落在拍上才播；dance／control 用 `trackTime` 接進音樂所在的拍。FG 小猴改聽 `mascotZap`（跟第一個計分拍同時）。
+- **站位**：`Mascot.svelte` 人物往盤面靠 5 %（gap 的 0.447）、縮小 3 %，因為 16:9 下張開的自由手原本會被螢幕右緣切掉。`build_acts.mjs` 的 `EDGE`／`tuckIn` 讓手臂揮過最外側時自動收近；`audit.mjs` 右緣超過 342 就擋 build。改站位時兩邊數字要一起改。
+- **人物清晰度**：DropShadowFilter 解析度改 `inherit`（原本 1，高 DPR 螢幕會糊）。
+- **停輪落拍**：`stopPlan.ts`／`reelBeat.ts`／`musicClock.ts` 的 `msToBeat`、`msForAccent`；最後一輪落在拍上，平均停輪時間不比原本長（普通 112 BPM 1132 ms，原 1200）。**依賴 `packages/utils-slots` 尚未 commit 的 `landAt`／`reelLaunch`**（夜博物館那邊加的），commit 時要一起。
+- **獎圖**：`SymbolCelAct.svelte` 的 `CARRY`：八張畫格之間補連續動作，各圖不同（雷射槍後座、頭盔左右晃、錫箔帽抖、汽水搖瓶後噴、WILD 側轉、飛碟升空傾斜）；蹲下、拉長、跳高 0.12→0.17 格。畫格與時長沒動。
+- **音效**：`design/build_impact_audio.py`（audio:build 最後一步，系統 python）：停輪、乳牛離盤、艦長落地用 Kenney CC0 錄音重做，中獎短曲補泛音，讓手機喇叭聽得到；停輪改走 WebAudio 低延遲聲道。出處：Kenney impact-sounds（CC0）。
+- **守門**：build 用 `cast_v2/audit.mjs --ship`（翻面、拉伸、越過盤面、缺動作）取代 `check_cast_flow.mjs`，另加 `check_reel_rhythm.mjs`。舊的 `design/arms/*`、`build_saucer_cast.py`、`wp/tools/build_cast_mesh.py Saucer` 是舊骨架用的，**不要再跑，會蓋掉新人物**。
+- **本機試玩殼看過**（假 RGS、無聲、約 10 fps）：一般中獎、收集、期待、觸發、整段 10 轉免費遊戲，無錯誤。**沒看過**：真機、聲音實聽、直向。
+- 逐格表：`node design/cast_v2/frames.mjs mg|fg <暫存png> "動作 動作:張數"`。
+
 ## 2026-12-05 收圖：獎圖逐格已接進遊戲（Claude，人物圖還沒到）
 
 - 收到 14 張獎圖圖（sym_*），人物 15 張（cast_*）**還沒有**。

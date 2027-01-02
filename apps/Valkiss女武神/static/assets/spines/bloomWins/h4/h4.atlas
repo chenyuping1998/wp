@@ -1,0 +1,14 @@
+h4.png
+size:512,438
+filter:Linear,Linear
+pma:false
+base
+bounds:2,2,236,374
+scarf
+bounds:242,2,133,141
+glow
+bounds:379,2,128,128
+shine
+bounds:2,380,229,56
+foam
+bounds:235,380,164,50

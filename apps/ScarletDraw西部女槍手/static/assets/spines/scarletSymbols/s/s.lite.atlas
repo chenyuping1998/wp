@@ -1,0 +1,16 @@
+s@0.5x.webp
+size:572,556
+filter:Linear,Linear
+pma:false
+watch
+bounds:3,3,356,376
+scarf
+bounds:362,3,127,209
+chain
+bounds:492,3,77,207
+lid
+bounds:3,382,213,171
+minute
+bounds:219,382,23,86
+hour
+bounds:245,382,21,53

@@ -1,4 +1,5 @@
 <script lang="ts" module>
+	import { handheldTexture } from '../game/handheldAssets';
 	import { Assets, Rectangle, Texture } from 'pixi.js';
 
 	/**
@@ -12,7 +13,7 @@
 	export const loadSheet = (stem: string, frames: number, px: number): Promise<Texture[]> => {
 		let p = cache.get(stem);
 		if (!p) {
-			p = Assets.load<Texture>(`${import.meta.env.BASE_URL}assets/sprites/wildAlchemyFx/${stem}.webp`).then((atlas) =>
+			p = Assets.load<Texture>(handheldTexture(`${import.meta.env.BASE_URL}assets/sprites/wildAlchemyFx/${stem}.webp`)).then((atlas) =>
 				Array.from({ length: frames }, (_, f) => new Texture({ source: atlas.source, frame: new Rectangle((f % COLS) * px, Math.floor(f / COLS) * px, px, px) })),
 			);
 			cache.set(stem, p);

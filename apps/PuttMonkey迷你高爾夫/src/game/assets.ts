@@ -553,12 +553,16 @@ export default {
 		src: new URL('../../assets/sprites/sushiSymbols/p_white_v2.png', import.meta.url).href,
 		preload: true,
 	},
-	// The two cast figures on one skeleton: the Chef (base game) and the
-	// Lookout (free spins). Cut by design/cut_cast_layers.py, rigged by
-	// design/generate_monkey_spine.mjs with CAST=mg / CAST=fg.
-	// gbBandit (the golfer, sushiMaster) is no longer loaded: since 2026-12-04 he
-	// plays from baked frames (components/GolferFrames.svelte, design/frames/).
-	// The skeleton stays in static/ as the source the frames are baked from.
+	// The two figures: the golfer (base game) and the caddie (free spins). Cut,
+	// rigged and animated by design/cast_v3, performed by components/CastFigure.svelte.
+	gbBandit: {
+		type: 'spine',
+		src: {
+			atlas: new URL('../../assets/spines/sushiMaster/monkey.atlas', import.meta.url).href,
+			skeleton: new URL('../../assets/spines/sushiMaster/monkey.json', import.meta.url).href,
+			scale: 1,
+		},
+	},
 	gbLookout: {
 		type: 'spine',
 		src: {

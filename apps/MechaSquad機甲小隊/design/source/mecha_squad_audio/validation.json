@@ -1,0 +1,714 @@
+{
+ "weak1to4k": [
+  [
+   "sfx/tease_loop.wav",
+   0.065
+  ]
+ ],
+ "rows": [
+  {
+   "file": "bgm_base.m4a",
+   "seconds": 66.207,
+   "loud": -17.1,
+   "peak": 0.51,
+   "band1to4k": 0.464,
+   "below400": 0.126
+  },
+  {
+   "file": "bgm_rush.m4a",
+   "seconds": 69.565,
+   "loud": -16.6,
+   "peak": 0.57,
+   "band1to4k": 0.285,
+   "below400": 0.239
+  },
+  {
+   "file": "bgm_titan.m4a",
+   "seconds": 66.667,
+   "loud": -16.7,
+   "peak": 0.54,
+   "band1to4k": 0.271,
+   "below400": 0.25
+  },
+  {
+   "file": "sfx/btn.wav",
+   "seconds": 0.11,
+   "loud": -22.0,
+   "peak": 0.65,
+   "band1to4k": 0.764,
+   "below400": 0.001
+  },
+  {
+   "file": "sfx/spin.wav",
+   "seconds": 0.46,
+   "loud": -18.0,
+   "peak": 0.69,
+   "band1to4k": 0.312,
+   "below400": 0.173
+  },
+  {
+   "file": "sfx/count_tick.wav",
+   "seconds": 0.06,
+   "loud": -22.0,
+   "peak": 0.77,
+   "band1to4k": 0.259,
+   "below400": 0.0
+  },
+  {
+   "file": "sfx/reel_bed.wav",
+   "seconds": 1.034,
+   "loud": -21.5,
+   "peak": 0.58,
+   "band1to4k": 0.624,
+   "below400": 0.031
+  },
+  {
+   "file": "sfx/coin_loop.wav",
+   "seconds": 2.069,
+   "loud": -23.0,
+   "peak": 0.84,
+   "band1to4k": 0.325,
+   "below400": 0.001
+  },
+  {
+   "file": "sfx/tease_loop.wav",
+   "seconds": 2.069,
+   "loud": -20.0,
+   "peak": 0.72,
+   "band1to4k": 0.065,
+   "below400": 0.849
+  },
+  {
+   "file": "sfx/tease_rise.m4a",
+   "seconds": 2.069,
+   "loud": -16.0,
+   "peak": 0.52,
+   "band1to4k": 0.166,
+   "below400": 0.184
+  },
+  {
+   "file": "sfx/yank.wav",
+   "seconds": 0.2,
+   "loud": -19.0,
+   "peak": 0.65,
+   "band1to4k": 0.146,
+   "below400": 0.3
+  },
+  {
+   "file": "sfx/crew_cloth.wav",
+   "seconds": 0.3,
+   "loud": -25.0,
+   "peak": 0.49,
+   "band1to4k": 0.355,
+   "below400": 0.04
+  },
+  {
+   "file": "sfx/crew_snap.wav",
+   "seconds": 0.16,
+   "loud": -22.0,
+   "peak": 0.7,
+   "band1to4k": 0.395,
+   "below400": 0.006
+  },
+  {
+   "file": "sfx/reel_heavy.wav",
+   "seconds": 0.44,
+   "loud": -13.5,
+   "peak": 0.76,
+   "band1to4k": 0.154,
+   "below400": 0.556
+  },
+  {
+   "file": "sfx/reel_5.wav",
+   "seconds": 0.5,
+   "loud": -13.5,
+   "peak": 0.74,
+   "band1to4k": 0.169,
+   "below400": 0.61
+  },
+  {
+   "file": "sfx/land_note.wav",
+   "seconds": 0.34,
+   "loud": -16.5,
+   "peak": 0.63,
+   "band1to4k": 0.397,
+   "below400": 0.0
+  },
+  {
+   "file": "sfx/line_fly.wav",
+   "seconds": 0.3,
+   "loud": -20.0,
+   "peak": 0.6,
+   "band1to4k": 0.466,
+   "below400": 0.0
+  },
+  {
+   "file": "sfx/line_hit.wav",
+   "seconds": 0.26,
+   "loud": -17.0,
+   "peak": 0.57,
+   "band1to4k": 0.658,
+   "below400": 0.002
+  },
+  {
+   "file": "sfx/line_win.wav",
+   "seconds": 0.75,
+   "loud": -15.0,
+   "peak": 0.64,
+   "band1to4k": 0.742,
+   "below400": 0.003
+  },
+  {
+   "file": "sfx/plate_pop.wav",
+   "seconds": 0.34,
+   "loud": -16.0,
+   "peak": 0.66,
+   "band1to4k": 0.57,
+   "below400": 0.004
+  },
+  {
+   "file": "sfx/stab.wav",
+   "seconds": 0.46,
+   "loud": -13.0,
+   "peak": 0.8,
+   "band1to4k": 0.191,
+   "below400": 0.553
+  },
+  {
+   "file": "sfx/board_number.m4a",
+   "seconds": 1.15,
+   "loud": -13.0,
+   "peak": 0.61,
+   "band1to4k": 0.705,
+   "below400": 0.107
+  },
+  {
+   "file": "sfx/doors.m4a",
+   "seconds": 1.15,
+   "loud": -15.0,
+   "peak": 0.61,
+   "band1to4k": 0.261,
+   "below400": 0.436
+  },
+  {
+   "file": "sfx/order.wav",
+   "seconds": 0.4,
+   "loud": -17.0,
+   "peak": 0.43,
+   "band1to4k": 0.709,
+   "below400": 0.003
+  },
+  {
+   "file": "sfx/lamp.wav",
+   "seconds": 0.36,
+   "loud": -17.0,
+   "peak": 0.36,
+   "band1to4k": 0.487,
+   "below400": 0.0
+  },
+  {
+   "file": "sfx/plate_press.wav",
+   "seconds": 0.26,
+   "loud": -17.0,
+   "peak": 0.69,
+   "band1to4k": 0.308,
+   "below400": 0.154
+  },
+  {
+   "file": "sfx/lock.wav",
+   "seconds": 0.24,
+   "loud": -15.0,
+   "peak": 0.74,
+   "band1to4k": 0.228,
+   "below400": 0.382
+  },
+  {
+   "file": "sfx/robot_fall.wav",
+   "seconds": 0.52,
+   "loud": -17.0,
+   "peak": 0.69,
+   "band1to4k": 0.631,
+   "below400": 0.02
+  },
+  {
+   "file": "sfx/robot_slam.wav",
+   "seconds": 0.7,
+   "loud": -12.0,
+   "peak": 0.75,
+   "band1to4k": 0.16,
+   "below400": 0.559
+  },
+  {
+   "file": "sfx/titan_slam.m4a",
+   "seconds": 1.7,
+   "loud": -11.0,
+   "peak": 0.59,
+   "band1to4k": 0.215,
+   "below400": 0.331
+  },
+  {
+   "file": "sfx/merge.m4a",
+   "seconds": 1.7,
+   "loud": -14.0,
+   "peak": 0.56,
+   "band1to4k": 0.42,
+   "below400": 0.063
+  },
+  {
+   "file": "sfx/merge_chord.m4a",
+   "seconds": 1.35,
+   "loud": -12.5,
+   "peak": 0.53,
+   "band1to4k": 0.712,
+   "below400": 0.16
+  },
+  {
+   "file": "sfx/power_up.m4a",
+   "seconds": 0.95,
+   "loud": -13.5,
+   "peak": 0.59,
+   "band1to4k": 0.463,
+   "below400": 0.029
+  },
+  {
+   "file": "sfx/plus_one.wav",
+   "seconds": 0.8,
+   "loud": -13.5,
+   "peak": 0.75,
+   "band1to4k": 0.522,
+   "below400": 0.043
+  },
+  {
+   "file": "sfx/sky_blast.wav",
+   "seconds": 0.8,
+   "loud": -15.0,
+   "peak": 0.7,
+   "band1to4k": 0.262,
+   "below400": 0.19
+  },
+  {
+   "file": "sfx/name_stamp.wav",
+   "seconds": 0.3,
+   "loud": -16.0,
+   "peak": 0.74,
+   "band1to4k": 0.379,
+   "below400": 0.495
+  },
+  {
+   "file": "sfx/haul.m4a",
+   "seconds": 3.8,
+   "loud": -13.0,
+   "peak": 0.52,
+   "band1to4k": 0.324,
+   "below400": 0.139
+  },
+  {
+   "file": "sfx/feature_bell.m4a",
+   "seconds": 1.45,
+   "loud": -16.0,
+   "peak": 0.58,
+   "band1to4k": 0.589,
+   "below400": 0.0
+  },
+  {
+   "file": "sfx/trigger_big.m4a",
+   "seconds": 2.5,
+   "loud": -12.0,
+   "peak": 0.61,
+   "band1to4k": 0.338,
+   "below400": 0.211
+  },
+  {
+   "file": "sfx/step_titan.wav",
+   "seconds": 0.62,
+   "loud": -14.0,
+   "peak": 0.72,
+   "band1to4k": 0.293,
+   "below400": 0.412
+  },
+  {
+   "file": "sfx/buy_confirm.m4a",
+   "seconds": 0.95,
+   "loud": -14.5,
+   "peak": 0.61,
+   "band1to4k": 0.415,
+   "below400": 0.244
+  },
+  {
+   "file": "sfx/arm_scramble.m4a",
+   "seconds": 1.1,
+   "loud": -14.5,
+   "peak": 0.58,
+   "band1to4k": 0.163,
+   "below400": 0.12
+  },
+  {
+   "file": "sfx/arm_hangar.m4a",
+   "seconds": 1.15,
+   "loud": -14.5,
+   "peak": 0.58,
+   "band1to4k": 0.308,
+   "below400": 0.165
+  },
+  {
+   "file": "sfx/trigger.m4a",
+   "seconds": 1.6,
+   "loud": -14.5,
+   "peak": 0.53,
+   "band1to4k": 0.303,
+   "below400": 0.189
+  },
+  {
+   "file": "sfx/name_hit.m4a",
+   "seconds": 1.4,
+   "loud": -14.5,
+   "peak": 0.53,
+   "band1to4k": 0.256,
+   "below400": 0.309
+  },
+  {
+   "file": "sfx/preview.m4a",
+   "seconds": 1.6,
+   "loud": -14.5,
+   "peak": 0.54,
+   "band1to4k": 0.502,
+   "below400": 0.043
+  },
+  {
+   "file": "sfx/preview_big.m4a",
+   "seconds": 1.95,
+   "loud": -14.5,
+   "peak": 0.52,
+   "band1to4k": 0.383,
+   "below400": 0.275
+  },
+  {
+   "file": "sfx/reel_1.wav",
+   "seconds": 0.24,
+   "loud": -15.0,
+   "peak": 0.81,
+   "band1to4k": 0.136,
+   "below400": 0.773
+  },
+  {
+   "file": "sfx/reel_2.wav",
+   "seconds": 0.2,
+   "loud": -15.0,
+   "peak": 0.74,
+   "band1to4k": 0.256,
+   "below400": 0.364
+  },
+  {
+   "file": "sfx/reel_3.wav",
+   "seconds": 0.24,
+   "loud": -15.0,
+   "peak": 0.84,
+   "band1to4k": 0.163,
+   "below400": 0.722
+  },
+  {
+   "file": "sfx/reel_4.wav",
+   "seconds": 0.2,
+   "loud": -15.0,
+   "peak": 0.73,
+   "band1to4k": 0.247,
+   "below400": 0.353
+  },
+  {
+   "file": "sfx/scatter_1.wav",
+   "seconds": 0.8,
+   "loud": -14.5,
+   "peak": 0.73,
+   "band1to4k": 0.271,
+   "below400": 0.003
+  },
+  {
+   "file": "sfx/scatter_2.wav",
+   "seconds": 0.8,
+   "loud": -14.5,
+   "peak": 0.67,
+   "band1to4k": 0.389,
+   "below400": 0.002
+  },
+  {
+   "file": "sfx/scatter_3.wav",
+   "seconds": 0.8,
+   "loud": -14.5,
+   "peak": 0.63,
+   "band1to4k": 0.442,
+   "below400": 0.002
+  },
+  {
+   "file": "sfx/scatter_4.wav",
+   "seconds": 0.8,
+   "loud": -14.5,
+   "peak": 0.55,
+   "band1to4k": 0.688,
+   "below400": 0.001
+  },
+  {
+   "file": "sfx/scatter_5.wav",
+   "seconds": 0.8,
+   "loud": -14.5,
+   "peak": 0.57,
+   "band1to4k": 0.727,
+   "below400": 0.001
+  },
+  {
+   "file": "sfx/act_visor.wav",
+   "seconds": 0.34,
+   "loud": -17.0,
+   "peak": 0.6,
+   "band1to4k": 0.537,
+   "below400": 0.002
+  },
+  {
+   "file": "sfx/act_drill.wav",
+   "seconds": 0.36,
+   "loud": -17.0,
+   "peak": 0.62,
+   "band1to4k": 0.508,
+   "below400": 0.012
+  },
+  {
+   "file": "sfx/act_fist.wav",
+   "seconds": 0.26,
+   "loud": -17.0,
+   "peak": 0.77,
+   "band1to4k": 0.42,
+   "below400": 0.041
+  },
+  {
+   "file": "sfx/act_fire.wav",
+   "seconds": 0.55,
+   "loud": -17.0,
+   "peak": 0.7,
+   "band1to4k": 0.312,
+   "below400": 0.138
+  },
+  {
+   "file": "sfx/act_radio.wav",
+   "seconds": 0.34,
+   "loud": -17.0,
+   "peak": 0.38,
+   "band1to4k": 0.837,
+   "below400": 0.0
+  },
+  {
+   "file": "sfx/act_oil.wav",
+   "seconds": 0.42,
+   "loud": -17.0,
+   "peak": 0.55,
+   "band1to4k": 0.214,
+   "below400": 0.007
+  },
+  {
+   "file": "sfx/act_gear.wav",
+   "seconds": 0.32,
+   "loud": -17.0,
+   "peak": 0.82,
+   "band1to4k": 0.385,
+   "below400": 0.105
+  },
+  {
+   "file": "sfx/act_spring.wav",
+   "seconds": 0.44,
+   "loud": -17.0,
+   "peak": 0.67,
+   "band1to4k": 0.272,
+   "below400": 0.005
+  },
+  {
+   "file": "sfx/act_wrench.wav",
+   "seconds": 0.3,
+   "loud": -17.0,
+   "peak": 0.79,
+   "band1to4k": 0.593,
+   "below400": 0.037
+  },
+  {
+   "file": "sfx/act_magnet.wav",
+   "seconds": 0.36,
+   "loud": -17.0,
+   "peak": 0.67,
+   "band1to4k": 0.344,
+   "below400": 0.247
+  },
+  {
+   "file": "sfx/act_core.wav",
+   "seconds": 0.5,
+   "loud": -17.0,
+   "peak": 0.49,
+   "band1to4k": 0.842,
+   "below400": 0.0
+  },
+  {
+   "file": "sfx/drop_metal.wav",
+   "seconds": 0.24,
+   "loud": -17.0,
+   "peak": 0.75,
+   "band1to4k": 0.476,
+   "below400": 0.395
+  },
+  {
+   "file": "sfx/drop_tin.wav",
+   "seconds": 0.2,
+   "loud": -17.0,
+   "peak": 0.73,
+   "band1to4k": 0.257,
+   "below400": 0.401
+  },
+  {
+   "file": "sfx/drop_case.wav",
+   "seconds": 0.22,
+   "loud": -17.0,
+   "peak": 0.7,
+   "band1to4k": 0.366,
+   "below400": 0.296
+  },
+  {
+   "file": "sfx/drop_glass.wav",
+   "seconds": 0.3,
+   "loud": -17.0,
+   "peak": 0.72,
+   "band1to4k": 0.695,
+   "below400": 0.015
+  },
+  {
+   "file": "sfx/boot_rhino.m4a",
+   "seconds": 0.95,
+   "loud": -14.5,
+   "peak": 0.56,
+   "band1to4k": 0.347,
+   "below400": 0.314
+  },
+  {
+   "file": "sfx/boot_falcon.wav",
+   "seconds": 0.85,
+   "loud": -14.5,
+   "peak": 0.68,
+   "band1to4k": 0.598,
+   "below400": 0.006
+  },
+  {
+   "file": "sfx/boot_tortoise.m4a",
+   "seconds": 0.95,
+   "loud": -14.5,
+   "peak": 0.51,
+   "band1to4k": 0.374,
+   "below400": 0.33
+  },
+  {
+   "file": "sfx/step_rhino.wav",
+   "seconds": 0.34,
+   "loud": -16.5,
+   "peak": 0.78,
+   "band1to4k": 0.254,
+   "below400": 0.435
+  },
+  {
+   "file": "sfx/step_falcon.wav",
+   "seconds": 0.26,
+   "loud": -16.5,
+   "peak": 0.75,
+   "band1to4k": 0.549,
+   "below400": 0.173
+  },
+  {
+   "file": "sfx/step_tortoise.wav",
+   "seconds": 0.4,
+   "loud": -16.5,
+   "peak": 0.83,
+   "band1to4k": 0.239,
+   "below400": 0.395
+  },
+  {
+   "file": "sfx/absorb_rhino.wav",
+   "seconds": 0.62,
+   "loud": -14.0,
+   "peak": 0.83,
+   "band1to4k": 0.313,
+   "below400": 0.425
+  },
+  {
+   "file": "sfx/absorb_falcon.wav",
+   "seconds": 0.62,
+   "loud": -14.0,
+   "peak": 0.78,
+   "band1to4k": 0.495,
+   "below400": 0.118
+  },
+  {
+   "file": "sfx/absorb_tortoise.wav",
+   "seconds": 0.62,
+   "loud": -14.0,
+   "peak": 0.79,
+   "band1to4k": 0.39,
+   "below400": 0.401
+  },
+  {
+   "file": "sfx/grow_rhino.m4a",
+   "seconds": 0.95,
+   "loud": -13.0,
+   "peak": 0.57,
+   "band1to4k": 0.268,
+   "below400": 0.17
+  },
+  {
+   "file": "sfx/grow_falcon.m4a",
+   "seconds": 0.95,
+   "loud": -13.0,
+   "peak": 0.62,
+   "band1to4k": 0.55,
+   "below400": 0.006
+  },
+  {
+   "file": "sfx/grow_tortoise.m4a",
+   "seconds": 0.95,
+   "loud": -13.0,
+   "peak": 0.6,
+   "band1to4k": 0.205,
+   "below400": 0.339
+  },
+  {
+   "file": "sfx/absorb_titan.wav",
+   "seconds": 0.62,
+   "loud": -14.0,
+   "peak": 0.76,
+   "band1to4k": 0.209,
+   "below400": 0.57
+  },
+  {
+   "file": "sfx/win_big.m4a",
+   "seconds": 3.0,
+   "loud": -12.5,
+   "peak": 0.55,
+   "band1to4k": 0.469,
+   "below400": 0.116
+  },
+  {
+   "file": "sfx/win_super.m4a",
+   "seconds": 3.0,
+   "loud": -12.5,
+   "peak": 0.54,
+   "band1to4k": 0.675,
+   "below400": 0.079
+  },
+  {
+   "file": "sfx/win_mega.m4a",
+   "seconds": 3.2,
+   "loud": -12.5,
+   "peak": 0.62,
+   "band1to4k": 0.702,
+   "below400": 0.077
+  },
+  {
+   "file": "sfx/win_max.m4a",
+   "seconds": 4.3,
+   "loud": -12.5,
+   "peak": 0.52,
+   "band1to4k": 0.607,
+   "below400": 0.12
+  }
+ ]
+}

@@ -1,37 +1,8 @@
 import { setFontKit, setLocalFonts } from 'pixi-svelte';
 
-// Hot Miami ships one self-hosted display face.
-//
-// History: the Stake template pulled `proxima-nova` from Adobe Typekit via a
-// <link> in app.html. That kit is locked to the template's account, so on any
-// other origin it 404s and every Text silently fell back to Arial. The first fix
-// was to drop webfonts altogether and run on the system stack — which removed
-// the 404, but certification then flagged "standard fonts", correctly: a slot
-// rendered in Trebuchet/Segoe reads as operating-system UI, not as a game.
-//
-// Titan One is the answer to both. It is self-hosted (no third-party request to
-// break), SIL Open Font Licence (commercial use and embedding permitted, see
-// static/fonts/TitanOne-OFL.txt), and its heavy rounded forms are the display
-// idiom players expect from a slot. Chosen over the other candidates because its
-// digits stay legible at bet-bar size and fit inside the 603x135 brass readout
-// plate without crowding — see design/font_candidates.png and font_incontext.png
-// for the comparison this was picked from.
 export const GAME_FONT = '"Saira", "Arial Narrow", Arial, sans-serif';
 
-// Titan One does the numeric work, but it is a rounded bubble face — the same
-// file the sibling GoBananas app ships — and this game is 80s Miami, whose type
-// idiom is square, wide and geometric. Orbitron is that idiom, and is also
-// self-hosted and SIL OFL (see static/fonts/Orbitron-OFL.txt).
-//
-// It is deliberately NOT the whole game's face. Titan One was picked because its
-// digits stay legible in the bet bar (see the note above), and Orbitron's
-// geometric figures are narrower and harder to read at that size. So: Orbitron
-// for display — titles, the free-spin plaques, big-win callouts — and Titan One
-// everywhere a number has to be read at a glance.
-// 2026-10-12: Orbitron retired. A square sci-fi face on a 1950s prison board
-// (audit) — numbers now take Saira at its real bold, the same stamped,
-// condensed family as every title and caption in this game.
-export const DISPLAY_FONT = '"Hero Squad Pixels", "Saira", "Arial Narrow", Arial, sans-serif';
+export const DISPLAY_FONT = '"Pixel Heist Pixels", "Saira", "Arial Narrow", Arial, sans-serif';
 
 // Orbitron ships as a variable font with a 400..900 weight axis, so unlike
 // Titan One a real bold is available rather than a synthesised one.
@@ -60,31 +31,7 @@ export const GAME_FONT_WEIGHT = '400' as const;
 // Declared in app.html; licence in static/fonts/Saira-OFL.txt.
 export const BODY_FONT = '"Saira", "Trebuchet MS", "Segoe UI", Tahoma, Arial, sans-serif';
 
-/**
- * TITLE_FONT — the face for WORDS on plaques, banners and splashes.
- *
- * The rule this game now follows: **letters follow the art, digits follow
- * legibility.**
- *
- * Every piece of lettering drawn into the artwork — the FREE SPINS plaque, the
- * SOLDIER / CAPO / THE DON wordmarks, the five win banners, the logo — is Art
- * Deco inscriptional capitals. Runtime titles were being set in Titan One
- * (rounded, bubble) or Orbitron (square, techno), so every screen carrying both
- * had two unrelated alphabets on it. On the free-spin plaque they did not just
- * sit side by side, they overlapped.
- *
- * Cinzel is cut from classical Roman inscriptions and belongs to the same
- * register as those drawn capitals. Self-hosted, variable 400..900, SIL OFL
- * (static/fonts/Cinzel-OFL.txt); declared in app.html.
- *
- * NUMBERS stay on DISPLAY_FONT. A Roman serif's figures are narrower and lose
- * at the sizes the bet bar and the frame multipliers are read at, and a value
- * the player has to read is not the place to spend legibility on unity.
- */
-// 2026-12-05 Loot Knight: titles, captions and the bet bar take the game's own 5x7 pixel face
-// (static/fonts/HeroSquadPixels.ttf — capitals, lowercase mapped onto them, digits, currency);
-// any glyph it lacks (accents, CJK, Arabic) falls through to Saira. Paragraphs stay on BODY_FONT.
-export const TITLE_FONT = '"Hero Squad Pixels", "Saira", "Arial Narrow", Arial, sans-serif';
+export const TITLE_FONT = '"Pixel Heist Pixels", "Saira", "Arial Narrow", Arial, sans-serif';
 export const TITLE_FONT_WEIGHT = '700' as const;
 
 /**
@@ -133,8 +80,8 @@ if (typeof document !== 'undefined') {
 	const root = document.documentElement.style;
 	root.setProperty('--gb-display-font', GAME_FONT);
 	root.setProperty('--gb-body-font', BODY_FONT);
-	root.setProperty('--hs-type-title-font', TITLE_FONT);
-	root.setProperty('--hs-type-number-font', DISPLAY_FONT);
+	root.setProperty('--ph-type-title-font', TITLE_FONT);
+	root.setProperty('--ph-type-number-font', DISPLAY_FONT);
 }
 
 // Skip the template's Typekit request: nothing here needs it, and it removes
@@ -148,7 +95,7 @@ setFontKit(null);
 // Saira is in this list for the same reason as the other two: LoadingScreen sets
 // its subtitle and its rotating tips in BODY_FONT, and those are pixi Texts.
 setLocalFonts([
-	'700 16px "Hero Squad Pixels"',
+	'700 16px "Pixel Heist Pixels"',
 	'400 16px "Saira"',
 	'700 16px "Saira"',
 ]);

@@ -1,0 +1,268 @@
+<script lang="ts">
+	import { Popup } from 'components-shared';
+	import { zIndex } from 'constants-shared/zIndex';
+	import { stateModal, stateMetaDerived, stateBet, stateUrlDerived } from 'state-shared';
+	import { stateBonus } from 'components-ui-html/src/stateBonus.svelte';
+	import { numberToCurrencyString } from 'utils-shared/amount';
+	import { getContext } from '../../game/context';
+	import config from '../../game/config';
+	import { BUY_TIERS, buyEnhancement, type ModeMath } from '../../game/betModeMeta';
+	import { logicalKey, canOpenHostessPick, openHostessPick, HOSTESS_NAME } from '../../game/hostessPlay.svelte';
+	import BuyEmblem from './BuyEmblem.svelte';
+	import BuyMenuBetPill from './BuyMenuBetPill.svelte';
+
+	const context = getContext();
+	const hostess = $derived(context.stateGame.hostess);
+	const scarlett = $derived(hostess === 'scarlett');
+	const social = $derived(stateUrlDerived.social());
+	const canSwitch = $derived(canOpenHostessPick(context.stateXstateDerived.isIdle(), true));
+	const close = () => { stateModal.modal = null; };
+
+	const mathOf = (mode: string) =>
+		(config.betModes as Record<string, ModeMath | undefined>)[`${mode.toLowerCase()}_${hostess}`];
+
+	const offers = $derived({
+		BOOST: {
+			title: 'HIGH NOON BOOST', accent: '#e7ba72', art: 'sunboost',
+			description: 'More Scatters: Free Spins about once in 115 spins.',
+		},
+		DUEL5: {
+			title: 'DUEL SPIN', accent: '#ff9d7d', art: 'scarab5',
+			description: scarlett ? 'Scarlett collects 2 or more bounties every spin.' : 'Delilah collects 3 or more bounties every spin.',
+		},
+		DUEL10: {
+			title: 'SHOWDOWN SPIN', accent: '#f06a5f', art: 'scarab10',
+			description: scarlett ? 'A collect every spin, with richer bounties.' : 'A collect of 5 or more richer bounties every spin.',
+		},
+		BONUS: {
+			title: 'FREE SPINS', accent: scarlett ? '#ff9d7d' : '#9cc8f2', art: 'bonus',
+			description: 'Every 6 bounties collected raise the multiplier, up to 10×.',
+		},
+	} as const);
+	const modes = $derived(stateMetaDerived.betModeMetaList());
+	const groups = $derived([
+		{ type: 'buy', label: 'FREE SPINS', items: modes.filter((m) => m.type === 'buy').toSorted((a, b) => a.costMultiplier - b.costMultiplier) },
+		{ type: 'activate', label: 'ACTIVE SPINS', items: modes.filter((m) => m.type === 'activate').toSorted((a, b) => a.costMultiplier - b.costMultiplier) },
+	]);
+	const activeKey = $derived(logicalKey(stateBet.activeBetModeKey));
+
+	function select(mode: string, on: boolean) {
+		if (on) {
+			stateBet.activeBetModeKey = 'BASE';
+			return;
+		}
+		stateBonus.selectedBetModeKey = mode;
+		context.eventEmitter.broadcast({ type: 'buyBonusConfirm' });
+	}
+</script>
+
+{#if stateModal.modal?.name === 'buyBonus'}
+	<Popup zIndex={zIndex.modal} onclose={close}>
+		<div class="menu" role="dialog" aria-modal="true" aria-labelledby="bloom-feature-title">
+			<header>
+				<h2 id="bloom-feature-title">{social ? 'FEATURES' : 'BUY FEATURE'}</h2>
+				<button type="button" class="swap" disabled={!canSwitch}
+					onclick={() => openHostessPick(context.stateXstateDerived.isIdle(), true)}>
+					<span>{HOSTESS_NAME[hostess]}</span>
+					<span class="swap-label">CHANGE GUNSLINGER</span>
+				</button>
+			</header>
+
+			<div class="offers">
+				{#each groups as group (group.type)}
+					{#if group.items.length}
+						<section class="group">
+							<div class="section-title">
+								<h3>{group.label}</h3>
+								{#if group.type === 'buy'}
+									<span>Starts directly with the shown Free Spins. No Scatters required.</span>
+								{:else}
+									<span>Stays on until switched off</span>
+								{/if}
+							</div>
+							<div class="cards">
+								{#each group.items as mode (mode.mode)}
+									{@const tier = BUY_TIERS.find(({ key }) => key === mode.mode)}
+									{@const offer = tier && tier.key !== 'BONUS'
+										? { ...offers.BONUS, title: tier.label.toUpperCase(), ...(tier.key === 'BONUS500' ? { accent: '#f1c879', art: 'legend' as const } : { accent: '#ff8a72', art: 'outlaw' as const }) }
+										: offers[mode.mode as keyof typeof offers]}
+									{@const repeat = group.type === 'activate'}
+									{@const on = repeat && activeKey === mode.mode}
+									{@const amount = stateBet.betAmount * mode.costMultiplier}
+									{@const affordable = stateBet.betAmount > 0 && stateBet.balanceAmount >= amount}
+									{@const math = mathOf(mode.mode)}
+									{#if offer}
+										<article class="offer" class:on style:--accent={offer.accent}>
+											<div class="art">
+												<BuyEmblem kind={offer.art} accent={offer.accent} />
+												<span class="tag">{repeat ? `${mode.costMultiplier}× / SPIN` : `${math?.spins} FREE SPINS`}</span>
+											</div>
+											<div class="details">
+												<h4>{offer.title}</h4>
+												<p>{buyEnhancement(math) || offer.description}</p>
+											</div>
+											<div class="order">
+												<strong>{numberToCurrencyString(amount)}</strong>
+												<span class="terms">{repeat ? 'PER SPIN' : `${mode.costMultiplier}× ${social ? 'BASE PLAY AMOUNT' : 'BASE BET'}`}</span>
+												<span class="odds">RTP {((math?.rtp ?? config.rtp) * 100).toFixed(2)}% · MAX {(math?.max_win ?? 10000).toLocaleString('en-US')}×</span>
+												<button type="button" class="action" class:primary={!repeat}
+													disabled={!on && !affordable} aria-pressed={repeat ? on : undefined}
+													onclick={() => select(mode.mode, on)}>
+													{on ? 'TURN OFF' : !affordable ? 'INSUFFICIENT BALANCE' : repeat ? 'ACTIVATE' : social ? 'PLAY' : 'BUY'}
+												</button>
+											</div>
+										</article>
+									{/if}
+								{/each}
+							</div>
+						</section>
+					{/if}
+				{/each}
+			</div>
+		</div>
+		<BuyMenuBetPill />
+	</Popup>
+{/if}
+
+<style>
+	.menu {
+		/* clear of the bet pill at the foot */
+		margin-bottom: 84px;
+		--hot: #ffb35c;
+		z-index: 3;
+		position: relative;
+		width: min(1100px, calc(100dvw - 24px));
+		max-height: calc(100dvh - 96px);
+		box-sizing: border-box;
+		overflow: auto;
+		padding: clamp(12px, 2.4vw, 28px);
+		border: 1.8px solid #ffffffa8;
+		border-radius: 18px;
+		background: linear-gradient(180deg, #ffffff12, #ffffff00 26%), #1b0e0bf7;
+		box-shadow: 0 16px 58px #000a, inset 0 0 0 1px #0004;
+		color: #fff;
+		font-family: var(--gb-body-font, Nunito, sans-serif);
+	}
+	header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+		margin-bottom: 19px;
+		padding-right: 24px;
+	}
+	h2, h3, h4, p { margin: 0; }
+	h2 {
+		font-family: var(--gb-display-font, serif);
+		font-size: clamp(24px, 3vw, 39px);
+		font-weight: 400;
+		color: var(--hot);
+	}
+	.swap {
+		display: grid;
+		gap: 3px;
+		padding: 7px 14px;
+		min-height: 46px;
+		text-align: left;
+		border: 1.6px solid #ffffff8c;
+		border-radius: 9px;
+		background: #04070b42;
+		color: #fff;
+		font: inherit;
+		font-weight: 800;
+	}
+	.swap-label { color: var(--hot); font-size: 10px; letter-spacing: .08em; }
+	.offers { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+	.group { display: grid; grid-template-rows: auto 1fr; min-width: 0; }
+	.section-title {
+		display: flex;
+		align-items: baseline;
+		flex-wrap: wrap;
+		gap: 4px 12px;
+		min-height: 30px;
+	}
+	.section-title h3 { font-size: 14px; letter-spacing: .11em; color: var(--hot); }
+	.section-title span { color: #ffffffb0; font-size: 12px; }
+	.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+	.offer {
+		display: grid;
+		grid-template-rows: auto 1fr auto;
+		min-width: 0;
+		border: 1px solid color-mix(in srgb, var(--accent) 49%, #4a342a);
+		border-radius: 11px;
+		background: #2a1812;
+		overflow: hidden;
+	}
+	.offer:hover, .offer.on { border-color: var(--accent); }
+	.art {
+		position: relative;
+		isolation: isolate;
+		height: clamp(76px, 9.5dvh, 132px);
+		background: #3a2118;
+		border-bottom: 1px solid #fff2;
+	}
+	.art::after {
+		content: '';
+		position: absolute;
+		inset: 45% 0 0;
+		background: linear-gradient(transparent, #120806c0);
+	}
+	.tag {
+		position: absolute;
+		z-index: 1;
+		left: 8px;
+		bottom: 7px;
+		padding: 4px 7px;
+		background: #1b0e0be6;
+		border: 1px solid color-mix(in srgb, var(--accent) 68%, #3a2118);
+		border-radius: 5px;
+		color: var(--accent);
+		font-size: 11px;
+		font-weight: 900;
+	}
+	.details { padding: 11px 10px 4px; }
+	.details h4 { font-size: 16px; line-height: 1.15; color: var(--accent); }
+	.details p { margin-top: 5px; font-size: 13px; line-height: 1.3; color: #fff; }
+	.order { display: grid; gap: 4px; margin: 7px 10px 10px; }
+	.order strong {
+		color: #fff;
+		font-size: clamp(19px, 2.1vw, 30px);
+		font-variant-numeric: tabular-nums;
+		line-height: 1.12;
+		overflow-wrap: anywhere;
+	}
+	.terms, .odds { color: #ffffffb0; font-size: 10px; line-height: 1.25; }
+	.action {
+		min-height: 44px;
+		width: 100%;
+		margin-top: 4px;
+		padding: 4px 6px;
+		border: 1px solid var(--accent);
+		border-radius: 7px;
+		background: #04070b5c;
+		color: #fff;
+		font-family: inherit;
+		font-size: 12px;
+		line-height: 1.2;
+		font-weight: 900;
+	}
+	.action.primary { background: var(--accent); color: #1b0e0b; }
+	.action:not(:disabled):hover, .swap:not(:disabled):hover { filter: brightness(1.2); }
+	.action:not(:disabled), .swap:not(:disabled) { cursor: pointer; }
+	button:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+	button:disabled { opacity: .55; }
+	@media (max-width: 530px) {
+		.cards { grid-template-columns: minmax(0, 1fr); }
+		.offer { grid-template: auto auto / minmax(65px, .75fr) minmax(0, 2fr); }
+		.art { grid-row: 1 / 3; height: auto; }
+		.order { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 2px; }
+		.action { grid-column: 2; grid-row: 1 / 4; margin: 0; }
+		header { margin-bottom: 10px; }
+		.swap { padding: 5px 8px; }
+	}
+	@media (max-height: 610px) and (min-width: 781px) {
+		.menu { padding: 12px 18px; }
+		header { margin-bottom: 8px; }
+		.art { height: 96px; }
+		}
+</style>

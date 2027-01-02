@@ -16,15 +16,17 @@
 <script lang="ts">
 	// Each prize travels to its collector before the amount is stamped.
 	//
-	// Three beats, all on one rAF clock (no setInterval — the review checker
-	// flags it, and rAF pauses with the tab instead of piling frames up):
-	//   1. PICK  (0..PICK_MS)       every Plate hops, so the player sees what is
-	//                               about to be taken
-	//   2. FLY   (per Chef)       a copy of each Plate flies into the Chef,
-	//                               staggered, and the Chef's tag counts up
-	//                               one Plate at a time
-	//   3. STAMP (free spins only)  the tag is stamped "xN" and jumps to the
-	//                               multiplied figure
+	// The band plays it (2026-12-26): the whole collection is planned on the running
+	// music before it starts, and everything below reads performance.now() against
+	// that plan.
+	//   1. PICK   every record hops, so the player sees what is about to be taken
+	//   2. CATCH  a copy of each record flies into the Bandleader on the next
+	//             swung eighth, a chord tone higher each time, drawing a strip of
+	//             sheet music behind it (CollectFx). He plays his own act, one jolt
+	//             per record (SymbolFrameAct catch), and the bandleader beside the
+	//             board conducts it (Mascot mascotConduct)
+	//   3. BUTTON on the next beat the band closes the phrase: ink, a blare and the
+	//             tags jump (with an "xN" stamp when the collection is multiplied)
 	// The tags stay up through the spin's win (the setWin that follows carries
 	// the total), then fade as that win is put away. They used to stay until the
 	// next spin's reveal — through the whole idle, sitting on the Chefs' faces
@@ -35,9 +37,12 @@
 
 	import { getContext } from '../game/context';
 	import { SYMBOL_SIZE, isBigPrize } from '../game/constants';
-	import { getSymbolX } from '../game/utils';
+	import { getSymbolInfo, getSymbolX } from '../game/utils';
+	import { beatMs, msToHeardBeat, musicSwing } from '../game/musicClock';
 	import BoardContainer from './BoardContainer.svelte';
 	import SackBadge from './SackBadge.svelte';
+	import SymbolFrameAct from './SymbolFrameAct.svelte';
+	import CollectFx, { flightPoint, type CollectFxPlan } from './CollectFx.svelte';
 	import { stateBet } from 'state-shared';
 	import PropMesh from './PropMesh.svelte';
 	import { P_PICK, pPickLift } from '../game/meshWin';
@@ -51,8 +56,7 @@
 	const INK = 0x161412;
 
 	const PICK_MS = 420;
-	const FLY_MS = 460;
-	const STAGGER_MS = 90;
+	const FLY_MS = 470;
 	const STAMP_MS = 520;
 	const HOLD_MS = 450;
 
@@ -60,12 +64,16 @@
 	const cellY = (row: number) => row * SYMBOL_SIZE - SYMBOL_SIZE / 2;
 	const cellX = (reel: number) => getSymbolX(reel);
 
-	type Tag = { x: number; y: number; shown: number; stamped: boolean; pop: number; catchAt: number };
-	type Flyer = { fromX: number; fromY: number; toX: number; toY: number; start: number; done: boolean };
+	type Tag = { x: number; y: number; shown: number; stamped: boolean; pop: number };
+	type Flyer = { from: { x: number; y: number }; to: { x: number; y: number }; leave: number; catchAt: number };
 
 	let sacks = $state<{ x: number; y: number; value: number; side: number }[]>([]);
 	let tags = $state<Tag[]>([]);
 	let flyers = $state<Flyer[]>([]);
+	// the Bandleaders on the board while they catch: performance.now() of each record that reaches them
+	let hats = $state<{ x: number; y: number; catches: number[] }[]>([]);
+	let fx = $state<CollectFxPlan | null>(null);
+	const hatInfo = getSymbolInfo({ rawSymbol: { name: 'W' }, state: 'static' });
 	let mult = $state(1);
 	let clock = $state(0);
 	let pickStart = $state(-1);
@@ -77,25 +85,14 @@
 
 	let raf = 0;
 	let running = false;
-	// The collection is this game's centrepiece: it plays at full length under
-	// turbo too (turbo shortens the reels and the win acts, not this). Only
-	// turbo 2 (two bolts, uiTheme.turboTiers) quickens it, and only to 1.5x —
-	// so everything here runs on a virtual clock, `vt`, that the loop advances
-	// by real time times that pace (as Strike / Putt, 2026-10-18).
-	const pace = () => (stateBet.isTurbo && stateBet.turboLevel === 2 ? 1.5 : 1);
-	let vt = 0;
-	let previous = 0;
 	const loop = (now: number) => {
-		vt += Math.min(80, Math.max(0, now - previous)) * pace();
-		previous = now;
-		clock = vt;
+		clock = now;
 		raf = requestAnimationFrame(loop);
 	};
 	const startClock = () => {
 		if (running) return;
 		running = true;
-		previous = performance.now();
-		clock = vt;
+		clock = performance.now();
 		raf = requestAnimationFrame(loop);
 	};
 	const stopClock = () => {
@@ -104,17 +101,25 @@
 	};
 	onDestroy(stopClock);
 
-	// Wait on the (virtual) rAF clock, so a hidden tab pauses the collection
-	// rather than letting timers race ahead of what is drawn.
-	const waitMs = (ms: number) =>
+	// Wait on the frame clock, so a hidden tab holds the collection.
+	const waitUntil = (at: number) =>
 		new Promise<void>((resolve) => {
-			const until = vt + ms;
-			const check = () => (vt >= until ? resolve() : requestAnimationFrame(check));
+			const check = () => (performance.now() >= at ? resolve() : requestAnimationFrame(check));
 			requestAnimationFrame(check);
 		});
 
+	/**
+	 * When each record of one Bandleader is caught, in beats from the first: swung eighths while there are few enough
+	 * to hear one by one, sixteenths and then a roll when there are many. Super turbo plays the next finer one. The
+	 * collection is this game's centrepiece, so plain turbo leaves it alone.
+	 */
+	const phrase = (n: number) => {
+		const s = musicSwing();
+		const pace = (n <= 4 ? 0 : n <= 8 ? 1 : 2) + (stateBet.isTurbo && stateBet.turboLevel === 2 ? 1 : 0);
+		return Array.from({ length: n }, (_, i) => (pace === 0 ? Math.floor(i / 2) + (i % 2 ? s : 0) : i / [0, 4, 6, 8][pace]));
+	};
+
 	const easeOutCubic = (t: number) => 1 - (1 - t) ** 3;
-	const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
 
 	// ms into prize i's pick act, or -1 outside it (the prizes go 40ms apart)
 	const pickAge = (i: number) => {
@@ -128,8 +133,7 @@
 	// record's hop is over it starts turning like a record on a turntable —
 	// spun up over SPIN_UP_MS to SPIN_RPS — and keeps playing until the
 	// collection is put away; the copies in flight turn faster (FLY_RPS).
-	// SackBadge draws the turning (groove glints, label print), on the virtual
-	// clock, so turbo 2 spins them a touch faster too.
+	// SackBadge draws the turning (groove glints, label print).
 	const SPIN_RPS = 1.25;
 	const FLY_RPS = 2.4;
 	const SPIN_UP_MS = 380;
@@ -147,20 +151,12 @@
 		return { angle, alpha: Math.min(1, t / 160) * fade };
 	};
 
-	const flightPoint = (f: Flyer, t: number) => {
-		const e = easeInOut(t);
-		const lift = Math.sin(t * Math.PI) * SYMBOL_SIZE * 0.56;
-		const sway = Math.sin(t * Math.PI * 2) * Math.sin(t * Math.PI) * SYMBOL_SIZE * 0.06;
-		return { x: f.fromX + (f.toX - f.fromX) * e + sway, y: f.fromY + (f.toY - f.fromY) * e - lift };
-	};
 	const flyerPos = (f: Flyer) => {
-		const t = Math.min(1, Math.max(0, (clock - f.start) / FLY_MS));
-		const point = flightPoint(f, t);
-		const prev = flightPoint(f, Math.max(0, t - .085));
+		const t = (clock - f.leave) / (f.catchAt - f.leave);
 		return {
-			...point, prevX: prev.x, prevY: prev.y,
-			trailAlpha: Math.min(1, t * 7) * (1 - t) * .55,
-			scale: 0.42 + 0.18 * Math.sin(t * Math.PI),
+			...flightPoint(f, Math.min(1, Math.max(0, t))),
+			// off the card, large in the air, and into the horn
+			scale: t < 0.75 ? 0.62 + 0.2 * Math.sin((Math.max(0, t) / 0.75) * Math.PI) : 0.62 - 0.3 * ((t - 0.75) / 0.25) ** 2,
 			visible: t > 0 && t < 1,
 		};
 	};
@@ -168,6 +164,7 @@
 	const stampScale = () => {
 		if (stampStart < 0) return 0;
 		const t = Math.min(1, (clock - stampStart) / STAMP_MS);
+		if (t <= 0) return 0;
 		// slams in oversized and settles, like a rubber stamp hitting paper
 		return t < 0.35 ? 2.2 - 1.3 * easeOutCubic(t / 0.35) : 0.9 + 0.1 * easeOutCubic((t - 0.35) / 0.65);
 	};
@@ -192,54 +189,72 @@
 				y: cellY(c.row) - SYMBOL_SIZE * 0.36,
 				shown: 0,
 				stamped: false,
-				catchAt: -1,
 				pop: 0,
 			}));
-			flyers = [];
 
-			pickStart = vt;
-			await waitMs(PICK_MS + sacks.length * 40);
-
-			// one Chef at a time: with two or three collecting at once, every Plate
+			// ── the plan ──
+			const now = performance.now(), beat = beatMs(), firstBeat = now + msToHeardBeat();
+			const nextBeat = (from: number) => firstBeat + Math.max(0, Math.ceil((from - firstBeat) / beat - 1e-3)) * beat;
+			const offsets = phrase(sacks.length);
+			// one Bandleader at a time: with two or three collecting at once, every record
 			// flying everywhere at the same moment is unreadable
+			let from = now + PICK_MS * 0.8 + FLY_MS;
+			const phrases = event.collectors.map(() => {
+				const first = nextBeat(from);
+				const catches = offsets.map((o) => first + o * beat);
+				from = catches[catches.length - 1] + FLY_MS * 0.8;
+				return catches;
+			});
+			const last = phrases[phrases.length - 1][offsets.length - 1];
+			// the band's last chord, on the beat after the last record (with the xN stamp where there is one)
+			const stampAt = nextBeat(last + 170);
+			const done = stampAt + HOLD_MS + 60;
+			hats = event.collectors.map((c, i) => ({ x: cellX(c.reel), y: cellY(c.row), catches: phrases[i] }));
+			flyers = hats.flatMap((hat) => hat.catches.map((catchAt, i) => ({ from: { x: sacks[i].x, y: sacks[i].y }, to: { x: hat.x, y: hat.y - SYMBOL_SIZE * 0.08 }, leave: catchAt - FLY_MS, catchAt })));
+			const size = SYMBOL_SIZE * 1.35;
+			fx = {
+				flights: flyers,
+				splashes: [
+					...hats.flatMap((hat, h) => hat.catches.map((at, i) => ({ at, x: hat.x, y: hat.y - 8, size: size * (0.86 + 0.24 * (i / Math.max(1, offsets.length - 1))), kind: i + h }))),
+					...hats.map((hat, h) => ({ at: stampAt, x: hat.x, y: hat.y - 8, size: size * 1.5, kind: h, tint: 0xe9a93a })),
+				],
+				blares: hats.map((hat) => ({ at: stampAt, x: hat.x, y: hat.y })),
+			};
+			pickStart = now;
+			context.eventEmitter.broadcast({ type: 'mascotConduct', catches: phrases.flat(), stamp: stampAt, done });
+
 			for (let b = 0; b < tags.length; b++) {
 				const tag = tags[b];
-				const base = vt;
-				flyers = sacks.map((s, i) => ({
-					fromX: s.x,
-					fromY: s.y,
-					toX: tag.x,
-					toY: tag.y + SYMBOL_SIZE * 0.36,
-					start: base + i * STAGGER_MS,
-					done: false,
-				}));
+				await waitUntil(phrases[b][0] - FLY_MS);
 				context.eventEmitter.broadcast({ type: 'soundCollectGrab' });
 				for (let i = 0; i < sacks.length; i++) {
-					await waitMs(i === 0 ? FLY_MS : STAGGER_MS);
-					context.eventEmitter.broadcast({ type: 'soundCoinIn', index: i });
+					// told a little ahead, so the sound can be laid on the beat itself
+					await waitUntil(phrases[b][i] - 40);
+					context.eventEmitter.broadcast({ type: 'soundCoinIn', index: i, count: sacks.length, at: phrases[b][i] });
+					await waitUntil(phrases[b][i]);
 					tag.shown += sacks[i].value;
-					tag.pop = vt;
-					tag.catchAt = tag.pop;
+					tag.pop = performance.now();
+					context.eventEmitter.broadcast({ type: 'boardFrameImpact', strength: 0.22 + 0.3 * (i / sacks.length) });
 				}
-				await waitMs(120);
-				flyers = [];
 			}
 
-			if (mult > 1) {
-				stampStart = vt;
-				await waitMs(STAMP_MS * 0.35);
-				context.eventEmitter.broadcast({ type: 'soundCollectStamp' });
-				for (const tag of tags) {
-					tag.stamped = true;
-					tag.shown = event.perCollector * mult;
-					tag.pop = vt;
-				}
-				await waitMs(STAMP_MS * 0.65);
+			if (mult > 1) stampStart = stampAt - STAMP_MS * 0.35;
+			await waitUntil(stampAt - 40);
+			context.eventEmitter.broadcast({ type: 'soundCollectStamp', at: stampAt });
+			await waitUntil(stampAt);
+			for (const tag of tags) {
+				tag.stamped = mult > 1;
+				tag.shown = event.perCollector * mult;
+				tag.pop = performance.now();
 			}
-			spinEndAt = vt;
-			await waitMs(HOLD_MS);
+			context.eventEmitter.broadcast({ type: 'boardFrameImpact', strength: 1.1 });
+			spinEndAt = done - HOLD_MS;
+			await waitUntil(done);
 			pickStart = -1;
 			spinEndAt = -1;
+			hats = [];
+			flyers = [];
+			fx = null;
 			collected = true;
 			stopClock();
 		},
@@ -267,6 +282,8 @@
 			sacks = [];
 			tags = [];
 			flyers = [];
+			hats = [];
+			fx = null;
 			stampStart = -1;
 			pickStart = -1;
 			spinEndAt = -1;
@@ -289,7 +306,9 @@
 {/snippet}
 
 <BoardContainer>
+	<!-- Each layer is a Container that is always there: a block that mounts later is added on top of everything otherwise -->
 	<!-- 1. the Plates hop in place before they are taken -->
+	<Container>
 	{#each sacks as sack, i (i)}
 		{@const age = pickAge(i)}
 		{#if age >= 0}
@@ -312,11 +331,34 @@
 		{/if}
 	{/each}
 
-	<!-- 2. copies in flight -->
+	</Container>
+
+	<!-- 2. the Bandleaders catching, each on his own card -->
+	<Container>
+	{#each hats as hat, i (i)}
+		<Container x={hat.x} y={hat.y}>
+			<Sprite key="gbSymbolPaper" anchor={0.5} width={SYMBOL_SIZE} height={SYMBOL_SIZE} />
+		</Container>
+	{/each}
+	</Container>
+	<Container>
+	{#if fx}
+		<CollectFx plan={fx} />
+	{/if}
+	</Container>
+	<Container>
+	{#each hats as hat, i (i)}
+		<Container x={hat.x} y={hat.y}>
+			<SymbolFrameAct symbolName="W" symbolInfo={hatInfo} mode="catch" catches={hat.catches} showWinFrame={false} />
+		</Container>
+	{/each}
+	</Container>
+
+	<!-- 2b. copies in flight -->
+	<Container>
 	{#each flyers as flyer, i (i)}
 		{@const p = flyerPos(flyer)}
 		{#if p.visible}
-			<Graphics draw={(g) => {g.clear();g.moveTo(p.prevX,p.prevY).lineTo(p.x,p.y).stroke({color:RED,width:2.5,alpha:p.trailAlpha});}}/>
 			<Sprite
 				key="gbP"
 				anchor={0.5}
@@ -327,14 +369,16 @@
 			/>
 			<!-- the value it carries, so the count-up on the tag can be followed -->
 			<SackBadge
-				prize={(sacks[i]?.value ?? 0) / 100}
+				prize={(sacks[i % sacks.length]?.value ?? 0) / 100}
 				x={p.x}
 				y={p.y}
 				scale={p.scale / 0.88}
-				spin={(clock - flyer.start) * 2 * Math.PI * FLY_RPS / 1000}
+				spin={(clock - flyer.leave) * 2 * Math.PI * FLY_RPS / 1000}
 			/>
 		{/if}
 	{/each}
+
+	</Container>
 
 	<!-- 3. each Chef's tag: a paper ticket with a red offset print, the way
 	     the screenprint plates are built (flat inks, no glow) -->
@@ -343,8 +387,6 @@
 		{#if tag.shown > 0}
 			{@const s = tagPop(tag)}
 			{@const amountText = bookEventAmountToCurrencyString(tag.shown)}
-			{@const catchPulse = tag.catchAt < 0 ? 0 : Math.max(0, 1 - (clock - tag.catchAt) / 260)}
-			{#if catchPulse > 0}<Graphics draw={(g) => {g.clear();g.circle(tag.x,tag.y,SYMBOL_SIZE*(.22+.16*(1-catchPulse))).stroke({color:RED,width:3*catchPulse,alpha:catchPulse});}}/>{/if}
 			<Container x={tag.x} y={tag.y} scale={s}>
 				<Graphics
 					draw={(g) => {

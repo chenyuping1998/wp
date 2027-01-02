@@ -14,39 +14,38 @@
 </script>
 
 <script lang="ts">
-	import { Container, Graphics, SpineProvider, SpineTrack, Text } from 'pixi-svelte';
+	import { Container, Graphics, SpineProvider, Text } from 'pixi-svelte';
 	import type { Graphics as PixiGraphics } from 'pixi.js';
 	import { DropShadowFilter } from 'pixi-filters';
 
 	import { onDestroy, untrack } from 'svelte';
 
+	import { stateBet } from 'state-shared';
+
 	import { getContext } from '../game/context';
 	import { GAME_FONT, GAME_FONT_WEIGHT } from '../game/fonts';
 	import laughTiming from '../game/laughTiming.json';
-	import { mascotMix } from '../game/mascotMotion';
-	import GolferFrames from './GolferFrames.svelte';
+	import { CADDIE, GOLFER } from '../game/castFigures';
+	import type { CastActor } from '../game/castActor';
+	import { gridMs, secondsToGrid } from '../game/musicClock';
+	import CastFigure from './CastFigure.svelte';
 
 	const context = getContext();
 
-	// TWO CASTS, ONE SKELETON (Sushi Monkey): the Chef stands beside the board
-	// in the base game, the Lookout in free spins. Both are cut from a single
-	// drawing each (design/cut_cast_layers.py, MIRRORED so both face the board)
-	// onto the same rig
-	// (design/generate_monkey_spine.mjs, CAST=mg|fg), so they share every
-	// animation. gameType flips inside the transition's cover — while the shutter
-	// is fully down — so the swap is never seen happening.
+	// TWO CASTS: the golfer stands beside the board in the base game, the caddie
+	// in free spins. Each is cut into layers from his own drawing and rigged by
+	// design/cast_v3 (2026-12-26), and performed live by game/castActor.ts.
+	// gameType flips inside the transition's cover, so the swap is never seen.
 	//
-	// Per cast, in skeleton units (origin on the ground between the boots):
+	// Per cast, in skeleton units (origin on the ground between the shoes):
 	//   art      floor to the top of the head, and the width across
-	//   release  where the sack leaves his hand in 'throwit' (printed by the
-	//            generator as `release hand at`)
-	//   impact   where each fist lands in the chest beat (`beat R/L fist at`)
-	//   tease    the plate that lights for the trigger tell: the Chef's mask,
-	//            the Lookout's flying goggles
-	// Re-print release/impact whenever the rig or the beat angles change.
+	//   release  where 'throwit' lets go
+	//   impact   where a fist lands, for a cast whose beat does (neither does now)
+	//   tease    the plate that lights for the trigger tell
 	const CASTS = {
 		basegame: {
 			key: 'gbBandit',
+			figure: GOLFER,
 			art: { height: 882, width: 520 },
 			release: { x: -285, y: 361 },
 			impact: { right: { x: 187, y: 318 }, left: { x: -182, y: 350 } },
@@ -57,6 +56,7 @@
 		},
 		freegame: {
 			key: 'gbLookout',
+			figure: CADDIE,
 			art: { height: 882, width: 520 },
 			release: { x: -288, y: 453 },
 			impact: { right: { x: 214, y: 367 }, left: { x: -208, y: 364 } },
@@ -72,7 +72,7 @@
 	// own two inks, and without this he melted into the sun and the warehouse
 	// (2026-10-04). Hard (no blur) — a soft shadow is a different medium.
 	const castShadow = [
-		new DropShadowFilter({ offset: { x: 7, y: 6 }, color: 0x1b2a22, alpha: 0.72, blur: 0, quality: 1 }),
+		new DropShadowFilter({ offset: { x: 7, y: 6 }, color: 0x1b2a22, alpha: 0.72, blur: 0, quality: 1, resolution: 'inherit' as unknown as number }),
 	];
 
 	const cast = $derived(context.stateGame.gameType === 'freegame' ? CASTS.freegame : CASTS.basegame);
@@ -394,32 +394,28 @@
 		}
 	};
 
-	// THE PERFORMANCE (2026-11-22, after Stake's "character animations feel
-	// clunky … refined easing curves, crossfades and secondary motion"; Volt
-	// Monster's state machine on this rig). The skeleton carries a library of
-	// moves (wp/tools/build_cast_mesh.py for the body, design/swing/ for the
-	// hands, the costume on baked physics); what makes them read as a character
-	// rather than a clip player is decided here:
-	//  - idle is short; every 4–8 s ONE idle break plays (user, 2026-11-22: more often), drawn
-	//    from a bag so the same one never comes twice running, and he stands
-	//    again. Nobody has spun for a while: he gets bored (stretch, nods off).
+	// THE PERFORMANCE. The rig carries a library of moves (design/cast_v3/acts_*.mjs)
+	// and castActor.ts takes any of them over from any other without a jump; what
+	// makes him a character rather than a clip player is decided here:
+	//  - standing is short; every few seconds ONE idle break plays, drawn from a
+	//    bag so the same one never comes twice running, and he stands again.
+	//    Nobody has spun for a while: he gets bored (stretches, whistles, nods off).
 	//  - a win is answered by its size, and not the same way twice in a row. The
 	//    idle REPLAY of the last win (utils.ts, replay: true) is not a win and is
 	//    ignored, or he would celebrate the same spin every couple of seconds.
 	//  - the held reel is a loop (he leans in), entered through a peek; a tease
 	//    that comes to nothing gets a sigh or a shake of the head.
-	//  - a big win: the jump (or the laugh), the groove for as long as the count
+	//  - a big win: a jump (or the laugh), the groove for as long as the count
 	//    runs, a bow when the plaque closes.
-	//  - every change cross-fades, timed by where he is going (mascotMix): snap
-	//    into a hit, ease back out into the idle.
+	//  - the hit of a move (the ball struck, the landing, the nod) falls on the
+	//    music's beat, and between moves his eyes follow what is going on.
 	let animationName = $state('idle');
-	let loop = $state(true);
-	let mixDuration = $state(0.22);
+	let hitIn = $state<number | undefined>(undefined);
 	const LOOPS = new Set(['idle', 'anticipation', 'dance']);
 	// a reaction in this set is not cut short by a lesser one
-	const LOCKED = new Set(['cheer', 'chestbeat', 'throwit', 'taDa', 'dance', 'bow']);
+	const LOCKED = new Set(['cheer', 'tapIn', 'chestbeat', 'throwit', 'taDa', 'dance', 'bow']);
 	// the small things he does on his own: anything may take over from these
-	const QUIET = new Set(['idle', 'anticipation', 'nod', 'glance', 'alert', 'flinch', 'lookout', 'peek', 'weightShift', 'headBob', 'stretch', 'nodOff', 'sigh', 'shakeHead']);
+	const QUIET = new Set(['idle', 'anticipation', 'nod', 'glance', 'alert', 'flinch', 'lookout', 'peek', 'weightShift', 'headBob', 'stretch', 'nodOff', 'sigh', 'shakeHead', 'whistle', 'tapShoe', 'wipe', 'toss', 'readLine', 'pendulum', 'puttMiss', 'heft', 'twirl']);
 	const between = (a: number, b: number) => a + Math.random() * (b - a);
 	/** draw without replacement; a fresh bag never opens on the move that closed the last */
 	function bag<T>(items: T[]) {
@@ -431,15 +427,30 @@
 			return last;
 		};
 	}
-	// 'cheer' is his putt (design/swing/build_golfer_swing.mjs): now and then he practises it
-	// 'cheer' is his putt: the user wants it often (2026-11-22) — and no raised-arm
-	// gestures, they read as broken
-	const idleBreak = bag(['cheer', 'glance', 'lookout', 'cheer', 'weightShift', 'headBob', 'cheer', 'peek']);
-	const boredBreak = bag(['stretch', 'nodOff', 'headBob', 'weightShift']);
-	const smallWin = bag(['nod', 'cheer', 'glance', 'nod', 'cheer']);
-	const mediumWin = bag(['cheer', 'hopHop', 'cheer', 'wiggle', 'cheer']);
-	const largeWin = bag(['cheer', 'taDa', 'cheer', 'hopHop']);
-	const letDown = bag(['sigh', 'shakeHead', 'sigh']);
+	// The golfer putts often (user, 2026-11-22), and no hand of either goes up:
+	// raised arms read as broken. 'cheer' is the full putt, 'tapIn' the short
+	// one, 'puttMiss' the one that lips out, which never follows a win.
+	const ACTS = {
+		gbBandit: {
+			idle: bag(['cheer', 'glance', 'tapIn', 'readLine', 'cheer', 'lookout', 'pendulum', 'puttMiss', 'weightShift', 'tapIn', 'toss', 'headBob', 'cheer', 'wipe', 'peek', 'tapShoe']),
+			bored: bag(['stretch', 'whistle', 'nodOff', 'toss', 'weightShift', 'wipe', 'puttMiss']),
+			small: bag(['nod', 'tapIn', 'yes', 'glance', 'nod', 'yes']),
+			medium: bag(['tapIn', 'hopHop', 'yes', 'wiggle', 'cheer']),
+			large: bag(['hopHop', 'cheer', 'taDa', 'wiggle']),
+			big: bag(['hopHop', 'taDa', 'tapIn']),
+			letDown: bag(['sigh', 'shakeHead', 'sigh']),
+		},
+		gbLookout: {
+			idle: bag(['heft', 'glance', 'twirl', 'lookout', 'headBob', 'whistle', 'weightShift', 'tapShoe', 'peek']),
+			bored: bag(['stretch', 'whistle', 'nodOff', 'heft', 'weightShift']),
+			small: bag(['nod', 'yes', 'glance', 'yes']),
+			medium: bag(['yes', 'hopHop', 'twirl', 'wiggle']),
+			large: bag(['cheer', 'hopHop', 'taDa', 'wiggle']),
+			big: bag(['cheer', 'taDa', 'hopHop']),
+			letDown: bag(['sigh', 'shakeHead', 'sigh']),
+		},
+	};
+	const acts = $derived(ACTS[cast.key]);
 	let lastSpin = Date.now();
 	let lastAction = Date.now();
 	let lastReact = 0;
@@ -447,39 +458,57 @@
 	let celebrating = false;
 	// sooner in the free game, and sooner still as the meter climbs
 	const breakGap = () => {
-		if (context.stateGame.gameType !== 'freegame') return between(4000, 8000);
+		if (context.stateGame.gameType !== 'freegame') return between(3500, 7000);
 		const level = 1 + context.stateGame.banditMeter.level;
 		const base = Math.max(2800, 5500 - level * 500);
 		return between(base, base * 1.5);
 	};
 	const watching = () => context.stateGame.board.some((reel) => reel.reelState.anticipating);
 
-	const GOLFER_ONLY: Record<string, string> = {};
-	/** play a move; a lesser move never cuts into a LOCKED one unless forced */
-	// 2026-12-04 review: "the main character is breaking mid-animations". His
-	// hands are cut pieces on IK; cutting a move while they are away from rest
-	// (mid-putt, mid-hop) whipped the putter across the frame in one frame.
-	// A request that can wait (queue) waits for such a move to finish instead,
-	// and anything that does cut in fades out of it slowly (mascotMix's OUT table).
-	const HANDS_BUSY = new Set(['cheer', 'throwit', 'hopHop', 'taDa']);
+	/**
+	 * When a move started now should land its hit: the beat nearest to where it
+	 * falls on its own (a quick one may take the half beat). The actor stretches
+	 * the run-up by a fifth at most, so far off the grid it lands as drawn.
+	 */
+	const beatFor = (name: string) => {
+		const own = cast.figure.accents[name];
+		if (!own) return undefined;
+		const perBeat = own < 0.7 ? 2 : 1;
+		const next = secondsToGrid(perBeat);
+		if (next === null) return undefined;
+		const step = gridMs(perBeat) / 1000;
+		return next + Math.max(0, Math.round((own - next) / step)) * step;
+	};
+	/** ms to wait so that a move nobody is waiting for lands exactly on a beat */
+	const onBeat = (name: string) => {
+		const own = cast.figure.accents[name], next = secondsToGrid(1);
+		if (!own || next === null) return 0;
+		const step = gridMs(1) / 1000;
+		return ((((next - own) % step) + step) % step) * 1000;
+	};
+
+	// Moves with something to finish: the ball on its way to the cup, the feet
+	// off the ground. Any of them can be cut cleanly now, but a request that can
+	// wait (queue) lets him finish first.
+	const FINISHING = new Set(['cheer', 'tapIn', 'hopHop', 'taDa']);
 	let queued: string | null = null;
-	// the clip Spine is actually showing: several play() calls in one tick
-	// (the collect's laugh then putt) leave only the last for SpineTrack
-	let shown = 'idle';
+	/** play a move; a lesser move never cuts into a LOCKED one unless forced */
 	const play = (wanted: string, options: { force?: boolean; queue?: boolean } = {}) => {
-		const name = wanted in GOLFER_ONLY && cast.key !== 'gbBandit' ? GOLFER_ONLY[wanted] : wanted;
-		if (options.queue && HANDS_BUSY.has(animationName) && animationName !== name) {
+		// he has no throw of his own: his putt stands in
+		const name = wanted === 'throwit' && cast.key === 'gbBandit' ? 'cheer' : wanted;
+		if (options.queue && FINISHING.has(animationName) && animationName !== name) {
 			queued = name;
 			return false;
 		}
 		if (LOCKED.has(animationName) && animationName !== name && !options.force) return false;
-		// The HA!s belong to the laugh, not to a clock: anything that takes him
-		// out of 'chestbeat' takes the captions with it.
-		if (name !== 'chestbeat') stopImpacts();
-		mixDuration = mascotMix(name, shown);
+		// The HA!s and the voice belong to the laugh, not to a clock: anything
+		// that takes him out of 'chestbeat' takes them with it.
+		if (name !== 'chestbeat' && animationName === 'chestbeat') {
+			stopImpacts();
+			clearTimeout(voiceTimer);
+		}
+		hitIn = beatFor(name);
 		animationName = name;
-		queueMicrotask(() => (shown = animationName));
-		loop = LOOPS.has(name);
 		lastAction = Date.now();
 		if (name === 'idle') nextBreak = lastAction + breakGap();
 		return true;
@@ -499,11 +528,44 @@
 	// he greets the player with a putt once he is on screen
 	const hello = setTimeout(() => { if (placement && animationName === 'idle') play('cheer'); }, 1400);
 	onDestroy(() => clearTimeout(hello));
+	let breakStart = 0;
 	const breakTimer = setInterval(() => {
 		if (!placement || animationName !== 'idle' || Date.now() < nextBreak) return;
-		play(Date.now() - lastSpin > 30000 ? boredBreak() : idleBreak());
+		const bored = Date.now() - lastSpin > 30000;
+		let next = bored ? acts.bored() : acts.idle();
+		// a putt that lips out right after a win would be sour
+		if (next === 'puttMiss' && Date.now() - lastReact < 15000) next = 'tapIn';
+		nextBreak = Date.now() + 1500;
+		clearTimeout(breakStart);
+		breakStart = setTimeout(() => { if (animationName === 'idle') play(next); }, onBeat(next)) as unknown as number;
 	}, 500);
-	onDestroy(() => clearInterval(breakTimer));
+	onDestroy(() => { clearInterval(breakTimer); clearTimeout(breakStart); });
+
+	// ── where he looks ─────────────────────────────────────────────────────
+	// The board is on his left hand of the picture. While the reels turn he
+	// watches them, a win holds his eyes on it, and in between they wander:
+	// mostly to the player. The actor turns head and eyes on springs, and how
+	// far depends on the move (a putt is not looked away from).
+	let actor: CastActor | null = null;
+	let spinning = false;
+	let looksAtWinUntil = 0;
+	let nextLook = 0;
+	const lookTimer = setInterval(() => {
+		const now = performance.now();
+		if (!actor || now < looksAtWinUntil || now < nextLook) return;
+		if (spinning) {
+			actor.look(-between(0.75, 1), between(-0.45, 0.35));
+			nextLook = now + between(350, 750);
+			return;
+		}
+		const roll = Math.random();
+		if (roll < 0.5) actor.look(0, 0);
+		else if (roll < 0.75) actor.look(-between(0.5, 0.95), between(-0.4, 0.3));
+		else if (roll < 0.9) actor.look(between(0.35, 0.9), between(-0.2, 0.4));
+		else actor.look(-between(0.1, 0.4), -between(0.6, 1));
+		nextLook = now + between(1300, 3800);
+	}, 120);
+	onDestroy(() => clearInterval(lookTimer));
 
 	// The cast swap (inside a transition's cover) remounts the skeleton from
 	// its first frame; a caption clock carried across would no longer match it.
@@ -536,9 +598,7 @@
 		// face.
 		if (animationName === 'chestbeat') return;
 		play('chestbeat', { force: true });
-		// the golfer's frames only start the laugh where his current move may
-		// hand over (golferPlayer.ts): the voice and HA!s wait for the face
-		if (cast.key !== 'gbBandit') laughFx();
+		laughFx();
 	};
 	const laughFx = () => {
 		clearTimeout(voiceTimer);
@@ -557,7 +617,7 @@
 			const alias = winLevelData.alias;
 			if (alias === 'mega' || alias === 'epic' || alias === 'max') beatChest();
 			// after the putt or hop he may still be in (queue), not through it
-			else play('cheer', { force: true, queue: true });
+			else play(acts.big(), { force: true, queue: true });
 		},
 		soundStop: ({ name }) => {
 			if (name !== 'sfx_bigwin_coinloop' || !celebrating) return;
@@ -569,7 +629,7 @@
 		// so the putt takes over from the laugh the collect beat opens with
 		// (it used to be blocked by the laugh's lock — 2026-11-22)
 		mascotCollect: () => {
-			play('cheer', { force: true });
+			play(cast.key === 'gbBandit' ? 'tapIn' : 'cheer', { force: true });
 		},
 
 		// The glow is pinned to the goggles' REST position, so it is only correct
@@ -591,14 +651,21 @@
 		// bet). In the free game only a win worth noticing, at most every 4 s:
 		// at up to 18 spins, most of them paying, more would be near-continuous.
 		winLinesShow: ({ wins, replay }) => {
+			if (!replay && wins.length) {
+				// his eyes go to the lines, whatever he does about them
+				const rows = wins.flatMap((w) => w.positions.map((p) => p.row));
+				const middle = rows.reduce((sum, row) => sum + row, 0) / Math.max(1, rows.length);
+				looksAtWinUntil = performance.now() + 1500;
+				actor?.look(-1, Math.max(-0.7, Math.min(0.5, (2.5 - middle) * 0.35)));
+			}
 			if (replay || celebrating || !QUIET.has(animationName) || animationName === 'anticipation') return;
 			const total = wins.reduce((sum, w) => sum + w.win, 0);
 			const now = Date.now();
 			if (context.stateGame.gameType === 'freegame' && (total < 100 || now - lastReact < 4000)) return;
 			lastReact = now;
-			if (total >= 500) play(largeWin());
-			else if (total >= 150) play(mediumWin());
-			else play(smallWin());
+			if (total >= 500) play(acts.large());
+			else if (total >= 150) play(acts.medium());
+			else play(acts.small());
 		},
 
 		// A rung up the meter: he takes notice and leans in.
@@ -609,9 +676,21 @@
 		// Now and then he leans in as the reels start. Not every spin: a tic
 		// repeated every two seconds is worse than none.
 		soundGroove: ({ reason, on }) => {
-			if (reason !== 'spin' || !on) return;
+			if (reason !== 'spin') return;
+			spinning = on;
+			nextLook = 0;
+			if (!on) return;
 			lastSpin = Date.now();
 			if (animationName === 'idle' && Date.now() - lastAction > 3500 && Math.random() < 0.4) play('peek');
+		},
+	});
+
+	// A reel lands: a small dip of head and hips, no more than the frame's own
+	// recoil is worth. Not under turbo, where five would run together.
+	context.eventEmitter.subscribeOnMount({
+		boardFrameImpact: ({ strength }) => {
+			if (!QUIET.has(animationName) || (stateBet.isTurbo && (strength ?? 1) < 0.5)) return;
+			actor?.bump(Math.min(0.8, (strength ?? 1) * 0.9));
 		},
 	});
 
@@ -637,7 +716,7 @@
 			clearTimeout(letDownTimer);
 			letDownTimer = setTimeout(() => {
 				if (animationName !== 'anticipation' && animationName !== 'peek') return;
-				if (scattersInView() < 3 && Math.random() < 0.7) play(letDown(), { force: true });
+				if (scattersInView() < 3 && Math.random() < 0.7) play(acts.letDown(), { force: true });
 				else play('idle', { force: true });
 			}, 250) as unknown as number;
 		}
@@ -653,51 +732,15 @@
 	     the paper instead (design/print_finish.py) and the ink shadow below
 	     separates the figure. -->
 	<Container zIndex={-1} filters={castShadow}>
-	{#if cast.key === 'gbBandit'}
-	<!-- the golfer from baked frames (2026-12-04, review: "breaking mid-animations") -->
-	<Container x={placement.x} y={placement.y} scale={placement.scale}>
-		<GolferFrames
+	<SpineProvider key={cast.key} x={placement.x} y={placement.y} scale={placement.scale}>
+		<CastFigure
+			figure={cast.figure}
 			{animationName}
-			onstart={(move) => { if (move === 'chestbeat' && animationName === 'chestbeat') laughFx(); }}
+			{hitIn}
+			onready={(ready) => (actor = ready)}
 			oncomplete={(move) => { if (move === animationName && !LOOPS.has(move)) settle(); }}
 		/>
-	</Container>
-	{:else}
-	<SpineProvider
-		key={cast.key}
-		x={placement.x}
-		y={placement.y}
-		scale={placement.scale}
-	>
-		<SpineTrack
-			trackIndex={0}
-			{animationName}
-			{loop}
-			{...{
-				/*
-				 * Cross-fade instead of cut. Every change of animation used to be a
-				 * hard swap: idle stops mid-breath, cheer starts from its own first
-				 * frame, and the pose jumps between the two on one frame.
-				 *
-				 * Short on purpose. This is a reaction set — a nod that fades in over
-				 * a third of a second has missed the thing it was reacting to — so it
-				 * is just long enough to cover the pop.
-				 */
-				mixDuration,
-			}}
-			listener={{
-				complete: (entry) => {
-					const finished = entry.animation?.name;
-					// loops complete on every pass; only a one-shot that is still
-					// the current move has anywhere to go from here
-					if (finished && finished === animationName && !LOOPS.has(finished)) settle();
-				},
-			}}
-		/>
-		<!-- Costume follow-through is authored on track 0 with the action.
-		     A permanent flutter track would override those keys. -->
 	</SpineProvider>
-	{/if}
 	</Container>
 	</Container>
 	{/key}

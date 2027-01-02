@@ -1,0 +1,8 @@
+IMAGE EDIT of the attached input sheet, keep the image size.
+
+The sheet is a grid of 3 rows x 4 cells on a flat pure green #00ff00 background, read left to right, top row first. Every cell shows the same finished pixel-art game symbol, the resting frame of a short looping idle, with empty room around it. Each art pixel is exactly 6x6 image pixels: keep that grid and the palette.
+Redraw each cell as one frame of the idle, like neighbouring frames of a hand-drawn pixel animation: the object MOVES as described, by whole art pixels. Same design in every cell: same parts, same size, same outline, same colours (only where a cell says lighter). Parts a cell does not mention stay exactly as in the input, pixel for pixel.
+Cell 1: unchanged, the resting image. Cell 2: the fuse bends 1 art pixel to the left. Cell 3: the fuse bends 2 pixels to the left. Cell 4: the fuse straight. Cell 5: the fuse bends 1 pixel to the right. Cell 6: the fuse bends 2 pixels to the right. Cell 7: the fuse straight. Cell 8: the left stick jumps 1 pixel up in the strap. Cell 9: the middle stick jumps 1 pixel up, the left one down. Cell 10: the right stick jumps 1 pixel up, the middle one down. Cell 11: all sticks down, the strap squeezed 1 pixel. Cell 12: unchanged, the resting image.
+No new parts, no sparkles, stars, glow, rays, motion lines or trails, no text, borders or shadows. Nothing leaves its cell. The background stays one flat colour everywhere.
+
+Object: the dynamite tile.

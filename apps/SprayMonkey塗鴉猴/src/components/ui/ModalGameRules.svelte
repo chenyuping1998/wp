@@ -78,8 +78,7 @@
 		balance: balanceLabel,
 		win: i18nDerived.win(),
 		start: gameText('start'),
-		info: i18nDerived.info(),
-		paytable: i18nDerived.payTable(),
+		info: gameInfoLabel(),
 		settings: i18nDerived.settings(),
 		min: String(Math.min(...rounds)),
 		max: String(Math.max(...rounds)),
@@ -303,7 +302,7 @@
 					{#each ACTIVE_MODES as a (a.key)}
 						<li class="no-icon"><div>
 							<span class="wp-control-name">{a.title} — {num((config.betModes as Record<string, BetMode>)[a.key]?.cost ?? 0)}×</span>
-							<span class="wp-control-text">{activeSummary(a)}</span>
+							<span class="wp-control-text">{activeSummary(a)} {C.modesHead[3]}: {C.maxWinCell(num((config.betModes as Record<string, BetMode>)[a.key]?.max_win ?? 0))}</span>
 						</div></li>
 					{/each}
 				</ul>
@@ -319,6 +318,15 @@
 			<section data-page="how" class="wp-card">
 				<h3><span class="wp-accent-bar"></span>{C.maxTitle}</h3>
 				<p>{C.max(vars)}</p>
+				<!-- 2026-12-22 (user): every mode's own maximum, spelled out — the SPRAY modes stop below 20,000x -->
+				<ul class="wp-controls">
+					{#each modeRows as row (row.label)}
+						<li class="no-icon"><div>
+							<span class="wp-control-name">{row.label}</span>
+							<span class="wp-control-text">{row.maxWin}</span>
+						</div></li>
+					{/each}
+				</ul>
 			</section>
 
 			<div class="wp-divider" data-page="how"></div>
@@ -680,9 +688,7 @@
 		padding: 0.85rem 1rem;
 		border: 8px solid transparent;
 		border-radius: 0.75rem;
-		background: rgba(var(--capo-bone-rgb), 0.03);
-		backdrop-filter: blur(6px);
-		-webkit-backdrop-filter: blur(6px);
+		background: rgba(var(--capo-bone-rgb), 0.03);
 		border: 1px solid rgba(var(--capo-bone-rgb), 0.05);
 		transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 		animation: cardFadeIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;

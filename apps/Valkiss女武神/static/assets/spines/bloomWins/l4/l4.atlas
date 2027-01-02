@@ -1,0 +1,16 @@
+l4.png
+size:512,539
+filter:Linear,Linear
+pma:false
+base
+bounds:2,2,300,301
+m0
+bounds:306,2,189,239
+n10
+bounds:2,307,158,149
+n20
+bounds:164,307,186,149
+n00
+bounds:354,307,156,85
+n30
+bounds:2,460,142,77

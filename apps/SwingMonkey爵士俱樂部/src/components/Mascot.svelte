@@ -15,6 +15,9 @@
 		// free spins, which drops the curtain while he is held in it
 		// (design/bow_motion.mjs, BOW_* in TransitionAnimation).
 		| { type: 'mascotBow' }
+		// The collection (BanditCollect): when each record arrives, when the last figure is struck and when it is over,
+		// in performance.now(). He conducts it.
+		| { type: 'mascotConduct'; catches: number[]; stamp: number | null; done: number }
 		// The goggle tease. Fired at the top of a round that is GOING to trigger
 		// the feature — see playBet in src/game/utils.ts, which owns the coin flip.
 		| { type: 'mascotGoggleTease' };
@@ -32,7 +35,9 @@
 	import { BOARD_FRAME_SCALE } from '../game/constants';
 	import laughTiming from '../game/laughTiming.json';
 	import MascotBeatLock from './MascotBeatLock.svelte';
-	import CastDrawn from './CastDrawn.svelte';
+	import CastDrawn, { type CastAct } from './CastDrawn.svelte';
+	import { DRAWN_ACTS } from '../game/castActs';
+	import { beatMs } from '../game/musicClock';
 
 	const context = getContext();
 
@@ -415,9 +420,38 @@
 	let loop = $state(true);
 	let reactedToWin = false;
 	let lastRegularWinAt = -Infinity;
-	const ONE_SHOTS = ['cheer', 'chestbeat', 'nod', 'throwit', 'bow', 'flinch', 'alert', 'glance', 'jazzGroove', 'jazzListen', 'jazzFinale'];
+	const ONE_SHOTS = ['cheer', 'chestbeat', 'nod', 'throwit', 'bow', 'flinch', 'alert', 'glance', 'jazzGroove', 'jazzListen', 'jazzFinale', 'conduct', 'tada'];
 	// Meter upgrades can interrupt a look or anticipation, while win phrases finish on their own.
-	const INTERRUPTIBLE = ['idle', 'glance', 'alert', 'flinch', 'jazzListen'];
+	const INTERRUPTIBLE = ['idle', 'glance', 'alert', 'flinch', 'jazzListen', 'listenEnd', 'nod'];
+	// The bandleader's performances are hand-drawn (game/castActs.ts, CastDrawn): his rig waits in its idle meanwhile.
+	let drawn = $state<CastAct | null>(null);
+	let tada: ReturnType<typeof setTimeout> | undefined;
+	let drawnId = 0;
+	let drawnAt = 0;
+	const isDrawn = (name: string) => cast.key === 'gbBandit' && DRAWN_ACTS.includes(name);
+	/** the act to go on with when the present one is over (a tier of the plaque that landed in the middle of it) */
+	let queued: string | null = null;
+	const finished = () => {
+		const next = queued;
+		queued = null;
+		if (next) perform(next);
+		else play('idle', true);
+	};
+	const perform = (name: string) => (name === 'chestbeat' ? beatChest() : play(name, false));
+	/** now if he is free, otherwise as soon as he is */
+	const performNext = (name: string) => {
+		if (!placement) return;
+		// a drawn act has made its point after a bar: the next tier may take over from the pose he stands in
+		if (INTERRUPTIBLE.includes(animationName) || (drawn && performance.now() - drawnAt > 4 * beatMs())) perform(name);
+		else queued = name;
+	};
+	const stopListening = () => {
+		if (animationName !== 'jazzListen') return;
+		if (isDrawn('listenEnd')) play('listenEnd', false);
+		else play('idle', true);
+	};
+	// each tier of a big win's plaque has its act, so he climbs the ladder with it (Win.svelte landTier)
+	const TIER_ACT: Record<string, string> = { big: 'cheer', superwin: 'jazzFinale', mega: 'chestbeat', epic: 'cheer', max: 'jazzFinale' };
 	const react = (name: string) => {
 		if (!INTERRUPTIBLE.includes(animationName)) return;
 		play(name, false);
@@ -439,7 +473,7 @@
 		}, base + Math.random() * base * 0.6) as unknown as number;
 	};
 	scheduleGlance();
-	onDestroy(() => clearTimeout(glanceTimer));
+	onDestroy(() => { clearTimeout(glanceTimer); clearTimeout(tada); });
 
 	// The cast swap (inside a transition's cover) remounts the skeleton from
 	// its first frame; a caption clock carried across would no longer match it.
@@ -449,11 +483,13 @@
 		stopImpacts();
 		animationName = 'idle';
 		loop = true;
+		drawn = null;
+		queued = null;
 		reactedToWin = false;
 		lastRegularWinAt = -Infinity;
 	});
 
-	const play = (name: string, loops: boolean) => {
+	const play = (name: string, loops: boolean, cue?: CastAct['cue']) => {
 		// The HA!s belong to the laugh, not to a clock: anything that takes him
 		// out of 'chestbeat' (a big-win cheer on the same spin, the clip ending,
 		// the cast swap) takes the captions with it, so no HA! outlives the face.
@@ -463,6 +499,8 @@
 		}
 		animationName = name;
 		loop = loops;
+		drawn = isDrawn(name) ? { id: ++drawnId, name, cue } : null;
+		drawnAt = performance.now();
 	};
 
 	// He makes a noise for two things, and stays quiet for everything else.
@@ -500,13 +538,12 @@
 		soundReelTensionStart: () => {
 			if (placement && animationName === 'idle') play('jazzListen', false);
 		},
-		soundReelTensionStop: () => {
-			if (animationName === 'jazzListen') play('idle', true);
-		},
+		soundReelTensionStop: () => stopListening(),
 		soundSpinCut: () => {
 			clearTimeout(voiceTimer);
 			reactedToWin = false;
-			if (animationName === 'jazzListen') play('idle', true);
+			queued = null;
+			stopListening();
 		},
 		mascotWin: ({ winLevelData }) => {
 			if (reactedToWin) return;
@@ -521,10 +558,24 @@
 				return;
 			}
 
+			// the plaque's tiers bring his acts, one by one (soundWinTier below)
 			lastRegularWinAt = performance.now();
-			if (alias === 'mega' || alias === 'epic' || alias === 'max') beatChest();
-			else if (alias === 'superwin') play('jazzFinale', false);
-			else play('cheer', false);
+		},
+		soundWinTier: ({ tier }) => {
+			const act = TIER_ACT[tier];
+			if (act && animationName !== act) performNext(act);
+		},
+		mascotConduct: ({ catches, stamp, done }) => {
+			if (!placement) return;
+			if (isDrawn('conduct')) {
+				play('conduct', false, { catches, stamp, done });
+				return;
+			}
+			// the tap dancer holds a hand out to the board, bobbing on the beat, and throws both up on the last figure
+			play('conduct', true);
+			clearTimeout(tada);
+			const at = stamp ?? catches[catches.length - 1] ?? done;
+			tada = setTimeout(() => { if (animationName === 'conduct') play('tada', false); }, Math.max(0, at - performance.now() - beatMs()));
 		},
 		// The gorilla, for the biggest way into the feature. Deliberately not the
 		// same gesture as the win: using one celebration for "you are going in" and
@@ -580,8 +631,8 @@
 	>
 		<SpineTrack
 			trackIndex={0}
-			animationName={animationName === 'idle' ? 'jazzIdle' : animationName}
-			{loop}
+			animationName={drawn || animationName === 'idle' ? 'jazzIdle' : animationName}
+			loop={drawn ? true : loop}
 			{...{
 				/*
 				 * Cross-fade instead of cut. Every change of animation used to be a
@@ -596,10 +647,10 @@
 			}}
 			listener={{
 				complete: (entry) => {
-					const finished = entry.animation?.name;
+					const name = entry.animation?.name;
 					// idle loops, so complete fires on every pass — only the
 					// one-shots have anywhere to go from here.
-					if (finished === animationName && ONE_SHOTS.includes(finished)) play('idle', true);
+					if (!drawn && !loop && name === animationName && ONE_SHOTS.includes(name)) finished();
 				},
 			}}
 		/>
@@ -609,10 +660,10 @@
 		     banana, the helmet and the tube adds the follow-through. -->
 		<SpineTrack trackIndex={1} animationName="flutter" loop />
 		<!-- idle sway and conducting on the band's beat (2026-11-06) -->
-		<MascotBeatLock />
-		<!-- the bandleader's cheer and finale are hand-drawn (2026-12-05) -->
+		<MascotBeatLock dancer={cast.key !== 'gbBandit'} />
+		<!-- the bandleader's performances are hand-drawn -->
 		{#if cast.key === 'gbBandit'}
-			<CastDrawn />
+			<CastDrawn act={drawn} oncomplete={(id) => { if (drawn?.id === id) finished(); }} />
 		{/if}
 	</SpineProvider>
 	</Container>

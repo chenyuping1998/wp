@@ -1,4 +1,4 @@
-import { reelLandOptions, spraySpinOptions, spraySpinTier, strikeSprayReel } from 'utils-slots';
+import { reelOvershootMotion, spraySpinOptions, spraySpinTier, strikeSprayReel } from 'utils-slots';
 import _ from 'lodash';
 import type { Tween } from 'svelte/motion';
 
@@ -12,6 +12,8 @@ import type { GameType, RawSymbol, SymbolState } from './types';
 import { stateLayoutDerived } from './stateLayout';
 import { winLevelMap } from './winLevelMap';
 import { eventEmitter } from './eventEmitter';
+import { beatMs, msToHeardBeat, musicSwing } from './musicClock';
+import { MS_PER_CELL, createReelBeat } from './reelBeat';
 import {
 	SYMBOL_SIZE,
 	BOARD_SIZES,
@@ -26,17 +28,33 @@ import {
 	SCATTER_LAND_SOUND_MAP,
 } from './constants';
 
-const onSymbolLand = ({ rawSymbol, reelIndex }: { rawSymbol: RawSymbol; reelIndex?: number }) => {
+// Every row is planned on the band's beat (reelBeat.ts, 2026-12-26). `at` is the moment a reel's sounds are due; a row
+// cut short by the stop button has none, and sounds as it falls.
+export const reelBeat = createReelBeat(SYMBOL_SIZE, BOARD_DIMENSIONS.x, { beatMs, swing: musicSwing, toBeat: msToHeardBeat });
+const spinLevel = () => spraySpinTier(stateBet.isTurbo, stateBet.turboLevel);
+const SLAM_MS = 60;
+const landingAt = (reel: number) => {
+	const at = reelBeat.stop(reel)?.at;
+	return at === undefined || at - performance.now() > SLAM_MS ? undefined : at;
+};
+/** past the stop and back before the next reel hits; the fifth is the slab, deeper and slower */
+const LANDING = {
+	each: [{ size: 0.06, outMs: 78, returnMs: 170 }, { size: 0.06, outMs: 48, returnMs: 80 }, { size: 0.06, outMs: 36, returnMs: 56 }],
+	last: [{ size: 0.09, outMs: 100, returnMs: 270 }, { size: 0.08, outMs: 60, returnMs: 140 }, { size: 0.08, outMs: 46, returnMs: 96 }],
+};
+
+const onSymbolLand = ({ rawSymbol, at }: { rawSymbol: RawSymbol; at?: number }) => {
 	if (rawSymbol.name === 'S') {
 		eventEmitter.broadcast({ type: 'soundScatterCounterIncrease' });
 		eventEmitter.broadcast({
 			type: 'soundOnce',
 			name: SCATTER_LAND_SOUND_MAP[scatterLandIndex()],
+			at,
 		});
 	}
 
 	// a Sushi Plate set down on the reels — quiet, it lands often
-	if (rawSymbol.name === 'P') eventEmitter.broadcast({ type: 'soundSackLand' });
+	if (rawSymbol.name === 'P') eventEmitter.broadcast({ type: 'soundSackLand', at });
 
 	if (rawSymbol.name === 'W') {
 		// No suppression here, unlike gen-2. A sticky expanded wild filled its whole
@@ -48,21 +66,13 @@ const onSymbolLand = ({ rawSymbol, reelIndex }: { rawSymbol: RawSymbol; reelInde
 		eventEmitter.broadcast({
 			type: 'soundOnce',
 			name: 'sfx_multiplier_landing',
+			at,
 		});
 	}
 };
 
-// Listed rather than built with a template literal: `sfx_reel_stop_${n}` widens
-// to plain string, losing the SoundEffectName check, and would silently produce
-// a name that does not exist if the reel count ever changed. The index fallback
-// below covers that case too.
-const REEL_STOP_SOUNDS = [
-	'sfx_reel_stop_1',
-	'sfx_reel_stop_2',
-	'sfx_reel_stop_3',
-	'sfx_reel_stop_4',
-	'sfx_reel_stop_5',
-] as const;
+/** reels that were set going by the press; the others start from rest when their result comes */
+const running = new Set<number>();
 
 const board = _.range(BOARD_DIMENSIONS.x).map((reelIndex) => {
 	const last = reelIndex === BOARD_DIMENSIONS.x - 1;
@@ -75,21 +85,14 @@ const board = _.range(BOARD_DIMENSIONS.x).map((reelIndex) => {
 		// the stop button cuts a tease short like any other spin
 		getAnticipationIsStoppable: () => true,
 		onReelStopping: () => {
-			// Every reel stops audibly, including split ones — see the note in
-			// onSymbolLand. Gen-2 silenced locked reels because they were a wall of
-			// Wild that had not moved; a split reel spins and lands like any other.
-			//
-			// Each reel plays its own stop, pitched a step higher than the last
-			// (see SPRITE_TO_CN in Sound.svelte). This used to be hardcoded to _1,
-			// so all five reels landed on one identical click and _2.._5 were dead.
-			eventEmitter.broadcast({
-				type: 'soundOnce',
-				name: REEL_STOP_SOUNDS[reelIndex] ?? 'sfx_reel_stop_1',
-				// The free game forces the click through in turbo: its reels land one
-				// at a time under turbo, and a stop you can see but not hear is worse
-				// than either.
-				forcePlay: !stateBet.isTurbo || stateGame.gameType === 'freegame',
-			});
+			// Every reel stops audibly, a chord tone higher than the one before,
+			// on the beat it was planned for (Sound.svelte soundReelStop).
+			const stop = reelBeat.stop(reelIndex), at = landingAt(reelIndex);
+			// what the reel brought is heard with the stop, not when the overshoot has turned round (~50 ms later: a flam)
+			for (const { rawSymbol, symbolIndex } of reel.reelState.symbols) {
+				if (symbolIndex >= 1 && symbolIndex <= BOARD_DIMENSIONS.y) onSymbolLand({ rawSymbol, at });
+			}
+			eventEmitter.broadcast({ type: 'soundReelStop', reel: reelIndex, last, at, accent: last || !!stop?.teased || (at !== undefined && !!stop?.onBeat) });
 			// The housing takes the hit too — a much lighter version of the win
 			// recoil, so a symbol landing reads as weight arriving in the frame
 			// rather than a sprite appearing. Skipped in turbo, where five recoils
@@ -100,7 +103,7 @@ const board = _.range(BOARD_DIMENSIONS.x).map((reelIndex) => {
 				eventEmitter.broadcast({ type: 'boardFrameImpact', strength: last ? 0.7 : 0.12 });
 			}
 		},
-		onSymbolLand: ({ rawSymbol }) => onSymbolLand({ rawSymbol, reelIndex }),
+		onSymbolLand: () => {},
 	});
 
 	const baseSpinOptions = () => {
@@ -114,17 +117,27 @@ const board = _.range(BOARD_DIMENSIONS.x).map((reelIndex) => {
 		return turbo2 ? SPIN_OPTIONS_FAST_T2 : SPIN_OPTIONS_FAST;
 	};
 
+	// The engine hands the results out reel by reel, 0 to 4, in one go: the first of them plans the row, before any
+	// strip is sized from it.
+	const { preSpin, prepareToSpin } = reel;
+	reel.preSpin = (options) => {
+		if (reelIndex === 0) reelBeat.clear();
+		running.add(reelIndex);
+		return preSpin(options);
+	};
+	reel.prepareToSpin = (options) => {
+		const fromRest = !running.delete(reelIndex);
+		if (reelIndex === 0) reelBeat.plan({ level: spinLevel(), fromRest, feature: stateGame.gameType === 'freegame' });
+		return prepareToSpin(options);
+	};
 	reel.reelState.spinOptions = () => {
-		const options = baseSpinOptions();
-		const { spinType } = reel.reelState;
-		const tier = spraySpinTier(spinType === 'fast', stateBet.turboLevel);
-		const landingTier = spraySpinTier(stateBet.isTurbo, stateBet.turboLevel);
-		// Anticipation keeps its authored pace. Feature reels that deliberately
-		// run at normal speed in Turbo keep their own cadence and land quickly.
-		if (spinType === 'anticipated' || (stateGame.gameType === 'freegame' && stateBet.isTurbo && spinType === 'normal')) {
-			return { ...options, reelLandOvershoot: reelLandOptions(landingTier) };
-		}
-		return { ...options, ...spraySpinOptions(SYMBOL_SIZE, tier) };
+		const level = spinLevel(), landing = LANDING[last ? 'last' : 'each'][level];
+		return {
+			...baseSpinOptions(),
+			...spraySpinOptions(SYMBOL_SIZE, level),
+			...reelBeat.options(reelIndex, level, last ? reelOvershootMotion(SYMBOL_SIZE, SYMBOL_SIZE / MS_PER_CELL[level], landing).peakMs : 0),
+			reelLandOvershoot: landing,
+		};
 	};
 
 	return reel;

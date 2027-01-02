@@ -220,10 +220,13 @@
 {/snippet}
 
 <Container x={props.x ?? 0} y={props.y ?? 0} sortableChildren>
+	<!-- always there, so a card that comes late (a letter's cell turning into a picture) is not laid over the art -->
+	<Container>
 	{#if !lowLetter}
 		<!-- Shared menu-slip frame remains present in spin/land/win/static states. -->
 		<Sprite key={props.rawSymbol.name==='H1'?'v8BackH1':props.rawSymbol.name==='H2'?'v8BackH2':props.rawSymbol.name==='S'?'v8BackS':'gbSymbolPaper'} anchor={0.5} width={SYMBOL_SIZE} height={SYMBOL_SIZE} />
 	{/if}
+	</Container>
 	{@render body(props.oncomplete)}
 </Container>
 

@@ -3200,6 +3200,5 @@ export default {
 				}
 			]
 		]
-	},
-	"paylines": {}
+	}
 } as const;

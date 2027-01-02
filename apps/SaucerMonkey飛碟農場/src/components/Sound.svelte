@@ -217,11 +217,11 @@
 	> = {
 		sfx_btn_general: { name: 'btn', volume: 0.7 },
 		sfx_btn_spin: { name: 'spin', volume: 0.9 },
-		sfx_reel_stop_1: { name: 'reel_stop', rate: 0.92 },
-		sfx_reel_stop_2: { name: 'reel_stop', rate: 1.0 },
-		sfx_reel_stop_3: { name: 'reel_stop', rate: 1.09 },
-		sfx_reel_stop_4: { name: 'reel_stop', rate: 1.19 },
-		sfx_reel_stop_5: { name: 'reel_stop', rate: 1.3 },
+		sfx_reel_stop_1: { name: 'reel_stop', volume: 0.72, rate: 0.92 },
+		sfx_reel_stop_2: { name: 'reel_stop', volume: 0.72, rate: 1.0 },
+		sfx_reel_stop_3: { name: 'reel_stop', volume: 0.72, rate: 1.09 },
+		sfx_reel_stop_4: { name: 'reel_stop', volume: 0.72, rate: 1.19 },
+		sfx_reel_stop_5: { name: 'reel_stop', volume: 0.72, rate: 1.3 },
 		sfx_scatter_stop_1: { name: 'scatter_1' },
 		sfx_scatter_stop_2: { name: 'scatter_2' },
 		sfx_scatter_stop_3: { name: 'scatter_3' },
@@ -244,8 +244,8 @@
 		jng_intro_fs: { name: 'fs_intro', volume: 0.8 },
 		sfx_multiplier_update: { name: 'dial_tick' },
 		sfx_anticipation_start: { name: 'anticipation_pickup', volume: 0.58 },
-		sfx_symbols_landing: { name: 'reel_stop', volume: 0.6 },
-		sfx_royals_landing: { name: 'reel_stop', volume: 0.6 },
+		sfx_symbols_landing: { name: 'reel_stop', volume: 0.45 },
+		sfx_royals_landing: { name: 'reel_stop', volume: 0.45 },
 		// template names this game never raises — mapped anyway so nothing can
 		// fall through to the sprite
 		sfx_multiplier_combine_a: { name: 'dial_tick' },
@@ -416,7 +416,7 @@
 		return audioCtx;
 	};
 
-	const scoreCues = ['score_lock', 'score_tick', 'sym_h1', 'sym_h2', 'sym_h3', 'sym_h4'] as const;
+	const scoreCues = ['reel_stop', 'score_lock', 'score_tick', 'sym_h1', 'sym_h2', 'sym_h3', 'sym_h4'] as const;
 	type ScoreCue = (typeof scoreCues)[number];
 	const scoreBuffers = new Map<ScoreCue, AudioBuffer>();
 	const scoreVoices = new Set<AudioBufferSourceNode>();
@@ -734,8 +734,9 @@
 			void forcePlay;
 			const mapped = SPRITE_TO_CN[name];
 			if (!mapped) return;
-			const play = name.startsWith('sfx_reel_stop_') ? playCnSfxLayered : playCnSfx;
-			play(mapped.name, mapped.volume ?? 1, mapped.rate ?? 1);
+			// the stops land on the beat (game/reelBeat.ts): the score's own low-latency voices, not an <audio> clone
+			if (mapped.name === 'reel_stop') { playScoreBeat('reel_stop', mapped.volume ?? 1, mapped.rate ?? 1); return; }
+			playCnSfx(mapped.name, mapped.volume ?? 1, mapped.rate ?? 1);
 		},
 		soundFreeGameBell: () => playCnSfx('alarm_bell'),
 		soundBigWinBlast: () => playCnSfx('bigwin_slam'),

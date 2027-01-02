@@ -16,4 +16,4 @@
 //   left        the console's left edge (the buy tile, left of it, hides in the free games)
 //   leftWithBuy the bar's leftmost edge with the buy tile
 //   top         the bar's highest point (the spin dial or the console)
-export const barFootprint = $state({ scale: 0, consoleTop: 0, sideTop: 0, right: 0, left: 0, leftWithBuy: 0, top: 0 });
+export const barFootprint = $state({ scale: 0, consoleTop: 0, sideTop: 0, right: 0, left: 0, leftWithBuy: 0, top: 0, winX: 0, winY: 0 });

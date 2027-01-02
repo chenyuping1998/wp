@@ -20,6 +20,30 @@
 	export const CEL_HIT_MS = Math.round(at(4));
 	/** the act, with the rest drawing held to settle */
 	export const CEL_WIN_MS = 1100;
+
+	/**
+	 * What carries each act between its eight drawings (2026-12-26): every symbol moves by its own nature, all of it
+	 * dying away before the act ends. `t` is seconds from the beat (negative: winding up); x/y in cells, rot in radians.
+	 */
+	type Carry = { x?: number; y?: number; rot?: number; sx?: number; sy?: number };
+	const ring = (t: number, hz: number, decay: number) => (t < 0 ? 0 : Math.exp(-t * decay) * Math.sin(t * hz * Math.PI * 2));
+	const kick = (t: number, decay: number) => (t < 0 ? 0 : Math.exp(-t * decay));
+	/** 0..1 up to the beat over the last `s` seconds */
+	const wind = (t: number, s: number) => (t >= 0 ? 0 : Math.sin(Math.PI * Math.min(1, Math.max(0, 1 + t / s))));
+	const CARRY: Record<string, (t: number) => Carry> = {
+		// the ray gun: drawn back, kicks when it fires, the barrel climbs and comes down
+		H1: (t) => ({ x: -0.05 * wind(t, 0.3) + 0.13 * kick(t, 11), rot: -0.07 * wind(t, 0.3) + 0.2 * kick(t, 8) - 0.05 * ring(t, 3, 5) }),
+		// the helmet: heavy, rocks on its rim
+		H2: (t) => ({ y: 0.03 * wind(t, 0.3), rot: 0.05 * wind(t, 0.3) - 0.17 * ring(t, 2.6, 4.2), sy: -0.05 * kick(t, 14) }),
+		// the foil hat: light, rattles as the signal comes in
+		H3: (t) => ({ x: 0.03 * ring(t, 9, 6), y: -0.05 * kick(t, 5), rot: 0.13 * ring(t, 4.4, 4.6) }),
+		// the soda: shaken before it blows, then the bottle stretches and settles
+		H4: (t) => ({ x: 0.035 * wind(t, 0.32) * Math.sin(t * 95), rot: 0.05 * wind(t, 0.32) * Math.sin(t * 80), sy: 0.16 * kick(t, 9) - 0.06 * ring(t, 5, 6), sx: -0.08 * kick(t, 9) }),
+		// the WILD: turns on its edge to face the player, and swings past
+		W: (t) => ({ sx: -0.3 * wind(t, 0.24) + 0.1 * kick(t, 9), sy: 0.1 * kick(t, 9), rot: 0.14 * ring(t, 2.4, 4), y: -0.05 * kick(t, 5) }),
+		// the saucer: takes off, hangs there banking, and is let down
+		S: (t) => ({ y: 0.05 * wind(t, 0.3) - 0.13 * (t < 0 ? 0 : Math.sin(Math.PI * Math.min(1, t / 0.62))), x: 0.05 * ring(t, 1.7, 2.6), rot: -0.12 * ring(t, 1.7, 2.6) }),
+	};
 </script>
 
 <script lang="ts">
@@ -124,11 +148,24 @@
 			// by drawing 6) and the pop on drawing 5 — added by code, never drawn
 			const hop = smooth((ms - at(1)) / (CEL_HIT_MS - at(1))) - smooth((ms - CEL_HIT_MS - 40) / 160);
 			const k = props.hop ?? 1;
-			const pop = d === 4 ? 1 + 0.12 * k * (1 - smooth((ms - CEL_HIT_MS) / 180)) : 1;
+			const pop = d === 4 ? 1 + 0.17 * k * (1 - smooth((ms - CEL_HIT_MS) / 180)) : 1;
 			const land = k * (smooth((ms - CEL_HIT_MS - 150) / 60) - smooth((ms - CEL_HIT_MS - 210) / 140));
+			// gathered before it goes, stretched on the way up (the drawings change on steps, this never does)
+			const crouch = k * (smooth(ms / 90) - smooth((ms - 90) / 110));
+			const rise = k * (smooth((ms - 170) / 90) - smooth((ms - CEL_HIT_MS) / 90));
+			// a waiting act (the reel's beat has not come) holds its breath instead of running on
+			const c = props.idle ? {} : CARRY[props.symbolName]?.((ms - CEL_HIT_MS) / 1000) ?? {};
+			const out = 1 - smooth((ms - CEL_WIN_MS + 260) / 200);
 			const base = d === 0 || d === 7 ? [width, height] : [width * VIEW, height * VIEW];
-			sprite.setSize(base[0] * pop * (1 + land * 0.06), base[1] * pop * (1 - land * 0.07));
-			sprite.position.set(0, -hop * SYMBOL_SIZE * (props.idle ? 0.06 : 0.12) * k + land * SYMBOL_SIZE * 0.02);
+			sprite.setSize(
+				base[0] * pop * (1 + land * 0.06 + crouch * 0.07 - rise * 0.06 + (c.sx ?? 0) * out),
+				base[1] * pop * (1 - land * 0.07 - crouch * 0.1 + rise * 0.09 + (c.sy ?? 0) * out),
+			);
+			sprite.rotation = (c.rot ?? 0) * out;
+			sprite.position.set(
+				(c.x ?? 0) * out * SYMBOL_SIZE,
+				((c.y ?? 0) * out - hop * (props.idle ? 0.06 : 0.17) * k + land * 0.02 + crouch * 0.045) * SYMBOL_SIZE,
+			);
 			if (!cued && ms >= CEL_HIT_MS) {
 				cued = true;
 				if (!props.idle && props.startedAt === undefined && CUES.has(props.symbolName)) {

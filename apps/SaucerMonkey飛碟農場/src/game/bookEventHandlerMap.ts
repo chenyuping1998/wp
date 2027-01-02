@@ -6,6 +6,7 @@ import { SECOND } from 'constants-shared/time';
 import { waitForTimeout } from 'utils-shared/wait';
 
 import { eventEmitter } from './eventEmitter';
+import { reelBeat } from './reelBeat';
 import { playBookEvent } from './utils';
 import { featureTotal } from './featureTotal';
 import { winLevelMap, type WinLevel, type WinLevelData } from './winLevelMap';
@@ -142,8 +143,11 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		// belong to the spin that made them (Sound.svelte cutSpinSounds)
 		eventEmitter.broadcast({ type: 'soundSpinCut' });
 
+		const anticipation = gateAnticipation(bookEvent.anticipation, bookEvent.board);
+		// the stops are fixed on the music when the slides start (reelBeat.ts)
+		reelBeat.arm(anticipation, stateGame.board.length, stateGame.board[0].reelState.motion === 'stopped' && !stateGame.board[0].reelState.fakeSpin);
 		await stateGameDerived.enhancedBoard.spin({
-			revealEvent: { ...bookEvent, anticipation: gateAnticipation(bookEvent.anticipation, bookEvent.board) },
+			revealEvent: { ...bookEvent, anticipation },
 			paddingBoard: config.paddingReels[bookEvent.gameType],
 			// Turbo does not apply to the free game's reels. It still applies to
 			// everything around them — no pre-spin wind-up on autoplay, the short

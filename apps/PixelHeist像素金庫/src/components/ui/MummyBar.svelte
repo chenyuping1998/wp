@@ -1,43 +1,5 @@
 <script lang="ts">
-	// THE BET BAR, v3 (game-reskin house-rules D2: 「以後 UI 都先預設那樣」, Stone
-	// 2026-11-11 「UI換成新版」 for Wild Alchemy). The connected floating console of
-	// the 2026-11-07 reference capture, measured at 1920x1080 (tables in
-	// ./mummyBarGeometry.ts):
-	//
-	//   buy tile      174 x 172, rim, 22 corner, left
-	//   console       x 200..1528 of a 1528-wide group, 142 tall, 16 corner
-	//   menu          three 68 x 10 bars at x 264
-	//   balance       caption over value from x 324; the win amount appears
-	//                 beside it while a win is showing
-	//   bet box       164 x 110, caption / value / a level track under it
-	//   up / down     56-wide chevrons at x 1152, 28 above / below the centre
-	//   spin          r 96 roundel, centre 1314 — overhangs the console
-	//   auto / turbo  r 34 discs stacked at x 1462
-	//
-	// Ported from Dragon Tide's copy (wp-dragon 80395e5e), which carries Hypno
-	// Monkey's template fixes (house-rules D2 items 1-8, 11): the click-catcher is
-	// mounted for good (item 1), hover warms a control instead of greying it
-	// (item 3), Spin stays pressable when the balance is short so the player is
-	// told why (item 4), the menu's speaker is drawn and its panel opaque (item 5),
-	// the group stands on the SCREEN's floor (item 6), WIN starts past the wider of
-	// BALANCE's caption and amount and the portrait pop-ups are 1.6x (item 7), ∞
-	// is drawn (item 8), and a replay keeps this bar (item 11).
-	//
-	// Wild Alchemy's own (2026-11-11):
-	//   · dress: the manuscript palette (game/palette.ts) — a sepia console with an
-	//     ochre rule, a verdigris-edged BET box, the parchment buy tile with its
-	//     vermilion inner line (the buy plate's frame), bone discs, the
-	//     illuminated roundel (hud/spin_plate.png) as Spin, the HUD's own
-	//     drawn icons in the menu panel, Saira as the bar face (the game's face).
-	//   · the buy tile's glyph is this game's chequered flag (game/buyIcon.ts, item 10).
-	//   · the board keeps its size, so the group is FITTED into what the housing and
-	//     the side figure leave free (mummyBarGeometry.barGroup keep-out zones);
-	//     the pop-ups are drawn back up by the same factor so they keep their size.
-	//   · one turbo tier (this tree has no turbo 2), so item 2 has nothing to draw.
-	//   · the shared Auto Spin panel (Shift+A shortcut) is redirected to this bar's
-	//     own rounds panel, so the game has one autoplay and no stop conditions it
-	//     does not offer on the bar.
-	//   · every word on the bar in the player's language (Arabic as one RTL run).
+	import { onDestroy } from 'svelte';
 	import { Tween } from 'svelte/motion';
 	import { cubicOut } from 'svelte/easing';
 	import NineSlice from '../NineSlice.svelte';
@@ -69,7 +31,8 @@
 
 	import { getContext } from '../../game/context';
 	import { BAR_LABEL_FONT } from '../../game/fonts';
-	import { heroBadgeArt, heroPick, heroPickUi, openHeroPick } from '../../game/heroPick.svelte';
+	import CrewBust from '../CrewBust.svelte';
+	import { heroPick, heroPickUi, openHeroPick } from '../../game/heroPick.svelte';
 	import { barFootprint } from '../../game/barFootprint.svelte';
 	import { inlineBetAnchor } from '../../game/inlineBetAnchor.svelte';
 	import { castTopStd, housingRect, landscapeLogoBox } from '../../game/cornerLogo';
@@ -93,7 +56,6 @@
 	const context = getContext();
 	const pixiApp = getContextApp();
 
-	// Loot Knight's mounted console plates, with space for the Hero Squad picker.
 	const BOX = INK;
 	const BOX_LIT = SLATE;
 	const DISC_ART = 1.04;
@@ -110,9 +72,6 @@
 	const BOLD = '700';
 	const SEMI = '600';
 
-	// Loot Knight is pixel art: every box on the bar is cut with stepped corners
-	// (two steps on the corner's diagonal) instead of a rounded arc, so the panels
-	// read as the same chamfered stone as the hud plates (design/build_loot_knight_art.py).
 	const pxRect = (g: PixiGraphics, x: number, y: number, w: number, h: number, r = 0) => {
 		const c = Math.min(r, w / 2, h / 2);
 		if (c < 1.5) {
@@ -207,18 +166,19 @@
 		barFootprint.left = px(G.PANEL.x);
 		barFootprint.leftWithBuy = Math.min(px(G.PANEL.x), px(G.BUY.x));
 		barFootprint.top = Math.min(py(G.PANEL.y), py(G.SPIN.y - G.SPIN.r));
+		// Before setTotalWin the field is still empty. Aim at the reserved
+		// readout just past the balance, using the bar's actual projection.
+		const field = stacked ? stackLabelWidth + 12 : winX;
+		barFootprint.winX = px(BAL_X + Math.min(readoutRoom - 12, (field + 34) * readoutScale));
+		barFootprint.winY = py(MID + (stacked ? 25 : tiny ? 17 : 14) * readoutScale);
 	});
 
 	// ── state that decides how everything looks ───────────────────────────────
 	const idle = $derived(context.stateXstateDerived.isIdle());
 	const autoRunning = $derived(stateBetDerived.hasAutoBetCounter());
-	// A replay the game has not taken over still shows THIS bar with every betting
-	// control gone (uiTheme.customLayoutOwnsReplay). Wild Alchemy does take its
-	// replays over (ResumeBet.svelte sets stateReplay.enabled), so in practice
-	// this is the replay-again button's path; bareReplay stays as Dragon's guard.
 	const bareReplay = $derived(!stateReplay.enabled && stateUi.config.mode === 'replay');
 	const replay = $derived(stateReplay.enabled || bareReplay);
-	const hideBuy = $derived(uiTheme.buyBonusHideInFreeSpins && stateUi.freeSpinCounterShow);
+	const hideBuy = $derived(uiTheme.buyBonusHideInFreeSpins && (context.stateGame.gameType === 'freegame'));
 	const cannotAfford = $derived(!stateBetDerived.isBetCostAvailable());
 	const explains = $derived(stateConfig.explainInsufficientBalance);
 
@@ -289,23 +249,53 @@
 	const balanceText = $derived(numberToCurrencyString(balanceTween.current));
 	const winText = $derived(bookEventAmountToCountUpString(winTween.current, stateBet.winBookEventAmount));
 	const showWin = $derived(stateBet.winBookEventAmount > 0);
+	let depositFrame = $state(-1);
+	let depositRaf = 0;
+	context.eventEmitter.subscribeOnMount({
+		winDeposit: ({ turbo }) => {
+			cancelAnimationFrame(depositRaf);
+			const start = performance.now();
+			const duration = turbo ? 220 : 350;
+			depositFrame = 0;
+			const tick = (now: number) => {
+				const u = (now - start) / duration;
+				depositFrame = u >= 1 ? -1 : Math.round(Math.max(0, u) * 10);
+				if (u < 1) depositRaf = requestAnimationFrame(tick);
+			};
+			depositRaf = requestAnimationFrame(tick);
+		},
+		winLinesClear: () => {
+			cancelAnimationFrame(depositRaf);
+			depositFrame = -1;
+		},
+	});
+	onDestroy(() => cancelAnimationFrame(depositRaf));
+	const drawDeposit = (g: PixiGraphics) => {
+		g.clear();
+		if (depositFrame < 0) return;
+		const x = Math.round(stacked ? stackLabelWidth + 12 : winX);
+		const y = stacked ? 25 : tiny ? 17 : 14;
+		const frame = depositFrame;
+		// Mark the entry point under the digits. The growing trail stays
+		// within the readout space even if the value is still settling.
+		const room = Math.max(0, Math.floor(readoutRoom / readoutScale - x - 4));
+		const length = Math.min(room, 22 + frame * 7);
+		if (length < 8) return;
+		g.rect(x, y + 18, length, 2).fill(frame < 4 ? BONE : GOLD);
+		for (let i = 0; i < 3; i++) {
+			const left = x + Math.round(length * (i + 1) / 4);
+			const lift = 5 + frame * (i % 2 ? 3 : 2);
+			g.rect(left, y - lift - 11, 3, 3).fill(i % 2 ? GOLD : 0x78dc90);
+		}
+	};
+	const winLift = $derived(showWin && winTween.current < stateBet.winBookEventAmount
+		? Math.round(5*Math.sin(Math.PI*winTween.current/stateBet.winBookEventAmount)) : 0);
 	let balanceWidth = $state(150);
 	let balanceLabelWidth = $state(0);
 	let winWidth = $state(0);
 	// WIN starts past the wider of BALANCE's caption and its amount (D2 item 7:
 	// with a dash for the amount the template's WIN sat on the caption)
 	const winX = $derived(Math.max(balanceWidth, balanceLabelWidth) + 26);
-	// a nine-figure Gold Coin balance plus a win can outgrow the span up to the
-	// bet box ("labels overlapping on large amounts"), so both shrink together
-	//
-	// 1126L (QA 1126K, Engine [219]): long amounts on small windows.
-	// - Pop-out S after a win: BALANCE and WIN side by side came out ~5 px at 400x225
-	//   (MX$399,400,000.00 + MX$200,400,000.00). When stacking them as two rows (caption, then
-	//   amount, on each row) draws the amounts clearly larger, they stack (`stacked`).
-	// - The BET box: MX$1,000,000.00 had to shrink to ~3 px to fit its 164 units. When its amount
-	//   would come out smaller than the readouts, the box grows to its LEFT and the span from BAL_X to
-	//   the box's right edge is shared so both are drawn at one scale. The right edge, the chevrons
-	//   and the stake list's anchor (the box's own bounds) stay put; a short stake changes nothing.
 	const READ_GAP = 28;
 	const BET_PAD = 18;
 	/** the stacked rows' amount size (the side-by-side one is 42) */
@@ -429,9 +419,6 @@
 		barFade.set(buyMenuOpen ? 0 : 1);
 	});
 
-	// natural widths: the Texts sit unscaled inside scaled Containers (1126L — with `scale` on the Text
-	// itself, pixi's text.width included the previous scale, so two long stakes in a row alternated
-	// between fitting and overflowing)
 	let betValueWidth = $state(100);
 	const betValueScale = $derived(Math.min(1, (betBoxW - BET_PAD) / Math.max(1, betValueWidth)));
 	let betCaptionWidth = $state(60);
@@ -457,7 +444,7 @@
 	};
 
 	// ── buy tile (ButtonBuyBonus's rules; this game has no 'activate' mode) ────
-	const heroDisabled = $derived(!idle || autoRunning || stateUi.freeSpinCounterShow || !!stateModal.modal);
+	const heroDisabled = $derived(!idle || autoRunning || (context.stateGame.gameType === 'freegame') || !!stateModal.modal);
 	const heroLabel = $derived(say(gameText('heroChange')));
 	const pressHero = () => {
 		if (heroDisabled) return;
@@ -472,7 +459,7 @@
 	const buyIconSize = $derived(BUY.h * (portrait ? 0.61 : 0.69));
 	const pressBuy = () => {
 		if (buyDisabled) return;
-		context.eventEmitter.broadcast({ type: 'soundPressGeneral' });
+		context.eventEmitter.broadcast({ type: 'soundCue', name: 'menu_open', volume: 0.8 });
 		stateModal.modal = { name: 'buyBonus' };
 	};
 
@@ -570,12 +557,11 @@
 	]);
 	// the HUD's own drawn icons (paper white with an ink outline, hud/icon_*.png)
 	const menuRows = $derived([
-		{ k: 'gameRules' as const, label: i18nDerived.info(), icon: 'hhIconInfoLight' },
-		{ k: 'payTable' as const, label: i18nDerived.payTable(), icon: 'hhIconPayTableLight' },
-		{ k: 'settings' as const, label: i18nDerived.settings(), icon: 'hhIconSettingsLight' },
+		{ k: 'gameRules' as const, label: i18nDerived.info(), icon: 'phIconInfoLight' },
+		{ k: 'payTable' as const, label: i18nDerived.payTable(), icon: 'phIconPayTableLight' },
+		{ k: 'settings' as const, label: i18nDerived.settings(), icon: 'phIconSettingsLight' },
 	]);
 	const setVolume = (which: 'sfx' | 'music', localX: number) => {
-		// Stake review 2026-11-19 (MummyMayhem): a quick flick left stopped at 5-10, so the bottom snaps to a true 0
 		const raw = Math.round(Math.max(0, Math.min(1, (localX - SLIDER.x0) / (SLIDER.x1 - SLIDER.x0))) * 100);
 		const v = raw <= 4 ? 0 : raw;
 		if (which === 'sfx') stateSound.volumeValueSoundEffect = v;
@@ -848,15 +834,15 @@
 {/snippet}
 
 {#snippet lootSpinPlate(lit: boolean, down: boolean)}
-	<Sprite key="bbUiSpin" anchor={0.5} width={SPIN.r * 2} height={SPIN.r * 2} visible={!lit || down} tint={down ? 0xe2cfa6 : 0xffffff} roundPixels />
-	<Sprite key="hhUiSpinLit" anchor={0.5} width={SPIN.r * 2} height={SPIN.r * 2} visible={lit && !down} roundPixels />
+	<Sprite key="phUiSpin" anchor={0.5} width={SPIN.r * 2} height={SPIN.r * 2} visible={!lit || down} tint={down ? 0xe2cfa6 : 0xffffff} roundPixels />
+	<Sprite key="phUiSpinLit" anchor={0.5} width={SPIN.r * 2} height={SPIN.r * 2} visible={lit && !down} roundPixels />
 {/snippet}
 
 {#snippet lootDisc(lit: boolean, down: boolean, active: boolean)}
 	{@const width = SMALL_R * 2 * DISC_ART}
-	{@const height = width * (313 / 303)}
-	<Sprite key="bbUiButton" anchor={0.5} {width} {height} visible={!lit || down} tint={down ? 0x9c8f78 : active ? 0xdcc99a : 0xffffff} roundPixels />
-	<Sprite key="hhUiButtonLit" anchor={0.5} {width} {height} visible={lit && !down} roundPixels />
+	{@const height = width * 1}
+	<Sprite key="phUiDisc" anchor={0.5} {width} {height} visible={!lit || down} tint={down ? 0x9c8f78 : active ? 0xdcc99a : 0xffffff} roundPixels />
+	<Sprite key="phUiDiscLit" anchor={0.5} {width} {height} visible={lit && !down} roundPixels />
 {/snippet}
 
 <Container x={20}>
@@ -923,21 +909,20 @@
 					}}
 				>
 					<Rectangle anchor={0.5} width={BUY.w} height={BUY.h} alpha={0.001} backgroundColor={INK} />
-					<Sprite key="hsBuyPlate" anchor={0.5} width={BUY.w} height={BUY.h} visible={!buyHovered} tint={pressed === 'buy' ? 0xc1d5db : 0xffffff} roundPixels />
-					<Sprite key="hsBuyPlateLit" anchor={0.5} width={BUY.w} height={BUY.h} visible={buyHovered} roundPixels />
-					<Sprite key="bbBuyIconFg" anchor={0.5} y={-BUY.h * (portrait ? 0.19 : 0.15)} width={buyIconSize} height={buyIconSize} roundPixels />
+					<Sprite key="phUiBuy" anchor={0.5} width={BUY.w} height={BUY.h} visible={!buyHovered} tint={pressed === 'buy' ? 0xc1d5db : 0xffffff} roundPixels />
+					<Sprite key="phUiBuyLit" anchor={0.5} width={BUY.w} height={BUY.h} visible={buyHovered} roundPixels />
+					<Sprite key="phBuyBonus" anchor={0.5} y={-BUY.h * (portrait ? 0.19 : 0.15)} width={buyIconSize} height={buyIconSize} roundPixels />
 					<Text y={BUY.h * 0.25} anchor={0.5} text={say(i18nDerived.buyBonus())} style={controlLabel(23, buyHovered ? INK : BONE, BUY.w - (portrait ? 20 : 32))} />
 				</Container>
 			{/if}
 
 			<!-- ── console ────────────────────────────────────────────────────── -->
 			<Container label="bar:console">
-				<!-- the bar plate (hud/bar_plate.png 1540x263: racing-blue field, gold rim, bolted
-				     round ends 146 px wide), nine-sliced so the ends never stretch: 150 px caps
-				     left and right, 100 px top and bottom (two 150s would overrun the 263 px height) -->
+				<!-- the bar plate (ui/kit/bar.png 1540x264), nine-sliced so the bolted ends never stretch: 150 px caps left and
+				     right, 100 px top and bottom -->
 				<!-- the taller replay console (PORTRAIT_REPLAY) keeps the normal one's rim
 				     and end caps: only the field between them grows -->
-				<NineSlice key="bbUiBar" x={PANEL.x} y={PANEL.y} width={PANEL.w} height={PANEL.h} slice={150} sliceY={100} k={(G === PORTRAIT_REPLAY ? PORTRAIT.PANEL.h : PANEL.h) / 263} />
+				<NineSlice key="phUiBar" x={PANEL.x} y={PANEL.y} width={PANEL.w} height={PANEL.h} slice={150} sliceY={100} k={(G === PORTRAIT_REPLAY ? PORTRAIT.PANEL.h : PANEL.h) / 264} />
 			</Container>
 
 			<!-- menu: three bars, an X while the menu is open -->
@@ -981,10 +966,11 @@
 					onpointertap={() => { up(); pressHero(); }}
 				>
 					<Rectangle anchor={0.5} width={G.HERO.w} height={G.HERO.h} alpha={0.001} backgroundColor={INK} />
-					<NineSlice key={hover === 'hero' && !heroDisabled && pressed !== 'hero' ? 'bbUiBuyLit' : 'bbUiBuy'}
+					<NineSlice key={hover === 'hero' && !heroDisabled && pressed !== 'hero' ? 'phUiCrewLit' : 'phUiCrew'}
 						x={-G.HERO.w / 2} y={-G.HERO.h / 2} width={G.HERO.w} height={G.HERO.h}
 						slice={144} k={G.HERO.h / 792} tint={pressed === 'hero' ? 0xe2cfa6 : 0xffffff} />
-					<Sprite key={heroBadgeArt(heroPick.hero)} y={-G.HERO.h * 0.22} width={46} height={46} anchor={0.5} roundPixels />
+					<!-- the head and shoulders of the one who stands beside the board -->
+					<CrewBust hero={heroPick.hero} y={-G.HERO.h * 0.22} size={46} />
 					<Text y={G.HERO.h * 0.16} anchor={0.5} text={heroLabel} style={controlLabel(portrait ? 25 : 18, INK, G.HERO.w - 26)} />
 				</Container>
 			{/if}
@@ -1011,15 +997,14 @@
 						<Text x={winX} y={tiny ? -34 : -26} anchor={{ x: 0, y: 0.5 }} text={say(i18nDerived.win())} style={rtext(24, CAPTION)} />
 						<Text
 							x={winX}
-							y={tiny ? 17 : 14}
+							y={(tiny ? 17 : 14)-winLift}
 							anchor={{ x: 0, y: 0.5 }}
 							text={winText}
-							style={rtext(42, WIN_VALUE)}
+							style={rtext(42, winLift>1 ? 0xfdfdfd : WIN_VALUE)}
 							onresize={({ width }) => (winWidth = width)}
 						/>
 					{/if}
 				</Container>
-				<!-- 1126L: pop-out S after a win, BALANCE and WIN as two rows (caption, then amount) -->
 				{#if showWin}
 					<Container visible={stacked}>
 						<Text
@@ -1046,13 +1031,16 @@
 						/>
 						<Text
 							x={stackLabelWidth + 12}
-							y={25}
+							y={25-winLift}
 							anchor={{ x: 0, y: 0.5 }}
 							text={winText}
-							style={rtext(STACK_VALUE, WIN_VALUE)}
+							style={rtext(STACK_VALUE, winLift>1 ? 0xfdfdfd : WIN_VALUE)}
 							onresize={({ width }) => (stackWinWidth = width)}
 						/>
 					</Container>
+				{/if}
+				{#if depositFrame >= 0}
+					<Graphics label="win-deposit" draw={drawDeposit} eventMode="none" />
 				{/if}
 			</Container>
 
@@ -1080,9 +1068,6 @@
 				<Graphics
 					draw={(g: PixiGraphics) => {
 						g.clear();
-						// Hover / press light the box's own rim and lift its indigo one
-						// step; the box never turns into a pale filled block (self-check
-						// 2026-11-14 H3: it used to flip to solid parchment with ink text).
 						pxRect(g, 0, 0, betBoxW, BETBOX.h, BETBOX.r);
 						g.fill({ color: betLit ? BOX_LIT : BOX });
 						g.stroke({ width: betLit ? 3 : 2, color: betLit ? GOLD_LIGHT : GOLD_DARK });
@@ -1516,7 +1501,6 @@
 						draw={(g: PixiGraphics) => {
 							g.clear();
 							pxRect(g, 0, 0, MENU.w, MENU.row * MENU_ROWS + 24, 12);
-							// opaque (D2 item 5): at 0.96 the board's symbols showed through
 							g.fill({ color: SLATE });
 							// pixel plate edge: an ink outline with a brass rim inside it, as hud/panel.png
 							g.stroke({ width: 6, color: INK_DEEP });
@@ -1563,7 +1547,7 @@
 							<Rectangle width={MENU.w} height={MENU.row} alpha={0.001} backgroundColor={0x000000} />
 							{#if sl.k === 'sfx'}
 								<!-- the HUD's own speaker, not the 🔊 emoji (D2 item 5) -->
-								<Sprite key="hhIconSoundOnLight" anchor={0.5} x={46} y={MENU.row / 2} width={44} height={44} />
+								<Sprite key="phIconSoundLight" anchor={0.5} x={46} y={MENU.row / 2} width={44} height={44} />
 							{:else}
 								<Container x={46} y={MENU.row / 2}>
 									<Graphics draw={(g: PixiGraphics) => drawNote(g, 30)} />

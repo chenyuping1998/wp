@@ -3,7 +3,7 @@
 	import { stateModal, stateUrlDerived } from 'state-shared';
 
 	import { boxOf, inkCentre, whenLaidOut } from '../../game/inkCentreHtml';
-	// sets --hs-px-frame-* / --hs-px-btn-* (the DOM panels' pixel frames) on :root
+	// sets --ph-px-frame-* / --ph-px-btn-* (the DOM panels' pixel frames) on :root
 	import '../../game/pixelFrames';
 
 	// Reuse the shared modals for everything except the pay table, the game rules
@@ -33,7 +33,7 @@
 	// Local copy: translated ON / OFF on the volume toggles (shared one is English).
 	import ModalSettings from './ModalSettings.svelte';
 
-	// Side-effect import: writes the --hs-ui-* custom properties this stylesheet and
+	// Side-effect import: writes the --ph-ui-* custom properties this stylesheet and
 	// the two local modals below are entirely built out of. game/uiTheme.ts imports
 	// the same module for the pixi side, so in the game these are already set — but
 	// a Storybook story that mounts a modal without the game would otherwise render
@@ -50,9 +50,6 @@
 	// (betModeMeta's localized dialog text) must lay out right to left.
 	const rtl = stateUrlDerived.lang() === 'ar' ? 'rtl' : undefined;
 
-	// Korean breaks lines between words, not between syllables (2026-11-24, 1123E
-	// check: buy-card and rules lines split "1회전" into "1회 / 전"). html keeps
-	// lang="en" for every language, so this is a class, scoped to ko only.
 	$effect(() => {
 		const root = document.documentElement;
 		root.classList.toggle('hh-keep-all', stateUrlDerived.lang() === 'ko');
@@ -124,34 +121,6 @@
 		}
 	}
 
-	/* ══════════════════════════════════════════════════════
-	   Capo Nostra — modal skin.
-	   Warm near-black canvas, gold trim: the same palette as
-	   the reel housing (BoardFrame), the free-spin plaques and the bet bar
-	   (game/uiTheme.ts), so Buy Bonus and every other modal read as one game.
-
-	   EVERY COLOUR IN THIS FILE IS A --hs-ui-* CUSTOM PROPERTY, and there are no
-	   raw hex or rgb literals left except pure black shadows. They come from
-	   game/palette.ts, which is ART_AUDIO_BRIEF.md §0's 色票 table and nothing else.
-
-	   Why: this block was already "warm near-black and gold" and had been since
-	   the reskin, and it was still wrong. The golds in it were GoBananas' banana
-	   ramp — #ffd75e / #ffe98a / #a87a1e / #d8a334 — one step brighter and more
-	   yellow than this game's #C9A227 / #E8D48B / #8A6D1F, close enough that
-	   nobody looking at a screenshot would call it, and far enough that the
-	   modals and the board were not the same gold. A palette that lives only in
-	   a markdown table gets approximated by eye; one that lives in a module gets
-	   imported.
-
-	   ⚠ Do not add #C1272D, in any notation. §0 reserves the signal red for the
-	   Tommy Gun wild so that red on screen means that mechanic. It is not in
-	   game/palette.ts on purpose.
-	   Targets the shared component class names:
-	   - .button (components-shared/Button.svelte)
-	   - .rectangle (components-ui-html/BaseIcon.svelte)
-	   - .pop-up-wrap (components-shared/Popup.svelte)
-	   - .close-button (components-shared/Popup.svelte)
-	   ═════════════════════════════════════════════════════ */
 
 	/* ── typography ────────────────────────────────────────────────────────
 	   Two faces with separated jobs. Headings take the game's display face so a
@@ -182,12 +151,7 @@
 	:global(.pop-up-wrap h3),
 	:global(.pop-up-wrap h4),
 	:global(.pop-up-wrap .ui-modal-title-wrap) {
-		/* Cinzel, the same face as the Buy Bonus card, the tier titles and the
-		   Pay Table / Game Rules headings. This was Titan One, which is Hot
-		   Miami's rounded display face — it left the shared panels that have no
-		   bespoke skin of their own (Settings, Auto Spin, the Bet menu) in a
-		   different alphabet from every panel this game actually drew. */
-		font-family: var(--hs-type-title-font, var(--gb-display-font)) !important;
+		font-family: var(--ph-type-title-font, var(--gb-display-font)) !important;
 		font-weight: 700 !important;
 		letter-spacing: 0.06em;
 	}
@@ -196,26 +160,10 @@
 	   Bonus heading are — the shared panels' were left white. The indent
 	   balances the letter-spacing that trails the last glyph. */
 	:global(.pop-up-wrap .ui-modal-title-wrap) {
-		color: var(--hs-ui-gold) !important;
+		color: var(--ph-ui-gold) !important;
 		text-indent: 0.06em;
 	}
 
-	/* ── Bonus buy menu sizing (Hot Miami only) ─────────────────────────────
-	   Certification flagged the buy menu as unreadable on Mobile S and hard to
-	   read/trigger in Popout S. Two separate causes:
-
-	     · text scaled with the root font size, so a small screen shrank it past
-	       legibility (root floor raised above)
-	     · two fixed-width cards side by side leave each one too narrow to read on
-	       a phone, and too small to hit comfortably
-
-	   These overrides live here rather than in the shared BonusCards component so
-	   only this game is affected. Everything is scoped under .bonus-card-wrap,
-	   which is the card container — .title/.description/.price are generic class
-	   names used elsewhere and must not be restyled globally.
-
-	   clamp() sets an absolute floor in px: whatever the root size does, the text
-	   cannot go below a readable size, and it still scales up on a large screen. */
 	:global(.bonus-card-wrap) {
 		min-width: 0 !important;
 		max-width: none !important;
@@ -271,26 +219,26 @@
 	/* Button icon background (the rounded rectangle inside buttons) */
 	/* Button plates of the shared panels (Auto Spin chips, START): stepped stone (pixel UI) */
 	:global(.rectangle) {
-		background: var(--hs-px-slate) !important;
-		border: 3px solid var(--hs-ui-ink-deep) !important;
+		background: var(--ph-px-slate) !important;
+		border: 3px solid var(--ph-ui-ink-deep) !important;
 		border-radius: 0 !important;
 		box-shadow:
-			inset 3px 3px 0 var(--hs-px-edge),
-			inset -3px -3px 0 var(--hs-ui-ink-deep) !important;
+			inset 3px 3px 0 var(--ph-px-edge),
+			inset -3px -3px 0 var(--ph-ui-ink-deep) !important;
 		transition: none !important;
 	}
 
 	:global(.button:hover .rectangle) {
-		border-color: var(--hs-ui-gold-dark) !important;
+		border-color: var(--ph-ui-gold-dark) !important;
 		box-shadow:
-			inset 3px 3px 0 var(--hs-ui-gold-dark),
-			inset -3px -3px 0 var(--hs-ui-ink-deep) !important;
+			inset 3px 3px 0 var(--ph-ui-gold-dark),
+			inset -3px -3px 0 var(--ph-ui-ink-deep) !important;
 	}
 
 	:global(.button:active .rectangle) {
 		box-shadow:
-			inset 3px 3px 0 var(--hs-ui-ink-deep),
-			inset -3px -3px 0 var(--hs-px-edge) !important;
+			inset 3px 3px 0 var(--ph-ui-ink-deep),
+			inset -3px -3px 0 var(--ph-px-edge) !important;
 		transform: translateY(2px);
 	}
 
@@ -305,24 +253,24 @@
 	   selected look is keyed off it. Attribute + class outranks the plain class
 	   rule, !important against !important. */
 	:global(.rectangle[style*='white solid']) {
-		background: var(--hs-ui-gold) !important;
-		border: 3px solid var(--hs-ui-ink-deep) !important;
+		background: var(--ph-ui-gold) !important;
+		border: 3px solid var(--ph-ui-ink-deep) !important;
 		box-shadow:
-			inset 3px 3px 0 var(--hs-ui-gold-light),
-			inset -3px -3px 0 var(--hs-ui-gold-dark) !important;
+			inset 3px 3px 0 var(--ph-ui-gold-light),
+			inset -3px -3px 0 var(--ph-ui-gold-dark) !important;
 	}
 
 	/* Chip labels: the number face, line-height 1 so the line box is the em box
 	   and flex centring lands the figures in the middle. */
 	:global(.base-button-content span) {
-		font-family: var(--hs-type-number-font) !important;
+		font-family: var(--ph-type-number-font) !important;
 		font-weight: 700;
 		line-height: 1;
-		color: var(--hs-ui-bone);
+		color: var(--ph-ui-bone);
 	}
 
 	:global(.base-button-content span.selected) {
-		color: var(--hs-ui-ink-deep) !important;
+		color: var(--ph-ui-ink-deep) !important;
 		text-shadow: none !important;
 	}
 
@@ -338,24 +286,24 @@
 
 	/* Auto Spin's ADVANCED box: an inline white 2px frame from the template. */
 	:global(.pop-up-wrap [style*='2px solid white']) {
-		border: 3px solid var(--hs-px-stone) !important;
+		border: 3px solid var(--ph-px-steel) !important;
 		border-radius: 0 !important;
-		background: rgba(var(--hs-ui-ink-deep-rgb), 0.5);
+		background: rgba(var(--ph-ui-ink-deep-rgb), 0.5);
 	}
 
 	/* The full-width action under a panel (START AUTOPLAY): the same wine plate,
 	   edge and title-face caps as the Bet menu's CONFIRM. */
 	:global(.ui-modal-button-wrap .rectangle) {
-		background: var(--hs-ui-gold) !important;
-		border: 3px solid var(--hs-ui-ink-deep) !important;
+		background: var(--ph-ui-gold) !important;
+		border: 3px solid var(--ph-ui-ink-deep) !important;
 		box-shadow:
-			inset 3px 3px 0 var(--hs-ui-gold-light),
-			inset -3px -3px 0 var(--hs-ui-gold-dark) !important;
+			inset 3px 3px 0 var(--ph-ui-gold-light),
+			inset -3px -3px 0 var(--ph-ui-gold-dark) !important;
 	}
 
 	:global(.ui-modal-button-wrap .base-button-content span) {
-		font-family: var(--hs-type-title-font) !important;
-		color: var(--hs-ui-ink-deep);
+		font-family: var(--ph-type-title-font) !important;
+		color: var(--ph-ui-ink-deep);
 		letter-spacing: 0.16em;
 		/* letter-spacing trails the last glyph too; the indent balances it. */
 		text-indent: 0.16em;
@@ -378,7 +326,7 @@
 		box-sizing: border-box !important;
 		border-radius: 0 !important;
 		border: 12px solid transparent !important;
-		border-image: var(--hs-px-btn-stone) 32 fill / 12px stretch !important;
+		border-image: var(--ph-px-btn-steel) 32 fill / 12px stretch !important;
 		image-rendering: pixelated;
 		background: none !important;
 		box-shadow: none !important;
@@ -393,7 +341,7 @@
 		top: 50%;
 		width: 18px;
 		height: 3px;
-		background: var(--hs-ui-gold-light);
+		background: var(--ph-ui-gold-light);
 	}
 
 	:global(.close-button::before) {
@@ -405,13 +353,11 @@
 	}
 
 	:global(.close-button:hover) {
-		border-image-source: var(--hs-px-btn-stone-lit) !important;
+		border-image-source: var(--ph-px-btn-steel-lit) !important;
 	}
 
-	/* Modal backdrop — warm near-black. Was a jungle shade carried over from
-	   GoBananas, which tinted every panel's surround green. */
 	:global(.blur-layer) {
-		background-color: rgba(var(--hs-ui-ink-deep-rgb), 0.78) !important;
+		background-color: rgba(var(--ph-ui-ink-deep-rgb), 0.78) !important;
 	}
 
 	/* Content wrapper in modals (Buy Bonus, Bet Menu, Auto Spin, Settings…) */
@@ -432,7 +378,7 @@
 		box-sizing: border-box !important;
 		background: none !important;
 		border: 24px solid transparent !important;
-		border-image: var(--hs-px-frame-panel) 32 fill / 24px stretch !important;
+		border-image: var(--ph-px-frame-panel) 32 fill / 24px stretch !important;
 		image-rendering: pixelated;
 		border-radius: 0 !important;
 		padding: 0.6rem !important;
@@ -445,11 +391,11 @@
 	:global(.bonus-card-wrap) {
 		background: linear-gradient(
 			165deg,
-			rgba(var(--hs-ui-ink-rgb), 0.95) 0%,
-			rgba(var(--hs-ui-ink-deep-rgb), 0.97) 100%
+			rgba(var(--ph-ui-ink-rgb), 0.95) 0%,
+			rgba(var(--ph-ui-ink-deep-rgb), 0.97) 100%
 		) !important;
 		border: 18px solid transparent !important;
-		border-image: var(--hs-px-frame-card) 32 fill / 18px stretch !important;
+		border-image: var(--ph-px-frame-card) 32 fill / 18px stretch !important;
 		border-radius: 0 !important;
 		box-shadow: none !important;
 		transition: none !important;
@@ -457,7 +403,7 @@
 
 	:global(.bonus-card-wrap:hover) {
 		filter: brightness(1.12) !important;
-		box-shadow: 0 0 22px rgba(var(--hs-ui-gold-rgb), 0.18) !important;
+		box-shadow: 0 0 22px rgba(var(--ph-ui-gold-rgb), 0.18) !important;
 	}
 
 	/* Buy Bonus cards enlarged 60%. The card's children (.title/.description/
@@ -489,19 +435,19 @@
 
 	/* card copy: title in banana gold, price in the brass used on the bet bar */
 	:global(.bonus-card-wrap .title) {
-		color: var(--hs-ui-gold) !important;
+		color: var(--ph-ui-gold) !important;
 		font-weight: 800 !important;
 		letter-spacing: 0.04em !important;
 	}
 
 	:global(.bonus-card-wrap .price) {
-		color: var(--hs-ui-bone) !important;
+		color: var(--ph-ui-bone) !important;
 		font-weight: 800 !important;
-		text-shadow: 0 0 10px rgba(var(--hs-ui-gold-rgb), 0.45) !important;
+		text-shadow: 0 0 10px rgba(var(--ph-ui-gold-rgb), 0.45) !important;
 	}
 
 	:global(.bonus-card-wrap .description) {
-		color: rgba(var(--hs-ui-bone-rgb), 0.72) !important;
+		color: rgba(var(--ph-ui-bone-rgb), 0.72) !important;
 	}
 
 	/* Scrollbars */
@@ -509,13 +455,13 @@
 		width: 6px;
 	}
 	:global(::-webkit-scrollbar-track) {
-		background: var(--hs-ui-ink-deep);
+		background: var(--ph-ui-ink-deep);
 	}
 	:global(::-webkit-scrollbar-thumb) {
-		background: var(--hs-ui-gold);
+		background: var(--ph-ui-gold);
 	}
 	:global(::-webkit-scrollbar-thumb:hover) {
-		background: var(--hs-ui-gold-light);
+		background: var(--ph-ui-gold-light);
 	}
 
 	/* Toggle / checkbox / select inputs in modals */
@@ -524,17 +470,17 @@
 		/* accent-color is what paints a range slider's filled track and thumb. It
 		   was never set, so the Settings volume sliders rendered in the browser's
 		   default blue — the one bright blue in a game with no blue in it. */
-		accent-color: var(--hs-ui-gold) !important;
-		background: var(--hs-ui-ink-deep) !important;
-		border: 3px solid var(--hs-px-stone) !important;
+		accent-color: var(--ph-ui-gold) !important;
+		background: var(--ph-ui-ink-deep) !important;
+		border: 3px solid var(--ph-px-steel) !important;
 		border-radius: 0 !important;
-		color: var(--hs-ui-bone) !important;
+		color: var(--ph-ui-bone) !important;
 		transition: border-color 0.2s ease !important;
 	}
 
 	:global(.pop-up-wrap input:focus),
 	:global(.pop-up-wrap select:focus) {
-		border-color: var(--hs-ui-gold) !important;
+		border-color: var(--ph-ui-gold) !important;
 		outline: none !important;
 		box-shadow: none !important;
 	}

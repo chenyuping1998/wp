@@ -1,0 +1,22 @@
+{
+  "clips": {
+    "idle": 4.8,
+    "wave": 2.15,
+    "point": 1.75,
+    "point_hold": 2.6,
+    "throw": 1.65,
+    "cheer": 1.65,
+    "laugh": 2.05,
+    "disappoint": 2.1,
+    "dance": 2.4
+  },
+  "events": {
+    "point": 0.62,
+    "release": 0.42,
+    "takeoff": 0.28,
+    "land": 1.04
+  },
+  "sampleRate": 60,
+  "source": "mascot_built/game/fangCount.json",
+  "notes": "head leads, spine transfers weight, wrist follows, living pointing hold; mesh and IK preserved"
+}

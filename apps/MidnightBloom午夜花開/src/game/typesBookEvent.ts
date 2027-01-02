@@ -3,7 +3,10 @@ import type { BetType } from 'rgs-requests';
 import type { SymbolName, RawSymbol, GameType, Position } from './types';
 
 // book events shared with scatter game
+type FreeSpinProgress = { amount: number; total: number };
+
 type BookEventReveal = {
+	freeSpin?: FreeSpinProgress;
 	index: number;
 	type: 'reveal';
 	board: RawSymbol[][];
@@ -111,6 +114,8 @@ type BookEventHostessAct =
 type BookEventVineGrowth = {
 	index: number;
 	type: 'vineGrowth';
+	freeSpin?: FreeSpinProgress;
+	seeded?: Cell[];
 	grown: { from: Cell; to: Cell }[];
 	sticky: Cell[];
 };

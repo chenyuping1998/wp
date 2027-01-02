@@ -10,7 +10,7 @@ import { stateLayout, stateLayoutDerived } from './stateLayout';
 import { stateApp } from './stateApp';
 
 import { stateGame, stateGameDerived } from './stateGame.svelte';
-import { BOUNTY_BLADE_BET_MODE_META } from './betModeMeta';
+import { BET_MODE_META } from './betModeMeta';
 import { i18nDerived } from '../i18n/i18nDerived';
 
 export const setContext = () => {
@@ -19,10 +19,7 @@ export const setContext = () => {
 	setContextLayout({ stateLayout, stateLayoutDerived });
 	setContextApp({ stateApp });
 
-	// Restrict the buy screen to the modes the Wild Alchemy math supports
-	// (base plus the two feature buys); otherwise the shared template
-	// defaults expose extra unplayable buy options.
-	stateMeta.betModeMeta = BOUNTY_BLADE_BET_MODE_META;
+	stateMeta.betModeMeta = BET_MODE_META;
 };
 
 export const getContext = () => ({

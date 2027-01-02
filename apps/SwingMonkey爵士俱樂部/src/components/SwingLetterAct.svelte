@@ -19,9 +19,13 @@
 	 *   J   leans way back and glides left like a crooner on the mic, springs forward, settles
 	 *   10  dance partners: the 1 and the 0 sway apart and together on the beat, then the 0 twirls under the 1
 	 *
-	 * and on every stop a small step of its own (a shimmy, a tap, a quarter-spin, a lean, a sway). Sizes in screen px
-	 * (label 140 px): a win moves the letter 30-45 px or a full turn, a landing 8-12 px or 8-25 deg. Every act starts
+	 * and on every stop a small step of its own (a shimmy, a tap, a full turn, a lean, a sway). Sizes in screen px
+	 * (label 140 px): a win moves the letter 30-45 px or a full turn, a landing 12-16 px or 14 deg. Every act starts
 	 * and ends on the still letter; squash pivots at the foot, turns at the middle.
+	 *
+	 * ON THE BAND (2026-12-26, 「獎圖動態更強」): the win steps are danced on the running music's beats, together with the
+	 * instruments beside them (SCORE, game/jazzBand.ts), the letter stands a third bigger while it dances, and every
+	 * step lands with a squash.
 	 */
 	import { onMount } from 'svelte';
 	import { Container, Graphics, Sprite, Text, getContextApp } from 'pixi-svelte';
@@ -29,6 +33,7 @@
 	import { stateBetDerived } from 'state-shared';
 	import { GAME_FONT } from '../game/fonts';
 	import { SYMBOL_SIZE } from '../game/constants';
+	import { claimActEnd, planPhrase } from '../game/jazzBand';
 
 	type Props = { letter: string; mode: 'win' | 'land'; oncomplete?: () => void };
 	const props: Props = $props();
@@ -51,15 +56,6 @@
 		}
 		return pts[pts.length - 1][1];
 	};
-	/** a decaying swing between t0 and t1 */
-	const swing = (t0: number, t1: number, deg: number, periodMs: number) => (x: number) => {
-		if (x <= t0 || x >= t1) return 0;
-		const u = (x - t0) / (t1 - t0);
-		return deg * Math.sin((2 * Math.PI * (x - t0)) / periodMs) * (1 - u) ** 1.4;
-	};
-	const zero = () => 0;
-	const one = () => 1;
-
 	type Curves = {
 		/** rise above the label, px */ y?: (x: number) => number;
 		x?: (x: number) => number;
@@ -116,27 +112,46 @@
 	};
 	const LAND: Record<string, Curves> = {
 		A: {
-			y: env([[0, 0], [60, 0], [150, 10], [250, 0], [620, 0]]),
-			skew: (m) => (m > 200 && m < 560 ? 0.12 * Math.sin((2 * Math.PI * (m - 200)) / 100) * Math.sin(Math.PI * (m - 200) / 360) : 0),
+			y: env([[0, 0], [60, 0], [150, 16], [250, 0], [320, 5], [380, 0], [620, 0]]),
+			skew: (m) => (m > 200 && m < 580 ? 0.18 * Math.sin((2 * Math.PI * (m - 200)) / 100) * Math.sin(Math.PI * (m - 200) / 380) : 0),
+			sx: env([[0, 1], [60, 1.1], [150, .95], [250, 1.16], [340, .98], [420, 1], [620, 1]]),
+			sy: env([[0, 1], [60, .9], [150, 1.07], [250, .84], [340, 1.03], [420, 1], [620, 1]]),
 		},
 		K: {
-			y: env([[0, 0], [50, 0], [120, 8], [190, 0], [260, 8], [330, 0], [620, 0]]),
-			rock: env([[0, 0], [50, 0], [120, -9], [190, 0], [260, 9], [330, 0], [620, 0]]),
+			y: env([[0, 0], [50, 0], [120, 12], [190, 0], [260, 12], [330, 0], [620, 0]]),
+			rock: env([[0, 0], [50, 0], [120, -14], [190, 0], [260, 14], [330, 0], [620, 0]]),
+			sx: env([[0, 1], [190, 1.1], [260, .96], [330, 1.16], [420, .98], [500, 1], [620, 1]]),
+			sy: env([[0, 1], [190, .9], [260, 1.05], [330, .84], [420, 1.03], [500, 1], [620, 1]]),
 		},
+		// once round, like a record given a push (it stopped a third of the way round and jumped back)
 		Q: {
-			spin: env([[0, 0], [60, -8], [380, 120], [620, 120]]),
-			rock: (m) => (m <= 380 ? 0 : 5 * Math.sin((2 * Math.PI * (m - 380)) / 160) * (1 - (m - 380) / 240) ** 1.4),
+			spin: env([[0, 0], [70, -16], [430, 360], [620, 360]]),
+			rock: (m) => (m <= 430 ? 0 : 8 * Math.sin((2 * Math.PI * (m - 430)) / 150) * (1 - (m - 430) / 190) ** 1.4),
 		},
 		J: {
-			x: env([[0, 0], [80, 0], [260, -10], [420, 2], [540, 0], [620, 0]]),
-			rock: env([[0, 0], [80, 0], [260, -12], [420, 4], [540, 0], [620, 0]]),
+			x: env([[0, 0], [80, 2], [260, -15], [420, 4], [540, 0], [620, 0]]),
+			rock: env([[0, 0], [80, 4], [260, -18], [420, 7], [540, 0], [620, 0]]),
+			y: env([[0, 0], [260, 0], [340, 9], [420, 0], [620, 0]]),
+			sx: env([[0, 1], [340, .97], [420, 1.12], [500, 1], [620, 1]]),
+			sy: env([[0, 1], [340, 1.04], [420, .88], [500, 1], [620, 1]]),
 		},
 		'10': {
-			d1r: env([[0, 0], [60, 0], [200, -10], [380, 0], [620, 0]]),
-			d0r: env([[0, 0], [60, 0], [200, 10], [380, 0], [620, 0]]),
-			d1x: env([[0, 0], [60, 0], [200, -5], [380, 0], [620, 0]]),
-			d0x: env([[0, 0], [60, 0], [200, 5], [380, 0], [620, 0]]),
+			d1r: env([[0, 0], [60, 3], [200, -16], [330, 0], [430, -7], [540, 0], [620, 0]]),
+			d0r: env([[0, 0], [60, -3], [200, 16], [330, 0], [430, 7], [540, 0], [620, 0]]),
+			d1x: env([[0, 0], [60, 1], [200, -8], [330, 0], [430, -3], [540, 0], [620, 0]]),
+			d0x: env([[0, 0], [60, -1], [200, 8], [330, 0], [430, 3], [540, 0], [620, 0]]),
 		},
+	};
+	/**
+	 * The win steps' beats: the authored ms of each step, and where in the band's time it falls. The first is the small
+	 * dip the dance starts from, on the downbeat the whole board shares.
+	 */
+	const SCORE: Record<string, { hits: number[]; beats: (swing: number) => number[] }> = {
+		A: { hits: [90, 330, 580, 830], beats: (sw) => [0, sw, 1, 1 + sw] },
+		K: { hits: [80, 220, 360, 500, 1320], beats: () => [0, 1 / 3, 2 / 3, 1, 2] },
+		Q: { hits: [80, 1080], beats: () => [0, 2] },
+		J: { hits: [120, 520, 900], beats: (sw) => [0, 1, 1 + sw] },
+		'10': { hits: [20, 200, 400, 600, 800, 1250], beats: () => [0, 1 / 3, 2 / 3, 1, 4 / 3, 2] },
 	};
 	const c = ((props.mode === 'win' ? WIN : LAND)[props.letter] ?? {}) as Curves;
 	const f = (k: keyof Curves, rest: number) => {
@@ -147,8 +162,11 @@
 	const lift = $derived(f('y', 0));
 	const rockRad = $derived((f('rock', 0) * Math.PI) / 180);
 	const spinRad = $derived((f('spin', 0) * Math.PI) / 180);
-	const sx = $derived(f('sx', 1) * f('flip', 1));
-	const sy = $derived(f('sy', 1));
+	/** the squash a step leaves, and how big the letter stands */
+	let dent = $state(0);
+	let swell = $state(1);
+	const sx = $derived(f('sx', 1) * f('flip', 1) * swell * (1 + 0.8 * dent));
+	const sy = $derived(f('sy', 1) * swell * (1 - dent));
 	const spinPivot = -FOOT;
 	const skew = $derived(f('skew', 0));
 
@@ -169,11 +187,26 @@
 	};
 
 	onMount(() => {
-		const speed = props.mode === 'win' ? stateBetDerived.timeScale() : 1;
-		const done = setTimeout(() => props.oncomplete?.(), T / speed);
+		const win = props.mode === 'win';
+		const speed = win ? stateBetDerived.timeScale() : 1;
 		const start = performance.now();
+		const plan = win && SCORE[props.letter] ? planPhrase(props.letter, T, speed, start, SCORE[props.letter]) : null;
+		const total = plan?.totalMs ?? T / speed;
+		if (win) claimActEnd(start + total);
+		const done = setTimeout(() => props.oncomplete?.(), total);
 		const ticker = app.stateApp.pixiApplication!.ticker;
-		const advance = () => { t = Math.min(T, (performance.now() - start) * speed); };
+		const advance = () => {
+			const real = performance.now() - start;
+			t = plan ? plan.authored(real) : Math.min(T, real * speed);
+			if (!plan) return;
+			// it answers its light at once, then stands up on the first step and sits down on the last
+			const notice = real < 170 ? 0.12 * Math.sin((Math.PI * real) / 170) : 0;
+			const up = Math.min(1, Math.max(0, (real - plan.hits[0]) / 110));
+			const down = Math.min(1, Math.max(0, (total - real) / 260));
+			swell = 1 + notice + 0.3 * up * up * (3 - 2 * up) * down * down * (3 - 2 * down);
+			dent = 0;
+			for (const hit of plan.hits) if (real > hit) dent = dent * 0.35 + 0.15 * Math.exp((hit - real) / 92) * Math.cos((2 * Math.PI * (real - hit)) / 215);
+		};
 		ticker.add(advance);
 		return () => {
 			clearTimeout(done);

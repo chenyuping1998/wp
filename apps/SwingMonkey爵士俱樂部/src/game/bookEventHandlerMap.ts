@@ -10,7 +10,7 @@ import { msToNextGrid } from './musicClock';
 import { playBookEvent } from './utils';
 import { featureTotal } from './featureTotal';
 import { winLevelMap, type WinLevel, type WinLevelData } from './winLevelMap';
-import { stateGame, stateGameDerived } from './stateGame.svelte';
+import { reelBeat, stateGame, stateGameDerived } from './stateGame.svelte';
 import type { BookEvent, BookEventOfType, BookEventContext } from './typesBookEvent';
 import type { Position } from './types';
 import { BOARD_DIMENSIONS } from './constants';
@@ -157,8 +157,10 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 
 		// the drummer comes in with the reels and settles after them
 		eventEmitter.broadcast({ type: 'soundGroove', reason: 'spin', on: true });
+		const anticipation = gateAnticipation(bookEvent.anticipation, bookEvent.board);
+		reelBeat.announce(anticipation);
 		await stateGameDerived.enhancedBoard.spin({
-			revealEvent: { ...bookEvent, anticipation: gateAnticipation(bookEvent.anticipation, bookEvent.board) },
+			revealEvent: { ...bookEvent, anticipation },
 			paddingBoard: config.paddingReels[bookEvent.gameType],
 			// Turbo does not apply to the free game's reels. It still applies to
 			// everything around them — no pre-spin wind-up on autoplay, the short
@@ -240,9 +242,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		eventEmitter.broadcast({ type: 'mascotChestBeat' });
 		await waitForTimeout(3000);
 		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_scatter_win_v2' });
-		// Three passes of the scatter shake — extended trigger celebration
-		eventEmitter.broadcast({ type: 'scatterBurst', positions: bookEvent.positions });
-		await animateSymbols({ positions: bookEvent.positions });
+		// The microphones sing twice more and he takes his bow (the show card has been up already)
 		await animateSymbols({ positions: bookEvent.positions });
 		await animateSymbols({ positions: bookEvent.positions });
 		// (sfx_superfreespin is the shutter's own — it played here too, twice on

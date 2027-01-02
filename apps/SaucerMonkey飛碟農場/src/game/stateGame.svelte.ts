@@ -1,4 +1,4 @@
-import { reelLandOptions, spraySpinOptions, spraySpinTier, strikeSprayReel } from 'utils-slots';
+import { reelLandOptions, reelOvershootMotion, spraySpinOptions, spraySpinTier, strikeSprayReel } from 'utils-slots';
 import _ from 'lodash';
 import type { Tween } from 'svelte/motion';
 
@@ -12,6 +12,7 @@ import type { GameType, RawSymbol, SymbolState } from './types';
 import { stateLayoutDerived } from './stateLayout';
 import { winLevelMap } from './winLevelMap';
 import { eventEmitter } from './eventEmitter';
+import { reelBeat } from './reelBeat';
 import {
 	SYMBOL_SIZE,
 	BOARD_SIZES,
@@ -82,7 +83,7 @@ const board = _.range(BOARD_DIMENSIONS.x).map((reelIndex) => {
 			// Each reel plays its own stop, pitched a step higher than the last
 			// (see SPRITE_TO_CN in Sound.svelte). This used to be hardcoded to _1,
 			// so all five reels landed on one identical click and _2.._5 were dead.
-			eventEmitter.broadcast({
+			if (!reelBeat.swallowed(reelIndex)) eventEmitter.broadcast({
 				type: 'soundOnce',
 				name: REEL_STOP_SOUNDS[reelIndex] ?? 'sfx_reel_stop_1',
 				// The free game forces the click through in turbo: its reels land one
@@ -124,7 +125,22 @@ const board = _.range(BOARD_DIMENSIONS.x).map((reelIndex) => {
 		if (spinType === 'anticipated' || (stateGame.gameType === 'freegame' && stateBet.isTurbo && spinType === 'normal')) {
 			return { ...options, reelLandOvershoot: reelLandOptions(landingTier) };
 		}
-		return { ...options, ...spraySpinOptions(SYMBOL_SIZE, tier) };
+		const fx = spraySpinOptions(SYMBOL_SIZE, tier);
+		// the last reel sounds at the peak of its overshoot, so it arrives that much sooner
+		const early = last ? reelOvershootMotion(SYMBOL_SIZE, fx.reelSpinSpeed, fx.reelLandOvershoot).peakMs : 0;
+		return {
+			...options,
+			...fx,
+			// 2026-12-26: the stops land on the music (reelBeat.ts). A getter: the engine asks as the slide starts
+			reelStopSchedule: {
+				...fx.reelStopSchedule,
+				get landAt() {
+					const at = reelBeat.landAt(reelIndex, tier, stateGame.gameType === 'freegame');
+					return at === undefined ? undefined : at - early;
+				},
+			},
+			reelLaunch: reelBeat.launch(reelIndex, tier),
+		};
 	};
 
 	return reel;

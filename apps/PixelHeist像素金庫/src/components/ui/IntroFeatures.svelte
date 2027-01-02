@@ -8,7 +8,6 @@
 
 	import config from '../../game/config';
 	import assets from '../../game/assets';
-	import { heroBadgeKey } from '../../game/heroPick.svelte';
 	import { FEATURE_NAMES, featureTextVars } from '../../game/featureRules';
 	import { getSocialTerms } from '../../game/socialTerms';
 	import { gameText, gameTextEn } from '../../game/i18nText';
@@ -38,13 +37,11 @@
 
 	// grouped the player's way (20.000 in de); Latin digits, no Lingui needed
 	const maxWin = lang === 'en' ? config.betModes.base.max_win.toLocaleString('en-US') : numberIn(lang, config.betModes.base.max_win);
-	const lineCount = Object.keys(config.paylines).length;
+	const ways = config.numRows.reduce((n, rows) => n * rows, 1);
 	const V = featureTextVars(lang);
 	const cost = (key: keyof typeof config.betModes) => config.betModes[key].cost;
 
-	// Five of five (Stone 2026-11-24). A judgement, not a computed figure: the source
-	// shows four, and Hairpin Heat was made the more volatile of the two (SPEC §1.5–1.6:
-	// base-game SD 16.9 against 13.2, 1,000× about once in 23,000 spins against 40,000).
+	// Five of five: a judgement, not a computed figure (10,000× cap, the feature carries most of the return).
 	const VOLATILITY = 5;
 	const VOLATILITY_MAX = 5;
 
@@ -54,23 +51,22 @@
 	// Not from rulesCommon's commonText: that table calls the shared catalogue, which is not active yet
 	// when this card is first drawn (it threw and left a black screen in every language but English).
 	const buyName = tx('introBuyTitle', T.buyBonusName.toUpperCase());
-	type Icon = { key: string; size?: 'sm' | 'lg' | 'hero' };
+	type Icon = { key: string; size?: 'sm' | 'lg' | 'hero' | 'tile' };
 	type Panel = { icons: Icon[]; arrow?: boolean; plate?: string; title: string; body: string };
 	const panels: Panel[] = [
 		{
-			icons: [{ key: heroBadgeKey('hhCarRest'), size: 'lg' }],
+			icons: [{ key: 'phV1', size: 'tile' }, { key: 'phV2', size: 'tile' }, { key: 'phV3', size: 'tile' }],
 			title: G.symbols.V.toUpperCase(),
 			body: G.special.V,
 		},
 		{
-			// Hero Squad: the pick is looks only (SPEC §3-1)
-			// the three heroes standing (people/<hero>.png, 12-11 cels): the pick is theirs to make
-			icons: [{ key: 'hsKnightStill', size: 'hero' }, { key: 'hsMageStill', size: 'hero' }, { key: 'hsArcherStill', size: 'hero' }],
+			// the pick is looks only (SPEC §3)
+			icons: [{ key: 'phLsStill', size: 'hero' }, { key: 'phHkStill', size: 'hero' }, { key: 'phDmStill', size: 'hero' }],
 			title: G.pickTitle.toUpperCase(),
-			body: tx('heroPickNote', 'THE HERO CHANGES LOOKS ONLY. RESULTS AND ODDS ARE THE SAME.'),
+			body: tx('heroPickNote', 'THE CREW CHANGES LOOKS ONLY. RESULTS AND ODDS ARE THE SAME.'),
 		},
 		{
-			icons: [{ key: 'bbS', size: 'lg' }],
+			icons: [{ key: 'phD', size: 'tile' }, { key: 'phK', size: 'tile' }, { key: 'phA', size: 'tile' }],
 			title: FEATURE_NAMES.fg,
 			body: G.tiers[0],
 		},
@@ -78,8 +74,6 @@
 			icons: [],
 			plate: buyName,
 			title: buyName,
-			// each "NAME cost×" kept on one line (no-break spaces): the names are two and three words
-			// long, and a break inside one read as "TITLE / CHASE 200×" (1123E)
 			body: (
 				[
 					[FEATURE_NAMES.buy1, 'bonus'],
@@ -96,7 +90,7 @@
 	type Layer = { key?: string; x?: number; y?: number; ax?: number; ay?: number; s?: number; only?: string; motion?: { type?: string; period?: number; amp?: number; phase?: number; dist?: number } };
 	const PLATE_W = 1920;
 	const PLATE_H = 1080;
-	const plateSrc = src('bbSceneMg');
+	const plateSrc = src('phSceneLoad');
 	let portrait = $state(false);
 	const sceneLayers = $derived([] as (Layer & { index: number; url: string })[]);
 	// natural widths, filled in as each layer loads (its drawn width is native × s)
@@ -135,9 +129,6 @@
 		// the card's own padding is clamp(0.8rem, 2.5vh, 2rem) top and bottom
 		const pad = Math.min(32, Math.max(12.8, window.innerHeight * 0.025));
 		const padY = pad + Math.max(pad, studioReserve);
-		// 12-02 (audit qa/1202-vs-bounty: on 1920x1080 the four cards took the middle ~40 % and their text was ~12 px):
-		// a large landscape window scales the stage UP too, to 1.5x at most and never past 82 % of the width (62 % gave only
-		// 1.13x at 1920: the card row is already 55 % wide at 1x)
 		const up = !portrait && !compact ? Math.min(1.5, (window.innerWidth * 0.82) / w) : 1;
 		fit = Math.min(Math.max(1, up), (window.innerHeight - padY) / h, (window.innerWidth * 0.98) / w);
 	};
@@ -214,7 +205,7 @@
 		class="wa-intro"
 		class:armed
 		style:z-index={zIndex.modal + 20}
-		style:--card={`url("${src('lkFramePanel')}")`}
+		style:--card={`url("${src('phFramePanel')}")`}
 		style:padding-bottom={studioReserve ? `${studioReserve}px` : undefined}
 		onclick={() => armed && ready && close()}
 		transition:fade={{ duration: 160 }}
@@ -248,12 +239,11 @@
 				</div>
 			{/each}
 		</div>
-		<!-- paper wash: the plate pushed back toward paper behind the type (house
-		     rule: lighten the backdrop, never a dark scrim) -->
+		<!-- the night picture steps back behind the type -->
 		<div class="wa-wash"></div>
 
 		<div class="wa-stage" class:portrait class:compact bind:this={stage} style:transform={fit !== 1 ? `scale(${fit})` : undefined}>
-			<h1 class="wa-logo-h"><img class="wa-logo" src={src('bbLogo')} alt={FEATURE_NAMES.game} /></h1>
+			<h1 class="wa-logo-h"><img class="wa-logo" src={src('phLogo')} alt={FEATURE_NAMES.game} /></h1>
 
 			<div class="wa-vol">
 				<span class="wa-vol-label">{tx('introVolatility', 'VOLATILITY')}</span>
@@ -281,7 +271,7 @@
 							{/each}
 							{#if panel.plate}
 								<!-- 12-05: the bar's own Buy button, chest and all (hud/buy_tile_intro.png, design/build_buy_plate.py) -->
-								<img class="wa-buy-plate" src={src('lkBuyTileIntro')} alt={panel.plate} />
+								<img class="wa-buy-plate" src={src('phBuyBonus')} alt={panel.plate} />
 							{/if}
 						</div>
 						<div class="wa-panel-text">
@@ -292,15 +282,9 @@
 				{/each}
 			</div>
 
-			<!--
-				No RTP here: it moves with a maths pass, and a stale figure on the first
-				screen is worse than none. The rules panel carries RTP per mode, read
-				live from the maths config. The line count and the cap sit on their own
-				parchment strip — numbers never sit on the illustration.
-			-->
 			<div class="wa-foot">
 				<p class="wa-stats" dir="auto">
-					{tx('introPaylines', `${lineCount} ${T.paylinesUpper}`, { lines: lineCount })} &nbsp;/&nbsp; {tx('introMaxWin', `MAX WIN ${maxWin}×`, { max: maxWin })}
+					{`${ways} WAYS`} &nbsp;/&nbsp; {tx('introMaxWin', `MAX WIN ${maxWin}×`, { max: maxWin })}
 				</p>
 				<p class="wa-cta" class:waiting={!ready} dir="auto">
 					{ready ? tx('introTap', 'TAP TO CONTINUE') : `${tx('introLoading', 'LOADING…')} ${Math.floor(stateApp.loadingProgress ?? 0)}%`}
@@ -412,9 +396,9 @@
 		box-sizing: border-box;
 		cursor: pointer;
 		overflow: hidden;
-		color: var(--hs-ui-ink);
+		color: var(--ph-ui-ink);
 		font-family: var(--gb-body-font, sans-serif);
-		background: var(--hs-ui-parchment);
+		background: #0f0212;
 		opacity: 0;
 		transition: opacity 0.35s ease;
 	}
@@ -435,6 +419,8 @@
 	}
 
 	.wa-plate {
+		image-rendering: pixelated;
+		object-fit: cover;
 		position: absolute;
 		inset: 0;
 		width: 100%;
@@ -470,18 +456,11 @@
 		animation: rise var(--period) ease-out infinite var(--delay);
 	}
 
-	/* The plate pushed back toward paper behind the type; the edges keep the
-	   scene. Paper, not a dark scrim: this backdrop is parchment. */
 	.wa-wash {
 		position: absolute;
 		inset: 0;
 		pointer-events: none;
-		background: radial-gradient(
-			ellipse 62% 70% at 50% 52%,
-			rgba(var(--hs-ui-bone-rgb), 0.72) 0%,
-			rgba(var(--hs-ui-bone-rgb), 0.45) 55%,
-			rgba(var(--hs-ui-bone-rgb), 0.08) 100%
-		);
+		background: rgba(15, 2, 18, 0.55);
 	}
 
 	/* Pop-out S: four panels of rules text cannot fit 400 px across at a size
@@ -518,9 +497,10 @@
 	}
 
 	.wa-logo {
+		image-rendering: pixelated;
 		width: clamp(13rem, 28vw, 24rem);
 		height: auto;
-		filter: drop-shadow(0 4px 10px rgba(var(--hs-ui-ink-deep-rgb), 0.35));
+		filter: drop-shadow(0 4px 10px rgba(var(--ph-ui-ink-deep-rgb), 0.35));
 		animation: riseIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 	}
 
@@ -541,11 +521,11 @@
 	}
 
 	.wa-vol-label {
-		font-family: var(--hs-type-title-font, var(--gb-display-font, sans-serif));
+		font-family: var(--ph-type-title-font, var(--gb-display-font, sans-serif));
 		font-size: clamp(0.72rem, 1.4vw, 0.95rem);
 		font-weight: 700;
 		letter-spacing: 0.2em;
-		color: var(--hs-ui-ink);
+		color: var(--ph-ui-bone);
 	}
 
 	.wa-bolts {
@@ -565,14 +545,14 @@
 	/* unlit: hollow, in the ink; lit: ochre with the ink keyline */
 	.wa-bolt path {
 		fill: transparent;
-		stroke: rgba(var(--hs-ui-ink-rgb), 0.45);
+		stroke: rgba(var(--ph-ui-bone-rgb), 0.6);
 		stroke-width: 1.8;
 		stroke-linejoin: round;
 	}
 
 	.wa-bolt.lit path {
-		fill: var(--hs-ui-gold);
-		stroke: var(--hs-ui-ink);
+		fill: var(--ph-ui-gold);
+		stroke: var(--ph-ui-ink);
 		stroke-width: 2;
 	}
 
@@ -590,7 +570,7 @@
 		gap: 0.45rem;
 	}
 
-	/* The feature cards: cream paper (--hs-ui-bone) with the old-gold rule and ink
+	/* The feature cards: cream paper (--ph-ui-bone) with the old-gold rule and ink
 	   edge of the HUD panels (hud/panel.png). */
 	.wa-panel {
 		position: relative;
@@ -600,13 +580,12 @@
 		gap: 0.35rem;
 		padding: 0.35rem 0.4rem 0.45rem;
 		box-sizing: border-box;
-		/* Loot Knight 12-05: a stepped slate plate (ui/frame_panel.png), light text on it */
 		border: 18px solid transparent;
 		border-image: var(--card) 32 fill / 18px stretch;
 		image-rendering: pixelated;
-		color: var(--hs-ui-parchment);
+		color: var(--ph-ui-steel);
 		text-align: center;
-		filter: drop-shadow(0 5px 0 rgba(var(--hs-ui-ink-deep-rgb), 0.5));
+		filter: drop-shadow(0 5px 0 rgba(var(--ph-ui-ink-deep-rgb), 0.5));
 		animation: riseIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 		animation-delay: var(--delay);
 	}
@@ -634,7 +613,7 @@
 		width: 3.3rem;
 		height: 3.3rem;
 		object-fit: contain;
-		filter: drop-shadow(0 2px 4px rgba(var(--hs-ui-ink-deep-rgb), 0.35));
+		filter: drop-shadow(0 2px 4px rgba(var(--ph-ui-ink-deep-rgb), 0.35));
 	}
 
 	.wa-icon.sm {
@@ -648,7 +627,18 @@
 		height: 3.6rem;
 	}
 
-	/* the three standing heroes (112 x 160 art px each), crisp pixels, a little overlap */
+	/* 60x44 art px tiles */
+	.wa-icon.tile {
+		width: 3.75rem;
+		height: 2.75rem;
+		image-rendering: pixelated;
+	}
+	.wa-stage.portrait .wa-icon.tile {
+		width: 1.88rem;
+		height: 1.38rem;
+	}
+
+	/* the three of the crew (104 x 150 art px each), crisp pixels, a little overlap */
 	.wa-icon.hero {
 		width: 2.7rem;
 		height: 3.9rem;
@@ -688,7 +678,7 @@
 
 	.wa-arrow path {
 		fill: none;
-		stroke: var(--hs-ui-wine);
+		stroke: var(--ph-ui-wine);
 		stroke-width: 2.6;
 		stroke-linecap: round;
 		stroke-linejoin: round;
@@ -715,20 +705,20 @@
 
 	.wa-panel h2 {
 		margin: 0;
-		font-family: var(--hs-type-title-font, var(--gb-display-font, sans-serif));
+		font-family: var(--ph-type-title-font, var(--gb-display-font, sans-serif));
 		font-size: clamp(0.82rem, 1.5vw, 1.02rem);
 		font-weight: 800;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
-		color: var(--hs-ui-gold-light);
-		text-shadow: 2px 2px 0 var(--hs-ui-ink-deep);
+		color: var(--ph-ui-gold-light);
+		text-shadow: 2px 2px 0 var(--ph-ui-ink-deep);
 	}
 
 	.wa-panel p {
 		margin: 0;
 		font-size: clamp(0.7rem, 1.1vw, 0.8rem);
 		line-height: 1.42;
-		color: var(--hs-ui-parchment);
+		color: var(--ph-ui-steel);
 	}
 
 	.wa-stage.portrait .wa-panel h2 {
@@ -749,27 +739,27 @@
 		border: 15px solid transparent;
 		border-image: var(--card) 32 fill / 15px stretch;
 		image-rendering: pixelated;
-		color: var(--hs-ui-parchment);
-		filter: drop-shadow(0 4px 0 rgba(var(--hs-ui-ink-deep-rgb), 0.5));
+		color: var(--ph-ui-steel);
+		filter: drop-shadow(0 4px 0 rgba(var(--ph-ui-ink-deep-rgb), 0.5));
 		animation: riseIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both 0.36s;
 	}
 
 	.wa-stats {
 		margin: 0;
-		font-family: var(--hs-type-title-font, var(--gb-display-font, sans-serif));
+		font-family: var(--ph-type-title-font, var(--gb-display-font, sans-serif));
 		font-size: clamp(0.72rem, 1.4vw, 0.92rem);
 		font-weight: 700;
 		letter-spacing: 0.12em;
-		color: var(--hs-ui-parchment);
+		color: var(--ph-ui-steel);
 	}
 
 	.wa-cta {
 		margin: 0;
-		font-family: var(--hs-type-title-font, var(--gb-display-font, sans-serif));
+		font-family: var(--ph-type-title-font, var(--gb-display-font, sans-serif));
 		font-size: clamp(0.8rem, 1.6vw, 1rem);
 		font-weight: 800;
 		letter-spacing: 0.22em;
-		color: var(--hs-ui-gold-light);
+		color: var(--ph-ui-gold-light);
 		animation: ctaPulse 1.7s ease-in-out infinite;
 	}
 
@@ -778,7 +768,7 @@
 		animation: none;
 		opacity: 0.6;
 		letter-spacing: 0.14em;
-		color: var(--hs-ui-parchment);
+		color: var(--ph-ui-steel);
 	}
 
 	.wa-studio {
@@ -788,8 +778,8 @@
 		display: flex;
 		align-items: center;
 		gap: 0.45rem;
-		color: var(--hs-ui-ink);
-		font-family: var(--hs-type-title-font, var(--gb-display-font, sans-serif));
+		color: var(--ph-ui-bone);
+		font-family: var(--ph-type-title-font, var(--gb-display-font, sans-serif));
 		font-size: clamp(0.55rem, 1vw, 0.7rem);
 		font-weight: 700;
 		letter-spacing: 0.14em;
@@ -803,7 +793,7 @@
 
 	.wa-studio-star text {
 		fill: currentColor;
-		font-family: var(--hs-type-title-font, var(--gb-display-font, sans-serif));
+		font-family: var(--ph-type-title-font, var(--gb-display-font, sans-serif));
 		font-size: 30px;
 		font-weight: 700;
 	}
@@ -818,13 +808,12 @@
 
 	/* 12-02: the cards' pictures keep moving while the card waits (a static opening card read as a still) */
 	.wa-panel .wa-icon {
-		animation: iconBob 2.4s ease-in-out infinite;
+		animation: iconBob 2.4s steps(2) infinite;
 		animation-delay: calc(var(--delay, 0ms) * 3 + 0.6s);
 	}
 	@keyframes iconBob {
-		0%, 100% { transform: translateY(0) rotate(0deg); }
-		30% { transform: translateY(-6%) rotate(-3deg); }
-		60% { transform: translateY(2%) rotate(2deg); }
+		0%, 100% { transform: translateY(0); }
+		30% { transform: translateY(-3px); }
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.wa-panel .wa-icon { animation: none; }

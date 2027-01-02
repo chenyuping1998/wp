@@ -6,7 +6,7 @@ import { waitForTimeout } from 'utils-shared/wait';
 
 import { SYMBOL_SIZE, REEL_PADDING, SYMBOL_INFO_MAP, BOARD_DIMENSIONS } from './constants';
 import { eventEmitter } from './eventEmitter';
-import type { Bet, BookEventOfType } from './typesBookEvent';
+import type { Bet, BookEvent, BookEventOfType } from './typesBookEvent';
 import { bookEventHandlerMap, getLastWinLines, clearLastWinLines } from './bookEventHandlerMap';
 import type { RawSymbol, SymbolState } from './types';
 import { stateGame } from './stateGame.svelte';
@@ -97,10 +97,9 @@ const BOOK_EVENT_TYPES_TO_RESERVE_FOR_SNAPSHOT = [
 	'freeSpinTrigger',
 	'updateFreeSpin',
 	'setTotalWin',
-	// The free-spin wheel's held multiplier is not on the board anywhere; the
-	// last multiplierWheel carries it in full.
-	'multiplierWheel',
-	'newStickySymbols',
+	'vineGrowth',
+	'stickyWilds',
+	'potionDrop',
 ];
 
 export const convertTorResumableBet = (betToResume: Bet) => {
@@ -115,9 +114,15 @@ export const convertTorResumableBet = (betToResume: Bet) => {
 	const bookEventToCreateSnapshot: BookEventOfType<'createBonusSnapshot'> = {
 		index: 0,
 		type: 'createBonusSnapshot',
-		bookEvents: bookEventsBeforeResume.filter((bookEvent) =>
-			BOOK_EVENT_TYPES_TO_RESERVE_FOR_SNAPSHOT.includes(bookEvent.type),
-		),
+		bookEvents: bookEventsBeforeResume.flatMap((bookEvent): BookEvent[] => {
+			const snapshot = BOOK_EVENT_TYPES_TO_RESERVE_FOR_SNAPSHOT.includes(bookEvent.type) ? [bookEvent] : [];
+			// The RGS cursor refers to the packed book's indices. Restore the counter in the snapshot
+			// while leaving the remaining events and their indices untouched.
+			if ((bookEvent.type === 'reveal' || bookEvent.type === 'vineGrowth') && bookEvent.freeSpin) {
+				snapshot.unshift({ index: bookEvent.index, type: 'updateFreeSpin', ...bookEvent.freeSpin });
+			}
+			return snapshot;
+		}),
 	};
 
 	const stateToResume = [bookEventToCreateSnapshot, ...bookEventsAfterResume];

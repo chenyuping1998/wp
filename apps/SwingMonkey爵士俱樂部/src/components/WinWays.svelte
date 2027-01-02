@@ -34,8 +34,8 @@
 	import { SYMBOL_SIZE, BOARD_DIMENSIONS, BOARD_SIZES } from '../game/constants';
 	import type { SymbolName } from '../game/types';
 	import { MESH_WIN_LONGEST_MS } from '../game/meshWin';
-	import { beatMs, gridMs, musicLive } from '../game/musicClock';
-	import { openPhrases } from '../game/jazzBand';
+	import { gridMs } from '../game/musicClock';
+	import { msToActsEnd, openPhrases } from '../game/jazzBand';
 	import { stateBetDerived } from 'state-shared';
 
 	const context = getContext();
@@ -67,12 +67,15 @@
 	const REVEAL_STAGGER = { normal: () => gridMs(4), fast: () => gridMs(8) };
 	const HOLD_AFTER_MS = 220;
 
-	// A symbol's win act runs ~1.2-1.5s (game/meshWin). The reveal itself is far
-	// shorter, so without a hold the next spin wipes the symbols mid-leap, the
-	// painting snapping back onto its card. The hold covers the longest act on
-	// the board (GoBananasBoat's rule), at the round's speed.
-	const WIN_ANIM_VISIBLE_MS = MESH_WIN_LONGEST_MS;
+	// THE DOWNBEAT (2026-12-26): the wake is a pick-up and the whole board comes in on the first beat after it
+	// (jazzBand.ts openPhrases), every winning symbol together. LEAD_MS leaves the first reel time to gather itself; the
+	// tolerance lets five reels of sixteenths, exactly a beat, resolve on that beat.
+	const LEAD_MS = 300, LEAD_TOLERANCE_MS = 25;
 
+	// A symbol's win act runs ~1.2-1.9s. The reveal itself is far shorter, so without a hold the next spin wipes the
+	// symbols mid-leap, the painting snapping back onto its card. Every act says when it is over (jazzBand.ts
+	// claimActEnd) and the hold lasts until the last one; this is what it falls back on.
+	const WIN_ANIM_VISIBLE_MS = MESH_WIN_LONGEST_MS;
 
 	let wins = $state<WinWayData[]>([]);
 	// Reels revealed so far: the wake runs left to right, which is the direction
@@ -206,13 +209,13 @@
 			context.eventEmitter.broadcast({ type: 'boardShow' });
 
 			const stagger = fast || stateBet.isTurbo ? REVEAL_STAGGER.fast() : REVEAL_STAGGER.normal();
-			// the first copy of each instrument is heard (SymbolMeshWin claims it)
-			openPhrases(!!audible);
 
 			// Widest win decides how far the wake travels; reels beyond it hold
 			// nothing, so stopping there keeps a 3-of-a-kind from waiting out two
 			// empty steps.
 			const lastReel = Math.max(...usable.flatMap((w) => w.positions.map((p) => p.reel)));
+			// the first copy of each instrument is heard (SymbolFrameAct claims it)
+			openPhrases(!!audible, Math.max(LEAD_MS, lastReel * stagger) - LEAD_TOLERANCE_MS);
 			for (let reel = 0; reel <= lastReel; reel++) {
 				revealedReels = reel + 1;
 				const onReel = usable.flatMap((w) => w.positions.filter((p) => p.reel === reel));
@@ -231,11 +234,9 @@
 			// Turbo opts out of the extended hold: there the player asked for speed
 			// and a clipped win animation is the trade they made.
 			const elapsed = (lastReel + 1) * stagger;
-			// on the band, an act waits up to a beat for its first hit (jazzBand.ts)
-			const onBand = musicLive() && stateBetDerived.timeScale() <= 1.05 ? beatMs() : 0;
 			const hold = stateBet.isTurbo
 				? HOLD_AFTER_MS
-				: Math.max(HOLD_AFTER_MS, (WIN_ANIM_VISIBLE_MS + onBand) / stateBetDerived.timeScale() - elapsed);
+				: Math.max(HOLD_AFTER_MS, msToActsEnd() || WIN_ANIM_VISIBLE_MS / stateBetDerived.timeScale() - elapsed);
 			await waitForTimeout(hold);
 			if (mine !== generation) return;
 		},

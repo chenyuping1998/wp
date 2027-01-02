@@ -1,5 +1,27 @@
 # PuttMonkey迷你高爾夫 交接
 
+## 2026-12-26 人物即時骨架、停輪落拍、音效（Claude，比照夜博物館）
+
+使用者：「參照另一個session對博物館做的優化方式，來優化高爾夫那一款，特別是人物動作要更多樣、流暢、自然」。
+
+**人物（取代 12-05 的全身逐格）**
+- 高爾夫猴與球童都改成分層網格骨架，由 `src/game/castActor.ts` 即時演出：Spine 4.2 只負責畫，AnimationState 沒有軌道。換動作時帶著上一支動作的速度接過去，呼吸、眨眼、眼睛注視（轉輪、得獎線、玩家）、旗子／毛巾／球袋擺動都是即時疊加。
+- `src/game/castFigures.ts` 是兩個人物的設定，`src/components/CastFigure.svelte` 是播放元件，`Mascot.svelte` 的 `ACTS` 是動作袋，`onBeat()` 讓動作的重點落在拍點上。
+- 動作 30 支（高爾夫猴）＋ 28 支（球童）。產生流程在 `design/cast_v3/`：`bash design/cast_v3/rebuild.sh [clips]`（= `npm run cast:build`）。**不要再跑 `wp/tools/build_cast_mesh.py` 或舊 `design/frames`**，會蓋掉新骨架。
+- 預設表情從一直眨單眼改成雙眼睜開的笑臉，眨單眼改當點綴；球桿握把補長、拿掉手旁多出的一截。
+- 已刪除：`static/assets/sprites/golferFrames`（26 MB）、`GolferFrames.svelte`、`golferPlayer.ts`、`golferFrames.json`、`mascotMotion.ts`、`design/frames/`、`polish_cast_motion.mjs`、`check_cast_flow.mjs`、`swing/check_pops.mjs`（git 都找得回來）。
+- 守門：`design/cast_v3/check_cast.mjs --full`（build 內）檢查破圖／關節範圍、每支動作每 0.1 秒切斷換別支不能跳、遊戲會叫到的動作名稱都存在。
+- **坑**：spine-pixi 只在貼圖「順序」改變時重建批次。表情移到淡出插槽、或在兩格之間試算新動作，順序沒變但插槽換了，整格會畫不出來（`Cannot read properties of undefined (reading '_batcher')`）。`actor.step()` 會回報插槽有沒有換，`CastFigure` 據此設 `spineAttachmentsDirty`；`check_actor.mjs` 的 `pieces:` 行在守。
+
+**停輪落拍**
+- `src/game/reelBeat.ts`：結果一到就排好五軸，八分音符停、第五軸落在拍點上；等太久就改三連音提早一拍。Turbo 用十六分。期待軸等 2 拍、最後一軸 3 拍。平均停輪時間跟原本差不多（一般速度約 1.2 秒）。
+- 主遊戲 120 BPM、免費遊戲 140 BPM。停輪聲由 `stateGame.svelte.ts` 的 `cueStops()` 提前 60 毫秒排進音訊時鐘，不等畫面落定（等畫面會固定晚一個輸出延遲加一格）；玩家提早按停就立即改播。守門 `design/check_reel_beat.mjs`（build 內）。
+- 大獎牌落定（重擊聲、震動、放大）對到八分音符，之前震動比落定早 0.38 秒；關閉後多等 0.24 秒。
+
+**音效**
+- `design/build_beat_audio.py`（接在 `audio:build` 最後）：`reel_stop`、`reel_last`（新，第五軸收尾）、`win_wake` 改用 CC0 錄音疊層，來源與授權在 `design/source/putt/audio/beat_raw/LICENSES.json`。原本停輪聲比其他音效小 6–8 dB、1 kHz 以上只有 24%。
+- 大笑被收集動作接走時，笑聲會一起停。
+
 ## 2026-10-17 兩段 Turbo（Claude，比照 Saucer）
 
 - 關 → 單顆閃電 → 並排雙閃電 → 關（共用套件的 `turboTiers`／`turboLevel`／`cycleTurbo`，Saucer 那次已加）。本款 `turboTiers: 2`、`turboKeylineColor: 0x3fb4e8`；兩段都保留原本的藍色亮底，只用一顆／兩顆閃電區分（示意 `design/qa/turbo_two_tier_putt_20261017.png`）。

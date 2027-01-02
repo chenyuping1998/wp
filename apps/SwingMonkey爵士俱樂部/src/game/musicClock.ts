@@ -55,6 +55,19 @@ export const heardPerf = (t: number) => {
 	return performance.now() + (t + latency(c) - c.ctx.currentTime) * 1000;
 };
 
+/** The context time at which a sound has to start to be heard at performance.now() `perf`; undefined without music. */
+export const ctxAt = (perf: number): number | undefined => {
+	const c = running();
+	return c ? Math.max(c.ctx.currentTime, c.ctx.currentTime + (perf - performance.now()) / 1000 - latency(c)) : undefined;
+};
+
+/** Milliseconds until the listener hears the next beat; without music, of a silent band at the same tempo. */
+export const msToHeardBeat = () => {
+	const heard = beatsHeard();
+	if (heard < 0) return beatMs() - (performance.now() % beatMs());
+	return (Math.ceil(heard - 1e-6) - heard) * beatMs();
+};
+
 /**
  * Milliseconds until the next subdivision of the running music. 0 without a
  * clock, and 0 when the grid is less than `snapMs` away (start now rather than

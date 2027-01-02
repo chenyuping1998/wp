@@ -1,0 +1,1212 @@
+[
+ {
+  "id": "anvil",
+  "reference": "lumina-sfx/recipes/blacksmith-anvil-strike.ts",
+  "midi": null,
+  "sha256": "d5f008b966db251193553de755a6e0b04c45d631543a725aa5943e7758b77233",
+  "license": "LuminaOGAL-1.0",
+  "author": "Lumina SFX (blacksmith-anvil-strike)",
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "recording_credits": [
+   {
+    "title": "Metal Hit Clang",
+    "author": "dslrguide",
+    "url": "https://freesound.org/people/dslrguide/sounds/321481/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "id": "bass",
+  "reference": "cc0-raw/VSCO-2-CE/BKCtbss_Pizz_A1_v1_rr1.wav",
+  "midi": 45,
+  "sha256": "c88e632ac4f716d4e85112d6ea5bbe2d27d67019296787c25d27178a9e5f18ac",
+  "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+  "license": "CC0-1.0",
+  "source_url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Contrabass/Pizz/BKCtbss_Pizz_A1_v1_rr1.wav"
+ },
+ {
+  "id": "bell",
+  "reference": "design/scarlet/build_west_audio.py",
+  "midi": null,
+  "license": "own work",
+  "author": "cast bell, its own partials each dying at its own rate",
+  "source_url": "",
+  "sha256": ""
+ },
+ {
+  "id": "bigdrum",
+  "reference": "cc0-raw/VCSL/BDrumNew_hit_v5_rr1_Sum.wav",
+  "midi": null,
+  "sha256": "642aaf3375eaff1307973f7de3ccbf74d18e71fb3cf9412e021b08fc3bf1981c",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Bass%20Drum%201/BDrumNew_hit_v5_rr1_Sum.wav"
+ },
+ {
+  "id": "blast",
+  "reference": "lumina-sfx/recipes/deep-industrial-blast.ts",
+  "midi": null,
+  "sha256": "166a049d0546907a8d349d524f1dc28e8145f94dd4bdab4ea536bd2d9430f7bc",
+  "license": "LuminaOGAL-1.0",
+  "author": "Lumina SFX (deep-industrial-blast)",
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "recording_credits": [
+   {
+    "title": "Firecracker Explosion",
+    "author": "unfa",
+    "url": "https://freesound.org/people/unfa/sounds/609588/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   },
+   {
+    "title": "Scrap metal dropping / crashing",
+    "author": "SamsterBirdies",
+    "url": "https://freesound.org/people/SamsterBirdies/sounds/587443/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "id": "boomlow",
+  "reference": "kenney/sci-fi-sounds/Audio/lowFrequency_explosion_001.ogg",
+  "midi": null,
+  "sha256": "cdda50600a4928f2f1b8371224d53c171ac799c1cf2c30b11999508985250b3b",
+  "author": "Kenney",
+  "license": "CC0-1.0",
+  "source_url": "https://kenney.nl/assets/sci-fi-sounds"
+ },
+ {
+  "id": "boots",
+  "reference": "lumina-sfx/recipes/wood-planks-heel-to-toe-weight-shift.ts",
+  "midi": null,
+  "sha256": "30647a2be953c9802194fec9508f788554cb3620969084b5cc3d2c12fb4e8ee9",
+  "license": "LuminaOGAL-1.0",
+  "author": "Lumina SFX (wood-planks-heel-to-toe-weight-shift)",
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "recording_credits": [
+   {
+    "title": "Hiking Boot Footsteps on Wooden Planks",
+    "author": "Fission9",
+    "url": "https://freesound.org/people/Fission9/sounds/521589/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "id": "canyon",
+  "reference": "lumina-sfx/recipes/antique-long-rifle-return-from-a-quarry-wall.ts",
+  "midi": null,
+  "sha256": "fa95dfaf7d6472aaa64aed1fa53cfbdb66b3ba34f9dde4a7f9eedbe2416ec3ef",
+  "license": "LuminaOGAL-1.0",
+  "author": "Lumina SFX (antique-long-rifle-return-from-a-quarry-wall)",
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "recording_credits": [
+   {
+    "title": "Firecracker Explosion",
+    "author": "unfa",
+    "url": "https://freesound.org/people/unfa/sounds/609588/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   },
+   {
+    "title": "Distant Gunfire",
+    "author": "iainmccurdy",
+    "url": "https://freesound.org/people/iainmccurdy/sounds/842326/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   },
+   {
+    "title": "Jump_Landing_Wood_01.wav",
+    "author": "IPaddeh",
+    "url": "https://freesound.org/people/IPaddeh/sounds/422857/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "id": "chain",
+  "reference": "lumina-sfx/recipes/harness-strap-pulled-through-ring.ts",
+  "midi": null,
+  "sha256": "33d973396f42ffc94c4fa41083f43bd20d9397e805d9fe8830db0d5af1563c65",
+  "license": "LuminaOGAL-1.0",
+  "author": "Lumina SFX (harness-strap-pulled-through-ring)",
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "recording_credits": [
+   {
+    "title": "Leather",
+    "author": "Vendarro",
+    "url": "https://freesound.org/people/Vendarro/sounds/399540/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   },
+   {
+    "title": "Light Metal Chain Shake",
+    "author": "loganzsound",
+    "url": "https://freesound.org/people/loganzsound/sounds/874471/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "id": "chip",
+  "reference": "kenney/casino-audio/Audio/chip-lay-1.ogg",
+  "midi": null,
+  "sha256": "4b2111252ccb64eed67f171e061053849cfbb29873536c03948646f244a3905c",
+  "author": "Kenney",
+  "license": "CC0-1.0",
+  "source_url": "https://kenney.nl/assets/casino-audio"
+ },
+ {
+  "id": "clap",
+  "reference": "cc0-raw/VCSL/Clap_rr1.wav",
+  "midi": null,
+  "sha256": "4c9f3fe4a34733b9be6ed9ce5e5aad48b19c1029ae9c6dd1b96294a847539e3f",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Claps/Clap_rr1.wav"
+ },
+ {
+  "id": "clap2",
+  "reference": "cc0-raw/VCSL/Clap_rr2.wav",
+  "midi": null,
+  "sha256": "5ae64e838b76d0658cc541f07c3c7dcfd4b08815a915f32843a8279bf2c33b9a",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Claps/Clap_rr2.wav"
+ },
+ {
+  "id": "coincount",
+  "reference": "lumina-sfx/recipes/coin-counter-count-batch.ts",
+  "midi": null,
+  "sha256": "bfe61c7426678d96c50d6dc0e857f7647eb4b98c0a97bf7836bcf3d7e0202ea3",
+  "license": "LuminaOGAL-1.0",
+  "author": "Lumina SFX (coin-counter-count-batch)",
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "recording_credits": [
+   {
+    "title": "Keyboard Typing 001.wav",
+    "author": "ristooooo1",
+    "url": "https://freesound.org/people/ristooooo1/sounds/539146/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   },
+   {
+    "title": "OBJCoin_coins_drop_on_table_Olympus_LS-P4.wav",
+    "author": "DBS_Sounds",
+    "url": "https://freesound.org/people/DBS_Sounds/sounds/613164/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   },
+   {
+    "title": "Steel Drawer Open & Close",
+    "author": "The_Isot_is_Back",
+    "url": "https://freesound.org/people/The_Isot_is_Back/sounds/643502/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "id": "coins",
+  "reference": "lumina-sfx/recipes/coin-pile-drop.ts",
+  "midi": null,
+  "sha256": "f77cbb44ce28d39526bc2adba04dea1897e225178008136b39346ba53e70d178",
+  "license": "LuminaOGAL-1.0",
+  "author": "Lumina SFX (coin-pile-drop)",
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "recording_credits": [
+   {
+    "title": "OBJCoin_coins_drop_on_table_Olympus_LS-P4.wav",
+    "author": "DBS_Sounds",
+    "url": "https://freesound.org/people/DBS_Sounds/sounds/613164/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "id": "cork",
+  "reference": "lumina-sfx/recipes/bottle-cork-pull.ts",
+  "midi": null,
+  "sha256": "610f2bcfb3cbf87c9d1cc4e4a67d40748fd8e728cfa77b7d480c3320368f3ead",
+  "license": "LuminaOGAL-1.0",
+  "author": "Lumina SFX (bottle-cork-pull)",
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "recording_credits": [
+   {
+    "title": "Squeaky cork pull",
+    "author": "Kinoton",
+    "url": "https://freesound.org/people/Kinoton/sounds/347353/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "id": "crunch",
+  "reference": "kenney/sci-fi-sounds/Audio/explosionCrunch_002.ogg",
+  "midi": null,
+  "sha256": "be2b8ddc62e4a24c91e2e77793de98549ce216faf2f323a917e7d6f34321ff97",
+  "author": "Kenney",
+  "license": "CC0-1.0",
+  "source_url": "https://kenney.nl/assets/sci-fi-sounds"
+ },
+ {
+  "id": "cymbal",
+  "reference": "cc0-raw/VCSL/Fing_Cymb.wav",
+  "midi": null,
+  "sha256": "6d39abaeff2a09fc8dcd366664ebad47f570c95b0e0440fde1bb6b7dbd33be32",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Finger%20Cymbals/Fing_Cymb.wav"
+ },
+ {
+  "id": "dust",
+  "reference": "lumina-sfx/recipes/dust-whirl-across-dry-soil.ts",
+  "midi": null,
+  "sha256": "b95747096c54a445cbf0339a14d8efc1d56cee54ef4e5008f352242d3115cbe9",
+  "license": "LuminaOGAL-1.0",
+  "author": "Lumina SFX (dust-whirl-across-dry-soil)",
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "recording_credits": [
+   {
+    "title": "Digging a Hole and Shovelling Soil/Dirt",
+    "author": "Ali_6868",
+    "url": "https://freesound.org/people/Ali_6868/sounds/384361/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "id": "fire",
+  "reference": "lumina-sfx/recipes/campfire-crackle-loop.ts",
+  "midi": null,
+  "sha256": "1a64de408e6b859a5c4251b8e575508d751ab572cf230a139aa94de58b350058",
+  "license": "LuminaOGAL-1.0",
+  "author": "Lumina SFX (campfire-crackle-loop)",
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "recording_credits": [
+   {
+    "title": "Fire_Burning_03.flac",
+    "author": "wwstudioswastaken",
+    "url": "https://freesound.org/people/wwstudioswastaken/sounds/624425/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-25"
+   },
+   {
+    "title": "Fireplace wood crackling",
+    "author": "Sadiquecat",
+    "url": "https://freesound.org/people/Sadiquecat/sounds/707262/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-25"
+   }
+  ]
+ },
+ {
+  "id": "gate",
+  "reference": "lumina-sfx/recipes/paddock-gate-swing.ts",
+  "midi": null,
+  "sha256": "169977396835b12fcf2f55402949c0574460881f06e6a83270f33b1d6fd9fe0a",
+  "license": "LuminaOGAL-1.0",
+  "author": "Lumina SFX (paddock-gate-swing)",
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "recording_credits": [
+   {
+    "title": "Gate door drawbridge wooden creaky opens closes hinge.wav",
+    "author": "WavJunction.com",
+    "url": "https://freesound.org/people/WavJunction.com/sounds/456763/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "id": "glasshit",
+  "reference": "cc0-raw/oga-75-cc0-breaking-falling-hit-sfx/bfh1_glass_hit_02.ogg",
+  "midi": null,
+  "sha256": "451e56c4c581305c985ad58ca1e6b15cd7562a5ff1b2a49d66a732fec0ca9a0b",
+  "author": "rubberduck",
+  "license": "CC0-1.0",
+  "source_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip"
+ },
+ {
+  "id": "grit",
+  "reference": "lumina-sfx/recipes/handful-of-sand-on-stone.ts",
+  "midi": null,
+  "sha256": "e75acce882ef861da16b795ec61c4baf86078dfdef70530913f36f537ec358e4",
+  "license": "LuminaOGAL-1.0",
+  "author": "Lumina SFX (handful-of-sand-on-stone)",
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "recording_credits": [
+   {
+    "title": "Footsteps on Sand.wav",
+    "author": "BrendanSound12",
+    "url": "https://freesound.org/people/BrendanSound12/sounds/445155/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   },
+   {
+    "title": "Digging a Hole and Shovelling Soil/Dirt",
+    "author": "Ali_6868",
+    "url": "https://freesound.org/people/Ali_6868/sounds/384361/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "id": "gunopen",
+  "reference": "lumina-sfx/recipes/arcade-revolver-prop-cylinder-swings-open.ts",
+  "midi": null,
+  "sha256": "a9b19ccc2721b1e635fc3428f914bdcb44faea35601e6ad6e85b887c645bde83",
+  "license": "LuminaOGAL-1.0",
+  "author": "Lumina SFX (arcade-revolver-prop-cylinder-swings-open)",
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "recording_credits": [
+   {
+    "title": "Light Switch ON / OFF",
+    "author": "FillSoko",
+    "url": "https://freesound.org/people/FillSoko/sounds/257958/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "id": "gunshut",
+  "reference": "lumina-sfx/recipes/arcade-revolver-prop-cylinder-latches-shut.ts",
+  "midi": null,
+  "sha256": "643e621abc8654f56002b3ce896af9eb51e365848701eb5f285b6e84ac7f3315",
+  "license": "LuminaOGAL-1.0",
+  "author": "Lumina SFX (arcade-revolver-prop-cylinder-latches-shut)",
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "recording_credits": [
+   {
+    "title": "mechanism.mp3",
+    "author": "Rhulk",
+    "url": "https://freesound.org/people/Rhulk/sounds/245462/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "id": "gust",
+  "reference": "lumina-sfx/recipes/gust-under-a-balcony.ts",
+  "midi": null,
+  "sha256": "e0c20ffacb6b01f8444ea507f2cc0f9ab8fd542584ab7d57f3b2e58a23b4577f",
+  "license": "LuminaOGAL-1.0",
+  "author": "Lumina SFX (gust-under-a-balcony)",
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "recording_credits": [
+   {
+    "title": "Whistling wind at marina",
+    "author": "richwise",
+    "url": "https://freesound.org/people/richwise/sounds/796396/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "id": "handdrum",
+  "reference": "cc0-raw/VCSL/HDrumS_Hit_v3_rr1_Sum.wav",
+  "midi": null,
+  "sha256": "09721cec12ab8d2336cddd60953a2505ea1c8c8324d0b4ed245b9c5ea4561c33",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Frame%20Drum/HDrumS_Hit_v3_rr1_Sum.wav"
+ },
+ {
+  "id": "hinge",
+  "reference": "lumina-sfx/recipes/cupboard-door-creak.ts",
+  "midi": null,
+  "sha256": "3a0a2379e92937cd631f163a64de5a97a0a578cf7b126b0f8971ffcf2db1e60a",
+  "license": "LuminaOGAL-1.0",
+  "author": "Lumina SFX (cupboard-door-creak)",
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "recording_credits": [
+   {
+    "title": "Kitchen cupboard door creak open",
+    "author": "ApeinCave",
+    "url": "https://freesound.org/people/ApeinCave/sounds/855584/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "id": "holster",
+  "reference": "lumina-sfx/recipes/equipment-wheel-holster.ts",
+  "midi": null,
+  "sha256": "03863c77595de5cd12bb19008ee3a0784451cfb39da4f0dc11ac81a6743082d7",
+  "license": "LuminaOGAL-1.0",
+  "author": "Lumina SFX (equipment-wheel-holster)",
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "recording_credits": [
+   {
+    "title": "Normal click",
+    "author": "Breviceps",
+    "url": "https://freesound.org/people/Breviceps/sounds/448086/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   },
+   {
+    "title": "2 SEAT BELT CLICKS.wav",
+    "author": "metrostock99",
+    "url": "https://freesound.org/people/metrostock99/sounds/345064/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "id": "horn",
+  "reference": "cc0-raw/VSCO-2-CE/MOHorn_sus_C3_v1_1.wav",
+  "midi": 60,
+  "sha256": "d96bc1821e46352e620fc0e3eaa9bbc415824e0f84f19aac6373c54c6aaa34da",
+  "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+  "license": "CC0-1.0",
+  "source_url": "https://github.com/sgossner/VSCO-2-CE"
+ },
+ {
+  "id": "insects",
+  "reference": "lumina-sfx/recipes/summer-insects-at-a-creek-bank-loop.ts",
+  "midi": null,
+  "sha256": "4d9f88e746a4bd92e9067aa76d86d2192e7f50864bb88bcff44131d9a5ce7400",
+  "license": "LuminaOGAL-1.0",
+  "author": "Lumina SFX (summer-insects-at-a-creek-bank-loop)",
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "recording_credits": [
+   {
+    "title": "Small brook, stream, water sound",
+    "author": "SamsterBirdies",
+    "url": "https://freesound.org/people/SamsterBirdies/sounds/584269/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   },
+   {
+    "title": "Night crickets",
+    "author": "Vrymaa",
+    "url": "https://freesound.org/people/Vrymaa/sounds/734642/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "id": "keys",
+  "reference": "lumina-sfx/recipes/key-ring-jingle.ts",
+  "midi": null,
+  "sha256": "4994ed59d1ae03799618c8796f221d9f7075974991381937fe2cb3667d4aaa3c",
+  "license": "LuminaOGAL-1.0",
+  "author": "Lumina SFX (key-ring-jingle)",
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "recording_credits": [
+   {
+    "title": "Keys Jingling 1_3",
+    "author": "Joao_Janz",
+    "url": "https://freesound.org/people/Joao_Janz/sounds/485108/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "id": "leather",
+  "reference": "lumina-sfx/recipes/leather-strap-flex.ts",
+  "midi": null,
+  "sha256": "15e31ceb55085d91d9c3b9088b1f34731f2a7bd72537e725b8ad42fad3d90bc5",
+  "license": "LuminaOGAL-1.0",
+  "author": "Lumina SFX (leather-strap-flex)",
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "recording_credits": [
+   {
+    "title": "Leather",
+    "author": "Vendarro",
+    "url": "https://freesound.org/people/Vendarro/sounds/399540/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "id": "lever",
+  "reference": "lumina-sfx/recipes/action-lever-cycle.ts",
+  "midi": null,
+  "sha256": "0deb2162aeb28637d29cb1513aefc64b6335fca9b37b7ebfea20b9dcc464ccc3",
+  "license": "LuminaOGAL-1.0",
+  "author": "Lumina SFX (action-lever-cycle)",
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "recording_credits": [
+   {
+    "title": "Pulling a lever.mp3",
+    "author": "A_Kuha",
+    "url": "https://freesound.org/people/A_Kuha/sounds/676412/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "id": "metalhit",
+  "reference": "cc0-raw/oga-75-cc0-breaking-falling-hit-sfx/bfh1_metal_hit_03.ogg",
+  "midi": null,
+  "sha256": "9ae472059557118675f843f5a0a16eea20331d1d1ee2a60a1b4757580579f00f",
+  "author": "rubberduck",
+  "license": "CC0-1.0",
+  "source_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip"
+ },
+ {
+  "id": "nylon",
+  "reference": "design/scarlet/build_west_audio.py",
+  "midi": null,
+  "license": "own work",
+  "author": "plucked-string model, gut strings on a small body",
+  "source_url": "",
+  "sha256": ""
+ },
+ {
+  "id": "owl",
+  "reference": "lumina-sfx/recipes/owl-double-hoot.ts",
+  "midi": null,
+  "sha256": "14f52862b64b899f4cd53d1d9646186f2936fc8fa8aa5fc95c5b21c650752f49",
+  "license": "LuminaOGAL-1.0",
+  "author": "Lumina SFX (owl-double-hoot)",
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "recording_credits": [
+   {
+    "title": "Tawny owl hooting",
+    "author": "Patrick_Corra",
+    "url": "https://freesound.org/people/Patrick_Corra/sounds/745208/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "id": "page",
+  "reference": "lumina-sfx/recipes/a-page-corner-unfolded.ts",
+  "midi": null,
+  "sha256": "82fc6062be777c71e082787f06fc4b0b1feb583f6dc2ef0cb0ea29316a673ddc",
+  "license": "LuminaOGAL-1.0",
+  "author": "Lumina SFX (a-page-corner-unfolded)",
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "recording_credits": [
+   {
+    "title": "Page Flip",
+    "author": "qubodup",
+    "url": "https://freesound.org/people/qubodup/sounds/442858/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   },
+   {
+    "title": "A paper bag filled with tea 1",
+    "author": "fthgurdy",
+    "url": "https://freesound.org/people/fthgurdy/sounds/377634/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "id": "pizz",
+  "reference": "cc0-raw/VSCO-2-CE/LLVln_Pizz_C4_p_RR1.wav",
+  "midi": 60,
+  "sha256": "95b9db0c0dafdabac63e18618b7d98b31ae41cdacf9e9a703850211113b6754a",
+  "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+  "license": "CC0-1.0",
+  "source_url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Violin/Pizz/LLVln_Pizz_C4_p_RR1.wav"
+ },
+ {
+  "id": "plank",
+  "reference": "kenney/impact-sounds/Audio/impactPlank_medium_001.ogg",
+  "midi": null,
+  "sha256": "d7c304319f8beac616231b62041fa8da74045b62d7155965516efb9b19303df4",
+  "author": "Kenney",
+  "license": "CC0-1.0",
+  "source_url": "https://kenney.nl/assets/impact-sounds"
+ },
+ {
+  "id": "pouch",
+  "reference": "lumina-sfx/recipes/leather-pouch-closes-over-coins.ts",
+  "midi": null,
+  "sha256": "84d74593b83e2f68dd2ee405ca9f1c4d440e369802d929f33571336d12cd492a",
+  "license": "LuminaOGAL-1.0",
+  "author": "Lumina SFX (leather-pouch-closes-over-coins)",
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "recording_credits": [
+   {
+    "title": "OBJCoin_coins_drop_on_table_Olympus_LS-P4.wav",
+    "author": "DBS_Sounds",
+    "url": "https://freesound.org/people/DBS_Sounds/sounds/613164/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   },
+   {
+    "title": "Leather",
+    "author": "Vendarro",
+    "url": "https://freesound.org/people/Vendarro/sounds/399540/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   },
+   {
+    "title": "Tapedeck open and closing",
+    "author": "stecman",
+    "url": "https://freesound.org/people/stecman/sounds/376059/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "id": "psaltery",
+  "reference": "cc0-raw/VCSL/BowedPsaltery_C4_Main_LongBow_rr1.wav",
+  "midi": 72,
+  "sha256": "57f455c9412f2d642e8d423207aa7a12f48dde77293283d058636b08cd8fdfb0",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "source_url": "https://github.com/sgossner/VCSL"
+ },
+ {
+  "id": "purse",
+  "reference": "lumina-sfx/recipes/coins-swept-into-a-purse.ts",
+  "midi": null,
+  "sha256": "26495b63e0d67e2ecafff5a3127d1cb5cf32e3d1751544f1a19f0f54e08289f8",
+  "license": "LuminaOGAL-1.0",
+  "author": "Lumina SFX (coins-swept-into-a-purse)",
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "recording_credits": [
+   {
+    "title": "OBJCoin_coins_drop_on_table_Olympus_LS-P4.wav",
+    "author": "DBS_Sounds",
+    "url": "https://freesound.org/people/DBS_Sounds/sounds/613164/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   },
+   {
+    "title": "Leather",
+    "author": "Vendarro",
+    "url": "https://freesound.org/people/Vendarro/sounds/399540/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "id": "raven",
+  "reference": "lumina-sfx/recipes/raven-caw.ts",
+  "midi": null,
+  "sha256": "517e798af40f118328d5f98e77e165da78154f8babc168ff70a98951be9ce771",
+  "license": "LuminaOGAL-1.0",
+  "author": "Lumina SFX (raven-caw)",
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "recording_credits": [
+   {
+    "title": "Ravens calling in rural Estonia (Kurgja)",
+    "author": "inspire153",
+    "url": "https://freesound.org/people/inspire153/sounds/849152/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "id": "revolver",
+  "reference": "lumina-sfx/recipes/heavy-frame-revolver-close-dry-report.ts",
+  "midi": null,
+  "sha256": "6b9a917a32796a0ec309f5bae6020ec67cca6effda015b2e167b8ab237b60fe3",
+  "license": "LuminaOGAL-1.0",
+  "author": "Lumina SFX (heavy-frame-revolver-close-dry-report)",
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "recording_credits": [
+   {
+    "title": "Rifle Gun Shot AK47. close recording in a shooting range.",
+    "author": "felix.blume",
+    "url": "https://freesound.org/people/felix.blume/sounds/136399/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   },
+   {
+    "title": "Explosion in a can",
+    "author": "SamsterBirdies",
+    "url": "https://freesound.org/people/SamsterBirdies/sounds/587887/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   },
+   {
+    "title": "Bouncing Shell Casings (Various Sizes)",
+    "author": "GryffDavid",
+    "url": "https://freesound.org/people/GryffDavid/sounds/318964/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "id": "revolver2",
+  "reference": "lumina-sfx/recipes/heavy-revolver-shot.ts",
+  "midi": null,
+  "sha256": "9d7b314f0a39e16fe0bb98af7be23637bb039babeaa887e9183a440785de9728",
+  "license": "LuminaOGAL-1.0",
+  "author": "Lumina SFX (heavy-revolver-shot)",
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "recording_credits": [
+   {
+    "title": "Two close range shots.wav",
+    "author": "moosegravy",
+    "url": "https://freesound.org/people/moosegravy/sounds/435405/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   },
+   {
+    "title": "Pump Action Shotgun Reload",
+    "author": "AugustSandberg",
+    "url": "https://freesound.org/people/AugustSandberg/sounds/508746/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "id": "revolver3",
+  "reference": "lumina-sfx/recipes/light-revolver-shot.ts",
+  "midi": null,
+  "sha256": "8bc519d1cccae896bffb05c9cbaf1e4acf59e077e34220a3b5f7c4982654f306",
+  "license": "LuminaOGAL-1.0",
+  "author": "Lumina SFX (light-revolver-shot)",
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "recording_credits": [
+   {
+    "title": "Baretta_22_ pistol _shots_1",
+    "author": "TheGreenEyedGhost",
+    "url": "https://freesound.org/people/TheGreenEyedGhost/sounds/707777/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "id": "ricochet",
+  "reference": "lumina-sfx/recipes/arcade-ricochet-on-hanging-steel-panel.ts",
+  "midi": null,
+  "sha256": "c73861d254b71119591b8d510c3814f28c6958132b78238a1a4c4a4a0c274379",
+  "license": "LuminaOGAL-1.0",
+  "author": "Lumina SFX (arcade-ricochet-on-hanging-steel-panel)",
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "recording_credits": [
+   {
+    "title": "mechanism.mp3",
+    "author": "Rhulk",
+    "url": "https://freesound.org/people/Rhulk/sounds/245462/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "id": "ricochet2",
+  "reference": "lumina-sfx/recipes/metal-ricochet.ts",
+  "midi": null,
+  "sha256": "ef060335628b8284f7de57ef8dff298bc712f85f9d476ab83fed7e955afae80a",
+  "license": "LuminaOGAL-1.0",
+  "author": "Lumina SFX (metal-ricochet)",
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "recording_credits": []
+ },
+ {
+  "id": "rifle",
+  "reference": "lumina-sfx/recipes/antique-long-rifle-close-dry-report.ts",
+  "midi": null,
+  "sha256": "1bda5d78d8f7e9bd92568a55f75bcb7aeb8d9e145df97b049010cbce152d4385",
+  "license": "LuminaOGAL-1.0",
+  "author": "Lumina SFX (antique-long-rifle-close-dry-report)",
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "recording_credits": [
+   {
+    "title": "Firecracker Explosion",
+    "author": "unfa",
+    "url": "https://freesound.org/people/unfa/sounds/609588/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   },
+   {
+    "title": "Distant Gunfire",
+    "author": "iainmccurdy",
+    "url": "https://freesound.org/people/iainmccurdy/sounds/842326/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   },
+   {
+    "title": "Jump_Landing_Wood_01.wav",
+    "author": "IPaddeh",
+    "url": "https://freesound.org/people/IPaddeh/sounds/422857/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "id": "rifle2",
+  "reference": "lumina-sfx/recipes/long-rifle-shot.ts",
+  "midi": null,
+  "sha256": "b3d318135ae5ceb50268181ce10d0ed04c36911423f5d97cd850c884afde4326",
+  "license": "LuminaOGAL-1.0",
+  "author": "Lumina SFX (long-rifle-shot)",
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "recording_credits": [
+   {
+    "title": "Rifle Gun Shot AK47. close recording in a shooting range.",
+    "author": "felix.blume",
+    "url": "https://freesound.org/people/felix.blume/sounds/136399/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   },
+   {
+    "title": "Distant Gunfire",
+    "author": "iainmccurdy",
+    "url": "https://freesound.org/people/iainmccurdy/sounds/842326/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "id": "saddle",
+  "reference": "lumina-sfx/recipes/saddle-leather-settles-under-weight.ts",
+  "midi": null,
+  "sha256": "f564bc66ee96d600936dab49ee008f9a9e31f2240a1f9166eb423646db049dad",
+  "license": "LuminaOGAL-1.0",
+  "author": "Lumina SFX (saddle-leather-settles-under-weight)",
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "recording_credits": [
+   {
+    "title": "Leather",
+    "author": "Vendarro",
+    "url": "https://freesound.org/people/Vendarro/sounds/399540/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   },
+   {
+    "title": "Feet Landing On Ground",
+    "author": "elynch0901",
+    "url": "https://freesound.org/people/elynch0901/sounds/464489/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "id": "sand",
+  "reference": "lumina-sfx/recipes/sand-gust-across-tile.ts",
+  "midi": null,
+  "sha256": "f4b4a5292e31b6c301d95718c739935c8a2e4c199f6147db6ec758169f730f6d",
+  "license": "LuminaOGAL-1.0",
+  "author": "Lumina SFX (sand-gust-across-tile)",
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "recording_credits": [
+   {
+    "title": "Footsteps on Sand.wav",
+    "author": "BrendanSound12",
+    "url": "https://freesound.org/people/BrendanSound12/sounds/445155/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "id": "shaker",
+  "reference": "cc0-raw/VCSL/LShaker_Hit_rr1_Mid.wav",
+  "midi": null,
+  "sha256": "0d3d62742a6c01ec8b8812faee945eaa2e75bfe02f83df3cc622ba7f00213ddf",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Shaker%2C%20Large/LShaker_Hit_rr1_Mid.wav"
+ },
+ {
+  "id": "snare",
+  "reference": "cc0-raw/VCSL/snare_f1.wav",
+  "midi": null,
+  "sha256": "c332f9548c64202a6740d6ee327b17f87e1fd13fee034a9ad58fc8b4c07a80f2",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Legacy%20Snares/OldSnare/snare_f1.wav"
+ },
+ {
+  "id": "snort",
+  "reference": "lumina-sfx/recipes/horse-snorting-in-a-stall.ts",
+  "midi": null,
+  "sha256": "f3f1b6d1a8312f802ea7263049c85c6948b86784ec732a2c947145f45f339e5a",
+  "license": "LuminaOGAL-1.0",
+  "author": "Lumina SFX (horse-snorting-in-a-stall)",
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "recording_credits": [
+   {
+    "title": "horse snort.wav",
+    "author": "bruno.auzet",
+    "url": "https://freesound.org/people/bruno.auzet/sounds/538697/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "id": "splinter",
+  "reference": "lumina-sfx/recipes/arcade-round-snaps-through-old-plywood.ts",
+  "midi": null,
+  "sha256": "6bd24a0fe9db9f87e67715c08cfd05181e3b681b52f42eb6339e3f583f993e5a",
+  "license": "LuminaOGAL-1.0",
+  "author": "Lumina SFX (arcade-round-snaps-through-old-plywood)",
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "recording_credits": [
+   {
+    "title": "Wrench Clanking",
+    "author": "magnuswaker",
+    "url": "https://freesound.org/people/magnuswaker/sounds/530074/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "id": "steel",
+  "reference": "design/scarlet/build_west_audio.py",
+  "midi": null,
+  "license": "own work",
+  "author": "plucked-string model, steel strings",
+  "source_url": "",
+  "sha256": ""
+ },
+ {
+  "id": "step",
+  "reference": "lumina-sfx/recipes/dune-sand-running-push-off.ts",
+  "midi": null,
+  "sha256": "3fb1c1681b9ec30676d47ccc3d8e8809c83c131023e9640db661c4b4367fd922",
+  "license": "LuminaOGAL-1.0",
+  "author": "Lumina SFX (dune-sand-running-push-off)",
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "recording_credits": [
+   {
+    "title": "Footsteps on Sand.wav",
+    "author": "BrendanSound12",
+    "url": "https://freesound.org/people/BrendanSound12/sounds/445155/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   },
+   {
+    "title": "Digging in wet course sand (1)",
+    "author": "f3bbbo",
+    "url": "https://freesound.org/people/f3bbbo/sounds/651292/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   },
+   {
+    "title": "Foley_Clothes_Jacket_Whoosh_Sequence_Stereo.wav",
+    "author": "Nox_Sound",
+    "url": "https://freesound.org/people/Nox_Sound/sounds/495390/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "id": "tamb",
+  "reference": "cc0-raw/VCSL/Tamb1_Hit_v2_rr1_Mid.wav",
+  "midi": null,
+  "sha256": "885ebf1d70f8e888f576682e4e4112b92b69649162f392c83b3379c91a09cf41",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Tambourine%201/Tamb1_Hit_v2_rr1_Mid.wav"
+ },
+ {
+  "id": "tear",
+  "reference": "lumina-sfx/recipes/paper-parcel-torn-open-at-seam.ts",
+  "midi": null,
+  "sha256": "aa603873ecf2702b47bdab66ddbf724f4a53eadbd79ee8bcb866ceb618f16b14",
+  "license": "LuminaOGAL-1.0",
+  "author": "Lumina SFX (paper-parcel-torn-open-at-seam)",
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "recording_credits": [
+   {
+    "title": "open-cardboard-box-compartment.wav",
+    "author": "newagesoup",
+    "url": "https://freesound.org/people/newagesoup/sounds/364740/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   },
+   {
+    "title": "Lettuce Ripping - Senn K6 SD 788T.WAV",
+    "author": "lunchmoney",
+    "url": "https://freesound.org/people/lunchmoney/sounds/382042/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   },
+   {
+    "title": "A paper bag filled with tea 1",
+    "author": "fthgurdy",
+    "url": "https://freesound.org/people/fthgurdy/sounds/377634/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "id": "tick",
+  "reference": "design/scarlet/build_west_audio.py",
+  "midi": null,
+  "license": "own work",
+  "author": "pocket watch, filtered clicks",
+  "source_url": "",
+  "sha256": ""
+ },
+ {
+  "id": "timp",
+  "reference": "cc0-raw/VCSL/Timpani1_Hit_v3_rr3_Sum.wav",
+  "midi": 45,
+  "sha256": "25455f78f6a4dbbc9b26dad2e1896a4707f87eab458a55334b66e85bf05d0556",
+  "author": "Versilian Studios LLC / VCSL contributors",
+  "license": "CC0-1.0",
+  "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Timpani%201/Hit/Timpani1_Hit_v3_rr3_Sum.wav"
+ },
+ {
+  "id": "trumpet",
+  "reference": "cc0-raw/VSCO-2-CE/Sum_SHTrumpet_stac_C3_v1_rr1.wav",
+  "midi": 60,
+  "sha256": "37d5af0c1b0046a90275d4ed6f9c69d8a15e840aecdc1b8bc56c2d13947984a3",
+  "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+  "license": "CC0-1.0",
+  "source_url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/Trumpet/stac/Sum_SHTrumpet_stac_C3_v1_rr1.wav"
+ },
+ {
+  "id": "twang",
+  "reference": "design/scarlet/build_west_audio.py",
+  "midi": null,
+  "license": "own work",
+  "author": "plucked-string model, low electric guitar with tremolo and spring",
+  "source_url": "",
+  "sha256": ""
+ },
+ {
+  "id": "violin",
+  "reference": "cc0-raw/VSCO-2-CE/LLVln_ArcoVib_C4_p.wav",
+  "midi": 60,
+  "sha256": "592ebf4404ccafc7164c13cc543911ba9a2fe5f5e70dbb200807e2ae37b25035",
+  "author": "Versilian Studios LLC / VSCO-2-CE contributors",
+  "license": "CC0-1.0",
+  "source_url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_C4_p.wav"
+ },
+ {
+  "id": "wave",
+  "reference": "lumina-sfx/recipes/close-concussion-wave.ts",
+  "midi": null,
+  "sha256": "e57d54b3eaf4f8f81d3f397bf5a0fa90861008b03133ed08accba3cfd2537373",
+  "license": "LuminaOGAL-1.0",
+  "author": "Lumina SFX (close-concussion-wave)",
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "recording_credits": [
+   {
+    "title": "Firecracker Explosion",
+    "author": "unfa",
+    "url": "https://freesound.org/people/unfa/sounds/609588/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   },
+   {
+    "title": "Distant Gunfire",
+    "author": "iainmccurdy",
+    "url": "https://freesound.org/people/iainmccurdy/sounds/842326/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "id": "whinny",
+  "reference": "lumina-sfx/recipes/horse-whinny.ts",
+  "midi": null,
+  "sha256": "0e389b65df09315455a51ab741681df4478166f3a089a00fb1dd881258dad808",
+  "license": "LuminaOGAL-1.0",
+  "author": "Lumina SFX (horse-whinny)",
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "recording_credits": [
+   {
+    "title": "Horse neigh",
+    "author": "felix.blume",
+    "url": "https://freesound.org/people/felix.blume/sounds/385947/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "id": "whip",
+  "reference": "lumina-sfx/recipes/tracing-paper-whip-cut.ts",
+  "midi": null,
+  "sha256": "40ddbc5e9f4fe39ffec8ce371373d3687102cd9d93dd1496c024bcac546b0d7d",
+  "license": "LuminaOGAL-1.0",
+  "author": "Lumina SFX (tracing-paper-whip-cut)",
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "recording_credits": []
+ },
+ {
+  "id": "whistle",
+  "reference": "design/scarlet/build_west_audio.py",
+  "midi": null,
+  "license": "own work",
+  "author": "whistled line, sine with breath and vibrato",
+  "source_url": "",
+  "sha256": ""
+ },
+ {
+  "id": "whiz",
+  "reference": "design/scarlet/build_west_audio.py",
+  "midi": null,
+  "license": "own work",
+  "author": "passing bullet, falling band of noise",
+  "source_url": "",
+  "sha256": ""
+ },
+ {
+  "id": "wind",
+  "reference": "lumina-sfx/recipes/howling-wind-loop.ts",
+  "midi": null,
+  "sha256": "0058afc4e8f8f892083c8c43e29f0d71c0a58ea44f64c39bd84725b8608aea10",
+  "license": "LuminaOGAL-1.0",
+  "author": "Lumina SFX (howling-wind-loop)",
+  "source_url": "https://github.com/luminabench/lumina-sfx",
+  "recording_credits": [
+   {
+    "title": "Whistling wind at marina",
+    "author": "richwise",
+    "url": "https://freesound.org/people/richwise/sounds/796396/",
+    "license": "CC0-1.0",
+    "verifiedOn": "2026-11-21"
+   }
+  ]
+ },
+ {
+  "id": "wood",
+  "reference": "kenney/impact-sounds/Audio/impactWood_light_002.ogg",
+  "midi": null,
+  "sha256": "b183cf7a5bd783817e0e4b82af34ac6658fa1927049089dadc8b15c2ecc771dc",
+  "author": "Kenney",
+  "license": "CC0-1.0",
+  "source_url": "https://kenney.nl/assets/impact-sounds"
+ },
+ {
+  "id": "woodhit",
+  "reference": "cc0-raw/oga-75-cc0-breaking-falling-hit-sfx/bfh1_wood_hit_02.ogg",
+  "midi": null,
+  "sha256": "16851c45e3d7add9f7ff8fe18d7b43e2d7d368b9bd1260d198127851b17af6d7",
+  "author": "rubberduck",
+  "license": "CC0-1.0",
+  "source_url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip"
+ }
+]

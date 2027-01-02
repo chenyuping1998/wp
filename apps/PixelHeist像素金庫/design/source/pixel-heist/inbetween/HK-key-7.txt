@@ -1,0 +1,8 @@
+IMAGE EDIT, keep the image size. The image is four equal panels, 2 columns x 2 rows, read left to right, top row first. Panel 1 (top left) and panel 4 (bottom right) are two key frames of one pixel-art animation; do not change a single pixel of them. Draw ONLY the two empty panels: panel 2 (top right) is the pose at one third of the way from panel 1 to panel 4, panel 3 (bottom left) is the pose at two thirds of the way.
+
+First key: snaps the laptop shut.
+Last key: the relaxed standing pose.
+
+Character: an adult woman hacker, side view facing RIGHT. A pointed purple hood, dark hair falling over her brow, square lilac glasses, a black face mask, a cropped purple hoodie with white strings, fingerless gloves, dark cargo trousers with rolled cuffs, black and white sneakers, and a slim purple laptop strapped to her backpack.
+
+Same design, same scale, same pixel grid as the keys (every art pixel is a 6x6 block of image pixels), the same colours only, the same dark outline. The in-between must sit between the two keys, never beyond either of them. Feet on the same ground line as the keys unless both keys leave the ground. Let the loose hair lock and the hoodie strings trail a little behind the body. The red rim light stays only on the right-hand edges. No motion lines, no blur, no glow, no sparkles, no effects, no text. The background stays flat pure green #00ff00.

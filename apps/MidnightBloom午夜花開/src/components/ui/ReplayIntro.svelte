@@ -4,7 +4,7 @@
 	import { zIndex } from 'constants-shared/zIndex';
 	import { numberToCurrencyString, WIN_MAX_FRACTION_DIGITS } from 'utils-shared/amount';
 
-	import { GO_BANANAS_BET_MODE_META } from '../../game/betModeMeta';
+	import { BUY_TIERS, GO_BANANAS_BET_MODE_META } from '../../game/betModeMeta';
 	import { hostessOfKey, logicalKey } from '../../game/hostessPlay.svelte';
 
 	// Replay start card.
@@ -51,14 +51,14 @@
 	// here — one is machine naming, the other is a call to action.
 	const MODE_LABELS: Record<string, string> = {
 		BASE: 'Base Game',
-		BONUS: 'Free Spins',
+		...Object.fromEntries(BUY_TIERS.map(({ key, label }) => [key, label])),
 		HOSTESS5: 'Hostess Spin',
 		HOSTESS10: 'Hostess Sure Win',
 		BOOST: 'Moon Boost',
 	};
 
 	// the replayed round arrives with the maths name (base_isolde ...): label it by its play and its hostess
-	const modeKey = $derived(`${stateBet.activeBetModeKey || 'BASE'}`.toUpperCase());
+	const modeKey = $derived((stateUrlDerived.mode() || stateBet.activeBetModeKey || 'BASE').toUpperCase());
 	const owner = $derived(hostessOfKey(modeKey));
 	const modeLabel = $derived(
 		`${MODE_LABELS[logicalKey(modeKey)] ?? modeKey}${owner ? ` · ${owner === 'vesper' ? 'Vesper' : 'Isolde'}` : ''}`,

@@ -30,10 +30,12 @@
 	 * the roll / cup / ladder / stamp cues fire at the same moments.
 	 */
 	import InkNumber from './InkNumber.svelte';
+	import CastFigure from './CastFigure.svelte';
+	import { CADDIE } from '../game/castFigures';
 	import FxBurst from './FxBurst.svelte';
 	import { onDestroy } from 'svelte';
 	import { MainContainer } from 'components-layout';
-	import { Container, Graphics, Rectangle, SpineProvider, SpineTrack, Sprite, Text } from 'pixi-svelte';
+	import { Container, Graphics, Rectangle, SpineProvider, Sprite, Text } from 'pixi-svelte';
 	import { CanvasTextMetrics, TextStyle, type Graphics as PixiGraphics } from 'pixi.js';
 	import { getContext } from '../game/context';
 	import { GAME_FONT, GAME_FONT_WEIGHT, NUMBER_FONT } from '../game/fonts';
@@ -253,9 +255,7 @@
 				{#key index}
 					<SpineProvider key="gbLookout" x={0} y={0} scale={CADDIE_SCALE}>
 						<!-- the result: he jumps and points (his 'cheer', PUTT_動畫需求單 §1) -->
-						<SpineTrack trackIndex={0} animationName={result ? 'cheer' : signalling ? 'signal' : 'idle'} loop={!result && !signalling}
-							{...{ mixDuration: 0.16 }} />
-						<SpineTrack trackIndex={1} animationName="flutter" loop />
+						<CastFigure figure={CADDIE} animationName={result ? 'cheer' : signalling ? 'signal' : 'idle'} />
 					</SpineProvider>
 				{/key}
 			</Container>

@@ -1,0 +1,680 @@
+{
+  "music": {
+    "bgm_main": {
+      "file": "valkiss/bgm_main.ogg",
+      "bpm": 76,
+      "beatSeconds": 0.7894736842105263,
+      "loopBeats": 64,
+      "loopFrames": 2228211,
+      "sampleRate": 44100,
+      "meter": "6/8",
+      "gain": 0.55
+    },
+    "bgm_fs_sigrun": {
+      "file": "valkiss/bgm_fs_sigrun.ogg",
+      "bpm": 88,
+      "beatSeconds": 0.6818181818181818,
+      "loopBeats": 64,
+      "loopFrames": 1924364,
+      "sampleRate": 44100,
+      "meter": "6/8",
+      "gain": 0.55
+    },
+    "bgm_fs_freya": {
+      "file": "valkiss/bgm_fs_freya.ogg",
+      "bpm": 88,
+      "beatSeconds": 0.6818181818181818,
+      "loopBeats": 64,
+      "loopFrames": 1924364,
+      "sampleRate": 44100,
+      "meter": "6/8",
+      "gain": 0.55
+    }
+  },
+  "sfx": {
+    "btn": {
+      "file": "valkiss/btn.ogg",
+      "seconds": 0.11199546485260771,
+      "gain": 0.77,
+      "loop": false,
+      "important": true
+    },
+    "ui_chip": {
+      "file": "valkiss/ui_chip.ogg",
+      "seconds": 0.12498866213151927,
+      "gain": 0.8,
+      "loop": false,
+      "important": false
+    },
+    "ui_buy": {
+      "file": "valkiss/ui_buy.ogg",
+      "seconds": 0.5,
+      "gain": 0.8,
+      "loop": false,
+      "important": true
+    },
+    "spin": {
+      "file": "valkiss/spin.ogg",
+      "seconds": 0.3,
+      "gain": 0.8,
+      "loop": false,
+      "important": false
+    },
+    "reel_stop_1": {
+      "file": "valkiss/reel_stop_1.ogg",
+      "seconds": 0.15,
+      "gain": 0.8,
+      "loop": false,
+      "important": true
+    },
+    "scatter_1": {
+      "file": "valkiss/scatter_1.ogg",
+      "seconds": 0.5,
+      "gain": 0.8,
+      "loop": false,
+      "important": true
+    },
+    "reel_stop_2": {
+      "file": "valkiss/reel_stop_2.ogg",
+      "seconds": 0.15,
+      "gain": 0.8,
+      "loop": false,
+      "important": true
+    },
+    "scatter_2": {
+      "file": "valkiss/scatter_2.ogg",
+      "seconds": 0.5,
+      "gain": 0.8,
+      "loop": false,
+      "important": true
+    },
+    "reel_stop_3": {
+      "file": "valkiss/reel_stop_3.ogg",
+      "seconds": 0.15,
+      "gain": 0.8,
+      "loop": false,
+      "important": true
+    },
+    "scatter_3": {
+      "file": "valkiss/scatter_3.ogg",
+      "seconds": 0.5,
+      "gain": 0.8,
+      "loop": false,
+      "important": true
+    },
+    "reel_stop_4": {
+      "file": "valkiss/reel_stop_4.ogg",
+      "seconds": 0.15,
+      "gain": 0.8,
+      "loop": false,
+      "important": true
+    },
+    "scatter_4": {
+      "file": "valkiss/scatter_4.ogg",
+      "seconds": 0.5,
+      "gain": 0.8,
+      "loop": false,
+      "important": true
+    },
+    "reel_stop_5": {
+      "file": "valkiss/reel_stop_5.ogg",
+      "seconds": 0.15,
+      "gain": 0.8,
+      "loop": false,
+      "important": true
+    },
+    "scatter_5": {
+      "file": "valkiss/scatter_5.ogg",
+      "seconds": 0.5,
+      "gain": 0.8,
+      "loop": false,
+      "important": true
+    },
+    "reel_tension": {
+      "file": "valkiss/reel_tension.ogg",
+      "seconds": 2.4,
+      "gain": 0.53,
+      "loop": true,
+      "important": false
+    },
+    "line_draw": {
+      "file": "valkiss/line_draw.ogg",
+      "seconds": 0.2,
+      "gain": 0.8,
+      "loop": false,
+      "important": false
+    },
+    "line_gold": {
+      "file": "valkiss/line_gold.ogg",
+      "seconds": 0.6,
+      "gain": 0.8,
+      "loop": false,
+      "important": false
+    },
+    "win_small": {
+      "file": "valkiss/win_small.ogg",
+      "seconds": 0.6,
+      "gain": 0.8,
+      "loop": false,
+      "important": true
+    },
+    "win_medium": {
+      "file": "valkiss/win_medium.ogg",
+      "seconds": 1.0,
+      "gain": 0.8,
+      "loop": false,
+      "important": true
+    },
+    "win_rollup_loop": {
+      "file": "valkiss/win_rollup_loop.ogg",
+      "seconds": 1.2,
+      "gain": 0.6,
+      "loop": true,
+      "important": false
+    },
+    "win_rollup_end": {
+      "file": "valkiss/win_rollup_end.ogg",
+      "seconds": 0.5,
+      "gain": 0.8,
+      "loop": false,
+      "important": false
+    },
+    "coin_shimmer": {
+      "file": "valkiss/coin_shimmer.ogg",
+      "seconds": 1.0,
+      "gain": 0.57,
+      "loop": false,
+      "important": false
+    },
+    "bigwin_hit": {
+      "file": "valkiss/bigwin_hit.ogg",
+      "seconds": 1.0,
+      "gain": 0.87,
+      "loop": false,
+      "important": true
+    },
+    "win_big": {
+      "file": "valkiss/win_big.ogg",
+      "seconds": 1.55,
+      "gain": 0.82,
+      "loop": false,
+      "important": true
+    },
+    "win_super": {
+      "file": "valkiss/win_super.ogg",
+      "seconds": 1.88,
+      "gain": 0.845,
+      "loop": false,
+      "important": true
+    },
+    "win_mega": {
+      "file": "valkiss/win_mega.ogg",
+      "seconds": 2.22,
+      "gain": 0.87,
+      "loop": false,
+      "important": true
+    },
+    "win_epic": {
+      "file": "valkiss/win_epic.ogg",
+      "seconds": 2.56,
+      "gain": 0.895,
+      "loop": false,
+      "important": true
+    },
+    "win_max": {
+      "file": "valkiss/win_max.ogg",
+      "seconds": 2.92,
+      "gain": 0.9199999999999999,
+      "loop": false,
+      "important": true
+    },
+    "win_panel": {
+      "file": "valkiss/win_panel.ogg",
+      "seconds": 1.0,
+      "gain": 0.8,
+      "loop": false,
+      "important": false
+    },
+    "win_cap": {
+      "file": "valkiss/win_cap.ogg",
+      "seconds": 2.0,
+      "gain": 1.0,
+      "loop": false,
+      "important": true
+    },
+    "fg_trigger": {
+      "file": "valkiss/fg_trigger.ogg",
+      "seconds": 2.5,
+      "gain": 0.87,
+      "loop": false,
+      "important": true
+    },
+    "gate_shut": {
+      "file": "valkiss/gate_shut.ogg",
+      "seconds": 1.8,
+      "gain": 0.88,
+      "loop": false,
+      "important": true
+    },
+    "fg_intro": {
+      "file": "valkiss/fg_intro.ogg",
+      "seconds": 2.0,
+      "gain": 0.8,
+      "loop": false,
+      "important": false
+    },
+    "transition": {
+      "file": "valkiss/transition.ogg",
+      "seconds": 1.65,
+      "gain": 0.8,
+      "loop": false,
+      "important": false
+    },
+    "gate_lock": {
+      "file": "valkiss/gate_lock.ogg",
+      "seconds": 0.9,
+      "gain": 0.8,
+      "loop": false,
+      "important": true
+    },
+    "gate_respin": {
+      "file": "valkiss/gate_respin.ogg",
+      "seconds": 0.4,
+      "gain": 0.8,
+      "loop": false,
+      "important": false
+    },
+    "spear_throw": {
+      "file": "valkiss/spear_throw.ogg",
+      "seconds": 0.36,
+      "gain": 0.8,
+      "loop": false,
+      "important": false
+    },
+    "spear_pierce": {
+      "file": "valkiss/spear_pierce.ogg",
+      "seconds": 0.17,
+      "gain": 0.8,
+      "loop": false,
+      "important": false
+    },
+    "spear_wild": {
+      "file": "valkiss/spear_wild.ogg",
+      "seconds": 0.35,
+      "gain": 0.8,
+      "loop": false,
+      "important": true
+    },
+    "sticky_lock": {
+      "file": "valkiss/sticky_lock.ogg",
+      "seconds": 0.3,
+      "gain": 0.8,
+      "loop": false,
+      "important": false
+    },
+    "shield_fall": {
+      "file": "valkiss/shield_fall.ogg",
+      "seconds": 0.36,
+      "gain": 0.8,
+      "loop": false,
+      "important": false
+    },
+    "shield_land_2": {
+      "file": "valkiss/shield_land_2.ogg",
+      "seconds": 0.5,
+      "gain": 0.78,
+      "loop": false,
+      "important": true
+    },
+    "shield_land_3": {
+      "file": "valkiss/shield_land_3.ogg",
+      "seconds": 0.5,
+      "gain": 0.8250000000000001,
+      "loop": false,
+      "important": true
+    },
+    "shield_land_5": {
+      "file": "valkiss/shield_land_5.ogg",
+      "seconds": 0.5,
+      "gain": 0.87,
+      "loop": false,
+      "important": true
+    },
+    "shield_stack": {
+      "file": "valkiss/shield_stack.ogg",
+      "seconds": 0.5,
+      "gain": 0.8,
+      "loop": false,
+      "important": false
+    },
+    "wall_lock": {
+      "file": "valkiss/wall_lock.ogg",
+      "seconds": 0.6,
+      "gain": 0.8,
+      "loop": false,
+      "important": true
+    },
+    "shield_win": {
+      "file": "valkiss/shield_win.ogg",
+      "seconds": 0.6,
+      "gain": 0.56,
+      "loop": false,
+      "important": false
+    },
+    "act_h1": {
+      "file": "valkiss/act_h1.ogg",
+      "seconds": 0.57,
+      "gain": 0.8,
+      "loop": false,
+      "important": false
+    },
+    "act_h2": {
+      "file": "valkiss/act_h2.ogg",
+      "seconds": 0.5,
+      "gain": 0.8,
+      "loop": false,
+      "important": false
+    },
+    "act_h3": {
+      "file": "valkiss/act_h3.ogg",
+      "seconds": 0.6,
+      "gain": 0.8,
+      "loop": false,
+      "important": false
+    },
+    "act_h4": {
+      "file": "valkiss/act_h4.ogg",
+      "seconds": 0.65,
+      "gain": 0.8,
+      "loop": false,
+      "important": false
+    },
+    "act_w_sigrun": {
+      "file": "valkiss/act_w_sigrun.ogg",
+      "seconds": 0.52,
+      "gain": 0.8,
+      "loop": false,
+      "important": false
+    },
+    "act_w_freya": {
+      "file": "valkiss/act_w_freya.ogg",
+      "seconds": 0.62,
+      "gain": 0.8,
+      "loop": false,
+      "important": false
+    },
+    "act_s": {
+      "file": "valkiss/act_s.ogg",
+      "seconds": 0.66,
+      "gain": 0.8,
+      "loop": false,
+      "important": false
+    },
+    "act_low": {
+      "file": "valkiss/act_low.ogg",
+      "seconds": 0.44,
+      "gain": 0.6,
+      "loop": false,
+      "important": false
+    },
+    "amb_bed": {
+      "file": "valkiss/amb_bed.ogg",
+      "seconds": 24.0,
+      "gain": 0.45,
+      "loop": true,
+      "important": false
+    },
+    "amb_banner": {
+      "file": "valkiss/amb_banner.ogg",
+      "seconds": 1.45,
+      "gain": 0.42,
+      "loop": false,
+      "important": false
+    },
+    "amb_ember": {
+      "file": "valkiss/amb_ember.ogg",
+      "seconds": 1.45,
+      "gain": 0.4,
+      "loop": false,
+      "important": false
+    },
+    "amb_bell": {
+      "file": "valkiss/amb_bell.ogg",
+      "seconds": 1.15,
+      "gain": 0.38,
+      "loop": false,
+      "important": false
+    },
+    "amb_wing": {
+      "file": "valkiss/amb_wing.ogg",
+      "seconds": 1.22,
+      "gain": 0.39,
+      "loop": false,
+      "important": false
+    },
+    "amb_stone": {
+      "file": "valkiss/amb_stone.ogg",
+      "seconds": 0.87,
+      "gain": 0.37,
+      "loop": false,
+      "important": false
+    },
+    "amb_horn_far": {
+      "file": "valkiss/amb_horn_far.ogg",
+      "seconds": 1.85,
+      "gain": 0.4,
+      "loop": false,
+      "important": false
+    },
+    "pick_sigrun": {
+      "file": "valkiss/pick_sigrun.ogg",
+      "seconds": 0.55,
+      "gain": 0.8,
+      "loop": false,
+      "important": false
+    },
+    "pick_freya": {
+      "file": "valkiss/pick_freya.ogg",
+      "seconds": 0.6,
+      "gain": 0.8,
+      "loop": false,
+      "important": false
+    },
+    "act_sigrun": {
+      "file": "valkiss/act_sigrun.ogg",
+      "seconds": 0.51,
+      "gain": 0.8,
+      "loop": false,
+      "important": false
+    },
+    "act_freya": {
+      "file": "valkiss/act_freya.ogg",
+      "seconds": 0.55,
+      "gain": 0.8,
+      "loop": false,
+      "important": false
+    },
+    "valkyrie_win_sigrun": {
+      "file": "valkiss/valkyrie_win_sigrun.ogg",
+      "seconds": 0.72,
+      "gain": 0.8,
+      "loop": false,
+      "important": false
+    },
+    "valkyrie_win_freya": {
+      "file": "valkiss/valkyrie_win_freya.ogg",
+      "seconds": 0.76,
+      "gain": 0.8,
+      "loop": false,
+      "important": false
+    }
+  },
+  "pitched": {
+    "line_draw": "D4",
+    "spear_pierce": "D4",
+    "spear_wild": "D4",
+    "shield_stack": "D4"
+  },
+  "voice": {
+    "voice_pick_sigrun": {
+      "status": "pending",
+      "line": "My spear is yours.",
+      "maxSeconds": 2
+    },
+    "voice_pick_freya": {
+      "status": "pending",
+      "line": "Stand behind me.",
+      "maxSeconds": 2
+    },
+    "voice_opening_sigrun": {
+      "status": "pending",
+      "line": "The sky is burning beautifully.",
+      "maxSeconds": 2
+    },
+    "voice_opening_freya": {
+      "status": "pending",
+      "line": "A fine dawn for it.",
+      "maxSeconds": 2
+    },
+    "voice_cast_sigrun": {
+      "status": "pending",
+      "line": "Fly true!",
+      "maxSeconds": 2
+    },
+    "voice_cast_freya": {
+      "status": "pending",
+      "line": "Shields down!",
+      "maxSeconds": 2
+    },
+    "voice_moon_sigrun": {
+      "status": "pending",
+      "line": "One more gate.",
+      "maxSeconds": 2
+    },
+    "voice_moon_freya": {
+      "status": "pending",
+      "line": "Wait. It is opening.",
+      "maxSeconds": 2
+    },
+    "voice_fg_sigrun": {
+      "status": "pending",
+      "line": "Let the storm begin!",
+      "maxSeconds": 2
+    },
+    "voice_fg_freya": {
+      "status": "pending",
+      "line": "To the hall!",
+      "maxSeconds": 2
+    },
+    "voice_fgexit_sigrun": {
+      "status": "pending",
+      "line": "Every spear found its mark.",
+      "maxSeconds": 2
+    },
+    "voice_fgexit_freya": {
+      "status": "pending",
+      "line": "The wall held.",
+      "maxSeconds": 2
+    },
+    "voice_idle1_sigrun": {
+      "status": "pending",
+      "line": "The wind is with us.",
+      "maxSeconds": 2
+    },
+    "voice_idle1_freya": {
+      "status": "pending",
+      "line": "No hurry.",
+      "maxSeconds": 2
+    },
+    "voice_idle2_sigrun": {
+      "status": "pending",
+      "line": "Sharpened and ready.",
+      "maxSeconds": 2
+    },
+    "voice_idle2_freya": {
+      "status": "pending",
+      "line": "I can hold this all day.",
+      "maxSeconds": 2
+    },
+    "voice_idle3_sigrun": {
+      "status": "pending",
+      "line": "Look at that light.",
+      "maxSeconds": 2
+    },
+    "voice_idle3_freya": {
+      "status": "pending",
+      "line": "Quiet up here.",
+      "maxSeconds": 2
+    },
+    "voice_spin1_sigrun": {
+      "status": "pending",
+      "line": "Again!",
+      "maxSeconds": 2
+    },
+    "voice_spin1_freya": {
+      "status": "pending",
+      "line": "Steady.",
+      "maxSeconds": 2
+    },
+    "voice_spin2_sigrun": {
+      "status": "pending",
+      "line": "Straight ahead.",
+      "maxSeconds": 2
+    },
+    "voice_spin2_freya": {
+      "status": "pending",
+      "line": "Good footing.",
+      "maxSeconds": 2
+    },
+    "voice_spin3_sigrun": {
+      "status": "pending",
+      "line": "Watch closely.",
+      "maxSeconds": 2
+    },
+    "voice_spin3_freya": {
+      "status": "pending",
+      "line": "Here we go.",
+      "maxSeconds": 2
+    },
+    "voice_inside1_sigrun": {
+      "status": "pending",
+      "line": "Hold the line!",
+      "maxSeconds": 2
+    },
+    "voice_inside1_freya": {
+      "status": "pending",
+      "line": "Closer together.",
+      "maxSeconds": 2
+    },
+    "voice_inside2_sigrun": {
+      "status": "pending",
+      "line": "Deeper!",
+      "maxSeconds": 2
+    },
+    "voice_inside2_freya": {
+      "status": "pending",
+      "line": "Lock them in.",
+      "maxSeconds": 2
+    },
+    "voice_inside3_sigrun": {
+      "status": "pending",
+      "line": "The row is ours.",
+      "maxSeconds": 2
+    },
+    "voice_inside3_freya": {
+      "status": "pending",
+      "line": "Feel that weight?",
+      "maxSeconds": 2
+    },
+    "voice_inside4_sigrun": {
+      "status": "pending",
+      "line": "Keep throwing.",
+      "maxSeconds": 2
+    },
+    "voice_inside4_freya": {
+      "status": "pending",
+      "line": "Nothing gets through.",
+      "maxSeconds": 2
+    }
+  }
+}

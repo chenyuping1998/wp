@@ -1,0 +1,8 @@
+IMAGE EDIT, keep the image size. The image is three equal panels side by side. The left panel and the right panel are two key frames of one pixel-art animation; do not change a single pixel of them. Draw ONLY the empty middle panel: the in-between pose exactly halfway from the left key to the right key.
+
+First key: rubs the back of his neck.
+Last key: shrugs with both palms up.
+
+Character: a slim adult man, a safecracker, side view facing RIGHT. A ribbed grey beanie, a knitted mask over nose and mouth, a blue-grey catsuit, a cyan chest strap with a lock-pick pouch, cyan glove cuffs, cyan knee pads, cyan shoe soles, and a thick cyan stethoscope round his neck with a big round silver chest piece.
+
+Same design, same scale, same pixel grid as the keys (every art pixel is a 5x5 block of image pixels), the same colours only, the same dark outline. The in-between must sit between the two keys, never beyond either of them. Feet on the same ground line as the keys unless both keys leave the ground. Let the stethoscope tube trail a little behind the body. The red rim light stays only on the right-hand edges. No motion lines, no blur, no glow, no sparkles, no effects, no text. The background stays flat pure green #00ff00.

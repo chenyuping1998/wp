@@ -158,17 +158,16 @@ const animateSymbols = async ({ positions }: { positions: Position[] }) => {
 	});
 };
 
-// Bought books begin at freeSpinTrigger and carry no base reveal. Display
-// their three trigger symbols on a local board without changing the book.
+// Show only the Scatter positions recorded by a base-game or Moon Respin trigger.
 async function showFeatureScatters(event: BookEventOfType<'freeSpinTrigger'>): Promise<Position[]> {
 	const supplied = event.positions.filter(({ reel, row }) =>
 		reel >= 0 && reel < BOARD_DIMENSIONS.x && row >= 1 && row <= BOARD_DIMENSIONS.y);
-	const source = [...new Map(supplied.map((p) => [cellKey(p), p])).values()];
-	const positions = source.length >= 3 ? source : [2, 3, 4].map((reel) => ({ reel, row: 3 }));
+	const positions = [...new Map(supplied.map((p) => [cellKey(p), p])).values()];
+	if (positions.length < 3) return [];
 	const current = stateGameDerived.boardRaw();
 	const allVisible = positions.every(({ reel, row }) => current[reel]?.[row]?.name === 'S');
 	const reelsStopped = () => stateGame.board.every((reel) => reel.reelState.motion === 'stopped');
-	if (source.length < 3 || !allVisible) {
+	if (!allVisible) {
 		const keys = new Set(positions.map(cellKey));
 		const board = Array.from({ length: BOARD_DIMENSIONS.x }, (_, reel) =>
 			Array.from({ length: BOARD_DIMENSIONS.y + 2 }, (_, row): RawSymbol => {
@@ -206,8 +205,19 @@ const aimCast = async (hostess: 'vesper' | 'isolde', k: number, windup = 1) => {
 	return { at, from: prop ? { ...prop, at } : undefined };
 };
 
+function updateFreeSpinCounter({ amount, total }: { amount: number; total: number }) {
+	if (stateGame.gameType !== 'basegame') {
+		eventEmitter.broadcast({ type: 'freeSpinCounterShow' });
+		stateUi.freeSpinCounterShow = true;
+	}
+	eventEmitter.broadcast({ type: 'freeSpinCounterUpdate', current: amount + 1, total });
+	stateUi.freeSpinCounterCurrent = amount + 1;
+	stateUi.freeSpinCounterTotal = total;
+}
+
 export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContext> = {
 	reveal: async (bookEvent: BookEventOfType<'reveal'>, { bookEvents }: BookEventContext) => {
+		if (bookEvent.freeSpin) updateFreeSpinCounter(bookEvent.freeSpin);
 		const isBonusGame = checkIsMultipleRevealEvents({ bookEvents });
 		if (isBonusGame) {
 			eventEmitter.broadcast({ type: 'stopButtonEnable' });
@@ -290,6 +300,12 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 	},
 	// Vesper's free spins: before the reels turn, every sticky Wild sends a vine into one neighbour.
 	vineGrowth: async (bookEvent: BookEventOfType<'vineGrowth'>) => {
+		if (bookEvent.freeSpin) updateFreeSpinCounter(bookEvent.freeSpin);
+		if (bookEvent.seeded?.length) {
+			const now = performance.now();
+			for (const cell of bookEvent.seeded) bloomBoard.stickyAt[cellKey(cell)] = now;
+			eventEmitter.broadcast({ type: 'soundBloom', cue: 'stickyLock' });
+		}
 		if (bookEvent.grown.length > 0) {
 			// In free spins the existing Wild is the source of each new vine.
 			await aimCast('vesper', stateBet.isTurbo ? .55 : 1, .58);
@@ -386,8 +402,10 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		eventEmitter.broadcast({ type: 'soundStop', name: 'bgm_main' });
 		eventEmitter.broadcast({ type: 'soundStop', name: 'sfx_anticipation' });
 		eventEmitter.broadcast({ type: 'soundFreeGameBell' });
-		eventEmitter.broadcast({ type: 'scatterBurst', positions });
-		await animateSymbols({ positions });
+		if (positions.length) {
+			eventEmitter.broadcast({ type: 'scatterBurst', positions });
+			await animateSymbols({ positions });
+		}
 		await eventEmitter.broadcastAsync({ type: 'uiHide' });
 		await eventEmitter.broadcastAsync({
 			type: 'transition',
@@ -421,28 +439,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		eventEmitter.broadcast({ type: 'drawerFold' });
 	},
 	updateFreeSpin: async (bookEvent: BookEventOfType<'updateFreeSpin'>) => {
-		// A hold-and-spin round's FIRST updateFreeSpin arrives before its first reveal —
-		// the maths calls update_freespin() and only then draws the board — so
-		// showing the plaque here put "3 respins" on screen before the grenade had
-		// even been thrown. Hold it back and let the transition's cover raise it
-		// together with the board.
-		//
-		// The test is whether this round's scene is up yet. In the free game it
-		// always is by now: freeSpinTrigger's cover sets gameType to 'freegame'
-		// before any updateFreeSpin. Only a hold and spin entry is still sitting on the
-		// base-game scene at this point.
-		const sceneNotUpYet = stateGame.gameType === 'basegame';
-		if (!sceneNotUpYet) {
-			eventEmitter.broadcast({ type: 'freeSpinCounterShow' });
-			stateUi.freeSpinCounterShow = true;
-		}
-		eventEmitter.broadcast({
-			type: 'freeSpinCounterUpdate',
-			current: bookEvent.amount + 1,
-			total: bookEvent.total,
-		});
-		stateUi.freeSpinCounterCurrent = bookEvent.amount + 1;
-		stateUi.freeSpinCounterTotal = bookEvent.total;
+		updateFreeSpinCounter(bookEvent);
 	},
 	// NO freeSpinRetrigger HANDLER, AND THAT IS DELIBERATE.
 	//

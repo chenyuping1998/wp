@@ -64,9 +64,6 @@
 </div>
 
 <style lang="scss">
-	/* Loot Knight 12-05: pixel stepper. The stake is the number the player must not miss
-	   (feedback: 押注數字要明顯), so it is big, gold, in the pixel face on a sunken ink well;
-	   the buttons are stepped stone plates (--btn-stone from the buy menu, a flat fallback elsewhere). */
 	.bet-stepper {
 		display: flex;
 		align-items: center;
@@ -79,17 +76,17 @@
 		min-width: 9.5rem;
 		padding: 0.45rem 0.9rem;
 		text-align: center;
-		font-family: var(--hs-type-number-font, sans-serif);
+		font-family: var(--ph-type-number-font, sans-serif);
 		font-weight: 700;
 		font-size: 1.75rem;
 		line-height: 1;
 		font-variant-numeric: tabular-nums;
-		color: var(--hs-ui-gold-light);
-		text-shadow: 3px 3px 0 var(--hs-ui-ink-deep);
-		background: var(--hs-ui-ink-deep);
+		color: var(--ph-ui-gold-light);
+		text-shadow: 3px 3px 0 var(--ph-ui-ink-deep);
+		background: var(--ph-ui-ink-deep);
 		box-shadow:
 			inset 3px 3px 0 #000,
-			inset -3px -3px 0 var(--hs-px-stone);
+			inset -3px -3px 0 var(--ph-px-steel);
 	}
 
 	.sign {
@@ -99,14 +96,14 @@
 		height: 3rem;
 		padding: 0;
 		box-sizing: border-box;
-		border: 12px solid var(--hs-px-stone);
-		border-image: var(--btn-stone, none) 32 fill / 12px stretch;
+		border: 12px solid var(--ph-px-steel);
+		border-image: var(--btn-steel, none) 32 fill / 12px stretch;
 		background: none;
 		image-rendering: pixelated;
 		cursor: pointer;
 
 		&:hover:not(:disabled) {
-			border-image-source: var(--btn-stone-lit, none);
+			border-image-source: var(--btn-steel-lit, none);
 		}
 
 		&:active:not(:disabled) {
@@ -119,7 +116,7 @@
 		}
 
 		&:focus-visible {
-			outline: 3px solid var(--hs-ui-gold-light);
+			outline: 3px solid var(--ph-ui-gold-light);
 			outline-offset: 2px;
 		}
 	}
@@ -132,7 +129,7 @@
 		top: 50%;
 		width: 15px;
 		height: 3px;
-		background: var(--hs-ui-gold-light);
+		background: var(--ph-ui-gold-light);
 		transform: translate(-50%, -50%);
 
 		&.vertical {

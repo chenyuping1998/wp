@@ -6,6 +6,7 @@
 	import { numberToCurrencyString } from 'utils-shared/amount';
 	import { getContext } from '../../game/context';
 	import config from '../../game/config';
+	import { BUY_TIERS, buyEnhancement, type ModeMath } from '../../game/betModeMeta';
 	import { logicalKey, canOpenHostessPick, openHostessPick, HOSTESS_NAME } from '../../game/hostessPlay.svelte';
 	import BuyEmblem from './BuyEmblem.svelte';
 	import BuyMenuBetPill from './BuyMenuBetPill.svelte';
@@ -17,7 +18,6 @@
 	const canSwitch = $derived(canOpenHostessPick(context.stateXstateDerived.isIdle(), true));
 	const close = () => { stateModal.modal = null; };
 
-	type ModeMath = { spins?: number; rtp?: number; max_win?: number };
 	const mathOf = (mode: string) =>
 		(config.betModes as Record<string, ModeMath | undefined>)[`${mode.toLowerCase()}_${hostess}`];
 
@@ -41,8 +41,8 @@
 	} as const);
 	const modes = $derived(stateMetaDerived.betModeMetaList());
 	const groups = $derived([
+		{ type: 'buy', label: 'FREE SPINS', items: modes.filter((m) => m.type === 'buy').toSorted((a, b) => a.costMultiplier - b.costMultiplier) },
 		{ type: 'activate', label: 'ACTIVE SPINS', items: modes.filter((m) => m.type === 'activate').toSorted((a, b) => a.costMultiplier - b.costMultiplier) },
-		{ type: 'buy', label: 'FREE SPINS', items: modes.filter((m) => m.type === 'buy') },
 	]);
 	const activeKey = $derived(logicalKey(stateBet.activeBetModeKey));
 
@@ -71,14 +71,21 @@
 			<div class="offers">
 				{#each groups as group (group.type)}
 					{#if group.items.length}
-						<section class="group" class:repeat={group.type === 'activate'}>
+						<section class="group">
 							<div class="section-title">
 								<h3>{group.label}</h3>
-								{#if group.type === 'activate'}<span>Stays on until switched off</span>{/if}
+								{#if group.type === 'buy'}
+									<span>Starts directly with the shown Free Spins. No Scatters required.</span>
+								{:else}
+									<span>Stays on until switched off</span>
+								{/if}
 							</div>
 							<div class="cards">
 								{#each group.items as mode (mode.mode)}
-									{@const offer = offers[mode.mode as keyof typeof offers]}
+									{@const tier = BUY_TIERS.find(({ key }) => key === mode.mode)}
+									{@const offer = tier && tier.key !== 'BONUS'
+										? { ...offers.BONUS, title: tier.label, accent: tier.key === 'BONUS500' ? '#f1c879' : '#df9dce' }
+										: offers[mode.mode as keyof typeof offers]}
 									{@const repeat = group.type === 'activate'}
 									{@const on = repeat && activeKey === mode.mode}
 									{@const amount = stateBet.betAmount * mode.costMultiplier}
@@ -88,11 +95,11 @@
 										<article class="offer" class:on style:--accent={offer.accent}>
 											<div class="art">
 												<BuyEmblem kind={offer.art} accent={offer.accent} />
-												<span class="tag">{repeat ? `${mode.costMultiplier}× / SPIN` : `${math?.spins ?? 10} FREE SPINS`}</span>
+												<span class="tag">{repeat ? `${mode.costMultiplier}× / SPIN` : `${math?.spins} FREE SPINS`}</span>
 											</div>
 											<div class="details">
 												<h4>{offer.title}</h4>
-												<p>{offer.description}</p>
+												<p>{buyEnhancement(math) || offer.description}</p>
 											</div>
 											<div class="order">
 												<strong>{numberToCurrencyString(amount)}</strong>
@@ -162,7 +169,7 @@
 		font-weight: 800;
 	}
 	.swap-label { color: #d6c0dd; font-size: 10px; letter-spacing: .08em; }
-	.offers { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1.12fr); gap: 16px; }
+	.offers { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 	.group { display: grid; grid-template-rows: auto 1fr; min-width: 0; }
 	.section-title {
 		display: flex;
@@ -173,8 +180,7 @@
 	}
 	.section-title h3 { font-size: 14px; letter-spacing: .11em; color: #eecb8d; }
 	.section-title span { color: #cdbacb; font-size: 12px; }
-	.cards { display: grid; grid-auto-columns: minmax(0, 1fr); gap: 10px; }
-	.repeat .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 	.offer {
 		display: grid;
 		grid-template-rows: auto 1fr auto;
@@ -243,15 +249,12 @@
 	button:focus-visible { outline: 2px solid #fbdf9c; outline-offset: -4px; }
 	button:disabled { opacity: .55; }
 	footer { display: flex; justify-content: center; margin-top: 16px; padding-top: 10px; border-top: 1px solid #c7a26750; }
-	@media (max-width: 780px) {
-		.offers { grid-template-columns: minmax(0, 1fr); }
-	}
 	@media (max-width: 530px) {
-		.repeat .cards { grid-template-columns: minmax(0, 1fr); }
-		.repeat .offer { grid-template: auto auto / minmax(65px, .75fr) minmax(0, 2fr); }
-		.repeat .art { grid-row: 1 / 3; height: auto; }
-		.repeat .order { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 2px; }
-		.repeat .action { grid-column: 2; grid-row: 1 / 4; margin: 0; }
+		.cards { grid-template-columns: minmax(0, 1fr); }
+		.offer { grid-template: auto auto / minmax(65px, .75fr) minmax(0, 2fr); }
+		.art { grid-row: 1 / 3; height: auto; }
+		.order { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 2px; }
+		.action { grid-column: 2; grid-row: 1 / 4; margin: 0; }
 		header { margin-bottom: 10px; }
 		.swap { padding: 5px 8px; }
 	}

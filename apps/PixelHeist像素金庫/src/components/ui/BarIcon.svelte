@@ -1,17 +1,7 @@
 <script lang="ts">
 	import * as P from '../../game/palette';
-	/**
-	 * The bet bar's controls as small inline SVGs for the rules page's controls
-	 * guide, so what the player reads matches what is on the bar (house-rules D2
-	 * item 9). The bar is v3 (ui/MummyBar.svelte): the parchment buy tile with the
-	 * flask, then one sepia console holding the menu bars, BALANCE, the BET box
-	 * with its level track, the chevrons, the Spin roundel, and Auto Spin over
-	 * Turbo. The shapes are copies of the bar's drawing code (crescent, bolt,
-	 * chevron, flask); the menu panel's rows use the same HUD icons the panel does.
-	 * After Dragon Tide's BarIcon (wp-dragon 80395e5e), dressed for Wild Alchemy.
-	 */
+	/** The bet bar's controls as small pictures for the rules page's guide, copied from the bar's own drawing code. */
 	import assets from '../../game/assets';
-	import { BUY_ICON, type BuyIconFill } from '../../game/buyIcon';
 
 	type Kind =
 		| 'buy'
@@ -29,7 +19,6 @@
 		| 'turbo';
 	const { kind, label = '' }: { kind: Kind; label?: string } = $props();
 
-	// game/palette.ts, as the bar uses it (Loot Knight: slate console, sandstone discs, ink icons)
 	const css = (n: number) => `#${n.toString(16).padStart(6, '0')}`;
 	const INK = css(P.INK);
 	const CONSOLE = css(P.WINE);
@@ -37,24 +26,21 @@
 	const GOLD = css(P.GOLD);
 	const VERDIGRIS = css(P.GUNMETAL);
 	const BONE = css(P.BONE);
-	const PARCHMENT = css(P.PARCHMENT);
-	const WINE = css(P.GOLD); // the buy tile's inner rule (red is reserved, palette.ts)
+	const STEEL_PALE = css(P.STEEL_PALE);
 	const BOX = css(P.WINE_DEEP);
 	const TRACK = css(P.WINE);
 	const FONT = '"Saira", "Arial Narrow", Arial, sans-serif';
-	const FILL: Record<BuyIconFill, string> = { ink: INK, tile: GOLD, accent: css(P.VERMILION) };
 
 	// the HUD's drawn icons the menu panel shows, through the asset registry so a
 	// renamed file fails the build's asset guard rather than leaving a hole here
 	const registry = assets as unknown as Record<string, { src?: string } | undefined>;
 	const SPRITE: Partial<Record<Kind, string>> = {
-		// cream (_light) copies: these tiles are racing blue (CONSOLE)
-		info: registry.hhIconInfoLight?.src ?? '',
-		paytable: registry.hhIconPayTableLight?.src ?? '',
-		settings: registry.hhIconSettingsLight?.src ?? '',
-		sfx: registry.hhIconSoundOnLight?.src ?? '',
+		info: registry.phIconInfoLight?.src ?? '',
+		paytable: registry.phIconPayTableLight?.src ?? '',
+		settings: registry.phIconSettingsLight?.src ?? '',
+		sfx: registry.phIconSoundLight?.src ?? '',
 	};
-	const ROUNDEL = registry.bbUiSpin?.src ?? '';
+	const ROUNDEL = registry.phUiSpin?.src ?? '';
 
 	// one refresh arrow: hairline tail thickening to a broad head (MummyBar crescent)
 	const crescent = (r: number, a0: number, a1: number, wMax: number) => {
@@ -92,20 +78,9 @@
 <!-- the BALANCE readout is twice as wide as it is tall, everything else square -->
 <svg viewBox={kind === 'readout' ? '-60 -30 120 60' : '-50 -50 100 100'} aria-hidden="true" class="bar-icon">
 	{#if kind === 'buy'}
-		<!-- the gold buy tile with stepped pixel corners, as hud/buy_plate.png -->
-		<path d="M-38 -46 L38 -46 L38 -42 L42 -42 L42 -38 L46 -38 L46 38 L42 38 L42 42 L38 42 L38 46 L-38 46 L-38 42 L-42 42 L-42 38 L-46 38 L-46 -38 L-42 -38 L-42 -42 L-38 -42 Z" fill={GOLD} stroke={INK} stroke-width="4" />
-		<!-- the treasure chest (game/buyIcon.ts), at the bar's 0.66-of-tile size -->
-		<g transform="scale(0.66)">
-			{#each BUY_ICON as sh, i (i)}
-				{#if 'c' in sh}
-					<circle cx={sh.c[0]} cy={sh.c[1]} r={sh.c[2]} fill={FILL[sh.fill]} />
-				{:else if 's' in sh}
-					<path d={sh.s} fill="none" stroke={FILL[sh.fill]} stroke-width={sh.w} stroke-linecap="round" stroke-linejoin="round" />
-				{:else}
-					<path d={sh.d} fill={FILL[sh.fill]} />
-				{/if}
-			{/each}
-		</g>
+		<!-- the bar's own tile and picture -->
+		<image href={registry.phUiBuy?.src ?? ''} x="-46" y="-46" width="92" height="92" />
+		<image href={registry.phBuyBonus?.src ?? ''} x="-32" y="-32" width="64" height="64" />
 	{:else if kind === 'menu'}
 		<!-- the three bars at the console's left end -->
 		<rect x="-46" y="-46" width="92" height="92" rx="14" fill={CONSOLE} stroke={RULE} stroke-width="2.5" />

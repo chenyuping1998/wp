@@ -12,7 +12,8 @@ import { waitForTimeout } from 'utils-shared/wait';
 
 import { eventEmitter } from './eventEmitter';
 import { playBookEvent } from './utils';
-import { winLevelMap, withMaxWin, type WinLevel, type WinLevelData } from './winLevelMap';
+import { BOOK_AMOUNT_MULTIPLIER } from 'constants-shared/bet';
+import { maxWinMultiple, winLevelMap, withMaxWin, type WinLevel, type WinLevelData } from './winLevelMap';
 import { stateGame, stateGameDerived, type CastCue } from './stateGame.svelte';
 import type { BookEvent, BookEventOfType, BookEventContext, RevealBar } from './typesBookEvent';
 import type { Position, RawSymbol } from './types';
@@ -22,6 +23,7 @@ import { boardSeed, seededRandom, pickSeeded } from './seeded';
 import { planMerge } from './mergePath';
 import { featureScaled } from './timeScale';
 import config from './config';
+import { featureTotal } from './featureTotal';
 
 /**
  * Every beat here is timed from the reference game's own settings
@@ -140,6 +142,29 @@ const revealBefore = (bookEvents: BookEvent[], index: number) =>
 	_.findLast(bookEvents.slice(0, index), (event) => event.type === 'reveal') as
 		| BookEventOfType<'reveal'>
 		| undefined;
+
+/** The BIG WIN .. MAX WIN banner for one spin's win; nothing under BIG. */
+const presentWin = async (amount: number, winLevel: WinLevel) => {
+	const winLevelData = withMaxWin(winLevelMap[winLevel], amount);
+	// Nothing under BIG gets a banner or a count-up (SPEC §2.7).
+	if (winLevelData.type !== 'big') return;
+	// the figure cheers with the banner (it used to stand still through it)
+	cue('winBig');
+	// Bring the whole board back up before the banner goes over it.
+	stateGame.winningCells = [];
+	// the banner slams in on the music's half-beat grid and climbs from BIG (Win.svelte)
+	const toGrid = musicClock.untilNext(0.5);
+	if (toGrid > 0) await waitForTimeout(toGrid * 1000);
+	eventEmitter.broadcast({ type: 'winShow' });
+	winLevelSoundsPlay({ winLevelData: { ...winLevelData, sound: winLevelMap[2 as WinLevel].sound } as WinLevelData });
+	await eventEmitter.broadcastAsync({
+		type: 'winUpdate',
+		amount,
+		winLevelData,
+	});
+	winLevelSoundsStop();
+	eventEmitter.broadcast({ type: 'winHide' });
+};
 
 export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContext> = {
 	reveal: async (bookEvent: BookEventOfType<'reveal'>, { bookEvents }: BookEventContext) => {
@@ -314,8 +339,10 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 	},
 
 	winInfo: async (bookEvent: BookEventOfType<'winInfo'>) => {
+		// what the round can still pay before its mode's maximum win; the lines are shown up to that and no further
+		let left = Math.max(0, maxWinMultiple() * BOOK_AMOUNT_MULTIPLIER - stateBet.winBookEventAmount);
 		// the line values fly into the WIN meter, never past what these lines pay (game/winFly.svelte.ts)
-		armWinFly(bookEvent.wins.reduce((sum, win) => sum + (win.win ?? 0), 0));
+		armWinFly(Math.min(left, bookEvent.wins.reduce((sum, win) => sum + (win.win ?? 0), 0)));
 		stateGame.currentWinTotal = bookEvent.totalWin;
 
 		// The character's reaction is tiered on the RAW line total, before the
@@ -334,14 +361,22 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		await pause(sec(REF_TIMING.scoreDelay));
 		if (reaction) cue(reaction);
 
-		const winLineData = bookEvent.wins.map((win) => ({
-			lineIndex: win.meta.lineIndex,
-			positions: win.positions,
-			symbolCount: win.positions.length,
-			win: win.win,
-			winWithoutMult: win.meta.winWithoutMult,
-			multiplier: win.meta.multiplier,
-		}));
+		// 2026-12-22: the book lists every line at its full value even when the maximum win cuts the total (a board full
+		// of WILD is 1,250x of lines in a mode that stops at 1,000x), so the plates used to promise more than was paid.
+		const winLineData = bookEvent.wins.flatMap((win) => {
+			const shown = Math.min(win.win, left);
+			if (shown <= 0) return [];
+			left -= shown;
+			const cut = shown < win.win;
+			return [{
+				lineIndex: win.meta.lineIndex,
+				positions: win.positions,
+				symbolCount: win.positions.length,
+				win: shown,
+				winWithoutMult: cut ? shown : win.meta.winWithoutMult,
+				multiplier: cut ? 1 : win.meta.multiplier,
+			}];
+		});
 		const isFreeGame = stateGame.gameType === 'freegame';
 		await eventEmitter.broadcastAsync({ type: 'winLinesShow', wins: winLineData, fast: isFreeGame });
 		eventEmitter.broadcast({ type: 'winLinesHide' });
@@ -422,7 +457,9 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 	},
 
 	freeSpinEnd: async (bookEvent: BookEventOfType<'freeSpinEnd'>) => {
-		const winLevelData = withMaxWin(winLevelMap[bookEvent.winLevel as WinLevel], bookEvent.amount);
+		// the trigger spin's win is part of the feature's total (featureTotal.ts)
+		const { amount, winLevel } = featureTotal(bookEvent.amount);
+		const winLevelData = withMaxWin(winLevelMap[winLevel], amount);
 
 		stateGame.winningCells = [];
 		stateGame.debugWinLineCount = 0;
@@ -437,7 +474,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		winLevelSoundsPlay({ winLevelData });
 		await eventEmitter.broadcastAsync({
 			type: 'freeSpinOutroCountUp',
-			amount: bookEvent.amount,
+			amount,
 			winLevelData,
 		});
 		winLevelSoundsStop();
@@ -461,25 +498,7 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 	},
 
 	setWin: async (bookEvent: BookEventOfType<'setWin'>) => {
-		const winLevelData = withMaxWin(winLevelMap[bookEvent.winLevel as WinLevel], bookEvent.amount);
-		// Nothing under BIG gets a banner or a count-up (SPEC §2.7).
-		if (winLevelData.type !== 'big') return;
-		// the figure cheers with the banner (it used to stand still through it)
-		cue('winBig');
-		// Bring the whole board back up before the banner goes over it.
-		stateGame.winningCells = [];
-		// the banner slams in on the music's half-beat grid and climbs from BIG (Win.svelte)
-		const toGrid = musicClock.untilNext(0.5);
-		if (toGrid > 0) await waitForTimeout(toGrid * 1000);
-		eventEmitter.broadcast({ type: 'winShow' });
-		winLevelSoundsPlay({ winLevelData: { ...winLevelData, sound: winLevelMap[2 as WinLevel].sound } as WinLevelData });
-		await eventEmitter.broadcastAsync({
-			type: 'winUpdate',
-			amount: bookEvent.amount,
-			winLevelData,
-		});
-		winLevelSoundsStop();
-		eventEmitter.broadcast({ type: 'winHide' });
+		await presentWin(bookEvent.amount, bookEvent.winLevel as WinLevel);
 	},
 
 	finalWin: async () => {
@@ -494,6 +513,9 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 	wincap: async (bookEvent: BookEventOfType<'wincap'>) => {
 		stateBet.winBookEventAmount = bookEvent.amount;
 		eventEmitter.broadcast({ type: 'soundOnce', name: 'sfx_winlevel_end' });
+		// The maths sends no setWin for a capped spin. In the free game the end panel follows with the total; a base
+		// spin (the SPRAY modes reach 1,000x there) would otherwise end its best result without any banner.
+		if (stateGame.gameType === 'basegame') await presentWin(bookEvent.amount, 5);
 	},
 
 	createBonusSnapshot: async (bookEvent: BookEventOfType<'createBonusSnapshot'>) => {
@@ -513,6 +535,9 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		if (lastUpdateFreeSpinEvent) playBookEvent(lastUpdateFreeSpinEvent, { bookEvents });
 		if (lastSetTotalWinEvent) playBookEvent(lastSetTotalWinEvent, { bookEvents });
 
+		// Only a round that had already entered the free game has a ladder: without this check a replayed (or resumed)
+		// base spin played with the free game's ladder and paint can beside the board.
+		if (!lastFreeSpinTriggerEvent) return;
 		// Rebuild the ladder a resumed round left off at.
 		const mult = lastGlobalMult?.globalMult ?? 1;
 		stateGame.ladder = {

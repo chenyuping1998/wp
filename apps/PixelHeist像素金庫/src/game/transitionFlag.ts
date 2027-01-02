@@ -1,23 +1,3 @@
-/**
- * The MG <-> FG transition's geometry (1126J; drawn by components/TransitionAnimation.svelte, checked by
- * design/check_transition_cover.mjs). Pure numbers, no imports, so the node check runs this very file.
- *
- * The chequered flag (fx/transition_flag.jpg) is a cloth: a grid mesh whose two free edges flutter —
- * the leading (left) edge snaps in ahead of the sweep, the trailing (right) edge waves on the way out —
- * with a ripple running along the cloth. Ink edges trace both free edges; drawn smoke puffs
- * (fx/smoke_00..11) are pushed ahead of the leading edge on the way in and left behind the trailing
- * edge on the way out.
- *
- * Timing is the placeholder's, unchanged (TRANSITION_MS, each part divided by the turbo scale):
- *   0 .. in               the wash rises, the cloth sweeps in from the right
- *   in                    full cover -> `onblack` (the caller swaps the scene here; the wash is opaque)
- *   in .. in+hold         held, the cloth flutters in place, still covering every pixel
- *   in+hold               `onclear` (stateGame.sceneCovered -> false: the intro card's clock starts)
- *   in+hold .. total      the cloth sweeps on out to the left, the wash clears; `oncomplete` at total
- * The easing, the lean and the wash are the placeholder's formulas. The cloth is larger (COVER_SCALE
- * 1.12 -> 1.24) and sweeps a little further, so the fluttering edges stay off screen through the hold
- * and at both ends.
- */
 
 /** the placeholder's three parts, ms at normal speed (TransitionAnimation divides by featureTimeScale) */
 export const TRANSITION_MS = { in: 400, hold: 400, out: 400 } as const;

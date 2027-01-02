@@ -1,8 +1,5 @@
-// Hero Squad 2026-12-11: after `vite build`, drop the inherited art the game never loads from the upload.
-// static/ still carries Hairpin Heat's and Loot Knight's folders (about 30 MB the code no longer references);
-// the files stay in static/, only build/ loses them. A file is kept when the built JS / CSS / HTML names its
-// path, or a kept JSON / atlas names it (sprite sheets' meta.image, pages, Spine atlases). Only build/assets/
-// sprites and build/assets/cast43 are pruned (audio and _app are left alone; fonts and favicon.svg added 12-12).
+// After `vite build`: drop every picture and font the built code never names, and the sheets' production notes.
+// A file is kept when the built JS / CSS / HTML names its path, or a kept JSON names it (a sheet's image).
 // node design/prune_build.mjs [--dry]
 import { readFileSync, readdirSync, statSync, unlinkSync, rmdirSync, existsSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -11,8 +8,8 @@ import { fileURLToPath } from 'node:url';
 const app = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const build = path.join(app, 'build');
 const dry = process.argv.includes('--dry');
-const PRUNE = ['assets/sprites', 'assets/cast43', 'fonts'];
-// root files static/ carries from older games (12-12: favicon.svg; app.html links heroSquad/symbols/H1.png)
+const PRUNE = ['assets/sprites', 'fonts'];
+// root files
 const PRUNE_FILES = ['favicon.svg'];
 
 const walk = (dir) =>
@@ -70,8 +67,7 @@ for (const p of candidates) {
 	files++;
 	if (!dry) unlinkSync(p);
 }
-// 12-12: sheet JSON keeps a production note (meta.source) that names the brief it came from, some of them
-// another game's; the game never reads it, so the uploaded copies drop it
+// sheet JSON keeps a production note (meta.source) the game never reads: the uploaded copies drop it
 let notes = 0;
 if (!dry)
 	for (const p of keep) {

@@ -41,28 +41,28 @@ export default {
 			"feature": true,
 			"buyBonus": false,
 			"rtp": 0.96,
-			"max_win": 5032.4
+			"max_win": 1000
 		},
 		"convert_big": {
 			"cost": 10.0,
 			"feature": true,
 			"buyBonus": false,
 			"rtp": 0.96,
-			"max_win": 2127.9
+			"max_win": 1000
 		},
 		"convert_win": {
 			"cost": 20.0,
 			"feature": true,
 			"buyBonus": false,
 			"rtp": 0.96,
-			"max_win": 5034
+			"max_win": 1000
 		},
 		"convert_big_win": {
 			"cost": 40.0,
 			"feature": true,
 			"buyBonus": false,
 			"rtp": 0.96,
-			"max_win": 2127.9
+			"max_win": 1000
 		}
 	},
 	"paylines": {

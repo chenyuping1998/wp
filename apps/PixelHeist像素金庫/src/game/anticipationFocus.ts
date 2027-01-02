@@ -1,39 +1,4 @@
-/**
- * Anticipation: how hard the board leans on the reel that is still spinning.
- *
- * Priority 3 of docs/handoff/hot_miami_ANIMATION.md ("停輪與聽牌"). The tease
- * already had a neon column, chevrons, a spotlight dim on the stopped reels and
- * a pitch ladder on the drone. What it did not have was the thing every
- * competitor does: the teasing reel is BROUGHT FORWARD — a beam behind it, its
- * symbols larger and brighter than the ones on the dead reels — so the eye is
- * pulled to it rather than merely informed that something is happening there.
- *
- * ── Why this is a table and not numbers inside the component ─────────────────
- *
- * The component's comments made three claims about escalation: that the full
- * tier is brighter than the low tier, that later reels pulse FASTER (an earlier
- * version had them getting slower, i.e. tension draining as the payoff
- * approached), and that the low tier is slower still. Those are exactly the
- * kind of claims that quietly stop being true after someone tweaks a constant.
- *
- * As pure functions they are checkable, and `design/check_anticipation.mjs`
- * checks them: it is the same argument as `symbolWinMotion.ts` and
- * `symbolLandMotion.ts` — put the numbers where a script can read them, and the
- * property the comment asserts becomes a gate instead of a hope.
- *
- * No imports, for the same reason as the two motion tables: a plain node script
- * has to be able to load this.
- */
 
-/**
- * Anticipation tiers. `magnitude` comes from `stateGame.anticipation[reel]`:
- *
- *   1   two scatters are down — this reel COULD still trigger
- *   2+  three or more are already down — the trigger is banked and this reel is
- *       spinning for a bigger tier
- *
- * Two tiers, not a ramp, so a player can tell them apart at a glance.
- */
 export const isFullTier = (magnitude: number | undefined) => (magnitude ?? 2) >= 2;
 
 /** Overall strength of the neon column, 0..1. */

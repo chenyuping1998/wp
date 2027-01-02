@@ -22,7 +22,7 @@
 	import { AUTO_ROUNDS } from './mummyBarGeometry';
 	import { gameText } from '../../game/i18nText';
 	import { gameRulesText } from '../../game/rulesText';
-	import { FEATURE_NAMES } from '../../game/featureRules';
+	import { FEATURE_NAMES, HOLD_RULES } from '../../game/featureRules';
 
 	// Social play forbids betting terminology in player-facing copy, and the rules
 	// page is the densest concentration of it in the game. The vocabulary lives in
@@ -78,11 +78,13 @@
 		settings: i18nDerived.settings(),
 		min: String(Math.min(...rounds)),
 		max: String(Math.max(...rounds)),
-		// the feature names the buy control's line lists (featureRules FEATURE_NAMES)
-		car: FEATURE_NAMES.car,
-		duel: FEATURE_NAMES.duel,
+		// the names the buy control's text lists
+		b1: FEATURE_NAMES.buy1,
+		b2: FEATURE_NAMES.buy2,
+		b3: FEATURE_NAMES.buy3,
+		a1: FEATURE_NAMES.act1,
+		a2: FEATURE_NAMES.act2,
 		fg: FEATURE_NAMES.fg,
-		sfg: FEATURE_NAMES.sfg,
 	};
 	const fill = (text: string) => text.replace(/\{(\w+)\}/g, (m, k) => fillIn[k] ?? m);
 	const controls = CONTROL_ORDER.map((key) => ({
@@ -109,8 +111,6 @@
 	const pct = (value: number) => (lang === 'en' ? `${(value * 100).toFixed(2)}%` : pctIn(lang, value));
 	const num = (value: number) => (lang === 'en' ? value.toLocaleString() : numberIn(lang, value));
 	const rtpRangePct = rtpLow === rtpHigh ? pct(rtpLow) : `${pct(rtpLow)}\u2013${pct(rtpHigh)}`;
-	const lineCount = Object.keys(config.paylines).length;
-	// the maths cap, from config (never typed: brief 1123E)
 	const maxWin = config.betModes.base.max_win;
 	// One line per feature card, in the order the buy menu shows them.
 	const buyCards = [
@@ -125,7 +125,7 @@
 		game: FEATURE_NAMES.game,
 		reels: reelCount,
 		rows: rowCount,
-		lines: lineCount,
+		trigger: HOLD_RULES.trigger,
 		rtpRange: rtpRangePct,
 		rtpLow: pct(rtpLow),
 		rtpHigh: pct(rtpHigh),
@@ -171,7 +171,7 @@
 
 			<section class="wp-card">
 				<h3><span class="wp-accent-bar"></span>{C.howTitle}</h3>
-				<p>{G.how ? G.how(vars.rtpRange) : C.how(vars)}</p>
+				<p>{G.how(vars.rtpRange)}</p>
 			</section>
 
 			<!-- Certification asked for a user interaction guide in the game
@@ -248,10 +248,6 @@
 						</div></li>
 					{/each}
 				</ul>
-				<!-- Stake asked a sibling game for this after approval: "if there is no
-				     limit to the number of free spins, clarify". Here the limit exists
-				     and is stated in the EXTRA LAP section; GREEN FLAG retriggers are
-				     unlimited. -->
 				<p>{G.limits}</p>
 			</section>
 
@@ -314,8 +310,8 @@
 	}
 
 	@keyframes accentPulse {
-		0%, 100% { opacity: 0.7; box-shadow: 0 0 6px rgba(var(--hs-ui-gold-rgb), 0.3); }
-		50% { opacity: 1; box-shadow: 0 0 12px rgba(var(--hs-ui-gold-rgb), 0.55); }
+		0%, 100% { opacity: 0.7; box-shadow: 0 0 6px rgba(var(--ph-ui-gold-rgb), 0.3); }
+		50% { opacity: 1; box-shadow: 0 0 12px rgba(var(--ph-ui-gold-rgb), 0.55); }
 	}
 
 	.wp-rules {
@@ -333,12 +329,11 @@
 		-webkit-overflow-scrolling: touch;
 		overscroll-behavior: contain;
 		padding: 0.6rem 0.9rem;
-		/* Loot Knight 12-05: the panel is a stepped slate plate (ui/frame_panel.png, game/pixelFrames.ts) */
 		box-sizing: border-box;
 		border: 24px solid transparent;
-		border-image: var(--hs-px-frame-panel) 32 fill / 24px stretch;
+		border-image: var(--ph-px-frame-panel) 32 fill / 24px stretch;
 		image-rendering: pixelated;
-		color: var(--hs-ui-bone);
+		color: var(--ph-ui-bone);
 		text-align: left;
 		/* Body copy in Saira.
 
@@ -363,11 +358,11 @@
 
 
 		&::-webkit-scrollbar-track {
-			background: rgba(var(--hs-ui-bone-rgb), 0.04);
+			background: rgba(var(--ph-ui-bone-rgb), 0.04);
 			border-radius: 4px;
 		}
 		&::-webkit-scrollbar-thumb {
-			background: linear-gradient(180deg, var(--hs-ui-gold) 0%, var(--hs-ui-gold-light) 100%);
+			background: linear-gradient(180deg, var(--ph-ui-gold) 0%, var(--ph-ui-gold-light) 100%);
 			border-radius: 4px;
 		}
 
@@ -377,9 +372,9 @@
 			font-size: 1.65rem;
 			font-weight: 700;
 			letter-spacing: 0.08em;
-			font-family: var(--hs-type-title-font);
-			color: var(--hs-ui-gold-light);
-			text-shadow: 3px 3px 0 var(--hs-ui-ink-deep);
+			font-family: var(--ph-type-title-font);
+			color: var(--ph-ui-gold-light);
+			text-shadow: 3px 3px 0 var(--ph-ui-ink-deep);
 		}
 	}
 
@@ -431,7 +426,7 @@
 
 	.wp-control-name {
 		display: block;
-		color: var(--hs-ui-bone);
+		color: var(--ph-ui-bone);
 		font-weight: 700;
 		font-size: 0.86rem;
 		line-height: 1.3;
@@ -458,33 +453,33 @@
 	.wp-modes td {
 		padding: 0.42rem 0.5rem;
 		text-align: left;
-		border-bottom: 3px solid var(--hs-px-slate);
+		border-bottom: 3px solid var(--ph-px-slate);
 	}
 
 	.wp-modes thead th {
-		color: rgba(var(--hs-ui-gold-rgb), 0.9);
+		color: rgba(var(--ph-ui-gold-rgb), 0.9);
 		font-weight: 700;
 		text-transform: uppercase;
 		letter-spacing: 0.04em;
 		font-size: 0.72rem;
-		border-bottom-color: var(--hs-ui-gold-dark);
+		border-bottom-color: var(--ph-ui-gold-dark);
 	}
 
 	.wp-modes tbody th {
-		color: var(--hs-ui-bone);
+		color: var(--ph-ui-bone);
 		font-weight: 700;
 		white-space: nowrap;
 	}
 
 	/* RTP and max win are the two numbers being certified — keep them legible
 	   rather than letting them sit in body-copy grey. And set them in the number
-	   face (Orbitron, --hs-type-number-font) with tabular figures, per ART_BRIEF §9.5:
+	   face (Orbitron, --ph-type-number-font) with tabular figures, per ART_BRIEF §9.5:
 	   they are a column of values to be compared down the page, which is exactly
 	   what proportional running-text figures make harder. */
 	.wp-modes tbody td:nth-child(3),
 	.wp-modes tbody td:nth-child(4) {
-		color: var(--hs-ui-bone);
-		font-family: var(--hs-type-number-font);
+		color: var(--ph-ui-bone);
+		font-family: var(--ph-type-number-font);
 		font-variant-numeric: tabular-nums;
 		font-weight: 600;
 		white-space: nowrap;
@@ -503,16 +498,16 @@
 
 	.wp-card {
 		padding: 0.85rem 1rem;
-		background: var(--hs-ui-ink-deep);
+		background: var(--ph-ui-ink-deep);
 		box-shadow:
 			inset 3px 3px 0 #000,
-			inset -3px -3px 0 var(--hs-px-stone);
+			inset -3px -3px 0 var(--ph-px-steel);
 		animation: cardFadeIn 0.3s steps(3) both;
 
 		&:hover {
 		box-shadow:
 			inset 3px 3px 0 #000,
-			inset -3px -3px 0 var(--hs-ui-gold-dark);
+			inset -3px -3px 0 var(--ph-ui-gold-dark);
 		}
 
 		h3 {
@@ -520,18 +515,18 @@
 			align-items: center;
 			gap: 0.55rem;
 			margin: 0 0 0.45rem;
-			font-family: var(--hs-type-title-font);
+			font-family: var(--ph-type-title-font);
 			font-size: 1.05rem;
 			font-weight: 700;
 			letter-spacing: 0.08em;
-			color: var(--hs-ui-gold);
+			color: var(--ph-ui-gold);
 		}
 
 		p {
 			margin: 0;
 			font-size: 0.88rem;
 			line-height: 1.55;
-			color: var(--hs-ui-parchment);
+			color: var(--ph-ui-steel);
 			padding-left: 0.9rem;
 		}
 	}
@@ -541,8 +536,8 @@
 		display: inline-block;
 		width: 6px;
 		height: 6px;
-		background: var(--hs-ui-gold-light);
-		box-shadow: 3px 3px 0 var(--hs-ui-gold-dark);
+		background: var(--ph-ui-gold-light);
+		box-shadow: 3px 3px 0 var(--ph-ui-gold-dark);
 		flex-shrink: 0;
 	}
 
@@ -550,7 +545,7 @@
 		width: 60%;
 		height: 3px;
 		margin: 0.25rem auto;
-		background: repeating-linear-gradient(90deg, var(--hs-ui-gold-dark) 0 6px, transparent 6px 12px);
+		background: repeating-linear-gradient(90deg, var(--ph-ui-gold-dark) 0 6px, transparent 6px 12px);
 	}
 
 	.wp-foot {

@@ -1,0 +1,8 @@
+IMAGE EDIT, keep the image size. The image is three equal panels side by side. The left panel and the right panel are two key frames of one pixel-art animation; do not change a single pixel of them. Draw ONLY the empty middle panel: the in-between pose exactly halfway from the left key to the right key.
+
+First key: facing front, falling, the top facet drawn in white.
+Last key: lands on its point, tilted to one side.
+
+Object: the big diamond.
+
+Same design, same scale, same pixel grid as the keys (every art pixel is a 8x8 block of image pixels), the same colours only, the same dark outline. The in-between must sit between the two keys, never beyond either of them. No motion lines, no blur, no glow, no sparkles, no effects, no text. The background stays flat pure green #00ff00.

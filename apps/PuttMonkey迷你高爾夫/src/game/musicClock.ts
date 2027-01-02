@@ -49,6 +49,34 @@ export const msToNextGrid = (perBeat = 4, snapMs = 12) => {
 	return left < snapMs || left > step * 1000 - snapMs ? 0 : left;
 };
 
+// What makes a sound of its own on the beat (a reel, the plaque) is planned on the clock sounds START on, not on what is
+// heard now: its sound and the music then come out of the speaker together, whatever the output's delay.
+/** ms from now to the next beat of that clock; an even count of its own without music */
+export const msToBeat = (perBeat = 1) => {
+	const c = running(), step = gridMs(perBeat);
+	const t = c ? (c.ctx.currentTime - c.start) * 1000 : performance.now();
+	return t < 0 ? -t : step - (t % step);
+};
+
+/** The context time that is this performance.now() moment. */
+export const ctxAt = (perf: number): number | undefined => {
+	const c = running();
+	return c ? Math.max(c.ctx.currentTime, c.ctx.currentTime + (perf - performance.now()) / 1000) : undefined;
+};
+
+/**
+ * Seconds until the next subdivision, or null without music. Unlike
+ * msToNextGrid it never answers "now": a move that has a run-up wants to know
+ * where the beats are, not whether it may start.
+ */
+export const secondsToGrid = (perBeat = 1): number | null => {
+	const c = running();
+	if (!c) return null;
+	const step = 60 / c.bpm / perBeat;
+	const t = heardNow(c) - c.start;
+	return t < 0 ? -t : step - (t % step);
+};
+
 /**
  * Context time of the nearest upcoming subdivision if it is within `withinMs`,
  * otherwise `null` (play now). Used to snap a one-shot onto the grid.

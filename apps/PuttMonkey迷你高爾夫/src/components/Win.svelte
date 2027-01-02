@@ -25,7 +25,7 @@
 	import PressToContinue from './PressToContinue.svelte';
 	import { SYMBOL_SIZE } from '../game/constants';
 	import { getContext } from '../game/context';
-	import { secondsSinceBeat } from '../game/musicClock';
+	import { secondsSinceBeat, msToBeat, gridMs } from '../game/musicClock';
 
 	const context = getContext();
 
@@ -135,13 +135,25 @@
 	let fxNow = $state(-1);
 	let fxRaf = 0;
 
+	// The plaque comes down on an eighth of the music: LAND_MS from now at the
+	// soonest, up to half a beat later; the drop is stretched to fit.
+	const LAND_MS = 300;
+	let landS = 0.38;
 	const startBannerFx = () => {
 		cancelAnimationFrame(fxRaf);
 		const start = performance.now();
+		const next = msToBeat(2), step = gridMs(2);
+		const landMs = next + Math.max(0, Math.ceil((LAND_MS - next) / step)) * step;
+		landS = landMs / 1000;
 		let landed = false;
 		const tick = (now: number) => {
 			fxNow = (now - start) / 1000;
-			if (!landed && now - start >= 380) { landed = true; context.eventEmitter.broadcast({ type: 'soundBigWinBlast' }); }
+			if (!landed && now - start >= landMs) {
+				landed = true;
+				context.eventEmitter.broadcast({ type: 'soundBigWinBlast' });
+				startShake();
+				startImpact();
+			}
 			fxRaf = requestAnimationFrame(tick);
 		};
 		fxRaf = requestAnimationFrame(tick);
@@ -154,7 +166,7 @@
 
 	const bannerPose = $derived.by(() => {
 		if (fxNow < 0) return { x: 0, y: 0, scale: 1, rotation: 0 };
-		const p = Math.min(1, fxNow / 0.58);
+		const p = Math.min(1, fxNow / (landS * 1.53));
 		const tail = 1 - p;
 		return {
 			x: 0,
@@ -175,8 +187,6 @@
 			amount = emitterEvent.amount;
 			winLevelData = emitterEvent.winLevelData;
 			if (emitterEvent.winLevelData.type === 'big') {
-				startShake();
-				startImpact();
 				startBannerFx();
 			}
 			await waitForResolve((resolve) => (oncomplete = resolve));

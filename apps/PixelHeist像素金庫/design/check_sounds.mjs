@@ -1,7 +1,7 @@
 // Gate: no sound name may reach the template's sprite.
 //
-// Sound.svelte routes broadcast sound names to the Hairpin Heat set through
-// SPRITE_TO_CN, and anything NOT in that map falls through to
+// Sound.svelte routes broadcast sound names to the Pixel Heist set through
+// SPRITE_TO_SFX, and anything NOT in that map falls through to
 // `sound.players.once.play({ name })` — the howler sprite in
 // static/assets/audio/sounds.json. In this app that sprite is a silent
 // stand-in (2026-11-10), so an unmapped name now plays NOTHING; in the game
@@ -24,16 +24,16 @@ const soundComponent = path.join(appRoot, 'src/components/Sound.svelte');
 const source = fs.readFileSync(soundComponent, 'utf8');
 
 // Names Sound.svelte handles itself, each with the branch that handles it.
-// Anything here is deliberate; anything NOT here and not in SPRITE_TO_CN is the
+// Anything here is deliberate; anything NOT here and not in SPRITE_TO_SFX is the
 // bug this gate exists for.
 const HANDLED = {
 	bgm_main: 'soundMusic -> playBgm("base")',
 	bgm_freespin: 'soundMusic -> playBgm("freespin")',
-	sfx_bigwin_coinloop: 'soundLoop -> playCnLoop("coin_shimmer")',
+	sfx_bigwin_coinloop: 'soundLoop -> playCnLoop("cash_loop")',
 	// soundLoop/soundStop only (Anticipations.svelte, not mounted). The one-shot
-	// use (WILD forecast) must ALSO be in SPRITE_TO_CN — it was silent until
+	// use (WILD forecast) must ALSO be in SPRITE_TO_SFX — it was silent until
 	// 2026-11-10 because this entry hid it.
-	sfx_anticipation: 'soundLoop/soundStop -> reel_tension loop',
+	sfx_anticipation: 'soundLoop/soundStop -> tease_loop loop',
 	// winLevelMap carries these on levels big..max, but winLevelSoundsPlay
 	// deliberately never broadcasts sound.bgm (see bookEventHandlerMap.ts:62).
 	bgm_winlevel_big: 'declared in winLevelMap, deliberately never broadcast',
@@ -47,15 +47,15 @@ const problems = [];
 const fail = (message) => problems.push(message);
 
 // ── the map, and the files it points at ────────────────────────────────────
-const mapBlock = source.match(/SPRITE_TO_CN[\s\S]*?\n\t\};/);
-if (!mapBlock) fail('cannot find SPRITE_TO_CN in Sound.svelte');
+const mapBlock = source.match(/SPRITE_TO_SFX[\s\S]*?\n\t\};/);
+if (!mapBlock) fail('cannot find SPRITE_TO_SFX in Sound.svelte');
 const mapped = new Map();
 for (const line of (mapBlock?.[0] ?? '').split('\n')) {
 	const entry = line.match(/^\s*([a-z0-9_]+):\s*\{\s*name:\s*'([a-z0-9_]+)'/);
 	if (entry) mapped.set(entry[1], entry[2]);
 }
 
-const filesBlock = source.match(/CN_SFX_FILES[\s\S]*?\n\t\};/);
+const filesBlock = source.match(/SFX_FILES[\s\S]*?\n\t\};/);
 const cnFiles = new Map();
 for (const line of (filesBlock?.[0] ?? '').split('\n')) {
 	const entry = line.match(/^\s*([a-z0-9_]+):\s*'([^']+)'/);
@@ -65,7 +65,7 @@ for (const line of (filesBlock?.[0] ?? '').split('\n')) {
 for (const [spriteName, cnName] of mapped) {
 	const file = cnFiles.get(cnName);
 	if (!file) {
-		fail(`${spriteName} maps to '${cnName}', which is not in CN_SFX_FILES`);
+		fail(`${spriteName} maps to '${cnName}', which is not in SFX_FILES`);
 		continue;
 	}
 	const onDisk = path.join(appRoot, 'static/assets/audio', file);
@@ -73,7 +73,7 @@ for (const [spriteName, cnName] of mapped) {
 }
 for (const [cnName, file] of cnFiles) {
 	const onDisk = path.join(appRoot, 'static/assets/audio', file);
-	if (!fs.existsSync(onDisk)) fail(`CN_SFX_FILES.${cnName} points at missing ${file}`);
+	if (!fs.existsSync(onDisk)) fail(`SFX_FILES.${cnName} points at missing ${file}`);
 }
 
 // ── every name the game can broadcast ──────────────────────────────────────
@@ -96,7 +96,7 @@ for (const file of walk(path.join(appRoot, 'src'))) {
 	}
 }
 
-if (!mapped.has('sfx_anticipation')) fail('sfx_anticipation (WILD forecast one-shot) is not in SPRITE_TO_CN — it would be silent');
+if (!mapped.has('sfx_anticipation')) fail('sfx_anticipation (WILD forecast one-shot) is not in SPRITE_TO_SFX — it would be silent');
 
 const unmapped = [];
 for (const [name, where] of used) {
@@ -121,6 +121,6 @@ if (problems.length) {
 	process.exit(1);
 }
 console.log(
-	`OK: all ${used.size} broadcast sound names resolve to the Hairpin Heat set ` +
+	`OK: all ${used.size} broadcast sound names resolve to the Pixel Heist set ` +
 		`(${mapped.size} mapped, ${Object.keys(HANDLED).length} handled directly)`,
 );

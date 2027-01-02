@@ -4,7 +4,7 @@
 	import { zIndex } from 'constants-shared/zIndex';
 	import { numberToCurrencyString, WIN_MAX_FRACTION_DIGITS } from 'utils-shared/amount';
 
-	import { BOUNTY_BLADE_BET_MODE_META, FEATURE_BUYS } from '../../game/betModeMeta';
+	import { BET_MODE_META, FEATURE_BUYS } from '../../game/betModeMeta';
 	import { gameText } from '../../game/i18nText';
 
 	// Replay start card.
@@ -51,14 +51,6 @@
 	};
 	const rtl = lang === 'ar' ? 'rtl' : undefined;
 
-	// The mode label has to read the way the game itself names the mode. The raw
-	// key ("BONUS_HITS") and the buy-card caption ("BUY 500×") are both wrong here
-	// — one is machine naming, the other is a call to action.
-	//
-	// Derived from FEATURE_TIERS rather than written out again. The hardcoded copy
-	// that was here still said "Neon Nights" / "Sunset Hits" / "Ocean Drive" long
-	// after the tiers became Soldier / Capo / The Don everywhere else, which is
-	// exactly what a third handwritten list of the same three names gets you.
 	const MODE_LABELS: Record<string, string> = {
 		BASE: pick('modeBase', 'Base Game'),
 		...Object.fromEntries(FEATURE_BUYS.map((buy) => [buy.mode, buy.title])),
@@ -66,7 +58,7 @@
 
 	const modeKey = $derived(`${stateBet.activeBetModeKey || 'BASE'}`.toUpperCase());
 	const modeLabel = $derived(MODE_LABELS[modeKey] ?? modeKey);
-	const costMultiplier = $derived(BOUNTY_BLADE_BET_MODE_META[modeKey]?.costMultiplier ?? 1);
+	const costMultiplier = $derived(BET_MODE_META[modeKey]?.costMultiplier ?? 1);
 
 	// stateBet.betAmount is the base stake the replay was recorded at; the total
 	// cost is that stake times the mode's cost multiplier.
@@ -169,13 +161,6 @@
 </div>
 
 <style lang="scss">
-	/* Capo Nostra palette: near-black card, gold trim, and the tier titles in
-	   Cinzel — the same treatment as the Buy Bonus card and the panel headings.
-	   What was here was Hot Miami's: indigo card, hot-magenta cost side, cyan win
-	   side. Replay is a screen the operator opens from a round history, so it is
-	   as player-facing as the paytable and cannot be the one panel still in the
-	   old game's colours. Cost stays the muted gold and the win the bright cream,
-	   so the two halves still separate without a second hue. */
 	.replay-backdrop {
 		position: fixed;
 		inset: 0;
@@ -183,7 +168,7 @@
 		align-items: center;
 		justify-content: center;
 		padding: 1rem;
-		background: rgba(var(--hs-ui-ink-deep-rgb), 0.86);
+		background: rgba(var(--ph-ui-ink-deep-rgb), 0.86);
 		overflow-y: auto;
 	}
 
@@ -195,9 +180,9 @@
 		padding: 0.5rem 0.7rem;
 		/* stepped slate plate (game/pixelFrames.ts) */
 		border: 24px solid transparent;
-		border-image: var(--hs-px-frame-panel) 32 fill / 24px stretch;
+		border-image: var(--ph-px-frame-panel) 32 fill / 24px stretch;
 		image-rendering: pixelated;
-		color: var(--hs-ui-bone);
+		color: var(--ph-ui-bone);
 		font-family: var(--gb-body-font, sans-serif);
 		text-align: center;
 	}
@@ -205,10 +190,10 @@
 	.replay-badge {
 		display: inline-block;
 		padding: 0.2rem 0.7rem;
-		background: var(--hs-ui-gold);
-		box-shadow: 3px 3px 0 var(--hs-ui-ink-deep);
-		color: var(--hs-ui-ink-deep);
-		font-family: var(--hs-type-title-font, sans-serif);
+		background: var(--ph-ui-gold);
+		box-shadow: 3px 3px 0 var(--ph-ui-ink-deep);
+		color: var(--ph-ui-ink-deep);
+		font-family: var(--ph-type-title-font, sans-serif);
 		font-weight: 800;
 		font-size: 0.7rem;
 		letter-spacing: 0.08em;
@@ -216,21 +201,21 @@
 
 	h2 {
 		margin: 0.55rem 0 1rem;
-		font-family: var(--hs-type-title-font, serif);
+		font-family: var(--ph-type-title-font, serif);
 		font-weight: 700;
 		font-size: 1.5rem;
 		letter-spacing: 0.08em;
-		color: var(--hs-ui-gold-light);
-		text-shadow: 3px 3px 0 var(--hs-ui-ink-deep);
+		color: var(--ph-ui-gold-light);
+		text-shadow: 3px 3px 0 var(--ph-ui-ink-deep);
 	}
 
 	.replay-rows {
 		margin: 0;
 		padding: 0.85rem;
-		background: var(--hs-ui-ink-deep);
+		background: var(--ph-ui-ink-deep);
 		box-shadow:
 			inset 3px 3px 0 #000,
-			inset -3px -3px 0 var(--hs-px-stone);
+			inset -3px -3px 0 var(--ph-px-steel);
 		text-align: left;
 	}
 
@@ -252,7 +237,7 @@
 	.row.highlight {
 		margin-top: 0.15rem;
 		padding: 0.45rem 0.55rem;
-		background: var(--hs-px-slate);
+		background: var(--ph-px-slate);
 	}
 
 	dt {
@@ -265,10 +250,10 @@
 	}
 
 	.accent {
-		color: var(--hs-ui-gold);
+		color: var(--ph-ui-gold);
 	}
 	.win {
-		color: var(--hs-ui-gold-light);
+		color: var(--ph-ui-gold-light);
 	}
 	.big {
 		font-size: 1.05rem;
@@ -283,13 +268,13 @@
 		margin-top: 1rem;
 		padding: 0.2rem 1rem;
 		border: 12px solid transparent;
-		border-image: var(--hs-px-btn-gold) 32 fill / 12px stretch;
+		border-image: var(--ph-px-btn-gold) 32 fill / 12px stretch;
 		border-radius: 0;
 		image-rendering: pixelated;
 		background: none;
 		box-shadow: none;
-		color: var(--hs-ui-ink-deep);
-		font-family: var(--hs-type-title-font, serif);
+		color: var(--ph-ui-ink-deep);
+		font-family: var(--ph-type-title-font, serif);
 		font-size: 1.05rem;
 		font-weight: 700;
 		cursor: pointer;
@@ -309,7 +294,7 @@
 	}
 
 	.replay-start:hover {
-		border-image-source: var(--hs-px-btn-gold-lit);
+		border-image-source: var(--ph-px-btn-gold-lit);
 	}
 	.replay-start:active {
 		transform: translateY(2px);

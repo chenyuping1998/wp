@@ -1,0 +1,461 @@
+{
+  "voice_pick_delilah": {
+    "file": "voice_pick_delilah.ogg",
+    "source": "voice_pick_delilah.wav",
+    "script": "Good choice. Stranger.",
+    "temper": "talk",
+    "voiceMix": {
+      "af_kore": 0.6,
+      "af_nicole": 0.4
+    },
+    "ms": 2394,
+    "mouth": "01289974cccb89887543baaaaaa00000000aaabbbb899999887eed776544322211111",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "58ea79c3488ef3d7b79702ed965270a0c5ec51cb277de0633952bf37e97045cc",
+    "sha256": "403f25969c83a186e0dd40caad54a61a2b105b52d4f7a3c4893660fb0256d02c"
+  },
+  "voice_cast_delilah": {
+    "file": "voice_cast_delilah.ogg",
+    "source": "voice_cast_delilah.wav",
+    "script": "One breath. One shot.",
+    "temper": "close",
+    "voiceMix": {
+      "af_kore": 0.6,
+      "af_nicole": 0.4
+    },
+    "ms": 2715,
+    "mouth": "014568889999986314888765432baaaaaaaaa000000000001368999997dccb6987654432210211",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "9d4d083d97a66ea91b096c0e166a7b77a9a12b27d451fe1b6aa36b265ef22f8e",
+    "sha256": "61c3bfb1067d74f525a07feeeac24b7ec3d0a66c4fe920c535c3f8e8015be3a8"
+  },
+  "voice_moon_delilah": {
+    "file": "voice_moon_delilah.ogg",
+    "source": "voice_moon_delilah.wav",
+    "script": "Nobody! Move.",
+    "temper": "call",
+    "voiceMix": {
+      "af_kore": 0.6,
+      "af_nicole": 0.4
+    },
+    "ms": 2657,
+    "mouth": "0367899974898886666edcbbbaaaa00000014569999988777666dcbbbabccccbaaa",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "c89ebe456333274f534656190fa5a991f9206229d640fad7c0c5c52a48a75685",
+    "sha256": "78bab295ad58fa248f5f77422cd657a7a6c8803092b6c7716d5c70a68fc5f1a1"
+  },
+  "voice_opening_delilah": {
+    "file": "voice_opening_delilah.ogg",
+    "source": "voice_opening_delilah.wav",
+    "script": "Evening, stranger.",
+    "temper": "close",
+    "voiceMix": {
+      "af_kore": 0.6,
+      "af_nicole": 0.4
+    },
+    "ms": 2410,
+    "mouth": "016799995348997643321aaaa0000000bbbaaaabb79988776555dcc56543322111111",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "4a2fba1fd5645dd9e3c7b5eb979d9d92be548430c18b87c440dddbac467e1742",
+    "sha256": "68b1fe96b8e3feed69180a71b717aa99983a34a5fbac86ad0148996edbcbe10b"
+  },
+  "voice_fg_delilah": {
+    "file": "voice_fg_delilah.ogg",
+    "source": "voice_fg_delilah.wav",
+    "script": "The night is mine!",
+    "temper": "call",
+    "voiceMix": {
+      "af_kore": 0.6,
+      "af_nicole": 0.4
+    },
+    "ms": 2415,
+    "mouth": "014888888777fedcaabbaa000d89743699999998877feed4443cbbaaaaa",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "c1c98f382da1fac9e0dd7cea6c3f3d9d59271dd73049ae7dc034e66d90a46609",
+    "sha256": "d5f391d86e9ef2aa08c2fd49a4742e30ac977f6acdb6852833551d3c1b4b0986"
+  },
+  "voice_fgexit_delilah": {
+    "file": "voice_fgexit_delilah.ogg",
+    "source": "voice_fgexit_delilah.wav",
+    "script": "Quiet again. Pity.",
+    "temper": "close",
+    "voiceMix": {
+      "af_kore": 0.6,
+      "af_nicole": 0.4
+    },
+    "ms": 2719,
+    "mouth": "022248888999748743587655443322aaaaa00000000000000000b127999775565544332aaaaaaa",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "06f9fda3145030d8a66674cca79b8609d265bff3bb6a8f0d942c0ab0eb03089c",
+    "sha256": "1d7ad125378b2ee7544cc71edc0bb630cb6a85604f97c664c5a9d69a5e6aeeaf"
+  },
+  "voice_idle1_delilah": {
+    "file": "voice_idle1_delilah.ogg",
+    "source": "voice_idle1_delilah.wav",
+    "script": "I've got all night.",
+    "temper": "close",
+    "voiceMix": {
+      "af_kore": 0.6,
+      "af_nicole": 0.4
+    },
+    "ms": 2254,
+    "mouth": "025799843169987543210ba10001315899999999987766666554433110bbaaaa",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "8c6477efc0f4ba6dc25ce3bc8fe783b845a984de0ef3b79f7835fd0697aede26",
+    "sha256": "b4beaa047ab856efd7f5bf3ef99783235097d046fb06706bab49622483a89c70"
+  },
+  "voice_idle2_delilah": {
+    "file": "voice_idle2_delilah.ogg",
+    "source": "voice_idle2_delilah.wav",
+    "script": "Come sit by the fire.",
+    "temper": "close",
+    "voiceMix": {
+      "af_kore": 0.6,
+      "af_nicole": 0.4
+    },
+    "ms": 1912,
+    "mouth": "0bb589996cbaaa589852baa00576667537dbaa17655444332baaaa",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "1e344173a0bcc9a238ba9d649678519502a008501c5ec6962a042f18af2d248f",
+    "sha256": "ceb882e85f7101ab6a0370ae531831a88ec763f4f7c6589619fc3acca9d04eab"
+  },
+  "voice_idle3_delilah": {
+    "file": "voice_idle3_delilah.ogg",
+    "source": "voice_idle3_delilah.wav",
+    "script": "You're staring. I don't mind.",
+    "temper": "talk",
+    "voiceMix": {
+      "af_kore": 0.6,
+      "af_nicole": 0.4
+    },
+    "ms": 2893,
+    "mouth": "013589997dcbaa0c89876666554433221aaaa000000000acc56883489873256766554443cbb2111bbaaa",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "c8afb650d1f4845da822f69e8b33991a02c54940ce1094232d9348b379a78dde",
+    "sha256": "b483b0afc05ad21559d3a12246d7eaefe7d460cdd2bc18f9e547915ef5ad25d0"
+  },
+  "voice_idle4_delilah": {
+    "file": "voice_idle4_delilah.ogg",
+    "source": "voice_idle4_delilah.wav",
+    "script": "Hear that? Nothing. I like it.",
+    "temper": "close",
+    "voiceMix": {
+      "af_kore": 0.6,
+      "af_nicole": 0.4
+    },
+    "ms": 3438,
+    "mouth": "0aaa3899999648765433211aaaa1000000000000000025699974baa898776654ba00000001666787677765cac554210bbaaa",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "8fc66e6d0dd86e9b8eb4b92e7495474da00c022ad6d986d7245a3e692ca3d628",
+    "sha256": "8b0cb506209e60213770af04aa4814e15a2fbbe8a546d3a809d1d16bdec87a30"
+  },
+  "voice_spin1_delilah": {
+    "file": "voice_spin1_delilah.ogg",
+    "source": "voice_spin1_delilah.wav",
+    "script": "Easy. Easy does it.",
+    "temper": "close",
+    "voiceMix": {
+      "af_kore": 0.6,
+      "af_nicole": 0.4
+    },
+    "ms": 2554,
+    "mouth": "0136889999996dba6664cbaa100000000247999998ebb687632147777665213543311aaaa1",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "662998de1c8e3b0d05f468a981268a0f2f714a58d506cb7fff70e03ccb92366b",
+    "sha256": "d3784df26ba2608436b7b41755549ffdfe04939fcb6cf5038b2205823df79975"
+  },
+  "voice_spin2_delilah": {
+    "file": "voice_spin2_delilah.ogg",
+    "source": "voice_spin2_delilah.wav",
+    "script": "Wait for it.",
+    "temper": "close",
+    "voiceMix": {
+      "af_kore": 0.6,
+      "af_nicole": 0.4
+    },
+    "ms": 1294,
+    "mouth": "0234889999873cbaaa477765443221a0aaaa",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "89b3552b4c49f8594b578c243de8cc690fcb57710e5a89183e009cebaf49083f",
+    "sha256": "2c4db7fd6c15090ad1609a08b9052819abca573c11bcec023271ed37d1a88979"
+  },
+  "voice_spin3_delilah": {
+    "file": "voice_spin3_delilah.ogg",
+    "source": "voice_spin3_delilah.wav",
+    "script": "Let them come to me.",
+    "temper": "talk",
+    "voiceMix": {
+      "af_kore": 0.6,
+      "af_nicole": 0.4
+    },
+    "ms": 1493,
+    "mouth": "0247997312899985bccc5766433345554443bbaaaa",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "2fd325c629aca873499d33b762158ea8f1a64ada47ccb61ae1b1005342055369",
+    "sha256": "a7f05a1e798be0b16358cb2fa23af4f3b2f45e9fda424f8021668e985164eeec"
+  },
+  "voice_spin4_delilah": {
+    "file": "voice_spin4_delilah.ogg",
+    "source": "voice_spin4_delilah.wav",
+    "script": "Go on. Show me.",
+    "temper": "talk",
+    "voiceMix": {
+      "af_kore": 0.6,
+      "af_nicole": 0.4
+    },
+    "ms": 2047,
+    "mouth": "01138999995445554433322aaaaa000000aabb489876655544332baa11",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "9dff86161a4c6b0498ea12d5098631e242498c190561bd73c04515f3c40fdf38",
+    "sha256": "12dee8535d650b30119f608299716138bfea19e824474a71458cfd51cc382fb8"
+  },
+  "voice_tease1_delilah": {
+    "file": "voice_tease1_delilah.ogg",
+    "source": "voice_tease1_delilah.wav",
+    "script": "Shh. Listen.",
+    "temper": "close",
+    "voiceMix": {
+      "af_kore": 0.6,
+      "af_nicole": 0.4
+    },
+    "ms": 2513,
+    "mouth": "0268863211899974bbbbb77654332100abbbaa0000000000456799997dbaa566653321111",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "1155369c390e121dca9ba1a58630ac4bdded471a821ccc94120ec6970900e28a",
+    "sha256": "52d58e471fdd5e169218d934130064064df60e019991602d91067d08d6690061"
+  },
+  "voice_tease2_delilah": {
+    "file": "voice_tease2_delilah.ogg",
+    "source": "voice_tease2_delilah.wav",
+    "script": "There it is. Hold.",
+    "temper": "close",
+    "voiceMix": {
+      "af_kore": 0.6,
+      "af_nicole": 0.4
+    },
+    "ms": 2131,
+    "mouth": "01189999997424899764332aaaaaa0000000aab26999987665443331aaaa",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "8061573175b4f35dc01f8a6bbbe87dbd2534a1cce5a12da1a0449043799e7b07",
+    "sha256": "d5ae4a87aaa089e73dc52b0dee4ad614d3d26fd2dfd5f9155687dcde54ec26a7"
+  },
+  "voice_nice1_delilah": {
+    "file": "voice_nice1_delilah.ogg",
+    "source": "voice_nice1_delilah.wav",
+    "script": "Mm. Not bad, stranger.",
+    "temper": "talk",
+    "voiceMix": {
+      "af_kore": 0.6,
+      "af_nicole": 0.4
+    },
+    "ms": 2608,
+    "mouth": "01267899998887765433211aa000000368999731189988898cbbca00238777665ddd5332aaa",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "d2eb06f599fc5e9f6d41998736f1e62b2f564babf663af3a98d81da462aee23e",
+    "sha256": "e6e3cec2ee229c04d037a1956dfe76fdc8200c1afe8f279d1afa27308d40aaf9"
+  },
+  "voice_nice2_delilah": {
+    "file": "voice_nice2_delilah.ogg",
+    "source": "voice_nice2_delilah.wav",
+    "script": "Clean shot.",
+    "temper": "talk",
+    "voiceMix": {
+      "af_kore": 0.6,
+      "af_nicole": 0.4
+    },
+    "ms": 1327,
+    "mouth": "011226899999988ecccb565554332210ba111",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "aeb8023ebfd83924cd49ad5b88faa94ca4eb3240d74804114d2eca0d78e33ca8",
+    "sha256": "82c9870cf7075d1f4c9667ca4f04709490373fabae6aa00d039de6b86bae3821"
+  },
+  "voice_nice3_delilah": {
+    "file": "voice_nice3_delilah.ogg",
+    "source": "voice_nice3_delilah.wav",
+    "script": "Now that'll do nicely.",
+    "temper": "close",
+    "voiceMix": {
+      "af_kore": 0.6,
+      "af_nicole": 0.4
+    },
+    "ms": 1510,
+    "mouth": "02588889995388799633887676555dbaaa24332aaa",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "1059438d88cd34dcacfa1b3b39eea80dfc9f7bb4852e395b4cf2dbf505ff0115",
+    "sha256": "c93acc85406ab2f426513b97733773df504c8cc1e110f623af7ee9117b7f3aa3"
+  },
+  "voice_big1_delilah": {
+    "file": "voice_big1_delilah.ogg",
+    "source": "voice_big1_delilah.wav",
+    "script": "Well, now! Look at that!",
+    "temper": "call",
+    "voiceMix": {
+      "af_kore": 0.6,
+      "af_nicole": 0.4
+    },
+    "ms": 2443,
+    "mouth": "015899888887ggffedd3322221100000004699633899433776544321bbaa",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "8bb5db23893b9b0e3600b85ead0aab0f8be1724a292a552956a3aa679e1bdad4",
+    "sha256": "5c0fd73c6faf9926a5afb5959cd491a2bc48124f25ae440a2860125f6501e565"
+  },
+  "voice_big2_delilah": {
+    "file": "voice_big2_delilah.ogg",
+    "source": "voice_big2_delilah.wav",
+    "script": "Oh, yes! That was beautiful!",
+    "temper": "call",
+    "voiceMix": {
+      "af_kore": 0.6,
+      "af_nicole": 0.4
+    },
+    "ms": 2999,
+    "mouth": "0379999876699887543bbaaaaaa000000127888hf422698edbaa346899978gecbb57654321111",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "239979d36aa9dc496de6da2ad6faad938284b2eef26c127cbdb0eb7a5af50b61",
+    "sha256": "bcee429c43b64f5b8286b6894446778878e26c3637648b2ffdcc652006536716"
+  },
+  "voice_level1_delilah": {
+    "file": "voice_level1_delilah.ogg",
+    "source": "voice_level1_delilah.wav",
+    "script": "Now it gets interesting.",
+    "temper": "talk",
+    "voiceMix": {
+      "af_kore": 0.6,
+      "af_nicole": 0.4
+    },
+    "ms": 2522,
+    "mouth": "025798888887766544332111000001895318998dbac1179988eccc775cbaaa55543322111",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "e21ecd9fb662f2b507164b121238d2d230c60222165b00509111299c41f4a7c5",
+    "sha256": "d189b0b4bff6acfba579a0cbdd24dbc694e540cf0080fa3f68ac6c0686ec21e4"
+  },
+  "voice_level2_delilah": {
+    "file": "voice_level2_delilah.ogg",
+    "source": "voice_level2_delilah.wav",
+    "script": "I'm not done yet!",
+    "temper": "call",
+    "voiceMix": {
+      "af_kore": 0.6,
+      "af_nicole": 0.4
+    },
+    "ms": 1954,
+    "mouth": "0cfh9999999889963211387666665558775dcbabbbbaa",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "3957ac3e48d70a81b13dcbeb4c2e72815d4bd1d19710e8aba64ecbb598029981",
+    "sha256": "0f6e6b8bcb2d62578359a195a6c6c7d2c6e5fa2db14bad8be424287693989eda"
+  },
+  "voice_inside1_delilah": {
+    "file": "voice_inside1_delilah.ogg",
+    "source": "voice_inside1_delilah.wav",
+    "script": "I see every one of them.",
+    "temper": "close",
+    "voiceMix": {
+      "af_kore": 0.6,
+      "af_nicole": 0.4
+    },
+    "ms": 2787,
+    "mouth": "0256788997dbaaaa69876544433211aa00000268996dba6999985357766666532115543332221aaa",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "8e6d5b24407034bdbb26016393241d362c9715efdd26e44e5189bd1f047e62bd",
+    "sha256": "d476e1fa63fd962c4aa8ea1ba50a1a00d014792310de31e2f27feabf0760a342"
+  },
+  "voice_inside2_delilah": {
+    "file": "voice_inside2_delilah.ogg",
+    "source": "voice_inside2_delilah.wav",
+    "script": "Breathe out. Slow.",
+    "temper": "close",
+    "voiceMix": {
+      "af_kore": 0.6,
+      "af_nicole": 0.4
+    },
+    "ms": 2587,
+    "mouth": "011369999999842742155555444311bbaaa1100000000000aaaab688887766665544322111",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "d349c64285bee51a2b6f62e97461dc61c4250de063d6e493aa782c3a82cbe58b",
+    "sha256": "ee1db787f877ff677914c72bce0f89df024c5f0832e959f0290870d432479fc8"
+  },
+  "voice_inside3_delilah": {
+    "file": "voice_inside3_delilah.ogg",
+    "source": "voice_inside3_delilah.wav",
+    "script": "Right where I want it.",
+    "temper": "talk",
+    "voiceMix": {
+      "af_kore": 0.6,
+      "af_nicole": 0.4
+    },
+    "ms": 1704,
+    "mouth": "013899999985421489887767764225555555bcb54210abaa",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "c1fc4c0aea1edf7a191843dd4e2aa9fde7dae0b94b4cc0b6022f95d82264576a",
+    "sha256": "5c85eede62e6f46b6d880b49187cf2ca5ab9c080047e0890ea6e2654f0c2894e"
+  },
+  "voice_inside4_delilah": {
+    "file": "voice_inside4_delilah.ogg",
+    "source": "voice_inside4_delilah.wav",
+    "script": "Just you, me, and the moon.",
+    "temper": "close",
+    "voiceMix": {
+      "af_kore": 0.6,
+      "af_nicole": 0.4
+    },
+    "ms": 2689,
+    "mouth": "01abb79996cbaaa369999975556666655432211110000000247787977778887664332111aaaaa",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "961d5c3f96557d719f3c91a96f2b10d8ae6732d9d074785b99a5376aa5e36752",
+    "sha256": "b9edbdf6fc38af542d46216324065ee1e6831b23adf509ae414e5910436d3888"
+  }
+}

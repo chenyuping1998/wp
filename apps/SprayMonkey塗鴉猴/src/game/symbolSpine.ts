@@ -7,6 +7,7 @@
  * ArtBriefSymbol plays these when the card has one and falls back to its pixi
  * part stack when it does not. Parsed once per card; one skeleton per cell.
  */
+import { handheldTexture } from './handheldAssets';
 import { Assets, type Texture } from 'pixi.js';
 import { CastSpine43, readCastData, type CastRig } from './castSpine43';
 
@@ -36,7 +37,7 @@ export function loadSymbolSpine(id: string): Promise<Entry | null> {
 			const pathOf = new Map<string, string>();
 			for (const slot of Object.values(json.skins[0].attachments)) for (const [name, att] of Object.entries(slot)) pathOf.set(name, att.path ?? name);
 			const files = new Map<string, Texture>();
-			await Promise.all([...new Set(pathOf.values())].map(async (f) => files.set(f, await Assets.load<Texture>(`${root()}artBriefSymbols/${f}.png`))));
+			await Promise.all([...new Set(pathOf.values())].map(async (f) => files.set(f, await Assets.load<Texture>(handheldTexture(`${root()}artBriefSymbols/${f}.png`)))));
 			const textures = new Map<string, Texture>();
 			for (const [name, f] of pathOf) textures.set(name, files.get(f)!);
 			return { json, data: readCastData(json), textures, clips: meta.clips };

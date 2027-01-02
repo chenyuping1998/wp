@@ -16,11 +16,6 @@
 		position?: 'bottom' | 'betweenBoardAndBottom';
 		/** false keeps the tap/space handlers but draws no label */
 		showLabel?: boolean;
-		/**
-		 * 'ink' (default): dark-brown ink with a paper edge, for the parchment
-		 * screens (the loading screen). 'light': bone with an ink keyline, for
-		 * prompts drawn over the free-game panels' dark scrim.
-		 */
 		tone?: 'ink' | 'light';
 	};
 
@@ -74,10 +69,6 @@
 			fontSize: 28,
 			fontWeight: TITLE_FONT_WEIGHT,
 			letterSpacing: trackingFor(4),
-			// Same treatment as GameClock.svelte: the game's dark-brown ink with a
-			// thin paper-tone edge, so the prompt reads on the parchment loading
-			// screen (the old pale bone fill on a dark keyline barely separated
-			// from the paper). Over the free-game panels' dark scrim the tone flips.
 			fill: tone === 'ink' ? INK : BONE,
 			stroke: { color: tone === 'ink' ? PAPER_EDGE : INK, width: tone === 'ink' ? 3 : 4 },
 		}}

@@ -9,7 +9,7 @@ import { eventEmitter } from './eventEmitter';
 import { playBookEvent } from './utils';
 import { featureTotal } from './featureTotal';
 import { winLevelMap, type WinLevel, type WinLevelData } from './winLevelMap';
-import { stateGame, stateGameDerived } from './stateGame.svelte';
+import { reelBeat, stateGame, stateGameDerived } from './stateGame.svelte';
 import type { BookEvent, BookEventOfType, BookEventContext } from './typesBookEvent';
 import type { Position } from './types';
 import { BOARD_DIMENSIONS } from './constants';
@@ -148,8 +148,10 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		// the music's groove comes up with the reels and settles after them
 		eventEmitter.broadcast({ type: 'soundGroove', reason: 'spin', on: true });
 
+		const anticipation = gateAnticipation(bookEvent.anticipation, bookEvent.board);
+		reelBeat.announce(anticipation);
 		await stateGameDerived.enhancedBoard.spin({
-			revealEvent: { ...bookEvent, anticipation: gateAnticipation(bookEvent.anticipation, bookEvent.board) },
+			revealEvent: { ...bookEvent, anticipation },
 			paddingBoard: config.paddingReels[bookEvent.gameType],
 			// Turbo does not apply to the free game's reels. It still applies to
 			// everything around them — no pre-spin wind-up on autoplay, the short
@@ -418,6 +420,8 @@ export const bookEventHandlerMap: BookEventHandlerMap<BookEvent, BookEventContex
 		});
 		winLevelSoundsStop();
 		eventEmitter.broadcast({ type: 'winHide' });
+		// a breath while the plaque clears, before the reels or the collection move under it
+		if (winLevelData.type === 'big') await waitForTimeout(240);
 	},
 	finalWin: async (bookEvent: BookEventOfType<'finalWin'>) => {
 		// Safety net: finalWin is the last event of every book, so close anything a

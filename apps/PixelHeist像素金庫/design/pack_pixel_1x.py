@@ -1,4 +1,4 @@
-"""Hero Squad 12-12: store the upscaled pixel sheets at one atlas px per drawn pixel in build/ (讀取太重、進遊戲卡).
+"""Store the upscaled pixel sheets at one atlas px per drawn pixel in build/ (讀取太重、進遊戲卡).
 
 The cels are drawn on an art-pixel grid and written blown up (castbig at 3 atlas px per art px, the car at 2): every
 frame is exact k x k blocks. Decoded, those 28 sheets were 487 MB of the game's 650 MB of textures. This writes each

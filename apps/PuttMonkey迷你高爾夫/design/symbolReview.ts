@@ -2,7 +2,6 @@ import { Application, Assets, Container, Graphics, Mesh, MeshGeometry, Sprite } 
 import { MESH_WINS, IDLES } from '../src/game/meshWin';
 import { buildRig, skin } from '../src/game/meshWin/meshRig';
 import { drawInkFx } from '../src/game/meshWin/inkFx';
-import { mascotMix } from '../src/game/mascotMotion';
 import { Spine } from '@review/spine';
 
 const labels = [
@@ -97,7 +96,7 @@ for (const [i, dir] of ['sushiMaster', 'sushiApprentice'].entries()) {
   const chooser = document.querySelector<HTMLSelectElement>('#castClip')!;
   const setClip = (name: string) => {
     const entry = actor.state.setAnimation(0, name, name === 'idle' || name === 'anticipation');
-    entry.mixDuration = mascotMix(name);
+    entry.mixDuration = 0.25;
   };
   actor.state.addListener({ complete: entry => {
     if (!entry.loop && actor.state.getCurrent(0) === entry) setClip('idle');

@@ -1,11 +1,12 @@
 <script lang="ts">
- import { Assets, Container, MeshSimple, Sprite, Texture } from 'pixi.js';
+ import { Container, MeshSimple, Sprite } from 'pixi.js';
  import { getContextParent } from 'pixi-svelte';
  import { onMount } from 'svelte';
  import { createSprayAir } from '../game/sprayAir';
  import { createStreetBirds, pigeonBodyIndices, pigeonBodyUvs } from '../game/streetBirds';
  import { reelLand } from '../game/reelLand.svelte';
  import { createSceneEvents, type SceneItem } from '../game/sceneEvents';
+ import { holdSceneTextures } from '../game/sceneTextures';
  // 2026-11-23: Blender relights of this scene's painting (game/sceneLight.ts, built by
  // wp/tools/blender-fx/render_wa_light.py + pack_wa_light.py)
  import sceneLightSpec from '../game/sceneLight.json';
@@ -23,12 +24,14 @@
  $effect(()=>{
   const scene=sceneKey;const abort=new AbortController();let disposed=false;const holder=new Container();root.addChild(holder);
   const prefix=`${import.meta.env.BASE_URL}assets/artBriefMotion/${scene}/`;
+  const sceneTextures=holdSceneTextures(prefix);
   (async()=>{
-   const plate=Assets.load<Texture>(prefix+'images/00_base.jpg').then(texture=>{if(!disposed)holder.addChild(new Sprite({texture}));});
+   const plate=sceneTextures.load('images/00_base.jpg').then(texture=>{if(!disposed)holder.addChild(new Sprite({texture}));});
    const [,jr,br]=await Promise.all([plate,fetch(prefix+'scene.json',{signal:abort.signal}),fetch(prefix+'tracks.bin',{signal:abort.signal})]);
    if(!jr.ok||!br.ok)throw Error('Blender backdrop tracks missing');
    const meta:Track=await jr.json();const values=new Float32Array(await br.arrayBuffer());if(values.length!==meta.frames*meta.stride)throw Error('Blender track length mismatch');
-   const textures=await Promise.all(meta.meshes.map(p=>Assets.load<Texture>(prefix+p.image)));if(disposed)return;
+   if(disposed)return;
+   const textures=await Promise.all(meta.meshes.map(p=>sceneTextures.load(p.image)));if(disposed)return;
    const last=meta.frames-1;
    const items=meta.meshes.map((p,i)=>{if(p.repeat)textures[i].source.style.addressMode='repeat';const uv=new Float32Array(p.uv);const vertices=new Float32Array(p.count);const birdBody = /^pigeon_\d+_body$/.test(p.name);
     const renderVertices=birdBody?new Float32Array(pigeonBodyUvs.length):vertices;
@@ -45,7 +48,7 @@
    // lights the wall and floor, not the pigeons; `hide` drops loop meshes it replaces
    // (the museum's flat white moonbeam, which read as painted on)
    const lightSpec=(sceneLightSpec as unknown as Record<string,SceneLightSpec&{hide?:string[]}>)[scene];
-   const light=createSceneLight(lightSpec,prefix);
+   const light=createSceneLight(lightSpec,sceneTextures.load);
    holder.addChildAt(light.container,items.length?holder.getChildIndex(items[0].mesh)+1:holder.children.length);
    const hidden=new Set(lightSpec?.hide??[]);
    for(const {mesh,item} of items)if(hidden.has(item.name))mesh.visible=false;
@@ -69,7 +72,7 @@
     air.update(t, (performance.now() - reelLand.latest) / 1000, train);
    };draw=update;update(clock);
   })().catch(e=>{if(!disposed)console.error('Backdrop loading failed',e);});
-  return()=>{disposed=true;abort.abort();draw=()=>{};holder.destroy({children:true});};
+  return()=>{disposed=true;abort.abort();draw=()=>{};holder.destroy({children:true});sceneTextures.release();};
  });
  onMount(()=>{let raf=0,last=performance.now();const tick=(now:number)=>{const dt=Math.min(.05,(now-last)/1000);last=now;if(props.active){clock+=dt;draw(clock);}raf=requestAnimationFrame(tick);};raf=requestAnimationFrame(tick);return()=>{cancelAnimationFrame(raf);root.destroy({children:true});};});
 </script>

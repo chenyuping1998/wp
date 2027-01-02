@@ -1,0 +1,17 @@
+Use case: precise character re-pose, isolated game character cutout. Reference 1 is the approved character: keep him exactly the same individual, outfit and drawing style. Reference 2 is only for the shape and three colors of the wavy paint ribbons on the wall; do not draw its scenery.
+
+KEEP: an old-school anthropomorphic monkey with brown fur, big round ear, tan muzzle, bushy gray eyebrows, gray cheek fur and an angular gray goatee; red ribbed knit beanie; long navy-blue coat with orange lining and a few small paint flecks; orange hood; off-white T-shirt; brown belt with a big round gold ring buckle; off-white shirt cuffs. New lower body, not seen in the reference: loose off-white trousers and chunky red high-top sneakers with thick white soles. No tail.
+
+NEW POSE: he carries ONE GIANT SPRAY CAN on his shoulder like a bazooka, and its recoil is blasting him backward off his feet. The can is about as long as he is tall: glossy red body, bold cyan and golden-yellow wavy stripes, silver collar and silver nozzle, no lettering. It lies diagonally over the shoulder on screen left, nozzle end pointing to the upper left and slightly toward the viewer. One arm hugs the can from underneath; the other hand slaps down on top of the big nozzle button. His whole body is airborne, hips thrown back toward the lower right, one leg kicking straight toward the viewer so the white sneaker sole is large and strongly foreshortened, the other leg bent and flung out to the side. Coat tails flare open behind him in two big simple shapes showing the orange lining.
+
+FACE: tilted toward the viewer beside the can, never covered by the can, arms, paint or sneaker. Eyes wide and looking straight at the viewer, one bushy eyebrow shooting up, huge wild open-mouth laugh with one clean band of upper teeth. Goatee and cheek fur blown sideways. The beanie is popping up a little off his head but still touching it. Thrilled, a bit crazy, not scared.
+
+PAINT: from the nozzle bursts one thick, continuous ribbon of paint made of three clean side-by-side bands, cyan, hot pink and golden yellow. It shoots up to the upper left, then loops in one big S-curve behind his back and comes out at the lower right with a rounded, dripping end. Solid opaque cartoon shapes with bold black outlines and crisp edges, plus three or four separate round droplets close to it. The ribbon frames him and does not cover his face, hands or feet.
+
+STYLE: match reference 1. Bold clean black ink outlines, hard-edged cel shading with one shadow step, saturated classic street-comic colors, warm key light from the upper left. Natural hands with five fingers. The outline must read instantly when shrunk to 150 px tall.
+
+OUTPUT: one character, full body, square canvas, centered. Character, can and paint all completely inside the canvas with clear margin on every side; nothing cropped. Genuinely transparent background, also in the gaps between arms, legs, can and ribbon, with clean hard outer edges.
+
+DO NOT ADD: scenery, wall, ground, cast shadow, smoke, spray mist, semi-transparent fog, glow, speed lines, second spray can, second character, extra limbs, frame, text, letters or logo.
+
+Exact output framing: square transparent PNG, at least 1254 px per side and leave at least 5%, preferably 8%, of transparent border on every side. One asset only. Both hands must visibly touch the same single can, and follow the continuous solid three-color paint ribbon directly from the nozzle, shaped to stay within the square.

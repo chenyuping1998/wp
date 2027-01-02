@@ -19,8 +19,8 @@
 	 *   the beam    consecutive reels' stems are tied by a beam, written left to right with the reveal
 	 *   writing     a head drops onto its cell (pops a little large, settles), the stem draws up, then the beam
 	 *               reaches across to the next chord — never ahead of a reel that has not lit
-	 *   the play    once the phrase is written it is PLAYED once: each chord bobs in turn on the band's eighth notes
-	 *               (on the beat grid when the music is running), then everything holds still
+	 *   the play    once the phrase is written it is PLAYED once, from the next beat: each chord bobs in turn on the
+	 *               band's swung eighth notes, then everything holds still
 	 *   drying      it settles a little lighter after a second; when the plate turns to the next symbol the phrase
 	 *               fades and the next one is written
 	 *
@@ -32,7 +32,7 @@
 	import { Container, Graphics } from 'pixi.js';
 	import { stateBetDerived } from 'state-shared';
 	import { BOARD_DIMENSIONS, SYMBOL_SIZE, REEL_PADDING } from '../game/constants';
-	import { beatMs, musicLive } from '../game/musicClock';
+	import { beatAtOrAfter, beatMs, ctxNow, heardPerf, musicLive, musicSwing } from '../game/musicClock';
 
 	type Props = {
 		/** the symbol being scored; undefined lets every phrase fade away */
@@ -67,7 +67,7 @@
 	const pop = (u: number) => (u <= 0 ? 0 : u < 0.55 ? 1.3 * easeOut(u / 0.55) : 1.3 - 0.3 * smooth((u - 0.55) / 0.45));
 
 	type Chord = { reel: number; heads: Pt[]; stemX: number; bottom: number; top: number; litAt: number | null };
-	type Phrase = { key: string; chords: Chord[]; born: number; fadeFrom: number | null; doneAt: number | null };
+	type Phrase = { key: string; chords: Chord[]; born: number; fadeFrom: number | null; doneAt: number | null; playFrom: number | null };
 	let phrases: Phrase[] = [];
 
 	function build(win: ScoreWin): Phrase | null {
@@ -89,7 +89,7 @@
 			const top = Math.min(...heads.map((h) => h.y)) - STEM_UP;
 			return { reel, heads, stemX, bottom, top, litAt: null as number | null };
 		});
-		return { key: win.key, chords, born: performance.now(), fadeFrom: null, doneAt: null };
+		return { key: win.key, chords, born: performance.now(), fadeFrom: null, doneAt: null, playFrom: null };
 	}
 
 	function head(g: Graphics, at: Pt, scale: number, dy: number, alpha: number) {
@@ -107,15 +107,17 @@
 	}
 
 	function draw(g: Graphics, p: Phrase, now: number, speed: number, alpha: number) {
-		const beat = musicLive() ? beatMs() / 2 : 170;
-		const playFrom = p.doneAt === null ? null : p.doneAt + 260;
+		const live = musicLive();
+		const playFrom = p.playFrom;
+		/** when chord i is played: the band's swung eighths, or evenly */
+		const eighth = (i: number) => (live ? beatMs() * (Math.floor(i / 2) + (i % 2 ? musicSwing() : 0)) : i * 170);
 		p.chords.forEach((ch, i) => {
 			if (ch.litAt === null) return;
 			const age = (now - ch.litAt) * speed;
 			// the play-through: each chord bobs once, in turn, on the eighth notes
 			let bob = 0;
 			if (playFrom !== null) {
-				const u = ((now - playFrom) * speed - i * beat) / 260;
+				const u = ((now - playFrom) * speed - eighth(i)) / 260;
 				if (u > 0 && u < 1) bob = Math.sin(Math.PI * u) * (1 - 0.3 * u);
 			}
 			const dy = -5 * bob;
@@ -134,7 +136,7 @@
 				if (bt > 0) {
 					let bobNext = 0;
 					if (playFrom !== null) {
-						const u = ((now - playFrom) * speed - (i + 1) * beat) / 260;
+						const u = ((now - playFrom) * speed - eighth(i + 1)) / 260;
 						if (u > 0 && u < 1) bobNext = Math.sin(Math.PI * u) * (1 - 0.3 * u);
 					}
 					const ax = ch.stemX, ay = ch.top + dy;
@@ -168,7 +170,13 @@
 			for (const p of phrases) {
 				for (const ch of p.chords) if (ch.litAt === null && ch.reel < props.reach) ch.litAt = now;
 				const last = p.chords[p.chords.length - 1];
-				if (p.doneAt === null && last.litAt !== null) p.doneAt = last.litAt + (60 + STEM_MS + BEAM_MS) / speed;
+				if (p.doneAt === null && last.litAt !== null) {
+					p.doneAt = last.litAt + (60 + STEM_MS + BEAM_MS) / speed;
+					// from the first beat after the ink is down
+					const wait = p.doneAt - now;
+					const beat = beatAtOrAfter(ctxNow() + wait / 1000);
+					p.playFrom = beat === null ? p.doneAt + 260 : heardPerf(beat);
+				}
 				const settled = p.doneAt !== null ? 1 - 0.25 * smooth(((now - p.doneAt) * speed - 1200) / 500) : 1;
 				const fade = p.fadeFrom === null ? 1 : 1 - smooth(((now - p.fadeFrom) * speed) / FADE_MS);
 				if (fade > 0) draw(g, p, now, speed, 0.95 * settled * fade);

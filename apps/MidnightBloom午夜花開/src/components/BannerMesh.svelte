@@ -29,10 +29,8 @@
 	const app = getContextApp();
 	const parent = getContextParent();
 
-	// Added through pixi-svelte's own addToParent, which queues the add in THIS
-	// component's onMount — so it lands in sibling order: over the glow bed that
-	// comes before it in Win.svelte, under the twinkles and the rolling amount
-	// that come after. (It also destroys the root on unmount.)
+	// Win.svelte gives the plaque a stable parent below the amount. The mesh can
+	// remount inside that parent on a tier change without changing the draw order.
 	const root = new Container();
 	root.label = 'bannerMesh';
 	parent.addToParent(root);

@@ -30,20 +30,16 @@
 	import CornerLogo from './CornerLogo.svelte';
 	import LoadingScreen from './LoadingScreen.svelte';
 	import Cast from './Cast.svelte';
+	import CrewStrike from './CrewStrike.svelte';
+	import BoardBlasts from './BoardBlasts.svelte';
 	import BoardFrame from './BoardFrame.svelte';
 	import Board from './Board.svelte';
 	import ReelDust from './ReelDust.svelte';
 	import EntryReveal from './EntryReveal.svelte';
-	import ScatterBurst from './ScatterBurst.svelte';
-	import FeatureReels from './FeatureReels.svelte';
-	import HeroLayer from './HeroLayer.svelte';
 	import HoldSpinLayer from './HoldSpinLayer.svelte';
 	import Anticipations from './Anticipations.svelte';
-	import ScatterFly from './ScatterFly.svelte';
 	import WinLines from './WinLines.svelte';
 	import Win from './Win.svelte';
-	import FreeSpinIntro from './FreeSpinIntro.svelte';
-	import FreeSpinCounter from './FreeSpinCounter.svelte';
 	import FreeSpinOutro from './FreeSpinOutro.svelte';
 	import Transition from './Transition.svelte';
 	import { housingRect, portraitBand } from '../game/cornerLogo';
@@ -91,7 +87,7 @@
 
 	const portrait = $derived(portraitBand(context));
 
-	// Hero Squad pick cards: first visit (no stored pick) or opened again from settings / the side figure;
+	// The crew cards: first visit (no stored pick) or opened again from settings / the side figure;
 	// only between rounds, never in a replay (SPEC §3-1)
 	const showHeroPick = $derived(
 		!context.stateLayout.showLoadingScreen &&
@@ -133,9 +129,7 @@
 		-->
 		<Sound />
 
-		<!-- The side character stands right of the board (Cast.svelte): the driver in the base game,
-		     the rival in the free games once her rig is exported (until then nobody, design/INTERIM.md).
-		     Behind the board's housing so the reels always win any overlap. -->
+		<!-- the picked crew member, left of the board, behind its housing (Cast.svelte) -->
 		<Container label="spin-cast" x={canvasCentre.x} y={canvasCentre.y} pivot={canvasCentre} scale={spinZoom}>
 			<Cast />
 		</Container>
@@ -146,54 +140,31 @@
 			</Container>
 		</MainContainer>
 
-		<!-- label: CastSpine puts the warden's striking forearm directly above
-		     this layer (over the symbols, under the UI and the win banners) -->
 		<MainContainer label="ht-board">
 			<Container label="spin-board" x={spinBoard.x} y={spinBoard.y + reelRecoil} pivot={spinBoard} scale={spinZoom}>
 				<Board />
 				<ReelDust />
-				<FeatureReels />
-				<HeroLayer />
 				<HoldSpinLayer />
 				<Anticipations />
-				<ScatterBurst />
+				<CrewStrike />
+				<BoardBlasts />
 				<WinLines />
 			</Container>
 		</MainContainer>
-		<!-- 12-12: no SLASH meter in Hero Squad (Loot Knight's; SlashMeter.svelte is kept unmounted) -->
-		<ScatterFly />
 
 		<EntryReveal />
 
 		<UI>
 			{#snippet gameName()}
-				<!-- app copy of UiGameName: the shared one is hard-coded white,
-				     unreadable on the parchment plate -->
 				<!-- the logo art carries the title (CornerLogo): the line shows the clock only -->
 				<GameClock name="" />
 			{/snippet}
 			{#snippet logo()}
-				<!--
-					The top-right title is the house convention (HotMiami, Moooo and
-					GoBananas all repeat the game name here), so the CONTENT stays.
-					What does not survive a narrow viewport is having it at all: the
-					top-left slot already prints the clock and the same name, both are
-					pinned 20px from their own edge, and at 375 CSS px wide the two
-					strings run into each other — "CAPO NOSTRA" over "CAPO NOSTRA"
-					rendered as "CAPO NOSTOSTRA" in portrait.
-
-					Measured on the portrait build: the left string occupies ~260 CSS px
-					and this one ~120, so they need ~420 to clear. 480 leaves margin and
-					covers Mobile S at 360. Below it the duplicate is simply not drawn —
-					nothing is lost, the name is still on screen top-left.
-				-->
 				<!-- the logo art is on order (design/INTERIM.md); the name is in the clock line -->
 			{/snippet}
 		</UI>
 		<CornerLogo />
 		<Win />
-		<FreeSpinIntro />
-		<FreeSpinCounter />
 		<FreeSpinOutro />
 		<Transition />
 	{/if}

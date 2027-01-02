@@ -1,35 +1,32 @@
 <script lang="ts">
+	import { stateBet } from 'state-shared';
 	import { getContext } from '../game/context';
-	import { SYMBOL_SIZE, BOARD_SIZES } from '../game/constants';
-	import { getSymbolX } from '../game/utils';
+	import { BOARD_DIMENSIONS, reelCenterX } from '../game/constants';
 	import BoardContainer from './BoardContainer.svelte';
 	import ImpactDust from './ImpactDust.svelte';
 
-	// Watches every reel for the slam moment (spinning → bouncing) and kicks a
-	// puff of dust off the floor of that reel.
 	const context = getContext();
-
-	let puffs = $state<{ id: number; reel: number }[]>([]);
+	let brakes = $state<{ id: number; reel: number; heavy: boolean; turbo: boolean }[]>([]);
 	let nextId = 0;
 
-	const prevMotion: string[] = [];
-	$effect(() => {
-		context.stateGame.board.forEach((reel, i) => {
-			const motion = reel.reelState.motion;
-			if (prevMotion[i] === 'spinning' && motion === 'bouncing') {
-				puffs = [...puffs, { id: nextId++, reel: i }];
-			}
-			prevMotion[i] = motion;
-		});
+	context.eventEmitter.subscribeOnMount({
+		reelBrake: ({ reel, teased }) => {
+			brakes = [
+				...brakes.filter((brake) => brake.reel !== reel),
+				{ id: nextId++, reel, heavy: teased || reel === BOARD_DIMENSIONS.x - 1, turbo: stateBet.isTurbo },
+			];
+		},
 	});
 </script>
 
 <BoardContainer>
-	{#each puffs as puff (puff.id)}
+	{#each brakes as brake (brake.id)}
 		<ImpactDust
-			x={getSymbolX(puff.reel)}
-			y={BOARD_SIZES.height - SYMBOL_SIZE * 0.06}
-			oncomplete={() => (puffs = puffs.filter((p) => p.id !== puff.id))}
+			x={reelCenterX(brake.reel)}
+			reel={brake.reel}
+			heavy={brake.heavy}
+			turbo={brake.turbo}
+			oncomplete={() => (brakes = brakes.filter((item) => item.id !== brake.id))}
 		/>
 	{/each}
 </BoardContainer>

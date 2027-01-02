@@ -46,6 +46,7 @@ import imageio_ffmpeg
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import swing_dsp as D  # noqa: E402
 from swing_dsp import SR, hz  # noqa: E402
+import swing_samples as S  # noqa: E402
 
 APP = Path(__file__).resolve().parents[1]
 OUT = APP / 'static/assets/audio/swing'
@@ -150,20 +151,48 @@ def c_btn():
 def c_spin():
     # the drummer's two-stick count-in click and a brush swept across the snare
     a = buf(0.42)
-    put(a, D.rimshot(0.12), 0, 0.55)
+    put(a, S.hit('snare', 0.12, semis=5, lo=600), 0, 0.45)
+    put(a, D.rimshot(0.12), 0, 0.45)
     put(a, D.brush_swish(0.34), 0.03, 0.55)
     put(a, D.ride(0.4), 0.0, 0.25)
     return a
 
 
 def c_reel_stop():
-    # rimshot crack + a woodblock tuned to F5: the runtime pitches each reel to a
+    # a real snare crack and a plucked bass under a woodblock tuned to F5: the runtime pitches each reel to a
     # chord tone of the bar the band is in, so a spin landing is a little line
-    a = buf(0.2)
-    put(a, D.rimshot(0.2), 0, 0.55)
-    put(a, D.modes(0.16, [(hz(F5), 1, 30), (hz(F5) * 2.76, 0.35, 48), (hz(F5) * 5.4, 0.15, 75)]), 0, 0.6)
-    put(a, D.click(0.004, 2500, 11000), 0, 0.5)
+    a = buf(0.24)
+    put(a, S.hit('snare', 0.2, semis=3, lo=350), 0, 0.62)
+    put(a, S.hit('bass', 0.22, 53, lo=150, decay=6), 0, 0.42)
+    put(a, D.rimshot(0.2), 0, 0.4)
+    put(a, D.modes(0.18, [(hz(F5), 1, 26), (hz(F5) * 2.76, 0.4, 44), (hz(F5) * 5.4, 0.2, 70)]), 0, 0.62)
+    put(a, D.click(0.004, 2500, 11000), 0, 0.6)
     return D.trim_tail(a)
+
+
+def c_reel_close():
+    # the last reel: the whole rhythm section on the beat, with two trumpets on the root and the fifth (both are in
+    # every chord of the tune, the runtime moves them to the chord of the bar)
+    a = buf(0.62)
+    put(a, S.hit('kick', 0.3, decay=8), 0, 0.38)
+    put(a, S.hit('snare', 0.26, semis=1, lo=350), 0, 0.85)
+    put(a, S.hit('bass', 0.5, F3, lo=120, decay=4), 0, 0.36)
+    put(a, S.hit('hat', 0.4, lo=3000), 0, 0.16)
+    for m, g in ((F4, 0.6), (F4 + 7, 0.55), (F5, 0.35)):
+        put(a, S.hit('trumpet', 0.24, m, lo=400, decay=3), 0, g)
+        put(a, D.brass(hz(m), 0.2, bright=1.3, section=2), 0, g * 0.3)
+    put(a, D.click(0.004, 2500, 11000), 0, 0.4)
+    return room(a, 0.8, 0.1)
+
+
+def c_tap_step():
+    # a metal-tipped shoe on a stage floor: the plate, then the board under it
+    a = buf(0.16)
+    put(a, D.click(0.005, 1800, 9000), 0, 0.8)
+    put(a, D.modes(0.1, [(2900, 0.5, 70), (4300, 0.3, 90)]), 0, 0.5)
+    put(a, D.woodblock(820, 0.12), 0.004, 0.6)
+    put(a, S.hit('snare', 0.08, semis=7, lo=500, decay=30), 0.002, 0.3)
+    return a
 
 
 def c_scatter(i):
@@ -200,8 +229,11 @@ def c_bandit_land():
     a = buf(0.55)
     for m in chord_tones(0, 'maj6', 62):
         put(a, D.piano(hz(m), 0.4, vel=1.0), 0, 0.18)
-    put(a, D.rimshot(0.25), 0, 0.45)
-    put(a, D.kick(0.3), 0, 0.3)
+    put(a, S.hit('snare', 0.26, lo=250), 0, 0.5)
+    put(a, S.hit('kick', 0.3), 0, 0.4)
+    put(a, S.hit('bass', 0.45, F2, lo=60, decay=3), 0, 0.35)
+    for m in (F4 + 4, F4 + 9):
+        put(a, S.hit('trumpet', 0.26, m, lo=250), 0, 0.36)
     for m in (F5 + 4, F5 + 9):
         put(a, D.muted_trumpet(hz(m), 0.16, bright=1.2), 0.0, 0.2)
     put(a, D.crash(0.5), 0.0, 0.12)
@@ -225,16 +257,21 @@ def c_coin_in():
     # walks it up the chord the band is on)
     a = buf(0.4)
     put(a, D.vibes(hz(F5), 0.38, trem=6.0), 0, 0.5)
-    put(a, D.piano(hz(F5 + 12), 0.25, vel=0.9), 0, 0.18)
-    put(a, D.snap(0.06), 0, 0.12)
+    put(a, D.piano(hz(F5 + 12), 0.25, vel=0.9), 0, 0.24)
+    put(a, S.hit('hat', 0.08, lo=4000, decay=30), 0, 0.2)
+    put(a, D.snap(0.06), 0, 0.2)
     return D.trim_tail(a)
 
 
 def c_collect_stamp():
     # the band "button": kick + crash + a horn chord stab, cut off
     a = buf(0.7)
-    put(a, D.kick(0.3), 0, 0.45)
-    put(a, D.rimshot(0.2), 0, 0.5)
+    put(a, S.hit('kick', 0.35), 0, 0.55)
+    put(a, S.hit('snare', 0.28, lo=250), 0, 0.6)
+    put(a, S.hit('bass', 0.6, F2, lo=60, decay=2), 0, 0.5)
+    put(a, S.hit('clap', 0.2, lo=700), 0, 0.3)
+    for m, g in ((F4, 0.4), (F4 + 4, 0.34), (F4 + 9, 0.34)):
+        put(a, S.hit('trumpet', 0.3, m, lo=250), 0, g)
     put(a, D.crash(0.65), 0, 0.22)
     for m in (F4 + 9, F5, F5 + 4):
         put(a, D.brass(hz(m), 0.22, bright=1.15, section=2), 0, 0.16)
@@ -306,8 +343,11 @@ def c_fg_level_impact():
     # the record smashes the card: crash, kick, and a brass sforzando on F7
     a = buf(0.9)
     put(a, D.crash(0.85), 0, 0.35)
-    put(a, D.kick(0.35), 0, 0.5)
-    put(a, D.rimshot(0.2), 0, 0.5)
+    put(a, S.hit('kick', 0.4), 0, 0.6)
+    put(a, S.hit('snare', 0.3, lo=250), 0, 0.65)
+    put(a, S.hit('tamb', 0.4, lo=2500), 0, 0.25)
+    for m in (F4 + 4, F4 + 10):
+        put(a, S.hit('trumpet', 0.34, m, lo=250), 0, 0.42)
     shards = D.band(D.noise(0.35), 3000, 12000) * np.exp(-D.secs(0.35) * 14)
     put(a, shards, 0.005, 0.22)
     for m in (F4 + 4, F4 + 10, F5, F5 + 3):
@@ -466,7 +506,9 @@ def c_win_small():
         at = k * SWING[BPM_BASE] * beat
         put(a, D.vibes(hz(m), 0.5), at, 0.4)
         put(a, D.piano(hz(m), 0.35, vel=0.8), at, 0.2)
-    put(a, D.snap(), 0, 0.2)
+        put(a, S.hit('bass', 0.4, (F2, F2 + 4)[k], lo=60, decay=4), at, 0.3)
+    put(a, S.hit('hat', 0.1, lo=4000, decay=20), 0, 0.16)
+    put(a, D.snap(), 0, 0.25)
     return room(a)
 
 
@@ -479,6 +521,12 @@ def c_win_mid():
         at = (s // 2) * beat + (s % 2) * sw * beat
         put(a, D.muted_trumpet(hz(m), 0.16 if s < 3 else 0.42, bright=1.1), at, 0.28)
         put(a, D.vibes(hz(m), 0.35), at, 0.16)
+        if m - 12 <= F4 + 7:
+            put(a, S.hit('trumpet', 0.2 if s < 3 else 0.5, m - 12, lo=250), at, 0.34)
+    for b, m in enumerate((F2, F2 + 7, F2 + 12)):
+        put(a, S.hit('bass', 0.4, m, lo=60, decay=4), b * beat, 0.34)
+        put(a, S.hit('hat', 0.1, lo=4000, decay=20), b * beat, 0.14)
+    put(a, S.hit('snare', 0.24, lo=300), 2 * beat, 0.32)
     for m in chord_tones(0, 'maj6', 62):
         put(a, D.piano(hz(m), 0.55, vel=0.85), 2 * beat, 0.12)
     put(a, D.ride(0.6, bell=0.6), 2 * beat, 0.16)
@@ -549,8 +597,11 @@ def c_cash_register():
 def c_bigwin_slam():
     # the plaque lands: rimshot + kick + crash + a low horn stab
     a = buf(0.6)
-    put(a, D.rimshot(0.25), 0, 0.6)
-    put(a, D.kick(0.35), 0, 0.5)
+    put(a, S.hit('snare', 0.3, semis=-2, lo=200), 0, 0.75)
+    put(a, S.hit('kick', 0.4), 0, 0.6)
+    put(a, S.hit('clap', 0.25, lo=700), 0, 0.35)
+    for m in (F4, F4 + 4, F4 + 9):
+        put(a, S.hit('trumpet', 0.28, m, lo=250), 0, 0.34)
     put(a, D.crash(0.55), 0, 0.3)
     for m in (F4, F4 + 4, F4 + 9):
         put(a, D.brass(hz(m), 0.2, bright=1.4, section=2), 0, 0.12)
@@ -649,25 +700,27 @@ LOOPS = {'reel_tension', 'reel_tension_fg', 'count_loop'}
 CUES = {
     # name: (builder, loudest-100ms dBFS, needs >= 55% of its energy above 400 Hz)
     'btn': (c_btn, -19, True),
-    'spin': (c_spin, -15, True),
-    'reel_stop': (c_reel_stop, -14, True),
+    'spin': (c_spin, -13.5, True),
+    'reel_stop': (c_reel_stop, -12.5, True),
+    'reel_close': (c_reel_close, -11, True),
+    'tap_step': (c_tap_step, -14, True),
     'scatter_1': (lambda: c_scatter(0), -11.5, True),
     'scatter_2': (lambda: c_scatter(1), -11.3, True),
     'scatter_3': (lambda: c_scatter(2), -11.1, True),
     'scatter_4': (lambda: c_scatter(3), -10.9, True),
     'scatter_5': (lambda: c_scatter(4), -10.7, True),
     'sack_land': (c_sack_land, -18, True),
-    'bandit_land': (c_bandit_land, -13, True),
+    'bandit_land': (c_bandit_land, -11.2, True),
     'collect_grab': (c_collect_grab, -15, True),
-    'coin_in': (c_coin_in, -15, True),
-    'collect_stamp': (c_collect_stamp, -13.5, True),
+    'coin_in': (c_coin_in, -13, True),
+    'collect_stamp': (c_collect_stamp, -10.8, True),
     'tumbler_up': (c_tumbler_up, -14, True),
     'dial_tick': (c_dial_tick, -19, True),
     'band_pickup': (c_band_pickup, -15, True),
     'reel_tension': (tension_loop, -16, True),
     'reel_tension_fg': (lambda: tension_loop(True), -15.5, True),
     'fg_level_windup': (c_fg_level_windup, -15, True),
-    'fg_level_impact': (c_fg_level_impact, -12.5, True),
+    'fg_level_impact': (c_fg_level_impact, -10.8, True),
     'fg_level_reveal': (c_fg_level_reveal, -13, True),
     'ambient_scene': (c_ambient_scene, -22, True),
     'alarm_bell': (c_alarm_bell, -12, False),
@@ -680,14 +733,14 @@ CUES = {
     'shutter_slam': (c_shutter_slam, -14, True),
     'safe_open': (c_safe_open, -13, True),
     'fs_intro': (c_fs_intro, -12, False),
-    'win_small': (c_win_small, -14, True),
-    'win_mid': (c_win_mid, -13, True),
-    'win_wake': (c_win_wake, -16, True),
+    'win_small': (c_win_small, -12.5, True),
+    'win_mid': (c_win_mid, -11.5, True),
+    'win_wake': (c_win_wake, -14, True),
     'count_loop': (c_count_loop, -21, True),
     'count_end': (c_count_end, -13, True),
     'bill_counter': (c_bill_counter, -15, False),
     'cash_register': (c_cash_register, -12.5, False),
-    'bigwin_slam': (c_bigwin_slam, -11.5, True),
+    'bigwin_slam': (c_bigwin_slam, -10.3, True),
     'win_big': (lambda: fanfare(1, 0), -12, False),
     'win_super': (lambda: fanfare(2, 1), -11.8, False),
     'win_mega': (lambda: fanfare(2, 2), -11.6, False),

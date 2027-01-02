@@ -1,42 +1,39 @@
 <script lang="ts">
-	import { onDestroy, type Snippet } from 'svelte';
-	import { BlurFilter } from 'pixi.js';
-	import { Container, getContextApp } from 'pixi-svelte';
+	import type { Snippet } from 'svelte';
+	import type { Graphics as Pen } from 'pixi.js';
+	import { Container, Graphics } from 'pixi-svelte';
 	import { getContextBoard } from 'components-shared';
-	import { createSprayReelBlur } from 'utils-slots';
-	import { SYMBOL_SIZE } from '../game/constants';
+	import { BOARD_ART_DOT as U, BOARD_SIZES, reelCenterX } from '../game/constants';
+	import { pixelPen } from '../game/heistFx';
 	import { stateGame } from '../game/stateGame.svelte';
 
 	const props: { reelIndex: number; children: Snippet } = $props();
 	const board = getContextBoard();
 	const reel = $derived(stateGame.board[props.reelIndex]);
-	const app = getContextApp();
-	const filter = new BlurFilter({ strengthX: 0, strengthY: 0, quality: 2, kernelSize: 9 });
-	const filters = [filter];
-	const blur = createSprayReelBlur(SYMBOL_SIZE);
-	let enabled = $state(false);
-	$effect(() => {
-		const ticker = app.stateApp.pixiApplication?.ticker;
-		const update = () => {
-			const state = reel.reelState;
-			const symbol = state.symbols[0];
-			const amount = blur.sample({
-				now: performance.now(),
-				key: symbol?.id,
-				offset: symbol ? symbol.symbolY() - symbol.symbolIndex * SYMBOL_SIZE : 0,
-				motion: board.animate ? 'stopped' : state.fakeSpin ? 'fake' : state.motion,
-				fullSpeed: state.spinOptions().reelSpinSpeed,
-			});
-			filter.strengthY = amount;
-			enabled = amount > 0.1;
-		};
-		ticker?.add(update);
-		return () => ticker?.remove(update);
-	});
-	onDestroy(() => filter.destroy());
+
+	// Track the strip itself. A symbol coming round again has moved exactly one
+	// pitch modulo 48. Only draw in the masked layer and leave the faces clear.
+	const streaks = (g: Pen) => {
+		g.clear();
+		const symbol = reel.reelState.symbols[0];
+		if (!symbol) return;
+		const y = Math.round(symbol.symbolY() / U);
+		const x = reelCenterX(props.reelIndex) / U;
+		const box = pixelPen(g, U);
+		for (const side of [-1, 1]) {
+			const phase = (y + props.reelIndex * 13 + side * 9) % 48;
+			for (let top = phase - 48; top < BOARD_SIZES.height / U; top += 48) {
+				box(x + 27 * side, top, 1, 23, 0xbdc2d9, 0.45);
+				box(x + 27 * side, top + 19, 1, 5, 0xfdfdfd);
+				box(x + 23 * side, top + 28, 1, 9, 0x49e7fb, 0.72);
+			}
+		}
+	};
 </script>
 
-<Container label={`reel-${props.reelIndex}-${board.animate ? 'foreground' : reel.reelState.motion}`} filters={enabled ? filters : []} sortableChildren>
+<Container label={`reel-${props.reelIndex}-${board.animate ? 'foreground' : reel.reelState.motion}`} sortableChildren>
 	{@render props.children()}
+	{#if !board.animate && reel.reelState.motion === 'spinning'}
+		<Graphics zIndex={2} draw={streaks} />
+	{/if}
 </Container>
-

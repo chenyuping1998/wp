@@ -1,9 +1,9 @@
 <script lang="ts" module>
-	export type EmitterEventTransition = { type: 'transition' };
+	export type EmitterEventTransition = { type: 'transition'; vaults?: { reel: number; row: number }[] };
 </script>
 
 <script lang="ts">
-	import { waitForResolve } from 'utils-shared/wait';
+	import { onDestroy } from 'svelte';
 
 	import TransitionAnimation from './TransitionAnimation.svelte';
 	import { getContext } from '../game/context';
@@ -12,32 +12,38 @@
 	const context = getContext();
 
 	let transitioning = $state(false);
-	let onblack = $state(() => {});
+	let vaults = $state<{ reel: number; row: number }[]>([]);
+	let onblack: (() => void) | undefined;
+	onDestroy(() => {
+		onblack?.();
+		stateGame.breachMs = -1;
+		stateGame.sceneCovered = false;
+	});
 
 	context.eventEmitter.subscribeOnMount({
-		// Resolves at FULL BLACK, not at the end.
-		//
-		// The caller's next act is to swap the game over — game type, board,
-		// counters — and the Hacksaw spec the transition was re-timed against does
-		// exactly that inside the black, then reveals the changed game slowly. If
-		// this resolved at the end of the animation the swap would happen in plain
-		// sight, which is the cut it is there to hide. The component keeps running
-		// its own tail (held black, then a one-second reveal) underneath whatever
-		// the caller does next, and unmounts itself when that finishes.
-		transition: async () => {
-			transitioning = true;
-			stateGame.sceneCovered = true;
-			await waitForResolve((resolve) => (onblack = resolve));
+		// Swap the board under full cover: lobby light on entry, lift on return.
+		transition: ({ vaults: cells }) => {
+			return new Promise<void>((resolve) => {
+				onblack = resolve;
+				vaults = cells ?? [];
+				stateGame.sceneCovered = true;
+				transitioning = true;
+			});
 		},
 	});
 </script>
 
 {#if transitioning}
 	<TransitionAnimation
-		onblack={() => onblack()}
+		{vaults}
+		onblack={() => {
+			onblack?.();
+			onblack = undefined;
+		}}
 		onclear={() => (stateGame.sceneCovered = false)}
 		oncomplete={() => {
 			stateGame.sceneCovered = false;
+			stateGame.breachMs = -1;
 			transitioning = false;
 		}}
 	/>

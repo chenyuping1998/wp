@@ -1,0 +1,452 @@
+{
+  "voice": {
+    "voice_pick_sigrun": {
+      "file": "valkiss/voice_pick_sigrun.ogg",
+      "line": "My spear is yours.",
+      "status": "ready",
+      "seconds": 1.983,
+      "gain": 0.86,
+      "peakDbtp": -7.1,
+      "source": "Sound VoiceCaster",
+      "sourceTake": "sigrun-take1",
+      "sourceRangeSeconds": [
+        0.085,
+        2.068
+      ]
+    },
+    "voice_pick_freya": {
+      "file": "valkiss/voice_pick_freya.ogg",
+      "line": "Stand behind me.",
+      "status": "ready",
+      "seconds": 1.433,
+      "gain": 0.86,
+      "peakDbtp": -2.48,
+      "source": "Sound VoiceCaster",
+      "sourceTake": "freya-take1",
+      "sourceRangeSeconds": [
+        0.345,
+        1.778
+      ]
+    },
+    "voice_opening_sigrun": {
+      "file": "valkiss/voice_opening_sigrun.ogg",
+      "line": "The sky is burning beautifully.",
+      "status": "ready",
+      "seconds": 1.723,
+      "gain": 0.86,
+      "peakDbtp": -3.19,
+      "source": "Sound VoiceCaster",
+      "sourceTake": "sigrun-take1",
+      "sourceRangeSeconds": [
+        2.975,
+        4.698
+      ]
+    },
+    "voice_opening_freya": {
+      "file": "valkiss/voice_opening_freya.ogg",
+      "line": "A fine dawn for it.",
+      "status": "ready",
+      "seconds": 1.743,
+      "gain": 0.86,
+      "peakDbtp": -6.58,
+      "source": "Sound VoiceCaster",
+      "sourceTake": "freya-take1",
+      "sourceRangeSeconds": [
+        2.995,
+        4.738
+      ]
+    },
+    "voice_cast_sigrun": {
+      "file": "valkiss/voice_cast_sigrun.ogg",
+      "line": "Fly true!",
+      "status": "ready",
+      "seconds": 1.623,
+      "gain": 0.86,
+      "peakDbtp": -8.68,
+      "source": "Sound VoiceCaster",
+      "sourceTake": "sigrun-take1",
+      "sourceRangeSeconds": [
+        5.875,
+        7.498
+      ]
+    },
+    "voice_cast_freya": {
+      "file": "valkiss/voice_cast_freya.ogg",
+      "line": "Shields down!",
+      "status": "ready",
+      "seconds": 1.433,
+      "gain": 0.86,
+      "peakDbtp": -2.93,
+      "source": "Sound VoiceCaster",
+      "sourceTake": "freya-take1",
+      "sourceRangeSeconds": [
+        6.045,
+        7.478
+      ]
+    },
+    "voice_moon_sigrun": {
+      "file": "valkiss/voice_moon_sigrun.ogg",
+      "line": "One more gate.",
+      "status": "ready",
+      "seconds": 1.773,
+      "gain": 0.86,
+      "peakDbtp": -6.99,
+      "source": "Sound VoiceCaster",
+      "sourceTake": "sigrun-take1",
+      "sourceRangeSeconds": [
+        8.595,
+        10.368
+      ]
+    },
+    "voice_moon_freya": {
+      "file": "valkiss/voice_moon_freya.ogg",
+      "line": "Wait. It is opening.",
+      "status": "ready",
+      "seconds": 1.773,
+      "gain": 0.86,
+      "peakDbtp": -2.31,
+      "source": "Sound VoiceCaster",
+      "sourceTake": "freya-take1",
+      "sourceRangeSeconds": [
+        8.515,
+        10.288
+      ]
+    },
+    "voice_fg_sigrun": {
+      "file": "valkiss/voice_fg_sigrun.ogg",
+      "line": "Let the storm begin!",
+      "status": "ready",
+      "seconds": 1.713,
+      "gain": 0.86,
+      "peakDbtp": -4.28,
+      "source": "Sound VoiceCaster",
+      "sourceTake": "sigrun-take1",
+      "sourceRangeSeconds": [
+        11.455,
+        13.168
+      ]
+    },
+    "voice_fg_freya": {
+      "file": "valkiss/voice_fg_freya.ogg",
+      "line": "To the hall!",
+      "status": "ready",
+      "seconds": 1.603,
+      "gain": 0.86,
+      "peakDbtp": -4.25,
+      "source": "Sound VoiceCaster",
+      "sourceTake": "freya-fg-pickup",
+      "sourceRangeSeconds": [
+        0.095,
+        1.698
+      ]
+    },
+    "voice_fgexit_sigrun": {
+      "file": "valkiss/voice_fgexit_sigrun.ogg",
+      "line": "Every spear found its mark.",
+      "status": "ready",
+      "seconds": 1.803,
+      "gain": 0.86,
+      "peakDbtp": -2.55,
+      "source": "Sound VoiceCaster",
+      "sourceTake": "sigrun-take1",
+      "sourceRangeSeconds": [
+        14.155,
+        15.958
+      ]
+    },
+    "voice_fgexit_freya": {
+      "file": "valkiss/voice_fgexit_freya.ogg",
+      "line": "The wall held.",
+      "status": "ready",
+      "seconds": 1.743,
+      "gain": 0.86,
+      "peakDbtp": -2.59,
+      "source": "Sound VoiceCaster",
+      "sourceTake": "freya-pickup",
+      "sourceRangeSeconds": [
+        8.325,
+        10.068
+      ]
+    },
+    "voice_idle1_sigrun": {
+      "file": "valkiss/voice_idle1_sigrun.ogg",
+      "line": "The wind is with us.",
+      "status": "ready",
+      "seconds": 1.663,
+      "gain": 0.86,
+      "peakDbtp": -2.43,
+      "source": "Sound VoiceCaster",
+      "sourceTake": "sigrun-take1",
+      "sourceRangeSeconds": [
+        16.995,
+        18.658
+      ]
+    },
+    "voice_idle1_freya": {
+      "file": "valkiss/voice_idle1_freya.ogg",
+      "line": "No hurry.",
+      "status": "ready",
+      "seconds": 0.753,
+      "gain": 0.86,
+      "peakDbtp": -4.34,
+      "source": "Sound VoiceCaster",
+      "sourceTake": "freya-take1",
+      "sourceRangeSeconds": [
+        17.845,
+        18.598
+      ]
+    },
+    "voice_idle2_sigrun": {
+      "file": "valkiss/voice_idle2_sigrun.ogg",
+      "line": "Sharpened and ready.",
+      "status": "ready",
+      "seconds": 1.573,
+      "gain": 0.86,
+      "peakDbtp": -2.39,
+      "source": "Sound VoiceCaster",
+      "sourceTake": "sigrun-pickup",
+      "sourceRangeSeconds": [
+        0.465,
+        2.038
+      ]
+    },
+    "voice_idle2_freya": {
+      "file": "valkiss/voice_idle2_freya.ogg",
+      "line": "I can hold this all day.",
+      "status": "ready",
+      "seconds": 1.803,
+      "gain": 0.86,
+      "peakDbtp": -2.27,
+      "source": "Sound VoiceCaster",
+      "sourceTake": "freya-take1",
+      "sourceRangeSeconds": [
+        19.725,
+        21.528
+      ]
+    },
+    "voice_idle3_sigrun": {
+      "file": "valkiss/voice_idle3_sigrun.ogg",
+      "line": "Look at that light.",
+      "status": "ready",
+      "seconds": 1.853,
+      "gain": 0.86,
+      "peakDbtp": -7.04,
+      "source": "Sound VoiceCaster",
+      "sourceTake": "sigrun-take2",
+      "sourceRangeSeconds": [
+        0.085,
+        1.938
+      ]
+    },
+    "voice_idle3_freya": {
+      "file": "valkiss/voice_idle3_freya.ogg",
+      "line": "Quiet up here.",
+      "status": "ready",
+      "seconds": 1.753,
+      "gain": 0.86,
+      "peakDbtp": -2.5,
+      "source": "Sound VoiceCaster",
+      "sourceTake": "freya-pickup",
+      "sourceRangeSeconds": [
+        4.295,
+        6.048
+      ]
+    },
+    "voice_spin1_sigrun": {
+      "file": "valkiss/voice_spin1_sigrun.ogg",
+      "line": "Again!",
+      "status": "ready",
+      "seconds": 0.553,
+      "gain": 0.86,
+      "peakDbtp": -2.42,
+      "source": "Sound VoiceCaster",
+      "sourceTake": "sigrun-pickup",
+      "sourceRangeSeconds": [
+        5.425,
+        5.978
+      ]
+    },
+    "voice_spin1_freya": {
+      "file": "valkiss/voice_spin1_freya.ogg",
+      "line": "Steady.",
+      "status": "ready",
+      "seconds": 0.623,
+      "gain": 0.86,
+      "peakDbtp": -3.13,
+      "source": "Sound VoiceCaster",
+      "sourceTake": "freya-take2",
+      "sourceRangeSeconds": [
+        4.055,
+        4.678
+      ]
+    },
+    "voice_spin2_sigrun": {
+      "file": "valkiss/voice_spin2_sigrun.ogg",
+      "line": "Straight ahead.",
+      "status": "ready",
+      "seconds": 1.643,
+      "gain": 0.86,
+      "peakDbtp": -5.91,
+      "source": "Sound VoiceCaster",
+      "sourceTake": "sigrun-take2",
+      "sourceRangeSeconds": [
+        5.875,
+        7.518
+      ]
+    },
+    "voice_spin2_freya": {
+      "file": "valkiss/voice_spin2_freya.ogg",
+      "line": "Good footing.",
+      "status": "ready",
+      "seconds": 0.823,
+      "gain": 0.86,
+      "peakDbtp": -2.22,
+      "source": "Sound VoiceCaster",
+      "sourceTake": "freya-take2",
+      "sourceRangeSeconds": [
+        6.655,
+        7.478
+      ]
+    },
+    "voice_spin3_sigrun": {
+      "file": "valkiss/voice_spin3_sigrun.ogg",
+      "line": "Watch closely.",
+      "status": "ready",
+      "seconds": 1.713,
+      "gain": 0.86,
+      "peakDbtp": -2.36,
+      "source": "Sound VoiceCaster",
+      "sourceTake": "sigrun-take2",
+      "sourceRangeSeconds": [
+        8.575,
+        10.288
+      ]
+    },
+    "voice_spin3_freya": {
+      "file": "valkiss/voice_spin3_freya.ogg",
+      "line": "Here we go.",
+      "status": "ready",
+      "seconds": 0.753,
+      "gain": 0.86,
+      "peakDbtp": -6.02,
+      "source": "Sound VoiceCaster",
+      "sourceTake": "freya-take2",
+      "sourceRangeSeconds": [
+        9.505,
+        10.258
+      ]
+    },
+    "voice_inside1_sigrun": {
+      "file": "valkiss/voice_inside1_sigrun.ogg",
+      "line": "Hold the line!",
+      "status": "ready",
+      "seconds": 1.763,
+      "gain": 0.86,
+      "peakDbtp": -7.9,
+      "source": "Sound VoiceCaster",
+      "sourceTake": "sigrun-take2",
+      "sourceRangeSeconds": [
+        11.375,
+        13.138
+      ]
+    },
+    "voice_inside1_freya": {
+      "file": "valkiss/voice_inside1_freya.ogg",
+      "line": "Closer together.",
+      "status": "ready",
+      "seconds": 1.033,
+      "gain": 0.86,
+      "peakDbtp": -2.52,
+      "source": "Sound VoiceCaster",
+      "sourceTake": "freya-take2",
+      "sourceRangeSeconds": [
+        12.145,
+        13.178
+      ]
+    },
+    "voice_inside2_sigrun": {
+      "file": "valkiss/voice_inside2_sigrun.ogg",
+      "line": "Deeper!",
+      "status": "ready",
+      "seconds": 1.233,
+      "gain": 0.86,
+      "peakDbtp": -8.33,
+      "source": "Sound VoiceCaster",
+      "sourceTake": "sigrun-take2",
+      "sourceRangeSeconds": [
+        14.375,
+        15.608
+      ]
+    },
+    "voice_inside2_freya": {
+      "file": "valkiss/voice_inside2_freya.ogg",
+      "line": "Lock them in.",
+      "status": "ready",
+      "seconds": 0.963,
+      "gain": 0.86,
+      "peakDbtp": -6.06,
+      "source": "Sound VoiceCaster",
+      "sourceTake": "freya-take2",
+      "sourceRangeSeconds": [
+        14.895,
+        15.858
+      ]
+    },
+    "voice_inside3_sigrun": {
+      "file": "valkiss/voice_inside3_sigrun.ogg",
+      "line": "The row is ours.",
+      "status": "ready",
+      "seconds": 1.693,
+      "gain": 0.86,
+      "peakDbtp": -4.73,
+      "source": "Sound VoiceCaster",
+      "sourceTake": "sigrun-take2",
+      "sourceRangeSeconds": [
+        17.065,
+        18.758
+      ]
+    },
+    "voice_inside3_freya": {
+      "file": "valkiss/voice_inside3_freya.ogg",
+      "line": "Feel that weight?",
+      "status": "ready",
+      "seconds": 0.873,
+      "gain": 0.86,
+      "peakDbtp": -4.0,
+      "source": "Sound VoiceCaster",
+      "sourceTake": "freya-take2",
+      "sourceRangeSeconds": [
+        17.775,
+        18.648
+      ]
+    },
+    "voice_inside4_sigrun": {
+      "file": "valkiss/voice_inside4_sigrun.ogg",
+      "line": "Keep throwing.",
+      "status": "ready",
+      "seconds": 0.993,
+      "gain": 0.86,
+      "peakDbtp": -2.22,
+      "source": "Sound VoiceCaster",
+      "sourceTake": "sigrun-pickup",
+      "sourceRangeSeconds": [
+        9.095,
+        10.088
+      ]
+    },
+    "voice_inside4_freya": {
+      "file": "valkiss/voice_inside4_freya.ogg",
+      "line": "Nothing gets through.",
+      "status": "ready",
+      "seconds": 1.773,
+      "gain": 0.86,
+      "peakDbtp": -2.43,
+      "source": "Sound VoiceCaster",
+      "sourceTake": "freya-take2",
+      "sourceRangeSeconds": [
+        19.735,
+        21.508
+      ]
+    }
+  }
+}

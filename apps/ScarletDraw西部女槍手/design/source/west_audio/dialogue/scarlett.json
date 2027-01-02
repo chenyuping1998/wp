@@ -1,0 +1,461 @@
+{
+  "voice_pick_scarlett": {
+    "file": "voice_pick_scarlett.ogg",
+    "source": "voice_pick_scarlett.wav",
+    "script": "Mm-hm. Saddle up, darling!",
+    "temper": "talk",
+    "voiceMix": {
+      "af_aoede": 0.5,
+      "af_bella": 0.5
+    },
+    "ms": 3097,
+    "mouth": "0137999999888998874bbabb566554443433211000000a0a7999799876888521a0000587677776555444543ba",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "478ef3756d839cfa16866325d97e8413b94ba773333d5bb7f9e44686042fa4f7",
+    "sha256": "bfb97d475ffc60979983f01d3fdf3d67bf67e2f1bdb7286e533804cdca003826"
+  },
+  "voice_cast_scarlett": {
+    "file": "voice_cast_scarlett.ogg",
+    "source": "voice_cast_scarlett.wav",
+    "script": "Don't you blink.",
+    "temper": "close",
+    "voiceMix": {
+      "af_aoede": 0.5,
+      "af_bella": 0.5
+    },
+    "ms": 1233,
+    "mouth": "0243589985227974255566665543332aaa",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "f2f0d4fb106f4ff975974040beac7b64879f14da70350ca1c2af6614a39be77f",
+    "sha256": "f0a4369d5d9fe148e958f6868e3c109507bdf94a6567a4bb77881f6444f620e2"
+  },
+  "voice_moon_scarlett": {
+    "file": "voice_moon_scarlett.ogg",
+    "source": "voice_moon_scarlett.wav",
+    "script": "Hold it! Right there.",
+    "temper": "call",
+    "voiceMix": {
+      "af_aoede": 0.5,
+      "af_bella": 0.5
+    },
+    "ms": 2246,
+    "mouth": "0aa79999968877632aaaa000000245799987321377665543332aa",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "f376fa0e3c075960842cbe18541a8fed6708457a65e7cb5c86caee200cd597e1",
+    "sha256": "4a82c7d64c035485cc0958822ecdbaf83e279bf7f08014e9ba700d6117e5116c"
+  },
+  "voice_opening_scarlett": {
+    "file": "voice_opening_scarlett.ogg",
+    "source": "voice_opening_scarlett.wav",
+    "script": "Well, well. Look who rode in!",
+    "temper": "talk",
+    "voiceMix": {
+      "af_aoede": 0.5,
+      "af_bella": 0.5
+    },
+    "ms": 2557,
+    "mouth": "04669999999986323387666666655443baaaaa00000000489632588678988746544333321",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "b12eab523653660b2d41d6dfce4afc2d771da3498215a169abd9b267aad0d5e5",
+    "sha256": "68efe8bf7a58a6f56a62491b98e732fddfbf9a33ab31dd863bd98fe4e7cb358f"
+  },
+  "voice_fg_scarlett": {
+    "file": "voice_fg_scarlett.ogg",
+    "source": "voice_fg_scarlett.wav",
+    "script": "It's showdown time!",
+    "temper": "call",
+    "voiceMix": {
+      "af_aoede": 0.5,
+      "af_bella": 0.5
+    },
+    "ms": 1877,
+    "mouth": "06953bbbc8999779887765cbb356655544444443211",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "71e5ae44dd6000b171993e72e9df0c245d808ab8d359367cec6e7be8a37578bd",
+    "sha256": "785e2ff9b4ee03e051a8930561a52dbb7451cba7a5d0c7c14136c731ecf0eb37"
+  },
+  "voice_fgexit_scarlett": {
+    "file": "voice_fgexit_scarlett.ogg",
+    "source": "voice_fgexit_scarlett.wav",
+    "script": "And that, is how it's done!",
+    "temper": "call",
+    "voiceMix": {
+      "af_aoede": 0.5,
+      "af_bella": 0.5
+    },
+    "ms": 2464,
+    "mouth": "0116999888776665542baaaaa0000000896347998753baa58765544443211",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "dc063c0617c78b581a1b62d36dfc1a791dcebd98e9e6c81b1687c557e9d114c1",
+    "sha256": "8d0f4a19b6d709e470ab1b85e84cbb813cdb8fb483dde263f8c1dda6971f3624"
+  },
+  "voice_idle1_scarlett": {
+    "file": "voice_idle1_scarlett.ogg",
+    "source": "voice_idle1_scarlett.wav",
+    "script": "Take your time. Sugar.",
+    "temper": "close",
+    "voiceMix": {
+      "af_aoede": 0.5,
+      "af_bella": 0.5
+    },
+    "ms": 2375,
+    "mouth": "0321148997cba8994bba5777766544444321100000000aaaa688668766655433221",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "f242067500f749d045803c10b6840cc78a71fbefc62709578ba7c801a4d1cfd3",
+    "sha256": "0aca215cbb09ce01a69192658e8101e826f8ac66bd8ef7c17f9d4f967b50d38e"
+  },
+  "voice_idle2_scarlett": {
+    "file": "voice_idle2_scarlett.ogg",
+    "source": "voice_idle2_scarlett.wav",
+    "script": "Hot out here. Isn't it?",
+    "temper": "talk",
+    "voiceMix": {
+      "af_aoede": 0.5,
+      "af_bella": 0.5
+    },
+    "ms": 2379,
+    "mouth": "0acbb69999974888997dba68766555322aa00000000699853777646665532111111",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "aaddff190d7eb74c5225066fa719db5fed965140526c341e7ed52b61b2944358",
+    "sha256": "bd7371ed984efb43b939f38b399e0c31dec70fe223d5824197f6f29bf8f0637c"
+  },
+  "voice_idle3_scarlett": {
+    "file": "voice_idle3_scarlett.ogg",
+    "source": "voice_idle3_scarlett.wav",
+    "script": "I don't bite. Much.",
+    "temper": "close",
+    "voiceMix": {
+      "af_aoede": 0.5,
+      "af_bella": 0.5
+    },
+    "ms": 2479,
+    "mouth": "04899999974877655431aaa00000000000000000012456789888776532aaaab33333211",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "b96f4af5080d09da0cfdb97c039c547ada7342d03e695c93f27704c54a6963d5",
+    "sha256": "ac62683de237c72134e56b5c339454f41c43476275463fdab3d6bf7f112d9e84"
+  },
+  "voice_idle4_scarlett": {
+    "file": "voice_idle4_scarlett.ogg",
+    "source": "voice_idle4_scarlett.wav",
+    "script": "You know, this town was quiet before I got here.",
+    "temper": "talk",
+    "voiceMix": {
+      "af_aoede": 0.5,
+      "af_bella": 0.5
+    },
+    "ms": 3201,
+    "mouth": "011369999877776665433211a0000002896caabf888999998631111177778885226421688774366554212343322a",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "25cc0a3f131e83296cdd615b8703b02e881b87ef97ff046961a2735a68b17d0c",
+    "sha256": "863dedc2b11049e7cde98d825c5e7b991b5d6aea37945cd583fc6cd0778fd143"
+  },
+  "voice_spin1_scarlett": {
+    "file": "voice_spin1_scarlett.ogg",
+    "source": "voice_spin1_scarlett.wav",
+    "script": "Watch this hand.",
+    "temper": "close",
+    "voiceMix": {
+      "af_aoede": 0.5,
+      "af_bella": 0.5
+    },
+    "ms": 1331,
+    "mouth": "0478999985bbaa1887cbaa566654433322aa",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "255177cb63d05e09cb8a21c451ffd2bf3ff1b47bdba2e218d1e2939782ce7955",
+    "sha256": "62f63147cdfc7684ec03ae8691bcf6c6c0f8a427207e3722e46a80c31b58a880"
+  },
+  "voice_spin2_scarlett": {
+    "file": "voice_spin2_scarlett.ogg",
+    "source": "voice_spin2_scarlett.wav",
+    "script": "Steady. Steady now.",
+    "temper": "close",
+    "voiceMix": {
+      "af_aoede": 0.5,
+      "af_bella": 0.5
+    },
+    "ms": 2589,
+    "mouth": "03785baa0389999968876554433333211000000001aaa008997899988666655444544333211",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "9105de64a8aaa672d8e9716046432fa3448e210ddd22798cea6536fedc59fb72",
+    "sha256": "170c970183165d65bd0121cff09bfdb506ec1cdc37600fde316ef8f1ff476868"
+  },
+  "voice_spin3_scarlett": {
+    "file": "voice_spin3_scarlett.ogg",
+    "source": "voice_spin3_scarlett.wav",
+    "script": "Make it a good one!",
+    "temper": "talk",
+    "voiceMix": {
+      "af_aoede": 0.5,
+      "af_bella": 0.5
+    },
+    "ms": 1143,
+    "mouth": "05899843688963488654555544443ba",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "79b4bb039e10829eb38f586fb5192028de20966a309e0521ae13a4d6a3da87b3",
+    "sha256": "22f3c0e66c9decd546c8f7454e06983191ca8a573a8e3cb95ca38ec7c64c5fc3"
+  },
+  "voice_spin4_scarlett": {
+    "file": "voice_spin4_scarlett.ogg",
+    "source": "voice_spin4_scarlett.wav",
+    "script": "Here we go!",
+    "temper": "talk",
+    "voiceMix": {
+      "af_aoede": 0.5,
+      "af_bella": 0.5
+    },
+    "ms": 1069,
+    "mouth": "0aaa89998797536766544334433aa",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "12da63e3ac764c0e4bc9c9da3e45ba8236a0f307831a301507f13737511546b5",
+    "sha256": "1bc6873457965324691505952e9aef35398a70094df29de319e38daa5617d8fe"
+  },
+  "voice_tease1_scarlett": {
+    "file": "voice_tease1_scarlett.ogg",
+    "source": "voice_tease1_scarlett.wav",
+    "script": "Don't keep me waiting, darling.",
+    "temper": "close",
+    "voiceMix": {
+      "af_aoede": 0.5,
+      "af_bella": 0.5
+    },
+    "ms": 2720,
+    "mouth": "0226999864bba7962289986788777555443333baa000005534898889998998766555443332aaa",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "9a7c039ff77193983e7d84ddd588fa4982fbc64e1bfd974f5ee63abc4b80edce",
+    "sha256": "c93688b4f3e87dca5f9cc5114e51c48b923412338203dba96a827f15356e2a2b"
+  },
+  "voice_tease2_scarlett": {
+    "file": "voice_tease2_scarlett.ogg",
+    "source": "voice_tease2_scarlett.wav",
+    "script": "Come on. Come on!",
+    "temper": "talk",
+    "voiceMix": {
+      "af_aoede": 0.5,
+      "af_bella": 0.5
+    },
+    "ms": 1980,
+    "mouth": "0aabc89997777766544443baa0000000abc899987888765544443aaa",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "d93b979a7b98cf04160b2cdf607a12e20a5bab074b5608086fa1dbb5c59b7737",
+    "sha256": "c050bee97e75a0a9803c972873abd9ece9f22265e6022f02bcf0dff85e6e7143"
+  },
+  "voice_nice1_scarlett": {
+    "file": "voice_nice1_scarlett.ogg",
+    "source": "voice_nice1_scarlett.wav",
+    "script": "Oh! I like that.",
+    "temper": "talk",
+    "voiceMix": {
+      "af_aoede": 0.5,
+      "af_bella": 0.5
+    },
+    "ms": 2088,
+    "mouth": "01158999999987654332aa000000457999988888973212754333331aaa",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "3f781878641f6d0c305c23a44a327d6143a30eb9e2fb16c85bc5376e32682f89",
+    "sha256": "a48f1fc16a11c8ab3861d0bce02170320ffdaf249b2f40662c6efe838863bc66"
+  },
+  "voice_nice2_scarlett": {
+    "file": "voice_nice2_scarlett.ogg",
+    "source": "voice_nice2_scarlett.wav",
+    "script": "Bullseye!",
+    "temper": "call",
+    "voiceMix": {
+      "af_aoede": 0.5,
+      "af_bella": 0.5
+    },
+    "ms": 1165,
+    "mouth": "04899885325887655542aa",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "704299c186713a0abe02dfa2401c14b9fc2eb65407dcd6adae510f4ef22af5b6",
+    "sha256": "c1a608d9134082536133e5d1b82ff438c05a847442dc315f8bcd1e337d1744ec"
+  },
+  "voice_nice3_scarlett": {
+    "file": "voice_nice3_scarlett.ogg",
+    "source": "voice_nice3_scarlett.wav",
+    "script": "You see that? I told you so.",
+    "temper": "talk",
+    "voiceMix": {
+      "af_aoede": 0.5,
+      "af_bella": 0.5
+    },
+    "ms": 2247,
+    "mouth": "0469996caaa678957655444431aaa00000004899732589657gdba57654444321",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "0bd6bd0911338395bfefca3ae4b50af4292d920c78a5a0ecf047726468bf9449",
+    "sha256": "f05ce286849c884eedb3557ac4d9b801fd9fce955c901bb1c4c3a316256aafb7"
+  },
+  "voice_big1_scarlett": {
+    "file": "voice_big1_scarlett.ogg",
+    "source": "voice_big1_scarlett.wav",
+    "script": "Woo hoo! Now that's what I'm talking about!",
+    "temper": "call",
+    "voiceMix": {
+      "af_aoede": 0.5,
+      "af_bella": 0.5
+    },
+    "ms": 3241,
+    "mouth": "047899988ecb565444444443cbaaa000005899999997487763bba589887dcc885326777455544443bbaa",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "942517783cebedb229bef3e7e4db601590834ee11b70db1d185867dafb40681f",
+    "sha256": "ffe4e4ef067649fc5102a7b6870e21b18968699e7b1f18525e169d80775b4b19"
+  },
+  "voice_big2_scarlett": {
+    "file": "voice_big2_scarlett.ogg",
+    "source": "voice_big2_scarlett.wav",
+    "script": "Oh my! Would you look at that!",
+    "temper": "call",
+    "voiceMix": {
+      "af_aoede": 0.5,
+      "af_bella": 0.5
+    },
+    "ms": 2576,
+    "mouth": "012799988998776766555554cbaaa0000003897589988843653256543332aaaa",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "c288675b0292fdf3f7cc9485ff368efd47f2be4a28e59ab5a6265dd61534e0ed",
+    "sha256": "9daf73b8e2908cc4c3140d48deda88dbe954a176bbb5052b1e110360afcf1e83"
+  },
+  "voice_level1_scarlett": {
+    "file": "voice_level1_scarlett.ogg",
+    "source": "voice_level1_scarlett.wav",
+    "script": "Now I'm warmed up!",
+    "temper": "call",
+    "voiceMix": {
+      "af_aoede": 0.5,
+      "af_bella": 0.5
+    },
+    "ms": 1782,
+    "mouth": "058988889989657999875588887646654332aaa",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "aaf74b063c2d7db32ae985311d31dcbde869c955d734d19e0c8cdce83ac1477a",
+    "sha256": "9a266a85843812a8c7823369f09a978362375905b3fdc0643ce25e6288cd23b2"
+  },
+  "voice_level2_scarlett": {
+    "file": "voice_level2_scarlett.ogg",
+    "source": "voice_level2_scarlett.wav",
+    "script": "Ha! Keep 'em coming!",
+    "temper": "call",
+    "voiceMix": {
+      "af_aoede": 0.5,
+      "af_bella": 0.5
+    },
+    "ms": 1693,
+    "mouth": "03899642211110bb7738997547776654433211",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "011aca8a8ef3cc7e777e006f3b0c579ce9546cf83bd42852e1d482cc919ee092",
+    "sha256": "92360e10dfc4fb1e248607d5a8f440edb88f12070728e1d7946b3f69ec2539bf"
+  },
+  "voice_inside1_scarlett": {
+    "file": "voice_inside1_scarlett.ogg",
+    "source": "voice_inside1_scarlett.wav",
+    "script": "One more in the chamber.",
+    "temper": "close",
+    "voiceMix": {
+      "af_aoede": 0.5,
+      "af_bella": 0.5
+    },
+    "ms": 2166,
+    "mouth": "03457988998887666543332aaa000000005899994baaa466666545433221a",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "5e08a5b44004bfca5be6742680698bb73774afd27408f5d1ecf4db531e4f5ce0",
+    "sha256": "feed32b5c6bdd4297dd61144748cfeb5a01e295a24d20d8d5eb773c65c062e04"
+  },
+  "voice_inside2_scarlett": {
+    "file": "voice_inside2_scarlett.ogg",
+    "source": "voice_inside2_scarlett.wav",
+    "script": "Honey, I never miss.",
+    "temper": "talk",
+    "voiceMix": {
+      "af_aoede": 0.5,
+      "af_bella": 0.5
+    },
+    "ms": 2366,
+    "mouth": "0abbbb48998999987766544433321100000016889998887468876665432aa",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "712c8daa0d40746faf29d3c04004de7459a38f563727d2fc07558300ad982c9c",
+    "sha256": "e219cf759678a1c55034845fd2c36e73c2bb6748583e0da3745b5674385e4c9c"
+  },
+  "voice_inside3_scarlett": {
+    "file": "voice_inside3_scarlett.ogg",
+    "source": "voice_inside3_scarlett.wav",
+    "script": "Stay close, darling.",
+    "temper": "close",
+    "voiceMix": {
+      "af_aoede": 0.5,
+      "af_bella": 0.5
+    },
+    "ms": 2520,
+    "mouth": "04852118999843215899876543baa00a00000004543898788887888876665544433baaa",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "3613425beca9b72da09f7c97666d25f7612e792771717b39f05f3b90b303f912",
+    "sha256": "e4ca6e970ebdeee3aa169c0769cbfb32db30e29faa7ed6a467cd966e0974baa9"
+  },
+  "voice_inside4_scarlett": {
+    "file": "voice_inside4_scarlett.ogg",
+    "source": "voice_inside4_scarlett.wav",
+    "script": "Oh, we're just warming up!",
+    "temper": "talk",
+    "voiceMix": {
+      "af_aoede": 0.5,
+      "af_bella": 0.5
+    },
+    "ms": 1655,
+    "mouth": "0589999987653257633664baa3345555554444333211",
+    "sourceType": "Kokoro 82M v1.0 synthetic English speech, acted by design/scarlet/build_west_voices.py",
+    "sourceUrl": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1",
+    "license": "Apache-2.0 (model), MIT (kokoro-onnx)",
+    "sourceSha256": "5c020909ee13416e9faf013476ae267f5bf6355c6e63738e610f913bbc232289",
+    "sha256": "ab97c8a0e1d6433acf6ef31aee1f76bdc8908a5dbbeb9e22d5c98f14f59501d1"
+  }
+}

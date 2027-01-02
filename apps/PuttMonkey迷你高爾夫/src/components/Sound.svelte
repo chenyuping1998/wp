@@ -7,7 +7,9 @@
 
 	export type EmitterEventSound =
 		| { type: 'soundMusic'; name: MusicName }
-		| { type: 'soundOnce'; name: SoundEffectName; forcePlay?: boolean }
+		// `at`: the performance.now() moment it is due (a reel landing on its beat)
+		| { type: 'soundOnce'; name: SoundEffectName; forcePlay?: boolean; at?: number }
+		| { type: 'soundReelStop'; reel: number; last: boolean; accent: boolean; at?: number }
 		| { type: 'soundLoop'; name: SoundEffectName }
 		| { type: 'soundStop'; name: SoundName }
 		| { type: 'soundFade'; name: SoundName; from: number; to: number; duration: number }
@@ -20,7 +22,7 @@
 		| { type: 'soundStamp' }
 		| { type: 'soundMonkeyExpand' }
 		// the heist's own moments, which used to borrow multiplier sounds
-		| { type: 'soundSackLand' }
+		| { type: 'soundSackLand'; at?: number }
 		| { type: 'soundCollectGrab' }
 		| { type: 'soundCollectionStart' }
 		| { type: 'soundCollectionStop' }
@@ -61,7 +63,7 @@
 	import { base } from '$app/paths';
 
 	import { getContext } from '../game/context';
-	import { setMusicClock, nextGridTime, barPhase, musicBpm } from '../game/musicClock';
+	import { ctxAt, setMusicClock, nextGridTime, barPhase, musicBpm } from '../game/musicClock';
 
 	const context = getContext();
 
@@ -71,6 +73,7 @@
 		| 'btn'
 		| 'spin'
 		| 'reel_stop'
+		| 'reel_last'
 		| 'scatter_1'
 		| 'scatter_2'
 		| 'scatter_3'
@@ -129,6 +132,7 @@
 		btn: 'putt/btn.wav',
 		spin: 'putt/spin.wav',
 		reel_stop: 'putt/reel_stop.wav',
+		reel_last: 'putt/reel_last.wav',
 		scatter_1: 'putt/scatter_1.wav',
 		scatter_2: 'putt/scatter_2.wav',
 		scatter_3: 'putt/scatter_3.wav',
@@ -382,6 +386,14 @@
 		audio.playbackRate = rate;
 		audio.currentTime = 0;
 		audio.play().catch(() => {});
+	}
+
+	// At a planned moment (performance.now): the picture lands a frame early, the audio clock closes the gap.
+	function playCnSfxAt(name: CnSfxName, volumeScale = 1, rate = 1, at?: number) {
+		if (document.hidden) return;
+		const when = at === undefined ? undefined : ctxAt(at);
+		if (when !== undefined && playVoice(name, volumeScale, rate, when)) return;
+		playCnSfx(name, volumeScale, rate);
 	}
 
 	// On the music's grid (musicClock): snapped to the next sixteenth when that is
@@ -880,10 +892,15 @@
 				// covered by the theme-specific anticipation loop (soundReelTensionStart)
 			}
 		},
-		soundOnce: ({ name, forcePlay }) => {
+		// C D E G up the reels, those off the beat a little under those on it; the last closes the row on the low C
+		soundReelStop: ({ reel, last, accent, at }) => {
+			if (last) playCnSfxAt('reel_last', 1, 1, at);
+			else playCnSfxAt('reel_stop', accent ? 1 : 0.8, pentaRate(reel), at);
+		},
+		soundOnce: ({ name, forcePlay, at }) => {
 			void forcePlay;
 			const mapped = SPRITE_TO_CN[name];
-			if (mapped) playCnSfx(mapped.name, mapped.volume ?? 1, mapped.rate ?? 1);
+			if (mapped) playCnSfxAt(mapped.name, mapped.volume ?? 1, mapped.rate ?? 1, at);
 		},
 		soundFreeGameBell: () => playCnSfx('alarm_bell'),
 		soundBigWinBlast: () => playCnSfx('bigwin_slam'),
@@ -902,7 +919,7 @@
 		soundStamp: () => playCnSfx('collect_stamp', 0.74),
 		soundLadderUp: ({ level }) =>
 			playCnSfx('fg_level_reveal', Math.min(.88, .72 + .08 * (level - 1)), 1 + .04 * (level - 1)),
-		soundSackLand: () => playCnSfxLayered('putt_tap', 0.45),
+		soundSackLand: ({ at }) => playCnSfxAt('putt_tap', 0.45, 1, at),
 		soundCollectGrab: () => playCnSfx('collect_grab', 0.45),
 		soundCollectionStart: () => {
 			ambienceSuppressedUntil = performance.now() + 4000;

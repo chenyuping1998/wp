@@ -31,27 +31,13 @@ const primaryMachines = createPrimaryMachines<Bet>({
 		// win lines, and lit symbols, over a board that was already spinning.
 		// Reported as "lines appearing from nowhere before the reels stop".
 		stopWinLineReplay();
-		// Autoplay and Space-hold start the next round the moment the last one ends: let a Scatter, Wild or reel
-		// feature still in its drawn landing act show its last drawing first (symbolFrameAct.ts). A round the
-		// player starts with a press is never held back.
 		if (stateBet.autoSpinsCounter > 0 || stateBet.isSpaceHold) {
 			const landing = landActsRemainingMs();
 			if (landing > 0) await waitForTimeout(landing + 17);
 		}
-		// Same argument as the line replay above, one layer down: `winningCells`
-		// dims every cell that is NOT paying, and it is cleared by the volley that
-		// set it. A volley that never completes — the board torn down by a feature
-		// ending underneath it, a round interrupted — therefore leaves the board
-		// permanently half-dark, which is exactly what was reported after a free
-		// game ended. Belt and braces with the watchdog in Board.svelte: this
-		// guarantees a fresh round starts with every symbol lit whatever happened
-		// in the last one.
 		stateGame.winningCells = [];
 		stateBet.winBookEventAmount = 0;
-		// Last round's expanded VOLLEY / DUEL / SLASH reels stay on the board
-		// until the next spin (SPEC §2.2): this press is that spin. Cleared here
-		// rather than in `reveal`, which only runs once the RGS has answered.
-		eventEmitter.broadcast({ type: 'featureReelsClear' });
+		eventEmitter.broadcast({ type: 'holdSpinClear' });
 		startSpraySpinPush(stateBet.isTurbo);
 		if (stateBet.isSpaceHold) return;
 

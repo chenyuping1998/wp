@@ -1,0 +1,8 @@
+IMAGE EDIT of the attached input sheet, keep the image size.
+
+The sheet is a grid of 2 rows x 6 columns on a flat background, read left to right, top row first. Every cell shows the same finished pixel-art drawing, the resting frame of a short looping idle, with empty room around it. Each art pixel is exactly 7x7 image pixels: keep that grid and the palette.
+Redraw each cell as one frame of the idle, like neighbouring frames of a hand-drawn pixel animation: the drawing MOVES as described, by whole art pixels. Same design in every cell: same parts, same size, same outline, same colours. Parts a cell does not mention stay exactly as in the input, pixel for pixel.
+Cell 1: unchanged, the resting image. Cell 2: the cover 1 art pixel higher. Cell 3: the cover 2 pixels higher. Cell 4: the cover 1 pixel higher. Cell 5: the cover back. Cell 6: the button 1 pixel lower. Cell 7: the button 2 pixels lower. Cell 8: the button 1 pixel lower. Cell 9: the button back. Cell 10: the button 1 pixel higher, lighter red. Cell 11: the button 2 pixels higher, lighter red. Cell 12: unchanged, the resting image.
+No new parts, no sparkles, stars, glow, rays, motion lines or trails, no text, borders or shadows. Nothing leaves its cell. The background stays flat pure green #00ff00.
+
+Object: the launch button box with the clear flip-up cover.

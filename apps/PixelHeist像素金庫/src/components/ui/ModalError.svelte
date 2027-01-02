@@ -61,20 +61,20 @@
 		padding: 0.6rem 0.8rem;
 		/* stepped slate plate (game/pixelFrames.ts) */
 		border: 24px solid transparent;
-		border-image: var(--hs-px-frame-panel) 32 fill / 24px stretch;
+		border-image: var(--ph-px-frame-panel) 32 fill / 24px stretch;
 		image-rendering: pixelated;
-		color: var(--hs-ui-bone);
+		color: var(--ph-ui-bone);
 		font-family: var(--gb-body-font);
 		text-align: center;
 	}
 
 	h2 {
 		margin: 0 0 0.6rem;
-		font-family: var(--hs-type-title-font);
+		font-family: var(--ph-type-title-font);
 		font-size: 1.25rem;
 		letter-spacing: 0.08em;
-		color: var(--hs-ui-gold-light);
-		text-shadow: 2px 2px 0 var(--hs-ui-ink-deep);
+		color: var(--ph-ui-gold-light);
+		text-shadow: 2px 2px 0 var(--ph-ui-ink-deep);
 	}
 
 	.lead {
@@ -95,19 +95,19 @@
 		min-width: 9rem;
 		padding: 0.1rem 1rem;
 		border: 12px solid transparent;
-		border-image: var(--hs-px-btn-gold) 32 fill / 12px stretch;
+		border-image: var(--ph-px-btn-gold) 32 fill / 12px stretch;
 		border-radius: 0;
 		image-rendering: pixelated;
 		background: none;
 		box-shadow: none;
 		cursor: pointer;
-		font-family: var(--hs-type-title-font);
+		font-family: var(--ph-type-title-font);
 		font-size: 0.9rem;
 		letter-spacing: 0.05em;
-		color: var(--hs-ui-ink-deep);
+		color: var(--ph-ui-ink-deep);
 
 		&:hover {
-			border-image-source: var(--hs-px-btn-gold-lit);
+			border-image-source: var(--ph-px-btn-gold-lit);
 		}
 	}
 

@@ -17,7 +17,7 @@
  * plus `buzz` on any pass: now and then the source stutters off and back on.
  * Pure TS with pixi only; no game state, the scene clock drives it.
  */
-import { Assets, Container, Sprite, Texture } from 'pixi.js';
+import { Container, Sprite, Texture } from 'pixi.js';
 
 export type LightPass = {
 	id: string;
@@ -75,7 +75,7 @@ const spot = () => {
 	return spotTexture;
 };
 
-export function createSceneLight(spec: SceneLightSpec | undefined, prefix: string) {
+export function createSceneLight(spec: SceneLightSpec | undefined, load: (file: string) => Promise<Texture>) {
 	const container = new Container();
 	container.label = 'scene-light';
 	if (!spec?.passes.length) return { container, update: (_t: number) => {} };
@@ -84,7 +84,8 @@ export function createSceneLight(spec: SceneLightSpec | undefined, prefix: strin
 	let ready = false;
 	void Promise.all(
 		spec.passes.map(async (pass, i) => {
-			const [ta, tb] = await Promise.all([Assets.load<Texture>(prefix + pass.tex), pass.texB ? Assets.load<Texture>(prefix + pass.texB) : null]);
+			const [ta, tb] = await Promise.all([load(pass.tex), pass.texB ? load(pass.texB) : null]);
+			if (container.destroyed) return;
 			const make = (t: Texture) => {
 				const s = new Sprite(t);
 				s.blendMode = 'add';
@@ -111,7 +112,7 @@ export function createSceneLight(spec: SceneLightSpec | undefined, prefix: strin
 		}),
 	)
 		.then(() => (ready = true))
-		.catch((e) => console.error('Scene light failed', e));
+		.catch((e) => { if (!container.destroyed) console.error('Scene light failed', e); });
 
 	const update = (t: number) => {
 		if (!ready) return;

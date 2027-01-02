@@ -159,7 +159,7 @@ const buildBuy = (buy: FeatureBuy): BetModeData => {
 	};
 };
 
-export const BOUNTY_BLADE_BET_MODE_META: Record<string, BetModeData> = {
+export const BET_MODE_META: Record<string, BetModeData> = {
 	BASE: {
 		mode: 'BASE',
 		costMultiplier: config.betModes.base.cost,

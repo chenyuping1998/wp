@@ -151,6 +151,7 @@ export default {
 	v8LogoStamp: {type:'sprite',src:new URL('../../assets/sprites/sushiV8/logo_stamp.png',import.meta.url).href,preload:true},
 	v8TitleFree: {type:'sprite',src:new URL('../../assets/sprites/sushiV8/title_free.png',import.meta.url).href,preload:true},
 	v8TitleTotal: {type:'sprite',src:new URL('../../assets/sprites/sushiV8/title_total.png',import.meta.url).href,preload:true},
+	swingInk: { type: 'sprite', src: new URL('../../assets/sprites/swingInk.webp', import.meta.url).href, preload: true },
 	v8Stamp: {type:'sprite',src:new URL('../../assets/sprites/sushiV8/stamp.png',import.meta.url).href,preload:true},
 	v8SoyFull: {type:'sprite',src:new URL('../../assets/sprites/sushiV8/soy_full.png',import.meta.url).href,preload:true},
 	v8SoyEmpty: {type:'sprite',src:new URL('../../assets/sprites/sushiV8/soy_empty.png',import.meta.url).href,preload:true},

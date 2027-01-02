@@ -20,8 +20,5 @@ export const featureScaled = (ms: number) => ms / featureTimeScale();
 /** Seconds from a normal/turbo pair in REF_TIMING. */
 export const turboPick = (pair: { normal: number; turbo: number }) => pick(pair, stateBet.isTurbo);
 
-/** The DUEL's playback speed (duelTimeline.ts runs at 1x, REF_TIMING.duel.turboSpeed in turbo). */
-export const duelSpeed = () => (stateBet.isTurbo ? REF_TIMING.duel.turboSpeed : 1);
-
 /** Kept for code that still asks the shared scale (amount count-ups etc.). */
 export const sharedTimeScale = () => stateBetDerived.timeScale();

@@ -339,9 +339,7 @@
 		padding: 0.55rem 0.8rem;
 		border: 7px solid transparent;
 		border-radius: 0.75rem;
-		background: rgba(var(--capo-bone-rgb), 0.04);
-		backdrop-filter: blur(8px);
-		-webkit-backdrop-filter: blur(8px);
+		background: rgba(var(--capo-bone-rgb), 0.04);
 		border: 1px solid rgba(var(--capo-bone-rgb), 0.06);
 		transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 		animation: rowSlideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;

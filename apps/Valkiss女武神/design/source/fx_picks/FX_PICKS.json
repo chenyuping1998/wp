@@ -1,0 +1,142 @@
+[
+ {
+  "game": "valkiss",
+  "name": "ember_feather",
+  "file": "ember_feather.png",
+  "use": "羽毛：羽翼盔中獎小戲、大獎光翼收尾落 3–5 片",
+  "source": "Effekseer sample 01_Pierre02/Texture/Feather.png",
+  "license": "CC0",
+  "tint": [
+   255,
+   226,
+   170
+  ],
+  "size": [
+   512,
+   512
+  ],
+  "sha256": "133bf745deea947f8b5ea75b5daa2931c86f2139cc2ab23143f017e09622e1ad"
+ },
+ {
+  "game": "valkiss",
+  "name": "molten_fill",
+  "file": "molten_fill.png",
+  "use": "熔金流動：Wild 框、讀取長矛、得獎刻痕的內部貼圖",
+  "source": "Effekseer sample 01_Suzuki01/001_magma_effect/Texture/magma.png",
+  "license": "CC0",
+  "tint": null,
+  "size": [
+   1024,
+   1024
+  ],
+  "sha256": "2bd4b2662c4d8fec86db7eebefdff9921b386d0c854f68bf9e67e03ea854e4ff"
+ },
+ {
+  "game": "valkiss",
+  "name": "spear_edge",
+  "file": "spear_edge.png",
+  "use": "矛身刃光：長矛貫穿時的後緣",
+  "source": "Effekseer sample 01_NextSoft01/Texture/SwordLine01.png",
+  "license": "CC0",
+  "tint": [
+   255,
+   190,
+   84
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "sha256": "b2b5d65f582c77d07ea28690d3976da3eaf3979fc3c775b44bec505e4965c8b1"
+ },
+ {
+  "game": "valkiss",
+  "name": "dawn_fan",
+  "file": "dawn_fan.png",
+  "use": "由下往上的破曉光：天門開啟、FG 觸發",
+  "source": "Effekseer sample 01_Pierre02/Texture/Burst_2.png",
+  "license": "CC0",
+  "tint": [
+   255,
+   206,
+   130
+  ],
+  "size": [
+   512,
+   512
+  ],
+  "sha256": "116bd88b2ad9f14d17bcd56aff880c58db157bd067cd4ab61d3759fb59c811e5"
+ },
+ {
+  "game": "valkiss",
+  "name": "brazier_flame",
+  "file": "brazier_flame.png",
+  "use": "火盆與天門門縫的短焰",
+  "source": "Effekseer sample 01_Suzuki01/002_sword_effect/Texture/Splash01.png",
+  "license": "CC0",
+  "tint": [
+   255,
+   150,
+   52
+  ],
+  "size": [
+   512,
+   512
+  ],
+  "sha256": "523b5aa65d750bf4039fc62b635f2356281aed4f98b6d2f6ff66c8fc899762f4"
+ },
+ {
+  "game": "valkiss",
+  "name": "cloud_bank",
+  "file": "cloud_bank.png",
+  "use": "雲海：左右兩側背景、出場過場雲浪",
+  "source": "Effekseer sample 01_NextSoft01/Texture/Cloud01.png",
+  "license": "CC0",
+  "tint": [
+   255,
+   214,
+   176
+  ],
+  "size": [
+   512,
+   128
+  ],
+  "sha256": "3408dd5147d84c55ee776c9cc09697db8de79e0c038954efbe2ca70d97e59c76"
+ },
+ {
+  "game": "valkiss",
+  "name": "shield_sheen",
+  "file": "shield_sheen.png",
+  "use": "盾面弧光：盾牌落地、盾牆合攏時一次",
+  "source": "Effekseer sample 01_Pierre02/Texture/Line5.png",
+  "license": "CC0",
+  "tint": [
+   255,
+   232,
+   186
+  ],
+  "size": [
+   512,
+   512
+  ],
+  "sha256": "20c1eb27f81d6e231f6611b578a3bd0517a3d4ac637344a0150e4e6bae12d52e"
+ },
+ {
+  "game": "valkiss",
+  "name": "land_dust",
+  "file": "land_dust.png",
+  "use": "石屑塵：盾牌砸地、石牌落槽",
+  "source": "Effekseer sample 01_NextSoft01/Texture/Fog3001.png",
+  "license": "CC0",
+  "tint": [
+   208,
+   180,
+   150
+  ],
+  "size": [
+   128,
+   128
+  ],
+  "sha256": "7f18f963d22828765e445e92b02dbd08eeabdd5e32f57dc1eb58df4cde6b76c2"
+ }
+]

@@ -1,32 +1,62 @@
 {
-  "band_pickup": {
-    "seconds": 0.6,
-    "hi400": 0.684,
-    "loudestDb": -15.0
+  "spin": {
+    "seconds": 0.42,
+    "hi400": 0.986,
+    "loudestDb": -13.5
   },
-  "reel_tension": {
-    "seconds": 1.875,
-    "hi400": 0.652,
-    "loudestDb": -16.0
+  "reel_stop": {
+    "seconds": 0.24,
+    "hi400": 0.629,
+    "loudestDb": -12.5
   },
-  "reel_tension_fg": {
-    "seconds": 1.875,
-    "hi400": 0.694,
-    "loudestDb": -15.5
+  "reel_close": {
+    "seconds": 0.823,
+    "hi400": 0.613,
+    "loudestDb": -11.0
   },
-  "curtain_cover": {
-    "seconds": 0.5,
-    "hi400": 0.839,
-    "loudestDb": -15.0
+  "tap_step": {
+    "seconds": 0.16,
+    "hi400": 0.994,
+    "loudestDb": -14.1
   },
-  "shutter_slam": {
-    "seconds": 0.5,
-    "hi400": 0.796,
+  "bandit_land": {
+    "seconds": 1.056,
+    "hi400": 0.634,
+    "loudestDb": -11.2
+  },
+  "coin_in": {
+    "seconds": 0.4,
+    "hi400": 1.0,
+    "loudestDb": -13.0
+  },
+  "collect_stamp": {
+    "seconds": 1.167,
+    "hi400": 0.584,
+    "loudestDb": -10.8
+  },
+  "fg_level_impact": {
+    "seconds": 1.426,
+    "hi400": 0.79,
+    "loudestDb": -10.8
+  },
+  "win_small": {
+    "seconds": 1.481,
+    "hi400": 0.814,
+    "loudestDb": -12.5
+  },
+  "win_mid": {
+    "seconds": 1.973,
+    "hi400": 0.907,
+    "loudestDb": -11.5
+  },
+  "win_wake": {
+    "seconds": 0.53,
+    "hi400": 1.0,
     "loudestDb": -14.0
   },
-  "inst_sax": {
-    "seconds": 1.142,
-    "hi400": 0.518,
-    "loudestDb": -15.0
+  "bigwin_slam": {
+    "seconds": 0.6,
+    "hi400": 0.583,
+    "loudestDb": -10.3
   }
 }

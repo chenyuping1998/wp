@@ -16,7 +16,8 @@
  // under a greenhouse arch and its accent colour) instead of the flat grey card the Fang build carried
  type Art='coins'|'arch'|'scarab'|'sure'|'sun';
  const LOOK:Record<string,{art:Art;accent:string}>={BOOST:{art:'sun',accent:'#e7ba72'},HOSTESS5:{art:'scarab',accent:'#d6a2eb'},
-  HOSTESS10:{art:'sure',accent:'#ed9fae'},BONUS:{art:'arch',accent:'#e7b2f5'}};
+  HOSTESS10:{art:'sure',accent:'#ed9fae'},BONUS:{art:'arch',accent:'#e7b2f5'},
+  BONUS300:{art:'arch',accent:'#df9dce'},BONUS500:{art:'arch',accent:'#f1c879'}};
  const context=getContext();
  const look=$derived.by(()=>{
   const key=logicalKey(stateBonus.selectedBetModeKey);
